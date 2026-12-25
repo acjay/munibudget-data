@@ -4,7 +4,8 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 ## A. Access problems (documents exist but I could not obtain them)
 
-**G-1 Highland Park municipal documents (Tier 1) — not downloaded.**
+**G-1 Highland Park municipal documents (Tier 1) — obtained 2026-12-24, not yet parsed.**
+- Update 2026-12-24: a person saved all 56 linked files from the town's site. They are in `data/raw/town_highland_park/<year>/`, each with a manifest row (URL from `_links.tsv`, matched by title). None of their figures are in the tidy tables yet: scripts 31 and 32 have not been run on them (32 needs `'1207': 'town_highland_park'` in its `TOWN`), and many of the files are scans that need script 44 first, some with pages upside down or sideways. The 2012 and 2013 Annual Financial Statement files are only 1 and 2 pages long. The points below describe the position before this.
 - Missing: adopted/introduced budgets 2022-2026 incl. User-Friendly Budget, audits 2011-2025, Annual Debt Statements 2019-2025, AFS 2012-2025.
 - Looked: `www.hpboro.com` returns HTTP 403 to every scripted request (curl with browser User-Agent and Referer, from both this machine and the cloud workspace). Through the built-in browser I found the Finance > Financial Statements folders and harvested the 56 document links into `data/raw/town_highland_park/_links.tsv` (category, title, URL; pattern `https://www.hpboro.com/home/showpublisheddocument/<id>/<ts>`). The browser only offers a manual "Save as" dialog, which cannot be scripted for 56 files. I did not try other ways round the 403.
 - To obtain: open `_links.tsv` and save the files by hand (or ask the borough clerk / CFO for the folder), put them under `data/raw/town_highland_park/`, then run `scripts/register_file.py` and `scripts/31_budget_pdf_key_figures.py 1207` and `scripts/32_ads_debt.py` (add `'1207': 'town_highland_park'` to its TOWN dict).

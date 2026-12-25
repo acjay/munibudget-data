@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Assemble the munibudget data files (one JSON per Tier 1 town) from the interim files written by scripts 60-69.
+Usage: python3 -I scripts/70_munibudget_assemble.py   (run from the repo root)
+Writes data/munibudget/<Town>-latest-finances-munibudget.json. Existing summary fields are copied unchanged.
+Nothing is estimated: a figure that is not in a source is listed in missing_from_this_draft with what was tried."""
+import os, re, csv, json, subprocess, copy, datetime
+ROOT = os.getcwd()
+INT = os.path.join(ROOT, 'data', 'interim', 'munibudget')
+OUT = os.path.join(ROOT, 'data', 'munibudget')
+os.makedirs(OUT, exist_ok=True)
+J = lambda n: json.load(open(os.path.join(INT, n)))
+CHOSEN = 2025
+
+TOWNS = {
+    '1210': dict(name='Metuchen', file='Metuchen', budgets={2024: 'metuchen_2024', 2025: 'metuchen_2025', 2026: 'metuchen_2026'},
+                 surplus=['metuchen_2025', 'metuchen_2024'], ads=['metuchen_2024'], ufb_folder='3120_Metuchen', tges='3120'),
+    '1205': dict(name='Edison', file='Edison', budgets={2024: 'edison_2024', 2025: 'edison_2025', 2026: 'edison_2026'},
+                 surplus=['edison_2025'], ads=['edison_2024', 'edison_2025'], ufb_folder='1290_Edison', tges='1290'),
+    '1222': dict(name='South Plainfield', file='South-Plainfield', budgets={2024: 'southplainfield_2024', 2025: 'southplainfield_2025', 2026: 'southplainfield_2026'},
+                 surplus=['southplainfield_2025'], ads=['southplainfield_2024'], ufb_folder='4910_South_Plainfield', tges='4910'),
+    '1217': dict(name='Piscataway', file='Piscataway', budgets={2026: 'piscataway_2026'},
+                 surplus=['piscataway_2025'], ads=['piscataway_2024', 'piscataway_2025'], ufb_folder='4130_Piscataway', tges='4130'),
+    '1225': dict(name='Woodbridge', file='Woodbridge', budgets={}, surplus=['woodbridge_2025'], ads=[], ufb_folder='5850_Woodbridge', tges='5850'),
+    '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=[], ads=[], ufb_folder='2150_Highland_Park', tges='2150'),
+}
+SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207': '232150', '1222': '234910', '1217': '234130'}
+base_one = json.load(open(os.path.join(INT, 'base_Metuchen-latest-finances-draft.json')))
+base_all = json.load(open(os.path.join(INT, 'base_NJ-municipalities-latest-finances-draft.json')))
+by_code = {m['town']['dlgs_code']: m for m in base_all['municipalities']}
+
+def chk(name, ok, detail, not_run=None):
+    if not_run: return {'name': name, 'result': 'not run', 'detail': not_run}
+    return {'name': name, 'result': 'passed' if ok else 'failed', 'detail': detail}
+
+def fmt(x): return f'{x:,.2f}'
+
+# ---------- utility budgets from the raw utility rows ----------
+def utility_budgets(rows, year, source):
+    out = {}
+    for u in dict.fromkeys(r['utility'] for r in rows):
+        rr = [r for r in rows if r['utility'] == u]
+        i_rev = next((i for i, r in enumerate(rr) if r['fcoa'] == '08-599'), None)
+        rev_rows = rr[:i_rev + 1] if i_rev is not None else rr
+        app_rows = rr[i_rev + 1:] if i_rev is not None else []
+        tot_rev = next((r for r in rev_rows if r['fcoa'] == '08-599'), None)
+        tot_app = next((r for r in app_rows if r['fcoa'] == '55-599'), None)
+        def line(r):
+            lab = r['label'] or None
+            d = {'label_in_source': lab, 'fcoa': r['fcoa'], 'amount': r['amount'], 'source_page': r['page'], 'source_sheet': r['sheet']}
+            if lab is None:
+                d['note'] = 'amount printed on an unlabelled line between the Rents (08-503) and Miscellaneous (08-505) captions; not attributed to either'
+            return d
+        rev = [line(r) for r in rev_rows if r['fcoa'] not in ('08-500', '08-599')]
+        app = [line(r) for r in app_rows if r['fcoa'] != '55-599']
+        sr, sa = sum(x['amount'] for x in rev), sum(x['amount'] for x in app)
+        surplus = next((r['amount'] for r in rev_rows if r['fcoa'] == '08-501'), None)
+        out[u] = {'year': year, 'source': source, 'revenue_lines': rev, 'appropriation_lines': app,
+                  'total_revenues': {'value': tot_rev['amount'] if tot_rev else None, 'fcoa': '08-599', 'source_page': tot_rev['page'] if tot_rev else None},
+                  'total_appropriations': {'value': tot_app['amount'] if tot_app else None, 'fcoa': '55-599', 'source_page': tot_app['page'] if tot_app else None},
+                  'funding_source': {'operating_surplus_anticipated_08-501': surplus,
+                                     'other_revenue': round(sr - (surplus or 0), 2),
+                                     'note': 'funding source = the utility revenue lines above (operating surplus plus the remaining revenue lines)'},
+                  'checks': [chk(f'{u} utility: revenue lines sum to total revenues (08-599)', tot_rev and abs(sr - tot_rev['amount']) < 0.01, f'lines {fmt(sr)} vs printed {fmt(tot_rev["amount"]) if tot_rev else None}'),
+                             chk(f'{u} utility: appropriation lines sum to total appropriations (55-599)', tot_app and abs(sa - tot_app['amount']) < 0.01, f'lines {fmt(sa)} vs printed {fmt(tot_app["amount"]) if tot_app else None}'),
+                             chk(f'{u} utility: total revenues equal total appropriations', tot_rev and tot_app and abs(tot_rev['amount'] - tot_app['amount']) < 0.01, f'{tot_rev and tot_rev["amount"]} vs {tot_app and tot_app["amount"]}')]}
+    return out
+
+def load_ufb_levy_columns(folder):
+    pdf = os.path.join(ROOT, 'data', 'raw', 'njdoe_ufb', folder, 'UFB_2025-26.pdf')
+    t = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    res = {}
+    for acct in ('10-1210', '40-1210'):
+        for ln in t.splitlines():
+            if acct in ln and 'Local Tax Levy' in ln:
+                nums = [int(x.replace(',', '')) for x in re.findall(r'(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])|(?<![\d,])\d+(?![\d,])', ln.split(acct, 1)[1])]
+                res[acct] = nums[-3:]
+                break
+    return res
+
+def woodbridge_surplus():
+    rel = 'town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf'
+    pages = subprocess.run(['pdftotext', '-layout', os.path.join(ROOT, 'data', 'raw', rel), '-'], capture_output=True, text=True).stdout.split('\f')
+    for i, p in enumerate(pages):
+        if 'FUND BALANCE, JULY 1' in p and 'CURRENT FUND' in p and 'Utilized as Anticipated Revenue' in p:
+            g = lambda pat: int(re.search(pat + r'[^\n]*?\s([\d,]{5,})\s+\$?\s*[\d,]{5,}', p).group(1).replace(',', ''))
+            r = dict(found=True, name='woodbridge_2025', source_file=rel, source_page=i + 1,
+                     fiscal_year_note='Woodbridge Township reports on a fiscal year ending June 30 (audit headed "for the fiscal years ended June 30, 2025 and 2024"), not the calendar year',
+                     opening_balance_jan1=g(r'FUND BALANCE, JULY 1'), statutory_excess_to_fund_balance=g(r'Statutory Excess to Fund Balance'),
+                     appropriated_in_budget_cash=g(r'Utilized as Anticipated Revenue'), closing_balance_dec31=g(r'FUND BALANCE, JUNE 30'))
+            r['reconciliation'] = {'opening+excess-utilized': r['opening_balance_jan1'] + r['statutory_excess_to_fund_balance'] - r['appropriated_in_budget_cash'],
+                                   'closing_printed': r['closing_balance_dec31']}
+            r['reconciliation']['passes_after_other_rows'] = r['reconciliation']['opening+excess-utilized'] == r['closing_balance_dec31']
+            return r
+    return {'found': False, 'source_file': rel}
+
+def tidy_rows(fn, pred):
+    return [r for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'tidy', fn), newline='')) if pred(r)]
+
+ads_all = J('ads_summary.json')
+generated = datetime.date.today().isoformat()
+results = {}
+
+for mc, T in TOWNS.items():
+    nm = T['name']
+    base = copy.deepcopy(base_one) if mc == '1210' else None
+    if base is None:
+        e = by_code[mc]; base = {'_about': base_all['_about'], 'prepared': base_all['prepared']}
+        for k, v in e.items(): base[k] = copy.deepcopy(v)
+    if mc == '1210':
+        base['missing_from_earlier_summary_draft'] = base.pop('missing_from_this_draft')  # renamed only: the value is unchanged
+    doc = base
+    checks, missing = [], []
+    levy, acs, county, condo, school = J(f'levy_{mc}.json'), J(f'acs_{mc}.json'), J(f'county_{mc}.json'), J(f'condos_{mc}.json'), J(f'school_{mc}.json')
+    budgets = {y: J(f'{n}_lines.json') for y, n in T['budgets'].items()}
+
+    doc['munibudget_data_request'] = {
+        'request_file': '2134dce0-munibudget-data-request.md (attached to the chat)',
+        'prepared_on': generated,
+        'chosen_year': CHOSEN,
+        'why_this_year': ('2025 is the one year in which all of these exist: the Division of Taxation Abstract of Ratables levy split (tax year 2025), ACS 2020-2024 (latest 5-year file), '
+                          'the MOD-IV 2025 tax list, the school district User Friendly Budget 2025-26 and the 2025 Annual Financial Statement or audit; adopted line-level municipal budgets for 2024, 2025 and 2026 exist for Metuchen, Edison and South Plainfield. '
+                          'Where a figure exists for 2026 or 2024 it is given in the section\'s other_years block.'),
+        'year_conventions': {'budget_year': 'municipal budgets are calendar-year budgets (Woodbridge reports on a June 30 fiscal year; its budgets were not readable)',
+                             'school_year': 'school figures are the 2025-26 school year budget; the tax-year 2025 Abstract school levy mixes the 2024-25 and 2025-26 school-year levies, see school_district checks',
+                             'acs': 'ACS 5-year 2020-2024',
+                             'debt': 'Annual Debt Statement for budget year N is as of December 31 of year N'},
+        'towns_complete_for_this_stage': nm in ('Metuchen', 'Edison', 'South Plainfield'),
+    }
+    doc['site_opening'] = {'year': CHOSEN, 'town': doc['town']['name'] if 'name' in doc['town'] else nm + ' (see town)', 'county': doc['town'].get('county'),
+                           'population': next(({'value': r['estimate'], 'margin_of_error': r['margin_of_error'], 'table': 'B01003', 'row': r['row'], 'year': 'ACS 5-year 2020-2024', 'source': acs['source_file_pattern'].split(' (')[0]} for r in acs['tables']['B01003']['rows'] if r['row'] == 'Total'), None),
+                           'budget_total_revenues': ({'value': budgets[CHOSEN]['printed_totals']['revenues']['13-299'], 'year': CHOSEN, 'fcoa': '13-299', 'source': budgets[CHOSEN]['source_pdf']} if CHOSEN in budgets else None)}
+
+    # ---------------- item 1: levy split ----------------
+    lv = {'year': CHOSEN, 'source': 'NJ Division of Taxation, Abstract of Ratables, Middlesex County files (nj_taxation/abstract_of_ratables/Middlesex<year>.xlsx); special districts from tidy tax_levies.csv built from the same file',
+          'figures': levy[str(CHOSEN)]['figures'], 'special_and_fire_districts': levy[str(CHOSEN)]['special_and_fire_districts'], 'checks': levy[str(CHOSEN)]['checks'],
+          'other_years': {y: {'year': int(y), 'figures': levy[y]['figures'], 'special_and_fire_districts': levy[y]['special_and_fire_districts'], 'checks': levy[y]['checks']} for y in ('2024', '2026')}}
+    doc['levy_split'] = lv
+    for y in ('2024', '2025', '2026'):
+        for c in levy[y]['checks']:
+            checks.append({**c, 'name': f'levy split {y}: ' + c['name']})
+        # municipal + library = budget amount to be raised by taxes
+        fg = levy[y]['figures']
+        mp, ml, mo = fg['municipal_purpose']['value'], fg['municipal_library']['value'], fg['municipal_open_space']['value']
+        yi = int(y)
+        if yi in budgets:
+            t = budgets[yi]['printed_totals']['revenues'].get('07-199')
+            ok1, ok2 = abs(mp + ml - t) < 0.01, abs(mp + ml + mo - t) < 0.01
+            checks.append(chk(f'levy {y}: municipal purpose + municipal library = budget amount to be raised by taxes (07-199)', ok1 or ok2,
+                              f'municipal {fmt(mp)} + library {fmt(ml)}' + (f' + open space {fmt(mo)}' if not ok1 and ok2 else '') + f' = {fmt(mp + ml + (mo if not ok1 and ok2 else 0))} vs 07-199 {fmt(t)}'))
+        else:
+            checks.append(chk(f'levy {y}: municipal purpose + municipal library = budget 07-199', None, None, not_run=f'no line-level adopted budget for {y} for {nm}'))
+
+    # ---------------- items 2 & 3 ----------------
+    def budget_block(y):
+        b = budgets[y]
+        return {'year': y, 'source': b['source_pdf'], 'lines': b['revenue_lines'], 'by_category': b['revenue_by_category'], 'printed_totals': b['printed_totals']['revenues']}
+    def approp_block(y):
+        b = budgets[y]
+        return {'year': y, 'source': b['source_pdf'], 'lines': b['appropriation_lines'], 'by_category': b['appropriation_by_category'], 'printed_totals': b['printed_totals']['appropriations'],
+                'utility_budgets': utility_budgets(b['utility_budget_lines'], y, b['source_pdf'])}
+    na = ('No line-level (FCOA) municipal budget for 2025 was readable for ' + nm + '.')
+    if CHOSEN in budgets:
+        rev = budget_block(CHOSEN); app = approp_block(CHOSEN)
+    else:
+        rev = {'year': CHOSEN, 'lines': None, 'not_available': na}; app = dict(rev)
+    rev['other_years'] = {str(y): budget_block(y) for y in budgets if y != CHOSEN}
+    app['other_years'] = {str(y): approp_block(y) for y in budgets if y != CHOSEN}
+    doc['budget_revenues'] = rev; doc['budget_appropriations'] = app
+    for y, b in budgets.items():
+        for c in b['checks']:
+            checks.append({**c, 'name': f'budget {y}: ' + c['name']})
+        for u, ub in approp_block(y)['utility_budgets'].items():
+            for c in ub['checks']:
+                checks.append({**c, 'name': f'budget {y}: ' + c['name']})
+
+    # ---------------- item 4: school ----------------
+    ufb = load_ufb_levy_columns(T['ufb_folder'])
+    tot_cols = [sum(ufb.get(a, [0, 0, 0])[i] for a in ('10-1210', '40-1210')) for i in range(3)]
+    ab = {y: sum(levy[y]['figures'][k]['value'] for k in ('school_district', 'school_regional_consolidated_joint', 'school_local') if k in levy[y]['figures']) for y in ('2024', '2025', '2026')}
+    rev_groups = school['general_fund_summary']
+    enrol = {r['category']: {'2023-24': r['values'][0], '2024-25': r['values'][1], '2025-26_estimate': r['values'][2], 'page': r['page']} for r in school['advertised_enrollment_rows']}
+    sd = next(r for r in tidy_rows('school_districts.csv', lambda r: r['district_code'] == SCHOOL_DISTRICT[mc]))
+    reg_note = (f'{sd["name"]} (district code {sd["district_code"]}) serves grades {sd["grades"]} and its member municipality is only {sd["member_munis"]} '
+                f'(NJDOE school performance report district file); it does not send students to a regional district for any regular grades. Students placed out of district for special education are in the enrollment rows (Sent to Other Districts Special Ed, In Private School Placements).')
+    doc['school_district'] = {
+        'year': '2025-26 school year', 'source': school['source_file'], 'district': sd['name'], 'district_code': sd['district_code'], 'grades': sd['grades'],
+        'regional_district': {'sends_students_to_regional_district': False, 'note': reg_note},
+        'revenues_general_fund': {'local_tax_levy_base_budget_10-1210': school['local_levy_general_fund'], 'local_tax_levy_debt_service_40-1210': school['local_levy_debt_service'],
+                                  'local_levy_total': school['local_levy_in_ufb'], 'state_aid': rev_groups.get('state_aid'), 'federal': rev_groups.get('federal'),
+                                  'tuition': rev_groups.get('tuition', 0), 'other_local': rev_groups.get('other_local'), 'fund_balance_and_other_sources': rev_groups.get('fund_balance_and_other_sources'),
+                                  'general_fund_total_printed': school['general_fund_total_printed'], 'note': 'general-fund revenues (10-xxx); the local levy total adds the debt service fund levy (40-1210)'},
+        'revenue_lines': school['revenue_lines'],
+        'spending_lines': school['appropriation_lines'],
+        'enrollment': enrol,
+        'enrollment_note': 'UFB enrollment table: 2023-24 and 2024-25 actual, 2025-26 estimate as printed',
+        'cost_per_pupil_tges': school['tges_2025_26'],
+        'tges_note': 'NJDOE Taxpayers\' Guide to Education Spending 2026 release: amounts per pupil for the K-12 group; 2023-24 and 2024-25 actual, 2025-26 budgeted',
+        'local_levy_by_school_year': {'2023-24': tot_cols[0], '2024-25': tot_cols[1], '2025-26': tot_cols[2]},
+        'abstract_school_levy_by_tax_year': ab,
+    }
+    sc = doc['school_district']
+    avg = (tot_cols[1] + tot_cols[2]) / 2
+    rel = ('equal to the average of the 2024-25 and 2025-26 school-year levies' if abs(avg - ab['2025']) <= 1 else
+           'equal to the 2025-26 levy' if tot_cols[2] == ab['2025'] else 'equal to the 2024-25 levy' if tot_cols[1] == ab['2025'] else None)
+    checks.append(chk('school: local levy in the school budget equals the Abstract school levy (item 1)', rel is not None,
+                      f'Abstract tax-year 2025 school levy {fmt(ab["2025"])}; school-year levies 2024-25 {fmt(tot_cols[1])}, 2025-26 {fmt(tot_cols[2])}; average {fmt(avg)}' + (f'; Abstract is {rel}' if rel else f'; no direct equality: difference from average {fmt(ab["2025"] - avg)}, from 2025-26 {fmt(ab["2025"] - tot_cols[2])}')))
+    checks.append(chk('school: general-fund revenue lines sum to the printed Total Operating Budget', abs(school['general_fund_total_printed'] - school['general_fund_lines_sum']) < 1, f'lines {fmt(school["general_fund_lines_sum"])} vs printed {fmt(school["general_fund_total_printed"])}'))
+
+    # ---------------- item 5: county ----------------
+    doc['county_share'] = {'year': CHOSEN, 'source': 'Abstract of Ratables, Middlesex County files (county columns and printed county total row)', 'county': 'Middlesex',
+                           **county[str(CHOSEN)], 'other_years': {y: county[y] for y in ('2024', '2026')},
+                           'not_collected': 'the county\'s own adopted budget (total budget, county tax levy before apportionment) and a separately printed apportionment ratio; see missing_from_this_draft'}
+    for y in ('2024', '2025', '2026'):
+        for k, v in county[y]['checks']['sum_of_municipality_rows_equals_printed_county_total'].items():
+            checks.append(chk(f'county {y}: sum of the 25 municipalities equals the printed county total ({k})', v['passed'], f'sum {fmt(v["sum_of_municipality_rows"])} vs printed {fmt(v["printed_total"])}'))
+
+    # ---------------- item 6: ACS ----------------
+    def rows_of(t): return [{'table': r['table'], 'row': r['row'], 'estimate': r['estimate'], 'margin_of_error': r['margin_of_error'], **({'margin_of_error_code': r['margin_of_error_code']} if r.get('margin_of_error_code') else {})} for r in acs['tables'][t]['rows']]
+    doc['census_acs'] = {'year': 'ACS 5-year 2020-2024', 'source': acs['source_file_pattern'], 'geo_id': acs['geo_id'], 'name': acs['name'],
+                         'tables': {t: {'title': acs['tables'][t]['title'], 'universe': acs['tables'][t]['universe'], 'rows': rows_of(t)} for t in acs['tables']},
+                         'site_grouping': {'definition': '1-4 units in structure = homes; 5 or more units = apartments; mobile home, boat, RV, van = other (margin of error: square root of the sum of squared margins)',
+                                           'B25033_population_by_tenure': acs['site_grouping_B25033_population'], 'B25032_housing_units_by_tenure': acs['site_grouping_B25032_housing_units']}}
+    checks.append({**acs['check_population'], 'name': 'ACS: ' + acs['check_population']['name']})
+    checks.append({**acs['check_tenure_totals'], 'name': 'ACS: ' + acs['check_tenure_totals']['name']})
+
+    # ---------------- item 7: condos ----------------
+    ra = tidy_rows('ratables.csv', lambda r: r['muni_code'] == mc and r['year'] == str(CHOSEN) and r['property_class'] == '2')
+    doc['condominiums'] = {'year': CHOSEN, 'source': condo['source']['file'], 'fields_used': condo['source']['fields'],
+                           **{k: condo[k] for k in ('condo_class2_parcels', 'condo_class2_net_value', 'class2_parcels_all', 'class2_net_value_all', 'condo_share_of_class2_parcels', 'condo_share_of_class2_value', 'master_lots_with_condos',
+                                                    'units_in_master_lots_with_5plus_condo_units', 'value_in_master_lots_with_5plus_condo_units', 'units_sharing_a_street_address_with_5plus_units', 'value_sharing_a_street_address_with_5plus_units')},
+                           'method': condo['method'], 'value_basis': 'MOD-IV net value (land + improvement) of each condo parcel; the same basis as the class totals in ratables.csv'}
+    if ra:
+        checks.append(chk('condos: class-2 parcel count and net value match the tidy MOD-IV class total', int(float(ra[0]['parcel_count'])) == condo['class2_parcels_all'] and abs(float(ra[0]['assessed_value']) - condo['class2_net_value_all']) < 1,
+                          f'extract {condo["class2_parcels_all"]} parcels / {fmt(condo["class2_net_value_all"])} vs tidy {ra[0]["parcel_count"]} / {fmt(float(ra[0]["assessed_value"]))}'))
+
+    # ---------------- item 8: debt, surplus, PILOTs ----------------
+    ads = {k: ads_all[k] for k in T['ads']}
+    ufb_debt = tidy_rows('debt.csv', lambda r: r['muni_code'] == mc and r['basis'] == 'ufb' and r['year'] in ('2024', '2025', '2026'))
+    app_cat_year = {y: b['appropriation_by_category'].get('debtService') for y, b in budgets.items()}
+    doc['debt_detail'] = {'year': CHOSEN, 'source': 'Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given',
+                          'annual_debt_statements': {k: {**v, 'statement_as_of': f'December 31, {k.rsplit("_", 1)[1]}'} for k, v in ads.items()},
+                          'debt_service_in_budget_appropriations': {'definition': 'sum of lines categorised debtService in the adopted budget (item 3)', 'by_year': app_cat_year},
+                          'ufb_basis_rows': [{k: r[k] for k in ('year', 'gross_debt', 'net_debt', 'annual_debt_service', 'total_principal_outstanding_service', 'total_interest_service', 'source_file', 'source_locator')} for r in ufb_debt],
+                          'ufb_basis_note': 'Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison).'}
+    for k, v in ads.items():
+        for ck, cv in (v.get('checks') or {}).items():
+            checks.append(chk(f'ADS {k}: {ck.replace("_", " ")}', cv, str(v['rows'].get('total'))))
+    surplus = []
+    for k in T['surplus']:
+        surplus.append(woodbridge_surplus() if k == 'woodbridge_2025' else J(f'surplus_{k}.json'))
+    doc['surplus_detail'] = {'year': CHOSEN, 'source': 'Annual Financial Statement (current fund surplus sheet) or audit', 'statements': surplus}
+    for s in surplus:
+        if s.get('found'):
+            checks.append(chk(f'surplus {s["name"]}: opening + excess - appropriated {"(+/- other rows) " if s.get("other_rows") else ""}= closing', s['reconciliation']['passes_after_other_rows'], json.dumps(s['reconciliation'])))
+            sy = int(s['name'].rsplit('_', 1)[1])
+            if sy in budgets:
+                bs = sum(l['amount'] for l in budgets[sy]['revenue_lines'] if l['fcoa'] == '08-101')
+                checks.append(chk(f'surplus {s["name"]}: amount appropriated in the AFS equals the budget surplus anticipated (08-101)', abs(bs - s['appropriated_in_budget_cash']) < 0.01, f'AFS {fmt(s["appropriated_in_budget_cash"])} vs budget {fmt(bs)}'))
+    pil = tidy_rows('pilots.csv', lambda r: r['muni_code'] == mc and r['year'] in ('2024', '2025') and r['project_or_property'].startswith('TOTAL'))
+    budget_pilots = {str(y): [{k: l[k] for k in ('label_in_source', 'fcoa', 'amount', 'source_page', 'source_sheet')} for l in b['revenue_lines'] if l['category'] == 'pilots'] for y, b in budgets.items()}
+    doc['pilots_by_agreement'] = {'year': CHOSEN, 'by_agreement': None,
+                                  'not_available': 'No per-agreement PILOT list (project, parcel, amount) was collected. Given instead: PILOT revenue lines in the adopted budget and the aggregate long-term exemption/PILOT total from the UFB database.',
+                                  'budget_pilot_revenue_lines': budget_pilots,
+                                  'ufb_aggregate_long_term_exemptions_and_pilots': [{k: r[k] for k in ('year', 'amount', 'assessed_value', 'taxes_if_billed_at_full_rate', 'source_file', 'source_locator')} for r in pil],
+                                  'ufb_aggregate_note': 'year = calendar year of the UFB prior-year block (UFB year minus 1); aggregate by category, not per project'}
+
+    # ---------------- missing ----------------
+    if CHOSEN not in budgets:
+        if mc == '1217':
+            missing.append({'item': 'items 2 and 3: 2025 adopted budget by line (FCOA)', 'tried': 'Piscataway\'s files named 2023-2025 adopted budget are the UFB workbook or a 20-page UFB summary with no FCOA lines; only the 2026 certified budget has line detail, so 2026 is given in other_years',
+                            'next': 'ask the Piscataway clerk for the 2025 adopted budget in state format, or accept 2026 as the only line-level year'})
+        elif mc == '1225':
+            missing.append({'item': 'items 2 and 3: municipal budget by line (2024, 2025, 2026)', 'tried': 'FY2025 and FY2026 adopted budgets downloaded from the township site are scanned images (about 100 characters of text per file); no OCR has been run on Tier 1',
+                            'next': 'OCR the Woodbridge budgets (needs your decision, see earlier question about OCR of scanned Tier 1 files)'})
+        else:
+            missing.append({'item': 'items 2 and 3: municipal budget by line', 'tried': 'hpboro.com returned 403 for every request and no budget or audit file from the town was downloaded; the Playwright route was declined; only DLGS/Taxation statewide files exist for Highland Park',
+                            'next': 'you download the adopted budgets from the town site in your own browser, or approve another route'})
+    missing.append({'item': 'item 5: Middlesex County adopted budget (total budget, county tax levy before apportionment) and a printed apportionment ratio', 'tried': 'county site hosts are not reachable from the workspace (gaps G-17); the county levy apportioned to this town and the county totals are from the Abstract of Ratables',
+                    'next': 'download the county adopted budget in a browser or approve a fetch route'})
+    missing.append({'item': 'item 7: condominium parcels in buildings of 5 or more units', 'tried': 'MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are given (units in master lots with 5+ units: upper bound; units sharing the same street address text with 5+ units: lower bound)',
+                    'next': 'a building count needs the municipal tax map or the condominium association filings'})
+    missing.append({'item': 'item 8: PILOTs by agreement', 'tried': 'tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected', 'next': 'DLGS PILOT filings or the town\'s PILOT list'})
+    if not T['ads'] or CHOSEN not in {int(k.rsplit('_', 1)[1]) for k in T['ads']}:
+        missing.append({'item': 'item 8: Annual Debt Statement for December 31, 2025', 'tried': ('no 2025 statement collected; ' + ('the most recent collected is ' + ', '.join(T['ads']) if T['ads'] else 'no statement was collected') + '; UFB-basis debt rows for 2024-2026 are given separately'),
+                        'next': 'download the 2025 ADS from the municipality or DLGS'})
+    if not surplus or not surplus[0].get('found'):
+        missing.append({'item': 'item 8: opening and closing surplus (AFS/audit)', 'tried': 'no Annual Financial Statement or audit for Highland Park was downloaded (hpboro.com 403)' if mc == '1207' else 'AFS sheet not found', 'next': 'download from the town site'})
+    elif mc == '1225':
+        missing.append({'item': 'Woodbridge surplus on a calendar-year basis', 'tried': 'the audit reports fiscal years ended June 30; the opening and closing balances given are July 1, 2024 and June 30, 2025 (fields named opening_balance_jan1 and closing_balance_dec31 hold those dates)', 'next': 'none needed unless the site wants a calendar year'})
+    missing.append({'item': '2026 MOD-IV condominium counts and ACS vintages other than 2020-2024', 'tried': 'only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file', 'next': 'run script 66 on modiv-2026.zip if the site wants 2026'})
+
+    doc['checks'] = checks
+    doc['missing_from_this_draft'] = missing
+    fn = os.path.join(OUT, f'{T["file"]}-latest-finances-munibudget.json')
+    json.dump(doc, open(fn, 'w'), indent=1, ensure_ascii=False)
+    n_fail = sum(1 for c in checks if c['result'] == 'failed')
+    print(nm, 'bytes', os.path.getsize(fn), 'checks', len(checks), 'failed', n_fail, 'not run', sum(1 for c in checks if c['result'] == 'not run'), 'missing', len(missing))
+    results[nm] = [c for c in checks if c['result'] == 'failed']
+json.dump(results, open(os.path.join(INT, 'assemble_failed_checks.json'), 'w'), indent=1)

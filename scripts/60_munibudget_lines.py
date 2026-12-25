@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Parse FCOA budget lines (revenues and appropriations) from a text-layer New Jersey adopted municipal budget PDF
+-> JSON with source label, FCOA code, amount, inside/outside cap, site category and page/sheet locator.
+
+usage: 60_munibudget_lines.py <pdf> <budget_year> <out.json>
+
+Method: pdftotext -layout, one text page per PDF page. On each CURRENT FUND - ANTICIPATED REVENUES / APPROPRIATIONS page the header line
+that carries both the budget year and the prior year gives the right edge of the budget-year column; an amount belongs to that column
+only if its right edge is between 8 characters left of the column head and 85% of the way to the next column head (so blank cells are never filled from a neighbouring column).
+Nothing is estimated; a row without a printed code keeps fcoa = null.
+"""
+import sys, re, json, subprocess
+
+pdf, Y, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+txt = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True, timeout=170).stdout
+pages = txt.split('\f')
+
+AMT = re.compile(r'(?<![\w.,:/\-])\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?![\d])\)?')
+DASH = re.compile(r'(?<=\s)-(?=\s|$)')
+CODE = re.compile(r'(?<![\d-])(\d{2}-\d{3})(?!\d)(?:\s+([12])(?=\s))?')
+
+
+def val(s):
+    neg = s.startswith('(')
+    v = float(re.sub(r'[^\d.]', '', s))
+    return -v if neg else v
+
+
+def fix(t):
+    t = re.sub(r'(\d) ,', r'\1,', t)
+    return t
+
+
+def header_cols(lines):
+    """right edges of the budget-year and prior-year column heads on the page"""
+    for ln in lines:
+        a = [m for m in re.finditer(r'(?<!\d)%d(?!\d)' % Y, ln)]
+        b = [m for m in re.finditer(r'(?<!\d)%d(?!\d)' % (Y - 1), ln)]
+        if a and b and 'CURRENT FUND' not in ln:
+            c0 = a[0].end()
+            nb = [m.end() for m in b if m.end() > c0]
+            if nb:
+                return c0, nb[0]
+    return None
+
+
+items_rev, items_app, items_util, tots = [], [], [], {}
+for pn, pg in enumerate(pages, 1):
+    lines = pg.split('\n')
+    head = '\n'.join(lines[:12])
+    is_rev = 'CURRENT FUND - ANTICIPATED REVENUES' in head
+    is_app = 'CURRENT FUND - APPROPRIATIONS' in head
+    um = re.search(r'DEDICATED\s+(.+?)\s+UTILITY BUDGET', head)
+    is_util = bool(um)
+    sheet = None
+    for ln in lines:
+        m = re.search(r'\bSheet\s+(\d+[a-z]?)\b', ln)
+        if m and len(ln.strip()) < 40:
+            sheet = m.group(1)
+    if not (is_rev or is_app or is_util):
+        continue
+    cols = header_cols(lines)
+    if not cols:
+        continue
+    c0, c1 = cols
+    lo, hi = c0 - 8, c0 + (c1 - c0) * 0.85
+    summary_page = 'Summary of Revenues' in pg
+    sec = None
+    block = None
+    section_hdr = None
+    parent = None
+    for ln in lines:
+        if not ln.strip() or 'Docusign' in ln:
+            continue
+        s = fix(ln)
+        m = re.search(r'Section ([A-G]):', s)
+        if m and is_rev:
+            sec = m.group(1)
+        if 'Surplus Anticipated' in s and is_rev and not summary_page and sec is None:
+            sec = 'surplus'
+        m = re.search(r'\(([A-Z])\)\s+([A-Za-z ,&\-]+?(?:within|Excluded from)\s*"?CAPS"?[^"]*|[A-Za-z ,&\-]+?)(?:\s{2,}|$)', s.strip())
+        if is_app and re.match(r'\s*\([A-Z]\)', s):
+            section_hdr = re.sub(r'\s{2,}.*', '', s.strip())
+        if is_app and 'Public and Private Programs Offset by Revenues' in s:
+            block = 'grants'
+        # amounts
+        am = [(m.end(), val(m.group(0))) for m in AMT.finditer(s)]
+        cm = CODE.search(s)
+        # budget-year amount = amount whose right edge is nearest c0 within tol
+        cur = None
+        best = None
+        for e, v in am:
+            if lo <= e <= hi:
+                d = abs(e - c0)
+                if best is None or d < best:
+                    best, cur = d, v
+        # dash in the budget-year column means zero (kept only for totals)
+        left_end = cm.start() if cm else (am[0][0] - len(AMT.search(s).group(0)) if am else len(s))
+        if cm:
+            label = s[:cm.start()].strip()
+        elif am:
+            first = AMT.search(s)
+            label = s[:first.start()].strip()
+        else:
+            label = s.strip()
+        label = re.sub(r'\s{2,}', ' ', label)
+        suf = cm.group(2) if cm and cm.group(2) else None
+        m2 = re.search(r'\s([12])$', label)
+        if m2 and not cm:
+            suf = m2.group(1); label = label[:m2.start()].strip()
+        label = label.lstrip('/ ').strip()
+        # context heading (no amounts and no code)
+        if not am and not cm:
+            t = re.sub(r'[\s\-]+$', '', label)
+            META = r'FCOA|Appropriated|Appropriation|Expended|Emergency\s*$|Reserved|Paid or|CAPS|GENERAL APPROPRIATIONS|GENERAL REVENUES|Sheet|CURRENT FUND|ANTICIPATED|Anticipated|Realized|XXXX|^\d+\.|Modified|Charged|continued|Continued'
+            if t and sum(ch.isalpha() for ch in t) >= 3 and len(t) < 150 and not re.search(META, t) and not re.match(r'^\(?[A-Z]\)', t):
+                parent = t
+            continue
+        if cur is None:
+            continue
+        rec = {'page': pn, 'sheet': sheet, 'label': label, 'fcoa': cm.group(1) if cm else None,
+               'suffix': suf, 'amount': cur, 'parent': parent,
+               'section': sec if is_rev else section_hdr, 'block': block}
+        if is_util:
+            rec['utility'] = um.group(1).strip()
+            items_util.append(rec)
+        elif is_rev:
+            rec['summary_page'] = summary_page
+            items_rev.append(rec)
+        else:
+            items_app.append(rec)
+json.dump({'pdf': pdf, 'year': Y, 'revenues_raw': items_rev, 'appropriations_raw': items_app, 'utilities_raw': items_util}, open(out, 'w'), indent=1)
+print(len(items_rev), len(items_app), len(items_util))

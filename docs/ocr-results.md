@@ -172,3 +172,12 @@ python3 -I scripts/32_ads_debt.py
 python3 -I scripts/30_checks.py                         # docs/checks.md and data/interim/check_tier1_budget_pdf_vs_tidy.csv
 ```
 Requirements: tesseract 4.1.1 with `eng` and `osd`, poppler (`pdftoppm`, `pdftotext`, `pdfinfo`), Python with Pillow and pandas. Files written: `data/interim/ocr/` (page texts in `_pages/`, assembled texts, `plan.tsv`, `doc_summary.csv`, `ocr_budget_checks.csv`, `visual/` page images used for the visual check, `_make_report.py`), `data/tidy/budget_pdf_key_figures.csv` (+107 rows), `data/tidy/debt.csv` (+11 rows), `docs/checks.md`. Backups of the files as they were before this task: `data/interim/ocr_backup/`.
+
+## 7. Highland Park (2026-12-24)
+Files saved by hand from the town's site. `plan --all highland_park`: 25 scanned files from 2016 on, 1,728 pages (3 adopted budgets, 4 ADS, 18 others: audits, AFS, introduced and user-friendly budgets). Tesseract 5.5.1, 200 dpi, 10 workers, about 3 minutes; 288 pages checked for rotation, 200 re-read rotated.
+
+- **Budgets** (script 31): 2022 and 2023 have a text layer (9 figures each). OCR gave 5 figures: 2024 grant revenue 555,520.86; 2025 grant revenue 1,915,746.45 and total revenues 22,266,927.45; 2026 miscellaneous revenues 3,606,648.53 and total revenues 22,263,993.51.
+- **Debt statements** (script 32): 2019, 2020, 2021, 2023, 2024, 2025 (2020, 2021 and 2024 by OCR). 2022 gave no row: one amount was read with a stray space, and the rule does not repair OCR.
+- **Against independent figures:** total revenues equal the UFB general budget to the cent in all four years read (2022, 2023, 2025, 2026); amounts raised by taxes equal the Taxation levy in 2022 and 2023; gross and net debt equal the UFB's next-year figures in all six years.
+- **Against the page images:** all 5 OCR budget figures and the 3 OCR debt statements (gross, net, valuation, percent) match the printed pages.
+- **Rule changes:** `{` and `}` count as misread table rules before an amount. For PDFs with a text layer, a debt total must also satisfy gross - deduction = net; a space before a comma is removed only if the row then adds up (Highland Park 2019, where net debt was first read as 17).

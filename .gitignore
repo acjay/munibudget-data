@@ -16,3 +16,4 @@ data/tidy/school_outcomes_2022.csv
 data/tidy/school_outcomes_2023.csv
 data/tidy/school_outcomes_2024.csv
 data/tidy/school_outcomes_2025.csv
+.venv/

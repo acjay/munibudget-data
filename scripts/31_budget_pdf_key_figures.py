@@ -3,7 +3,7 @@
 Uses pdftotext -layout. Only lines carrying a state FCOA code are read; the first number after the code is the budget-year anticipated/appropriated amount.
 Scanned PDFs (pdftotext returns under 300 characters) are read from the assembled OCR text data/interim/ocr/<path relative to data/raw>.txt (script 44) with STRICT rules:
 only a line carrying the exact FCOA code whose first following token is an amount of exact dollars-and-cents form (d,ddd,ddd.dd) is accepted; no repair of OCR spacing; every such row says
-'OCR tesseract 4.1.1 200dpi' in source_locator, and both total rows of a budget-year get 'FLAG OCR: revenue != appropriations' when 13-299 and 34-499 differ by more than $1.
+'OCR tesseract <version> 200dpi' in source_locator, and both total rows of a budget-year get 'FLAG OCR: revenue != appropriations' when 13-299 and 34-499 differ by more than $1.
 usage: 31_budget_pdf_key_figures.py [muni_code ...]   (default: all Tier 1)"""
 import sys, re, subprocess, glob, os, pandas as pd
 TIER1 = {'1210', '1205', '1217', '1222', '1225', '1207'}
@@ -14,13 +14,16 @@ TOWN.update({'2020':'town_westfield','2003':'town_cranford','2018':'town_summit'
 CODES = {'08-101': 'surplus_anticipated', '13-099': 'total_miscellaneous_revenues', '07-190': 'local_tax_municipal_purposes', '07-192': 'minimum_library_tax',
          '07-199': 'amount_to_be_raised_by_taxes_municipal_budget', '13-299': 'total_general_revenues', '34-499': 'total_general_appropriations',
          '10-001': 'revenue_public_private_offset_by_appropriations', '40-999': 'appropriations_public_private_offset_by_revenues'}
-OCR_DIR = 'data/interim/ocr'; OCR_TAG = '|OCR tesseract 4.1.1 200dpi'
+OCR_DIR = 'data/interim/ocr'
+def ocr_tag(op):
+    e = op + '.engine'          # written by script 44; files read before it existed used 4.1.1
+    return f"|OCR tesseract {open(e).read().strip() if os.path.exists(e) else '4.1.1'} 200dpi"
 MONEY = re.compile(r'\d{1,3}(?:,\d{3})*\.\d\d(?![\d,.])')                 # exact dollars-and-cents form, nothing glued on
 def ocr_first_amount(ln, code):
     """strict OCR rule: exact FCOA code on the line (not part of a longer number), first token after it (past table rules/$ signs) is an exact money amount"""
     m = re.search(r'(?<![\d-])' + re.escape(code) + r'(?!\d)', ln)
     if not m: return None
-    t = re.sub(r'^[\s|\[\]$_:=~\\/!]*', '', ln[m.end():]); a = MONEY.match(t)
+    t = re.sub(r'^[\s|\[\]{}$_:=~\\/!]*', '', ln[m.end():]); a = MONEY.match(t)
     return val(a.group(0)) if a else None
 NUM = re.compile(r'\(?-?\d[\d,]*\.\d\d\)?')
 def fix(t):
@@ -67,7 +70,7 @@ for mc in targets:
             v = fnd['vals']
             flag = ''
             if code in ('13-299', '34-499') and (v[0] < 1e6 or (v[0] % 50000 == 0 and v[0] >= 1e6)): flag = '|FLAG suspect value (rounded or implausibly small); check the PDF before use'
-            rows.append((mc, yr, CODES[code], v[0], len(set(v)), f'{TOWN[mc]}/{os.path.relpath(f, d)}', f'pdf page {fnd["page"]}|FCOA {code}|{fnd["line"]}{ynote}{flag}' + (oflag + OCR_TAG if is_ocr else '')))
+            rows.append((mc, yr, CODES[code], v[0], len(set(v)), f'{TOWN[mc]}/{os.path.relpath(f, d)}', f'pdf page {fnd["page"]}|FCOA {code}|{fnd["line"]}{ynote}{flag}' + (oflag + ocr_tag(op) if is_ocr else '')))
         print(mc, yr, os.path.basename(f), 'OCR' if is_ocr else 'text', {c: found[c]['vals'][0] for c in found if c in ('13-299', '34-499')})
 new = pd.DataFrame(rows, columns=['muni_code', 'year', 'measure', 'amount', 'n_distinct_values_in_doc', 'source_file', 'source_locator'])
 if os.path.exists(OUT):

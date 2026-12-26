@@ -1,0 +1,23 @@
+{
+  "id": "new-brunswick-city/audit/2025/2025-audit-report-final",
+  "title": "New Brunswick City audit report, 2025 (2025 Audit Report - FINAL)",
+  "publisher": "New Brunswick City",
+  "covers": {
+    "year": "2025",
+    "towns": "1214"
+  },
+  "originalUrl": "https://www.cityofnewbrunswick.org/2025%20Audit%20Report%20-%20FINAL.pdf?t=202610281537530",
+  "foundAt": "https://www.cityofnewbrunswick.org/residents/departments/finance/transparency.php",
+  "recipe": "towns/new-brunswick-city",
+  "versions": [
+    {
+      "sha256": "1553e8af39947636b09d2584cf2abdecf65e997821a548d9f7a3d5073189c03b",
+      "bytes": 5551336,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:23:10Z",
+      "etag": "\"c05963ce1367dd1:0\"",
+      "lastModified": "2026-10-28T19:37:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

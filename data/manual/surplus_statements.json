@@ -1,0 +1,83 @@
+{
+  "milltown_2025": {
+    "year": 2025,
+    "source_file": "town_milltown/2025/2025-Audit---Milltown__2025_Audit_-_Milltown.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 2741669.49,
+    "excess_from_operations": 1364822.33,
+    "appropriated_in_budget_cash": 1639271.08,
+    "closing_balance_dec31": 2467220.74
+  },
+  "newbrunswick_2025": {
+    "year": 2025,
+    "source_file": "town_new_brunswick/2025/2025_Audit_Report_-_FINAL.pdf",
+    "source_page": 15,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 9044925.6,
+    "excess_from_operations": 10222500.76,
+    "appropriated_in_budget_cash": 5652000.0,
+    "closing_balance_dec31": 13615426.36
+  },
+  "plainsboro_2025": {
+    "year": 2025,
+    "source_file": "town_plainsboro/2025/Archive.aspx__2025_Audit.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 11914916.58,
+    "excess_from_operations": 9491670.99,
+    "appropriated_in_budget_cash": 7560000.0,
+    "closing_balance_dec31": 13846587.57
+  },
+  "southamboy_2025": {
+    "year": 2025,
+    "source_file": "town_south_amboy/2025/2025-Audit.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 6372645,
+    "excess_from_operations": 1465791,
+    "appropriated_in_budget_cash": 1980000,
+    "closing_balance_dec31": 5858436
+  },
+  "middlesex_2025": {
+    "year": 2025,
+    "source_file": "town_middlesex/2025/2025-Annual-Financial-Statement.pdf",
+    "source_page": 41,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 3007757.79,
+    "excess_from_operations": 1156001.13,
+    "appropriated_in_budget_cash": 1290000.0,
+    "closing_balance_dec31": 2873758.92
+  },
+  "dunellen_2025": {
+    "year": 2025,
+    "source_file": "town_dunellen/2025/2025_AUDIT_REPORT_-_Dunellen.pdf",
+    "source_page": 17,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 1410375.74,
+    "excess_from_operations": 5284.41,
+    "appropriated_in_budget_cash": 995000.0,
+    "closing_balance_dec31": 420660.15
+  },
+  "northbrunswick_2025": {
+    "year": 2025,
+    "source_file": "town_north_brunswick/2025/Archive.aspx__2025_Audit_PDF.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 12553739.73,
+    "excess_from_operations": 3136328.55,
+    "appropriated_in_budget_cash": 5210000.0,
+    "closing_balance_dec31": 10480068.28,
+    "fiscal_year_note": "North Brunswick Township reports on a fiscal year ending June 30, so the opening balance is of July 1, 2024 and the closing one of June 30, 2025, although the fields' names say January 1 and December 31"
+  },
+  "highlandpark_2025": {
+    "year": 2025,
+    "source_file": "town_highland_park/2025/2025_Municipal_Audit.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 4732397.23,
+    "excess_from_operations": 2165990.52,
+    "appropriated_in_budget_cash": 2450000.0,
+    "closing_balance_dec31": 4448387.75
+  }
+}

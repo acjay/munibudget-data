@@ -5870,8 +5870,37 @@
  "surplus_detail": {
   "year": 2025,
   "source": "Annual Financial Statement (current fund surplus sheet) or audit",
-  "sources": [],
-  "statements": []
+  "sources": [
+   {
+    "id": "dunellen-borough/audit/2025/2025-audit-report-dunellen",
+    "sha256": "4cb554bf8291c65f5d999a5809e672a1abeb845dd7ce04142e1193d666e3caf0"
+   }
+  ],
+  "statements": [
+   {
+    "found": true,
+    "name": "dunellen_2025",
+    "year": 2025,
+    "source_file": "town_dunellen/2025/2025_AUDIT_REPORT_-_Dunellen.pdf",
+    "sources": [
+     {
+      "id": "dunellen-borough/audit/2025/2025-audit-report-dunellen",
+      "sha256": "4cb554bf8291c65f5d999a5809e672a1abeb845dd7ce04142e1193d666e3caf0"
+     }
+    ],
+    "source_page": 17,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 1410375.74,
+    "excess_from_operations": 5284.41,
+    "appropriated_in_budget_cash": 995000.0,
+    "closing_balance_dec31": 420660.15,
+    "reconciliation": {
+     "opening+excess-appropriated": 420660.15,
+     "closing_printed": 420660.15,
+     "passes_after_other_rows": true
+    }
+   }
+  ]
  },
  "pilots_by_agreement": {
   "year": 2025,
@@ -6227,6 +6256,16 @@
    "name": "ADS dunellen_2024: net debt / valuation basis equals the printed percent",
    "result": "passed",
    "detail": "2.6272 vs 2.627"
+  },
+  {
+   "name": "surplus dunellen_2025: opening + excess - appropriated = closing",
+   "result": "passed",
+   "detail": "{\"opening+excess-appropriated\": 420660.15, \"closing_printed\": 420660.15, \"passes_after_other_rows\": true}"
+  },
+  {
+   "name": "surplus dunellen_2025: amount appropriated in the AFS equals the budget surplus anticipated (08-101)",
+   "result": "passed",
+   "detail": "AFS 995,000.00 vs budget 995,000.00"
   }
  ],
  "missing_from_this_draft": [
@@ -6249,11 +6288,6 @@
    "item": "Annual Debt Statement for December 31, 2025",
    "tried": "no 2025 statement collected; the most recent collected is dunellen_2024; UFB-basis debt rows for 2024-2026 are given separately",
    "next": "download the 2025 ADS from the municipality or DLGS"
-  },
-  {
-   "item": "opening and closing surplus (AFS/audit)",
-   "tried": "no Annual Financial Statement with readable text was collected",
-   "next": "download from the town site"
   },
   {
    "item": "2026 MOD-IV condominium counts and ACS vintages other than 2020-2024",

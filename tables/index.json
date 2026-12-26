@@ -477,9 +477,9 @@
     {
       "table": "tax_levies",
       "partition": "all",
-      "sha256": "96c1d3735ba29daf43821201e3e4b10e0018dfdbdbee115eaffa1d32b515d847",
-      "bytes": 1040243,
-      "csvSha256": "ab91ffee5284909b49b2f5afe17fcce8d6a21f084ee5fe22b9e0b6b2b9c495fe",
+      "sha256": "6243024f59830617998bb2c7585acd5c91bbb9618889c981409ded8e465abca9",
+      "bytes": 1040234,
+      "csvSha256": "35007756395c905d3762f7316978e6910c0ff6d5d59b3507281e58496dea14ae",
       "rows": 45042,
       "columns": [
         "muni_code",

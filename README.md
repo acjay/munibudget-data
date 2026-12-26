@@ -15,7 +15,7 @@ Run after the Tier 1 steps: `python3 -I scripts/40_tier2_town_docs.py --list <to
 
 ## The towns' files (`data/munibudget/`)
 
-One JSON file for each of the 25 Middlesex County towns and the 19 Tier 3 towns (`docs/tiers.md`), which the site is built from. `scripts/covered_towns.py` lists them. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
+One JSON file for each covered town, which the site is built from. The aim is to cover all 564 of New Jersey's municipalities, but towns are added a group at a time, so that each group's figures can be checked. So far there are 44: all 25 in Middlesex County, and 19 outside it. `scripts/covered_towns.py` lists them. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
 
 1. `60` and `61` read each adopted budget, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
 2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.

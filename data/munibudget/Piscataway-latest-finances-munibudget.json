@@ -2431,7 +2431,7 @@
       "amount": 7394.29,
       "inside_cap": true,
       "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
-      "category_rule": "no rule matched; named line kept",
+      "category_rule": "deferred charges",
       "source_page": 63,
       "source_sheet": "18",
       "other_name": "Animal Control Fund - Deferred charges from 2024"
@@ -2443,7 +2443,7 @@
       "amount": 58521.56,
       "inside_cap": true,
       "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
-      "category_rule": "no rule matched; named line kept",
+      "category_rule": "deferred charges",
       "source_page": 63,
       "source_sheet": "18",
       "other_name": "Over expenditure of Appropriation Reserves - Current Fund"

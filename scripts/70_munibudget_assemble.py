@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Assemble the munibudget data files (one JSON per covered town, covered_towns.py) from the interim files written by scripts 60-69.
-Usage: python3 -I scripts/70_munibudget_assemble.py [town code ...]   (run from the repo root; every town if none is named)
+"""Assemble the munibudget data files (one JSON per covered town, covered_towns.py) from the interim files written by scripts 63-69 and 75.
+Usage: python3 -I scripts/70_munibudget_assemble.py [town code ...]   (run in a folder made by rebuild.py; every town if none is named)
 Every town is built the same way: its summary from the statewide tables (town_summary.py), and the rest from its own documents where they could be read.
 Writes data/munibudget/<Town>-latest-finances-munibudget.json.
 Nothing is estimated: a figure that is not in a source is listed in missing_from_this_draft with what was tried."""
@@ -10,9 +10,13 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from covered_towns import read_covered_towns, towns_by_county
 from population_history import read_population_history
+from town_documents import TOWN_DOCUMENTS, TownDocuments, document_name
 from town_summary import debt_from_statement, summary_from_tables
 
 ROOT = os.getcwd()
+
+# The figures copied by eye are always the repository's, even when this runs in a folder made by rebuild.py.
+MANUAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'manual')
 INT = os.path.join(ROOT, 'data', 'interim', 'munibudget')
 OUT = os.path.join(ROOT, 'data', 'munibudget')
 os.makedirs(OUT, exist_ok=True)
@@ -25,55 +29,22 @@ ABOUT = 'The town\'s figures from the statewide tables, and from its own documen
 # The counties whose own budget is collected, with the file that has it (73_county_budget.py).
 COUNTY_BUDGETS = {'Middlesex': 'data/counties/middlesex.json'}
 
-# Each town's own documents, by the names that scripts 60 to 68 were run with: the adopted budgets, the year-end
-# surplus and the debt statements that could be read. A town with none has only what the statewide tables give.
-TOWN_DOCUMENTS = {
-    '1205': dict(budgets={y: f'edison_{y}' for y in (2024, 2025, 2026)}, surplus=['edison_2025'], ads=['edison_2024', 'edison_2025']),
-    '1207': dict(surplus=['highlandpark_2025'], ads=['highlandpark_2025']),
-    '1210': dict(budgets={y: f'metuchen_{y}' for y in (2024, 2025, 2026)}, surplus=['metuchen_2025', 'metuchen_2024'], ads=['metuchen_2024']),
-    '1217': dict(budgets={2026: 'piscataway_2026'}, surplus=['piscataway_2025'], ads=['piscataway_2024', 'piscataway_2025']),
-    '1222': dict(budgets={y: f'southplainfield_{y}' for y in (2024, 2025, 2026)}, surplus=['southplainfield_2025'], ads=['southplainfield_2024']),
-    '1225': dict(surplus=['woodbridge_2025'], ads=['woodbridge_2025']),
-    '0251': dict(budgets={2025: 'ridgewood_2025'}, surplus=['ridgewood_2025'], ads=['ridgewood_2025']),
-    '0708': dict(budgets={y: f'glenridge_{y}' for y in (2024, 2025, 2026)}, surplus=['glenridge_2025'], ads=['glenridge_2025']),
-    '0710': dict(budgets={2025: 'livingston_2025', 2026: 'livingston_2026'}, surplus=['livingston_2025'], ads=['livingston_2025']),
-    '0719': dict(budgets={y: f'southorange_{y}' for y in (2024, 2025, 2026)}, surplus=['southorange_2025'], ads=['southorange_2025']),
-    '1113': dict(budgets={2025: 'westwindsor_2025'}, surplus=['westwindsor_2025'], ads=['westwindsor_2025']),
-    '1114': dict(budgets={2025: 'princeton_2025', 2026: 'princeton_2026'}, surplus=['princeton_2025'], ads=['princeton_2025']),
-    '1404': dict(budgets={2025: 'chathamborough_2025', 2026: 'chathamborough_2026'}, surplus=['chathamborough_2025'], ads=['chathamborough_2025']),
-    '1405': dict(budgets={y: f'chathamtownship_{y}' for y in (2024, 2025, 2026)}, surplus=['chathamtownship_2025'], ads=['chathamtownship_2025']),
-    '1417': dict(budgets={2025: 'madison_2025', 2026: 'madison_2026'}, surplus=['madison_2025'], ads=['madison_2025']),
-    '1806': dict(budgets={2025: 'bridgewater_2025', 2026: 'bridgewater_2026'}, surplus=['bridgewater_2025'], ads=['bridgewater_2025']),
-    '2001': dict(budgets={y: f'berkeleyheights_{y}' for y in (2024, 2025, 2026)}, surplus=['berkeleyheights_2025'], ads=['berkeleyheights_2025']),
-    '2003': dict(budgets={2025: 'cranford_2025', 2026: 'cranford_2026'}, surplus=['cranford_2025'], ads=['cranford_2025']),
-    '2011': dict(budgets={2025: 'newprovidence_2025', 2026: 'newprovidence_2026'}, surplus=['newprovidence_2025'], ads=['newprovidence_2025']),
-    '2018': dict(budgets={2025: 'summit_2025'}, surplus=['summit_2025'], ads=['summit_2025']),
-    '2020': dict(surplus=['westfield_2025'], ads=['westfield_2025']),
-    '1201': dict(ads=['carteret_2025']),
-    '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
-    '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, surplus=['dunellen_2025'], ads=['dunellen_2024']),
-    '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
-    '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025'], ads=['helmetta_2024']),
-    '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
-    '1209': dict(budgets={y: f'oldbridge_{y}' for y in (2025, 2026)}, ads=['oldbridge_2025']),
-    '1211': dict(budgets={2025: 'middlesex_2025'}, surplus=['middlesex_2025'], ads=['middlesex_2025']),
-    '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, surplus=['milltown_2025'], ads=['milltown_2025']),
-    '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
-    '1214': dict(budgets={2025: 'newbrunswick_2025'}, surplus=['newbrunswick_2025'], ads=['newbrunswick_2024', 'newbrunswick_2025']),
-    '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, surplus=['northbrunswick_2025'], ads=['northbrunswick_2024', 'northbrunswick_2025']),
-    '1216': dict(budgets={2025: 'perthamboy_2025'}, ads=['perthamboy_2025']),
-    '1218': dict(budgets={2025: 'plainsboro_2025'}, surplus=['plainsboro_2025'], ads=['plainsboro_2025']),
-    '1219': dict(budgets={2025: 'sayreville_2025'}, surplus=['sayreville_2025'], ads=['sayreville_2024', 'sayreville_2025']),
-    '1220': dict(budgets={2025: 'southamboy_2025'}, surplus=['southamboy_2025'], ads=['southamboy_2024', 'southamboy_2025']),
-    '1221': dict(budgets={2025: 'southbrunswick_2025', 2026: 'southbrunswick_2026'}, surplus=['southbrunswick_2025'], ads=['southbrunswick_2024', 'southbrunswick_2025']),
-    '1223': dict(budgets={2025: 'southriver_2025'}, ads=['southriver_2025']),
-    '1224': dict(ads=['spotswood_2024']),
-}
 COVERED_TOWNS = read_covered_towns(ROOT)
-TOWNS = {
-    code: {'name': town.place, 'file': town.place.replace(' ', '-'), 'budgets': {}, 'surplus': [], 'ads': [], **TOWN_DOCUMENTS.get(code, {})}
-    for code, town in COVERED_TOWNS.items()
-}
+
+
+def describe_town(code, town):
+    """What the loop below needs to know about a town: its name, its file's name, and the names of its documents."""
+    documents = TOWN_DOCUMENTS.get(code, TownDocuments())
+    return {
+        'name': town.place,
+        'file': town.place.replace(' ', '-'),
+        'budgets': {year: document_name(town.place, year) for year in documents.budgets},
+        'surplus': [document_name(town.place, year) for year in documents.surplus],
+        'ads': [document_name(town.place, year) for year in documents.debt_statements],
+    }
+
+
+TOWNS = {code: describe_town(code, town) for code, town in COVERED_TOWNS.items()}
 
 def chk(name, ok, detail, not_run=None):
     if not_run: return {'name': name, 'result': 'not run', 'detail': not_run}
@@ -146,7 +117,7 @@ def surplus_statement(name):
     if name == 'woodbridge_2025':
         return woodbridge_surplus()
 
-    copied = json.load(open(os.path.join(ROOT, 'data', 'manual', 'surplus_statements.json'))).get(name)
+    copied = json.load(open(os.path.join(MANUAL, 'surplus_statements.json'))).get(name)
     if copied is None:
         return J(f'surplus_{name}.json')
 
@@ -217,11 +188,9 @@ MUNICIPALITY_COUNTS = {
     county: len(tidy_rows('municipalities.csv', lambda r: r['county'] == county)) for county in towns_by_county(ROOT)
 }
 
-ads_all = J('ads_summary.json')
-if os.path.exists(os.path.join(INT, 'ads_tier2.json')):
-    ads_all |= J('ads_tier2.json') | json.load(open(os.path.join(ROOT, 'data', 'manual', 'debt_statements.json')))
+# The debt statements copied by eye, by name.
+COPIED_STATEMENTS = json.load(open(os.path.join(MANUAL, 'debt_statements.json')))
 generated = datetime.date.today().isoformat()
-results = {}
 
 def condominium_problem(condo):
     """Why a town's condominium counts cannot be used, or None if they can.
@@ -376,7 +345,9 @@ for mc, T in TOWNS.items():
                           f'extract {condo["class2_parcels_all"]} parcels / {fmt(condo["class2_net_value_all"])} vs tidy {ra[0]["parcel_count"]} / {fmt(float(ra[0]["assessed_value"]))}'))
 
     # ---------------- item 8: debt, surplus, PILOTs ----------------
-    ads = {k: ads_all[k] for k in T['ads']}
+    ads_file = os.path.join(INT, f'ads_{mc}.json')
+    statements = (json.load(open(ads_file)) if os.path.exists(ads_file) else {}) | COPIED_STATEMENTS
+    ads = {k: statements[k] for k in T['ads']}
     ufb_debt = tidy_rows('debt.csv', lambda r: r['muni_code'] == mc and r['basis'] == 'ufb' and r['year'] in ('2024', '2025', '2026'))
     app_cat_year = {y: b['appropriation_by_category'].get('debtService') for y, b in budgets.items()}
     doc['debt_detail'] = {'year': CHOSEN, 'source': 'Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given',
@@ -445,5 +416,3 @@ for mc, T in TOWNS.items():
     json.dump(doc, open(fn, 'w'), indent=1, ensure_ascii=False)
     n_fail = sum(1 for c in checks if c['result'] == 'failed')
     print(nm, 'bytes', os.path.getsize(fn), 'checks', len(checks), 'failed', n_fail, 'not run', sum(1 for c in checks if c['result'] == 'not run'), 'missing', len(missing))
-    results[nm] = [c for c in checks if c['result'] == 'failed']
-json.dump(results, open(os.path.join(INT, 'assemble_failed_checks.json'), 'w'), indent=1)

@@ -10,7 +10,7 @@ import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from covered_towns import read_covered_towns
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ROOT = os.getcwd()
 D = os.path.join(ROOT, 'data', 'raw', 'census_acs', '2024')
 TOWNS = {code: town.full_name for code, town in read_covered_towns(ROOT).items()}
 # The tables, in the order that the town files list them.

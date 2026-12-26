@@ -11265,6 +11265,141 @@
    }
   }
  },
+ "population_history": [
+  {
+   "year": 1930,
+   "population": 5047,
+   "kind": "census",
+   "source_file": "census_decennial/1930/03815512v1ch07.pdf",
+   "sources": [
+    {
+     "id": "census/decennial-census/1930/volume-1-new-jersey",
+     "sha256": "06be2ba336351d3308b882334604027807c4c725453718a9e6bb799cdaf0034a"
+    }
+   ],
+   "note": "Formed from part of Piscataway in 1926."
+  },
+  {
+   "year": 1940,
+   "population": 5379,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1950,
+   "population": 8008,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1960,
+   "population": 17879,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1970,
+   "population": 21142,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1980,
+   "population": 20521,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "population": 20489,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 2000,
+   "population": 21810,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 2010,
+   "population": 23385,
+   "kind": "census",
+   "source_file": "nj_labor/municipal-estimates-2025/mcdest.xlsx",
+   "sources": [
+    {
+     "id": "nj-dol/municipal-population-estimates/2025/statewide",
+     "sha256": "467fef51b9cba15ebe0077da66f6a69f864b46809ce48c36826a4a22b4004a0b"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "population": 24338,
+   "kind": "census",
+   "source_file": "nj_labor/municipal-estimates-2025/mcdest.xlsx",
+   "sources": [
+    {
+     "id": "nj-dol/municipal-population-estimates/2025/statewide",
+     "sha256": "467fef51b9cba15ebe0077da66f6a69f864b46809ce48c36826a4a22b4004a0b"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "population": 24891,
+   "kind": "estimate",
+   "source_file": "census_estimates/2025/sub-est2025_34.csv",
+   "sources": [
+    {
+     "id": "census/population-estimates/2025/nj-municipalities",
+     "sha256": "fdd702deb550777e7d8304664809037b9f7763e7b7e14bcffceee4a3eae2d84c"
+    }
+   ]
+  }
+ ],
  "condominiums": {
   "year": 2025,
   "source": "data/raw/nj_taxation/modiv/modiv-2025.zip",

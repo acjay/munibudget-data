@@ -32,6 +32,10 @@ One JSON file for each covered town, which the site is built from. The aim is to
 
 `73_county_budget.py` reads Middlesex County's own budgets and debt statements into `data/counties/middlesex.json`, after `69_county_share.py`, and `71_cite_sources.py` adds the source records. It is kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.
 
+## Population history
+
+`population_history` in each town's file has its count at every census since 1900 and the Census Bureau's latest yearly estimate, oldest first. `scripts/population_history.py` reads them, and says which document each year comes from. The counts for 1900 to 1930 are in scanned volumes, so `data/manual/census_1900_1930.csv` is a copy of them made by eye, for every place in the covered towns' counties. The notes on towns that were renamed or split come from those volumes and from the [1910 census, volume 3](https://www2.census.gov/library/publications/decennial/1910/volume-3/volume-3-p2.pdf) (PDF pages 111 to 115). `docs/gaps.md`, G-57, says what is missing.
+
 ## Tier 3 additions (2026-12-23)
 
 Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `--reuse <slug>` (slugs: westfield cranford summit bridgewater scotch_plains new_providence livingston south_orange glen_ridge chatham_borough chatham_township madison ridgewood princeton west_windsor; for a site that answers 429 add `--workers=1 --delay=1 --burst=12 --pause=60`). Search-found URLs: `scripts/51_tier3_known_urls.py`. Schools: `python3 -I scripts/43_tier2_school_docs.py tier3`. Tables: `python3 -I scripts/36_tier1_summary.py tier3`, `python3 -I scripts/37_coverage.py tier3`; parsers `31` and `32` include the Tier 3 codes. Details: `docs/methodology.md` 2.4, `docs/gaps.md` section F, `docs/report.md` section 11.

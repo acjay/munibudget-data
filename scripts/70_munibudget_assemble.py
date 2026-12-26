@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from covered_towns import HAND_DRAFTED_CODES, read_covered_towns, towns_by_county
+from population_history import read_population_history
 from town_summary import debt_from_statement, summary_from_tables
 
 ROOT = os.getcwd()
@@ -405,6 +406,8 @@ for mc, T in TOWNS.items():
     checks.append({**acs['check_population'], 'name': 'ACS: ' + acs['check_population']['name']})
     checks.append({**acs['check_tenure_totals'], 'name': 'ACS: ' + acs['check_tenure_totals']['name']})
     checks.append({**acs['check_table_totals'], 'name': 'ACS: ' + acs['check_table_totals']['name']})
+
+    doc['population_history'] = read_population_history(Path(ROOT) / 'data' / 'raw', read_covered_towns(ROOT)[mc])
 
     # ---------------- item 7: condos ----------------
     ra = tidy_rows('ratables.csv', lambda r: r['muni_code'] == mc and r['year'] == str(CHOSEN) and r['property_class'] == '2')

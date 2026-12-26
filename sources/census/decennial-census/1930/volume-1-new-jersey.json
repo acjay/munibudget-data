@@ -1,0 +1,22 @@
+{
+  "id": "census/decennial-census/1930/volume-1-new-jersey",
+  "title": "Census of 1930, volume 1: population of counties by minor civil divisions, New Jersey",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "1930",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/library/publications/decennial/1930/population-volume-1/03815512v1ch07.pdf",
+  "foundAt": "https://www2.census.gov/library/publications/decennial/1930/population-volume-1/",
+  "recipe": "census/decennial-census",
+  "versions": [
+    {
+      "sha256": "06be2ba336351d3308b882334604027807c4c725453718a9e6bb799cdaf0034a",
+      "bytes": 16158130,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:19:11Z",
+      "lastModified": "2015-12-14T20:23:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

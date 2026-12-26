@@ -66,7 +66,7 @@ STEPS = {
     'budget documents': Step('31_budget_pdf_key_figures.py', []),
     'debt statements': Step('32_ads_debt.py', ['budgets']),
     'service providers': Step('33_service_providers.py', ['taxes', 'budgets', 'schools']),
-    'grant-funded lines': Step('35_grant_funded_derived.py', ['service providers']),
+    'spending outside the general budget': Step('35_outside_general_budget.py', ['service providers']),
 }
 
 

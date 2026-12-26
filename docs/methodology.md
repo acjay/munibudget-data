@@ -78,6 +78,15 @@ Section 2.5 reads only totals. To read every line of a scanned budget:
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.
 
+### 2.7 Middlesex County's budget (script 73, 2026-12-26)
+
+The county's site refuses scripts, so a person saved the files and uploaded them to `munibudget-staging`, under `saved/13/`. Files under `saved/` are named by their whole key in the manifest, and are never requested from the site.
+
+- **Columns:** many grant lines are blank for the budget's year and filled in for the year before. Each amount is placed by its position under the page's heading, never by its order in the line.
+- **Categories** come from the first two digits of each line's account code. Public safety includes the sheriff, prosecutor, jail, youth detention and medical examiner.
+- **Checks:** each section's lines must add up to its printed total, revenue must equal appropriations, and the property tax must equal the county levy in the Abstract of Ratables. The script stops if a section does not add up.
+- **A shared label is completed** with the heading above it, such as "County Counsel - Other Expenses".
+
 ## 3. Checks and spot-checks (run after any pull)
 `30_checks.py` writes `docs/checks.md` (class sums, rate x value vs levy, levy components, budget PDFs vs tidy tables, orphans); `34_spot_checks.py` writes `docs/spot-checks.md` (at least five figures per Tier 1 town re-read from the original with a separate parser). A re-run should reproduce the same exact matches; any new DIFF is listed, not hidden.
 

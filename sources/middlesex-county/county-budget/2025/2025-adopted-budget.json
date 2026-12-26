@@ -1,0 +1,20 @@
+{
+  "id": "middlesex-county/county-budget/2025/2025-adopted-budget",
+  "title": "Middlesex County adopted county budget, 2025",
+  "publisher": "Middlesex County",
+  "covers": {
+    "year": "2025",
+    "towns": "county:12"
+  },
+  "originalUrl": "https://www.middlesexcountynj.gov/government/departments/department-of-finance/financial-information",
+  "recipe": "middlesex-county/county-budget",
+  "versions": [
+    {
+      "sha256": "5940a38c14ee16451744c9c3df1baab5ccf8f28722d3443dd0b81509d65a589d",
+      "bytes": 1268805,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

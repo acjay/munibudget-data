@@ -315,7 +315,8 @@ for mc, T in TOWNS.items():
     # ---------------- item 5: county ----------------
     doc['county_share'] = {'year': CHOSEN, 'source': 'Abstract of Ratables, Middlesex County files (county columns and printed county total row)', 'county': 'Middlesex',
                            **county[str(CHOSEN)], 'other_years': {y: county[y] for y in ('2024', '2026')},
-                           'not_collected': 'the county\'s own adopted budget (total budget, county tax levy before apportionment) and a separately printed apportionment ratio; see missing_from_this_draft'}
+                           'county_budget': 'data/counties/middlesex.json',
+                           'not_collected': 'a separately printed apportionment ratio; see missing_from_this_draft'}
     for y in ('2024', '2025', '2026'):
         for k, v in county[y]['checks']['sum_of_municipality_rows_equals_printed_county_total'].items():
             checks.append(chk(f'county {y}: sum of the 25 municipalities equals the printed county total ({k})', v['passed'], f'sum {fmt(v["sum_of_municipality_rows"])} vs printed {fmt(v["printed_total"])}'))
@@ -400,8 +401,8 @@ for mc, T in TOWNS.items():
         else:
             missing.append({'item': 'items 2 and 3: municipal budget by line', 'tried': 'hpboro.com returned 403 for every request and no budget or audit file from the town was downloaded; the Playwright route was declined; only DLGS/Taxation statewide files exist for Highland Park',
                             'next': 'you download the adopted budgets from the town site in your own browser, or approve another route'})
-    missing.append({'item': 'item 5: Middlesex County adopted budget (total budget, county tax levy before apportionment) and a printed apportionment ratio', 'tried': 'county site hosts are not reachable from the workspace (gaps G-17); the county levy apportioned to this town and the county totals are from the Abstract of Ratables',
-                    'next': 'download the county adopted budget in a browser or approve a fetch route'})
+    missing.append({'item': 'item 5: a printed apportionment ratio for the county levy', 'tried': 'the Abstract of Ratables gives each town\'s levy but not the ratio; the share here is computed from it',
+                    'next': 'the county board of taxation\'s equalization table may print it'})
     missing.append({'item': 'item 7: condominium parcels in buildings of 5 or more units', 'tried': 'MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are given (units in master lots with 5+ units: upper bound; units sharing the same street address text with 5+ units: lower bound)',
                     'next': 'a building count needs the municipal tax map or the condominium association filings'})
     missing.append({'item': 'item 8: PILOTs by agreement', 'tried': 'tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected', 'next': 'DLGS PILOT filings or the town\'s PILOT list'})

@@ -18,8 +18,10 @@ def sources_by_path() -> dict[str, dict[str, str]]:
     return cite_sources.read_sources_by_path()
 
 
-def test_the_town_files_name_their_sources(sources_by_path: dict[str, dict[str, str]]) -> None:
-    for path in cite_sources.TOWN_FILES.glob('*.json'):
+def test_every_file_names_its_sources(sources_by_path: dict[str, dict[str, str]]) -> None:
+    paths = [*cite_sources.DATA.glob('munibudget/*.json'), *cite_sources.DATA.glob('counties/*.json')]
+    assert paths
+    for path in paths:
         town = json.loads(path.read_text())
         assert cite_sources.with_sources(town, sources_by_path) == town, path.name
 

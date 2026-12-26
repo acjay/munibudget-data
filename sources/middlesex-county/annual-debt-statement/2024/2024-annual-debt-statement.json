@@ -1,0 +1,20 @@
+{
+  "id": "middlesex-county/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Middlesex County annual debt statement, 2024",
+  "publisher": "Middlesex County",
+  "covers": {
+    "year": "2024",
+    "towns": "county:12"
+  },
+  "originalUrl": "https://www.middlesexcountynj.gov/government/departments/department-of-finance/financial-information",
+  "recipe": "middlesex-county/annual-debt-statement",
+  "versions": [
+    {
+      "sha256": "5811dbf871cbb494fb3f6b72716f00d2a8fa1034c017e1ac7e8b6b50b8bfca1d",
+      "bytes": 131690,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

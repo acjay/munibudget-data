@@ -58,8 +58,12 @@ SECONDS_BETWEEN_REQUESTS = 1.0
 # Chatham Borough answers HTTP 429 above about 12 files a minute (docs/methodology.md, 2.4).
 SLOW_WEBSITES = {'chathamborough.org': 6.0, 'www.chathamborough.org': 6.0}
 
-# Its site refuses scripts, so a person saved these files. Never request it.
-SAVED_BY_HAND = {'www.hpboro.com'}
+# These sites refuse scripts, so a person saved their files. Never request them.
+SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
+
+# Files a person uploaded after the download session. They are staged under this folder, not under STAGED, and
+# the path in the manifest is the whole key. The number after it is the issue that asked for them.
+UPLOADED = 'saved/'
 
 # Read by a script, but named in no table: 17_demographics.py and 63_acs_towns.py for the Census tables,
 # then 34_spot_checks.py.
@@ -175,8 +179,8 @@ def cited_paths(manifest: dict[str, dict[str, str]]) -> tuple[set[str], dict[str
             part = re.sub(r'\.zip:.*', '.zip', part)
             cited.update(by_plain_path[plain] for plain in fnmatch.filter(by_plain_path, part))
 
-    for town_file in sorted((ROOT / 'data/munibudget').glob('*.json')):
-        text = town_file.read_text()
+    for place_file in sorted([*(ROOT / 'data/munibudget').glob('*.json'), *(ROOT / 'data/counties').glob('*.json')]):
+        text = place_file.read_text()
         cited.update(path for path in manifest if path in text)
 
     return cited, documents
@@ -191,6 +195,7 @@ CENSUS = 'U.S. Census Bureau'
 
 SERIES_TITLES = {
     'municipal-budget': 'municipal budget',
+    'county-budget': 'adopted county budget',
     'annual-debt-statement': 'annual debt statement',
     'annual-financial-statement': 'annual financial statement',
     'audit': 'audit report',
@@ -291,6 +296,14 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
 
         return Source(slug(town_name), series, year, scope, title, town_name, code)
+
+    if match := re.fullmatch(r'saved/13/(?P<year>\d{4}) (?P<series>Adopted Budget|Annual Debt Statement)\.pdf', path):
+        # Middlesex County's own documents.
+        series = {'Adopted Budget': 'county-budget', 'Annual Debt Statement': 'annual-debt-statement'}[match['series']]
+        title = f'Middlesex County {SERIES_TITLES[series]}, {match["year"]}'
+        scope = slug(f'{match["year"]} {match["series"]}')
+
+        return Source('middlesex-county', series, match['year'], scope, title, 'Middlesex County', 'county:12')
 
     if match := re.fullmatch(r'nj_taxation/abstract_of_ratables/(?P<county>\D+)(?P<year>\d{4})\.xlsx', path):
         county = slug(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', match['county'].replace('_', ' ').replace('%20', ' ')))
@@ -499,6 +512,11 @@ def now() -> datetime.datetime:
     return datetime.datetime.now(datetime.UTC).replace(microsecond=0)
 
 
+def staged_key(path: str) -> str:
+    """Where a file in the manifest is stored in munibudget-staging."""
+    return path if path.startswith(UPLOADED) else STAGED + path
+
+
 def file_key(sha256: str, path: str) -> str:
     """Where a file is stored in munibudget-data. The extension is only for people."""
     return f'files/{sha256}{Path(path).suffix.lower()}'
@@ -537,7 +555,7 @@ def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
     with tempfile.TemporaryDirectory() as folder:
         staged = f'{folder}/staged'
         try:
-            sha256 = r2.get('staging', STAGED + path, staged)
+            sha256 = r2.get('staging', staged_key(path), staged)
         except r2.GatewayError as error:
             if error.status != 404:
                 raise

@@ -1,4 +1,4 @@
-"""Names the source records behind the figures in the towns' files, `data/munibudget/*.json`.
+"""Names the source records behind the figures in `data/munibudget/*.json` and `data/counties/*.json`.
 
 Beside each field that cites a document (`source`, `source_file`, `source_file_pattern` or `file`), it writes a
 `sources` list: the id of each document's record in `sources/`, and the SHA-256 of the exact file that was read.
@@ -25,7 +25,7 @@ from urllib.parse import unquote
 sys.path.insert(0, str(Path(__file__).parent))
 from source_records import SOURCES, read_records
 
-TOWN_FILES = Path(__file__).parent.parent / 'data/munibudget'
+DATA = Path(__file__).parent.parent / 'data'
 
 CITING_FIELDS = ('source', 'source_file', 'source_file_pattern', 'file')
 
@@ -180,7 +180,7 @@ def main() -> None:
 
     sources_by_path = read_sources_by_path()
     outdated = []
-    for path in sorted(TOWN_FILES.glob('*.json')):
+    for path in sorted([*(DATA / 'munibudget').glob('*.json'), *(DATA / 'counties').glob('*.json')]):
         before = path.read_text()
         after = json.dumps(with_sources(json.loads(before), sources_by_path), indent=1, ensure_ascii=False)
         if after == before:

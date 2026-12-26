@@ -24,6 +24,10 @@ One JSON file for each of the 25 Middlesex County towns, which the site is built
 
 `docs/gaps.md`, G-47, says what each town lacks.
 
+## The county's file (`data/counties/`)
+
+`73_county_budget.py` reads Middlesex County's own budgets and debt statements into `data/counties/middlesex.json`, after `69_county_share.py`, and `71_cite_sources.py` adds the source records. It is kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.
+
 ## Tier 3 additions (2026-12-23)
 
 Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `--reuse <slug>` (slugs: westfield cranford summit bridgewater scotch_plains new_providence livingston south_orange glen_ridge chatham_borough chatham_township madison ridgewood princeton west_windsor; for a site that answers 429 add `--workers=1 --delay=1 --burst=12 --pause=60`). Search-found URLs: `scripts/51_tier3_known_urls.py`. Schools: `python3 -I scripts/43_tier2_school_docs.py tier3`. Tables: `python3 -I scripts/36_tier1_summary.py tier3`, `python3 -I scripts/37_coverage.py tier3`; parsers `31` and `32` include the Tier 3 codes. Details: `docs/methodology.md` 2.4, `docs/gaps.md` section F, `docs/report.md` section 11.

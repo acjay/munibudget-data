@@ -2202,6 +2202,62 @@
     "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
    },
    {
+    "id": "census/acs-5-year/2024/b01001",
+    "sha256": "1637b18a96881b81e050df1cd3d5ac38a33208b9b69b40e1dbeb3c4e13718f0e"
+   },
+   {
+    "id": "census/acs-5-year/2024/b01002",
+    "sha256": "04784637609550868d9da7321e7a947b34e0a10b654dbf6d344599f97f8de7f8"
+   },
+   {
+    "id": "census/acs-5-year/2024/b03002",
+    "sha256": "ef1a9310905393bf477820de8edb2935c1e9bdb356be65b5ee5fb6fceda911c1"
+   },
+   {
+    "id": "census/acs-5-year/2024/b11001",
+    "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5"
+   },
+   {
+    "id": "census/acs-5-year/2024/b11005",
+    "sha256": "9fb66ba2a95c6e857c1dd5ec1b3b8156b90ba378cca8ef0bd958b47c3f5919a5"
+   },
+   {
+    "id": "census/acs-5-year/2024/b11007",
+    "sha256": "23a0dc3423feb040b5ae7d04c0cbd86a3ba92f373b81f95b0780f0f4db3dc12f"
+   },
+   {
+    "id": "census/acs-5-year/2024/b25010",
+    "sha256": "69482d4f74b6d1dfe00a12b100d0d3c74a3b734f5f5cf1070ac4ec22096d67ff"
+   },
+   {
+    "id": "census/acs-5-year/2024/b25003",
+    "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c"
+   },
+   {
+    "id": "census/acs-5-year/2024/b25002",
+    "sha256": "eb98debfe8e8533e9a8e647a8c5dca5dbe11401c4de4e4449b4a2ba7dc75620f"
+   },
+   {
+    "id": "census/acs-5-year/2024/b19013",
+    "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229"
+   },
+   {
+    "id": "census/acs-5-year/2024/b19113",
+    "sha256": "097c095bf94255794a0f9fbf212836fd17ef35d9daed86087e2fa126a07c489f"
+   },
+   {
+    "id": "census/acs-5-year/2024/b19301",
+    "sha256": "9fc107e98fee7fa49bb8314560205569184fad65fb64b80adb5c5bdd83ccc409"
+   },
+   {
+    "id": "census/acs-5-year/2024/b17001",
+    "sha256": "707adda8aaff136382f4fe0858617d09062da48b1a3d2ab2e9a1047def09b531"
+   },
+   {
+    "id": "census/acs-5-year/2024/b17010",
+    "sha256": "98b8445be928deed8270cf2aa7e7101a3c74ccc286f0198cdd36829759823c40"
+   },
+   {
     "id": "census/acs-5-year/2024/table-shells",
     "sha256": "32a33a97cb54d736f93e6af07944d48b4be5a8f33f8f659994a8831b87cb0771"
    }
@@ -2443,7 +2499,7 @@
     "rows": [
      {
       "table": "B26001",
-      "row": "Total:",
+      "row": "Total",
       "estimate": 461,
       "margin_of_error": 35
      }
@@ -2458,6 +2514,1434 @@
       "row": "Total",
       "estimate": 40341,
       "margin_of_error": 57
+     }
+    ]
+   },
+   "B01001": {
+    "title": "Sex by Age",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B01001",
+      "row": "Total",
+      "estimate": 40341,
+      "margin_of_error": 57
+     },
+     {
+      "table": "B01001",
+      "row": "Male",
+      "estimate": 20103,
+      "margin_of_error": 549
+     },
+     {
+      "table": "B01001",
+      "row": "Male: Under 5 years",
+      "estimate": 1310,
+      "margin_of_error": 263
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 5 to 9 years",
+      "estimate": 1256,
+      "margin_of_error": 249
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 10 to 14 years",
+      "estimate": 1945,
+      "margin_of_error": 373
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 15 to 17 years",
+      "estimate": 1282,
+      "margin_of_error": 229
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 18 and 19 years",
+      "estimate": 333,
+      "margin_of_error": 132
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 20 years",
+      "estimate": 248,
+      "margin_of_error": 107
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 21 years",
+      "estimate": 195,
+      "margin_of_error": 107
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 22 to 24 years",
+      "estimate": 487,
+      "margin_of_error": 142
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 25 to 29 years",
+      "estimate": 926,
+      "margin_of_error": 258
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 30 to 34 years",
+      "estimate": 1293,
+      "margin_of_error": 292
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 35 to 39 years",
+      "estimate": 1580,
+      "margin_of_error": 304
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 40 to 44 years",
+      "estimate": 1258,
+      "margin_of_error": 188
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 45 to 49 years",
+      "estimate": 1378,
+      "margin_of_error": 247
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 50 to 54 years",
+      "estimate": 1685,
+      "margin_of_error": 330
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 55 to 59 years",
+      "estimate": 1239,
+      "margin_of_error": 285
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 60 and 61 years",
+      "estimate": 469,
+      "margin_of_error": 159
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 62 to 64 years",
+      "estimate": 629,
+      "margin_of_error": 181
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 65 and 66 years",
+      "estimate": 364,
+      "margin_of_error": 111
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 67 to 69 years",
+      "estimate": 633,
+      "margin_of_error": 166
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 70 to 74 years",
+      "estimate": 760,
+      "margin_of_error": 233
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 75 to 79 years",
+      "estimate": 296,
+      "margin_of_error": 104
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 80 to 84 years",
+      "estimate": 320,
+      "margin_of_error": 109
+     },
+     {
+      "table": "B01001",
+      "row": "Male: 85 years and over",
+      "estimate": 217,
+      "margin_of_error": 117
+     },
+     {
+      "table": "B01001",
+      "row": "Female",
+      "estimate": 20238,
+      "margin_of_error": 542
+     },
+     {
+      "table": "B01001",
+      "row": "Female: Under 5 years",
+      "estimate": 950,
+      "margin_of_error": 188
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 5 to 9 years",
+      "estimate": 1236,
+      "margin_of_error": 231
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 10 to 14 years",
+      "estimate": 1075,
+      "margin_of_error": 226
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 15 to 17 years",
+      "estimate": 1046,
+      "margin_of_error": 229
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 18 and 19 years",
+      "estimate": 364,
+      "margin_of_error": 131
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 20 years",
+      "estimate": 135,
+      "margin_of_error": 79
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 21 years",
+      "estimate": 171,
+      "margin_of_error": 109
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 22 to 24 years",
+      "estimate": 574,
+      "margin_of_error": 189
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 25 to 29 years",
+      "estimate": 1043,
+      "margin_of_error": 201
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 30 to 34 years",
+      "estimate": 1168,
+      "margin_of_error": 256
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 35 to 39 years",
+      "estimate": 1601,
+      "margin_of_error": 260
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 40 to 44 years",
+      "estimate": 1438,
+      "margin_of_error": 229
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 45 to 49 years",
+      "estimate": 1698,
+      "margin_of_error": 252
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 50 to 54 years",
+      "estimate": 1582,
+      "margin_of_error": 211
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 55 to 59 years",
+      "estimate": 1266,
+      "margin_of_error": 213
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 60 and 61 years",
+      "estimate": 577,
+      "margin_of_error": 187
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 62 to 64 years",
+      "estimate": 836,
+      "margin_of_error": 192
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 65 and 66 years",
+      "estimate": 448,
+      "margin_of_error": 148
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 67 to 69 years",
+      "estimate": 545,
+      "margin_of_error": 144
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 70 to 74 years",
+      "estimate": 958,
+      "margin_of_error": 266
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 75 to 79 years",
+      "estimate": 665,
+      "margin_of_error": 188
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 80 to 84 years",
+      "estimate": 484,
+      "margin_of_error": 136
+     },
+     {
+      "table": "B01001",
+      "row": "Female: 85 years and over",
+      "estimate": 378,
+      "margin_of_error": 192
+     }
+    ]
+   },
+   "B01002": {
+    "title": "Median Age by Sex",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B01002",
+      "row": "Median age: Total",
+      "estimate": 39.9,
+      "margin_of_error": 1.3
+     },
+     {
+      "table": "B01002",
+      "row": "Median age: Male",
+      "estimate": 37.6,
+      "margin_of_error": 1.4
+     },
+     {
+      "table": "B01002",
+      "row": "Median age: Female",
+      "estimate": 42.5,
+      "margin_of_error": 1.3
+     }
+    ]
+   },
+   "B03002": {
+    "title": "Hispanic or Latino Origin by Race",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B03002",
+      "row": "Total",
+      "estimate": 40341,
+      "margin_of_error": 57
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino",
+      "estimate": 36048,
+      "margin_of_error": 693
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: White alone",
+      "estimate": 23016,
+      "margin_of_error": 1358
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Black or African American alone",
+      "estimate": 7432,
+      "margin_of_error": 1046
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: American Indian and Alaska Native alone",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Asian alone",
+      "estimate": 2121,
+      "margin_of_error": 423
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Native Hawaiian and Other Pacific Islander alone",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Some other race alone",
+      "estimate": 328,
+      "margin_of_error": 149
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Two or more races",
+      "estimate": 3151,
+      "margin_of_error": 677
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Two or more races: Two races including Some other race",
+      "estimate": 783,
+      "margin_of_error": 260
+     },
+     {
+      "table": "B03002",
+      "row": "Not Hispanic or Latino: Two or more races: Two races excluding Some other race, and three or more races",
+      "estimate": 2368,
+      "margin_of_error": 571
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino",
+      "estimate": 4293,
+      "margin_of_error": 686
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: White alone",
+      "estimate": 620,
+      "margin_of_error": 233
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Black or African American alone",
+      "estimate": 71,
+      "margin_of_error": 60
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: American Indian and Alaska Native alone",
+      "estimate": 40,
+      "margin_of_error": 57
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Asian alone",
+      "estimate": 73,
+      "margin_of_error": 77
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Native Hawaiian and Other Pacific Islander alone",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Some other race alone",
+      "estimate": 971,
+      "margin_of_error": 435
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Two or more races",
+      "estimate": 2518,
+      "margin_of_error": 457
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Two or more races: Two races including Some other race",
+      "estimate": 2025,
+      "margin_of_error": 417
+     },
+     {
+      "table": "B03002",
+      "row": "Hispanic or Latino: Two or more races: Two races excluding Some other race, and three or more races",
+      "estimate": 493,
+      "margin_of_error": 196
+     }
+    ]
+   },
+   "B11001": {
+    "title": "Household Type (Including Living Alone)",
+    "universe": "Universe:  Households",
+    "rows": [
+     {
+      "table": "B11001",
+      "row": "Total",
+      "estimate": 15726,
+      "margin_of_error": 462
+     },
+     {
+      "table": "B11001",
+      "row": "Family households",
+      "estimate": 9670,
+      "margin_of_error": 333
+     },
+     {
+      "table": "B11001",
+      "row": "Family households: Married-couple family",
+      "estimate": 7672,
+      "margin_of_error": 397
+     },
+     {
+      "table": "B11001",
+      "row": "Family households: Other family",
+      "estimate": 1998,
+      "margin_of_error": 235
+     },
+     {
+      "table": "B11001",
+      "row": "Family households: Other family: Male householder, no spouse present",
+      "estimate": 484,
+      "margin_of_error": 171
+     },
+     {
+      "table": "B11001",
+      "row": "Family households: Other family: Female householder, no spouse present",
+      "estimate": 1514,
+      "margin_of_error": 224
+     },
+     {
+      "table": "B11001",
+      "row": "Nonfamily households",
+      "estimate": 6056,
+      "margin_of_error": 485
+     },
+     {
+      "table": "B11001",
+      "row": "Nonfamily households: Householder living alone",
+      "estimate": 4970,
+      "margin_of_error": 514
+     },
+     {
+      "table": "B11001",
+      "row": "Nonfamily households: Householder not living alone",
+      "estimate": 1086,
+      "margin_of_error": 194
+     }
+    ]
+   },
+   "B11005": {
+    "title": "Households by Presence of People Under 18 Years by Household Type",
+    "universe": "Universe:  Households",
+    "rows": [
+     {
+      "table": "B11005",
+      "row": "Total",
+      "estimate": 15726,
+      "margin_of_error": 462
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years",
+      "estimate": 5277,
+      "margin_of_error": 256
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Family households",
+      "estimate": 5277,
+      "margin_of_error": 256
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Family households: Married-couple family",
+      "estimate": 4015,
+      "margin_of_error": 278
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Family households: Other family",
+      "estimate": 1262,
+      "margin_of_error": 199
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Family households: Other family: Male householder, no spouse present",
+      "estimate": 252,
+      "margin_of_error": 134
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Family households: Other family: Female householder, no spouse present",
+      "estimate": 1010,
+      "margin_of_error": 188
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Nonfamily households",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Nonfamily households: Male householder",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B11005",
+      "row": "Households with one or more people under 18 years: Nonfamily households: Female householder",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years",
+      "estimate": 10449,
+      "margin_of_error": 547
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Family households",
+      "estimate": 4393,
+      "margin_of_error": 393
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Family households: Married-couple family",
+      "estimate": 3657,
+      "margin_of_error": 364
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Family households: Other family",
+      "estimate": 736,
+      "margin_of_error": 139
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Family households: Other family: Male householder, no spouse present",
+      "estimate": 232,
+      "margin_of_error": 95
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Family households: Other family: Female householder, no spouse present",
+      "estimate": 504,
+      "margin_of_error": 117
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Nonfamily households",
+      "estimate": 6056,
+      "margin_of_error": 485
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Nonfamily households: Male householder",
+      "estimate": 2537,
+      "margin_of_error": 374
+     },
+     {
+      "table": "B11005",
+      "row": "Households with no people under 18 years: Nonfamily households: Female householder",
+      "estimate": 3519,
+      "margin_of_error": 398
+     }
+    ]
+   },
+   "B11007": {
+    "title": "Households by Presence of People 65 Years and Over, Household Size and Household Type",
+    "universe": "Universe:  Households",
+    "rows": [
+     {
+      "table": "B11007",
+      "row": "Total",
+      "estimate": 15726,
+      "margin_of_error": 462
+     },
+     {
+      "table": "B11007",
+      "row": "Households with one or more people 65 years and over",
+      "estimate": 4498,
+      "margin_of_error": 409
+     },
+     {
+      "table": "B11007",
+      "row": "Households with one or more people 65 years and over: 1-person household",
+      "estimate": 1729,
+      "margin_of_error": 309
+     },
+     {
+      "table": "B11007",
+      "row": "Households with one or more people 65 years and over: 2-or-more-person household",
+      "estimate": 2769,
+      "margin_of_error": 351
+     },
+     {
+      "table": "B11007",
+      "row": "Households with one or more people 65 years and over: 2-or-more-person household: Family households",
+      "estimate": 2653,
+      "margin_of_error": 353
+     },
+     {
+      "table": "B11007",
+      "row": "Households with one or more people 65 years and over: 2-or-more-person household: Nonfamily households",
+      "estimate": 116,
+      "margin_of_error": 64
+     },
+     {
+      "table": "B11007",
+      "row": "Households with no people 65 years and over",
+      "estimate": 11228,
+      "margin_of_error": 480
+     },
+     {
+      "table": "B11007",
+      "row": "Households with no people 65 years and over: 1-person households",
+      "estimate": 3241,
+      "margin_of_error": 423
+     },
+     {
+      "table": "B11007",
+      "row": "Households with no people 65 years and over: 2-or-more-person household",
+      "estimate": 7987,
+      "margin_of_error": 417
+     },
+     {
+      "table": "B11007",
+      "row": "Households with no people 65 years and over: 2-or-more-person household: Family households",
+      "estimate": 7017,
+      "margin_of_error": 367
+     },
+     {
+      "table": "B11007",
+      "row": "Households with no people 65 years and over: 2-or-more-person household: Nonfamily households",
+      "estimate": 970,
+      "margin_of_error": 177
+     }
+    ]
+   },
+   "B25010": {
+    "title": "Average Household Size of Occupied Housing Units by Tenure",
+    "universe": "Universe:  Occupied housing units",
+    "rows": [
+     {
+      "table": "B25010",
+      "row": "Average household size: Total",
+      "estimate": 2.54,
+      "margin_of_error": 0.07
+     },
+     {
+      "table": "B25010",
+      "row": "Average household size: Owner occupied",
+      "estimate": 3.08,
+      "margin_of_error": 0.1
+     },
+     {
+      "table": "B25010",
+      "row": "Average household size: Renter occupied",
+      "estimate": 1.82,
+      "margin_of_error": 0.08
+     }
+    ]
+   },
+   "B25003": {
+    "title": "Tenure",
+    "universe": "Universe:  Occupied housing units",
+    "rows": [
+     {
+      "table": "B25003",
+      "row": "Total",
+      "estimate": 15726,
+      "margin_of_error": 462
+     },
+     {
+      "table": "B25003",
+      "row": "Owner occupied",
+      "estimate": 8953,
+      "margin_of_error": 404
+     },
+     {
+      "table": "B25003",
+      "row": "Renter occupied",
+      "estimate": 6773,
+      "margin_of_error": 502
+     }
+    ]
+   },
+   "B25002": {
+    "title": "Occupancy Status",
+    "universe": "Universe:  Housing units",
+    "rows": [
+     {
+      "table": "B25002",
+      "row": "Total",
+      "estimate": 16521,
+      "margin_of_error": 487
+     },
+     {
+      "table": "B25002",
+      "row": "Occupied",
+      "estimate": 15726,
+      "margin_of_error": 462
+     },
+     {
+      "table": "B25002",
+      "row": "Vacant",
+      "estimate": 795,
+      "margin_of_error": 234
+     }
+    ]
+   },
+   "B19013": {
+    "title": "Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)",
+    "universe": "Universe:  Households",
+    "rows": [
+     {
+      "table": "B19013",
+      "row": "Median household income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "estimate": 151075,
+      "margin_of_error": 8190
+     }
+    ]
+   },
+   "B19113": {
+    "title": "Median Family Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)",
+    "universe": "Universe:  Families",
+    "rows": [
+     {
+      "table": "B19113",
+      "row": "Median family income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "estimate": 228915,
+      "margin_of_error": 12840
+     }
+    ]
+   },
+   "B19301": {
+    "title": "Per Capita Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B19301",
+      "row": "Per capita income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "estimate": 91351,
+      "margin_of_error": 4274
+     }
+    ]
+   },
+   "B17001": {
+    "title": "Poverty Status in the Past 12 Months by Sex by Age",
+    "universe": "Universe:  Population for whom poverty status is determined",
+    "rows": [
+     {
+      "table": "B17001",
+      "row": "Total",
+      "estimate": 39972,
+      "margin_of_error": 63
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level",
+      "estimate": 3005,
+      "margin_of_error": 591
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male",
+      "estimate": 1320,
+      "margin_of_error": 310
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: Under 5 years",
+      "estimate": 130,
+      "margin_of_error": 92
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 5 years",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 6 to 11 years",
+      "estimate": 93,
+      "margin_of_error": 71
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 12 to 14 years",
+      "estimate": 111,
+      "margin_of_error": 75
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 15 years",
+      "estimate": 28,
+      "margin_of_error": 44
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 16 and 17 years",
+      "estimate": 76,
+      "margin_of_error": 45
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 18 to 24 years",
+      "estimate": 151,
+      "margin_of_error": 87
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 25 to 34 years",
+      "estimate": 133,
+      "margin_of_error": 79
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 35 to 44 years",
+      "estimate": 183,
+      "margin_of_error": 98
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 45 to 54 years",
+      "estimate": 195,
+      "margin_of_error": 99
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 55 to 64 years",
+      "estimate": 73,
+      "margin_of_error": 44
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 65 to 74 years",
+      "estimate": 123,
+      "margin_of_error": 76
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Male: 75 years and over",
+      "estimate": 24,
+      "margin_of_error": 27
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female",
+      "estimate": 1685,
+      "margin_of_error": 358
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: Under 5 years",
+      "estimate": 42,
+      "margin_of_error": 42
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 5 years",
+      "estimate": 1,
+      "margin_of_error": 3
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 6 to 11 years",
+      "estimate": 134,
+      "margin_of_error": 130
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 12 to 14 years",
+      "estimate": 12,
+      "margin_of_error": 14
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 15 years",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 16 and 17 years",
+      "estimate": 155,
+      "margin_of_error": 62
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 18 to 24 years",
+      "estimate": 111,
+      "margin_of_error": 78
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 25 to 34 years",
+      "estimate": 386,
+      "margin_of_error": 140
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 35 to 44 years",
+      "estimate": 199,
+      "margin_of_error": 111
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 45 to 54 years",
+      "estimate": 246,
+      "margin_of_error": 105
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 55 to 64 years",
+      "estimate": 134,
+      "margin_of_error": 67
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 65 to 74 years",
+      "estimate": 117,
+      "margin_of_error": 73
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months below poverty level: Female: 75 years and over",
+      "estimate": 148,
+      "margin_of_error": 73
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level",
+      "estimate": 36967,
+      "margin_of_error": 588
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male",
+      "estimate": 18609,
+      "margin_of_error": 624
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: Under 5 years",
+      "estimate": 1170,
+      "margin_of_error": 262
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 5 years",
+      "estimate": 283,
+      "margin_of_error": 151
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 6 to 11 years",
+      "estimate": 1587,
+      "margin_of_error": 337
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 12 to 14 years",
+      "estimate": 1127,
+      "margin_of_error": 267
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 15 years",
+      "estimate": 506,
+      "margin_of_error": 162
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 16 and 17 years",
+      "estimate": 661,
+      "margin_of_error": 189
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 18 to 24 years",
+      "estimate": 1019,
+      "margin_of_error": 218
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 25 to 34 years",
+      "estimate": 2078,
+      "margin_of_error": 365
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 35 to 44 years",
+      "estimate": 2655,
+      "margin_of_error": 297
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 45 to 54 years",
+      "estimate": 2862,
+      "margin_of_error": 405
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 55 to 64 years",
+      "estimate": 2263,
+      "margin_of_error": 317
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 65 to 74 years",
+      "estimate": 1614,
+      "margin_of_error": 309
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Male: 75 years and over",
+      "estimate": 784,
+      "margin_of_error": 169
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female",
+      "estimate": 18358,
+      "margin_of_error": 542
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: Under 5 years",
+      "estimate": 908,
+      "margin_of_error": 186
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 5 years",
+      "estimate": 191,
+      "margin_of_error": 82
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 6 to 11 years",
+      "estimate": 1348,
+      "margin_of_error": 231
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 12 to 14 years",
+      "estimate": 624,
+      "margin_of_error": 166
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 15 years",
+      "estimate": 278,
+      "margin_of_error": 127
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 16 and 17 years",
+      "estimate": 601,
+      "margin_of_error": 183
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 18 to 24 years",
+      "estimate": 1002,
+      "margin_of_error": 247
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 25 to 34 years",
+      "estimate": 1825,
+      "margin_of_error": 293
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 35 to 44 years",
+      "estimate": 2840,
+      "margin_of_error": 286
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 45 to 54 years",
+      "estimate": 3034,
+      "margin_of_error": 309
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 55 to 64 years",
+      "estimate": 2545,
+      "margin_of_error": 352
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 65 to 74 years",
+      "estimate": 1816,
+      "margin_of_error": 322
+     },
+     {
+      "table": "B17001",
+      "row": "Income in the past 12 months at or above poverty level: Female: 75 years and over",
+      "estimate": 1346,
+      "margin_of_error": 272
+     }
+    ]
+   },
+   "B17010": {
+    "title": "Poverty Status in the Past 12 Months of Families by Family Type by Presence of Related Children Under 18 Years by Age of Related Children",
+    "universe": "Universe:  Families",
+    "rows": [
+     {
+      "table": "B17010",
+      "row": "Total",
+      "estimate": 9670,
+      "margin_of_error": 333
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level",
+      "estimate": 432,
+      "margin_of_error": 121
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family",
+      "estimate": 121,
+      "margin_of_error": 73
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family: With related children of the householder under 18 years",
+      "estimate": 88,
+      "margin_of_error": 63
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 23,
+      "margin_of_error": 27
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 34,
+      "margin_of_error": 48
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 31,
+      "margin_of_error": 28
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Married-couple family: No related children of the householder under 18 years",
+      "estimate": 33,
+      "margin_of_error": 34
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family",
+      "estimate": 311,
+      "margin_of_error": 96
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present",
+      "estimate": 14,
+      "margin_of_error": 18
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years",
+      "estimate": 14,
+      "margin_of_error": 18
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 3,
+      "margin_of_error": 7
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 11,
+      "margin_of_error": 17
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Male householder, no spouse present: No related children of the householder under 18 years",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present",
+      "estimate": 297,
+      "margin_of_error": 96
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years",
+      "estimate": 284,
+      "margin_of_error": 91
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 22,
+      "margin_of_error": 26
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 26,
+      "margin_of_error": 49
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 236,
+      "margin_of_error": 77
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months below poverty level: Other family: Female householder, no spouse present: No related children of the householder under 18 years",
+      "estimate": 13,
+      "margin_of_error": 21
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level",
+      "estimate": 9238,
+      "margin_of_error": 342
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family",
+      "estimate": 7551,
+      "margin_of_error": 400
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family: With related children of the householder under 18 years",
+      "estimate": 3902,
+      "margin_of_error": 290
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 589,
+      "margin_of_error": 140
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 671,
+      "margin_of_error": 140
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 2642,
+      "margin_of_error": 301
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Married-couple family: No related children of the householder under 18 years",
+      "estimate": 3649,
+      "margin_of_error": 362
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family",
+      "estimate": 1687,
+      "margin_of_error": 239
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present",
+      "estimate": 470,
+      "margin_of_error": 170
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years",
+      "estimate": 238,
+      "margin_of_error": 133
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 13,
+      "margin_of_error": 22
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 225,
+      "margin_of_error": 136
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Male householder, no spouse present: No related children of the householder under 18 years",
+      "estimate": 232,
+      "margin_of_error": 95
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present",
+      "estimate": 1217,
+      "margin_of_error": 211
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years",
+      "estimate": 726,
+      "margin_of_error": 184
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: Under 5 years only",
+      "estimate": 77,
+      "margin_of_error": 48
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: Under 5 years and 5 to 17 years",
+      "estimate": 41,
+      "margin_of_error": 48
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present: With related children of the householder under 18 years: 5 to 17 years only",
+      "estimate": 608,
+      "margin_of_error": 163
+     },
+     {
+      "table": "B17010",
+      "row": "Income in the past 12 months at or above poverty level: Other family: Female householder, no spouse present: No related children of the householder under 18 years",
+      "estimate": 491,
+      "margin_of_error": 115
      }
     ]
    }
@@ -2797,6 +4281,11 @@
   {
    "name": "ACS: B25033 owner + renter population equals its total; B25032 owner + renter units equals its total",
    "result": "passed"
+  },
+  {
+   "name": "ACS: the tables of people (B01001, B03002, B01003) have one total, and so do those of households (B11001, B11005, B11007, B25003, occupied homes in B25002)",
+   "result": "passed",
+   "detail": "B01001 40341, B03002 40341, B01003 40341, B11001 15726, B11005 15726, B11007 15726, B25003 15726, B25002 occupied 15726"
   },
   {
    "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",

@@ -69,6 +69,15 @@ UPLOADED = 'saved/'
 # then 34_spot_checks.py.
 RECIPE_INPUTS = {
     'census_acs/2024/ACS2024_Table_Shells.xlsx',
+    'census_acs/2024/acsdt5y2024-b01002.dat',
+    'census_acs/2024/acsdt5y2024-b03002.dat',
+    'census_acs/2024/acsdt5y2024-b11005.dat',
+    'census_acs/2024/acsdt5y2024-b11007.dat',
+    'census_acs/2024/acsdt5y2024-b17001.dat',
+    'census_acs/2024/acsdt5y2024-b17010.dat',
+    'census_acs/2024/acsdt5y2024-b19113.dat',
+    'census_acs/2024/acsdt5y2024-b19301.dat',
+    'census_acs/2024/acsdt5y2024-b25010.dat',
     'census_acs/2024/acsdt5y2024-b25032.dat',
     'census_acs/2024/acsdt5y2024-b25033.dat',
     'census_acs/2024/acsdt5y2024-b26001.dat',

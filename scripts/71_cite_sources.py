@@ -7,6 +7,8 @@ The existing fields and every figure stay as they are. Running it again replaces
 Most citations are a file's path, which `sources/staging-paths.csv` ties to a record. The ones in words, such as
 "MOD-IV 2024 tax list", are covered by WORDED_CITATIONS. A citation that neither explains stops the script.
 
+Run it from the repository's root, or in a folder made by rebuild.py: it works on the `data/` there.
+
 Usage:
   python3 -I scripts/71_cite_sources.py           write the lists
   python3 -I scripts/71_cite_sources.py --check   change nothing, and fail if a list is missing, out of date,
@@ -25,7 +27,7 @@ from urllib.parse import unquote
 sys.path.insert(0, str(Path(__file__).parent))
 from source_records import SOURCES, read_records
 
-DATA = Path(__file__).parent.parent / 'data'
+DATA = Path.cwd() / 'data'
 
 CITING_FIELDS = ('source', 'source_file', 'source_file_pattern', 'file')
 

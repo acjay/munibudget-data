@@ -15,12 +15,14 @@ Run after the Tier 1 steps: `python3 -I scripts/40_tier2_town_docs.py --list <to
 
 ## The towns' files (`data/munibudget/`)
 
-One JSON file for each covered town, which the site is built from. The aim is to cover all 564 of New Jersey's municipalities, but towns are added a group at a time, so that each group's figures can be checked. So far there are 44: all 25 in Middlesex County, and 19 outside it. `scripts/covered_towns.py` lists them. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
+One JSON file for each covered town, which the site is built from. The aim is to cover all 564 of New Jersey's municipalities, but towns are added a group at a time, so that each group's figures can be checked. So far there are 44: all 25 in Middlesex County, and 19 outside it. `scripts/covered_towns.py` lists them, and `scripts/town_documents.py` names the documents that each one's file is made from. `scripts/rebuild.py` makes the files, in these steps:
 
-1. `60` and `61` read each adopted budget, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
+1. `75_read_town_documents.py` reads a town's own documents: `60` and `61` read each adopted budget, after `59` if it is a scan, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
 2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.
-3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`), and the documents each has are listed in `TOWN_DOCUMENTS`.
+3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`).
 4. `71_cite_sources.py` adds the source records.
+
+To change or add a town, edit those two lists, rebuild, and copy `data/munibudget/` back from the rebuilt folder.
 
 `docs/gaps.md`, G-47 and G-53, say what each town lacks.
 
@@ -67,10 +69,10 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 
 These tables are not in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. Two are in git as well: `park_restrooms.csv`, which is filled in by hand, and `municipalities.csv`, which the site copies from here (`npm run data:pull` in `acjay/munibudget`). When `municipalities.csv` changes, publish it and commit it together: a test checks that the two copies match.
 
-## Rebuilding the tables (2026-12-26)
+## Rebuilding the tables and the towns' files (2026-12-26)
 
-`python3 -I scripts/rebuild.py <folder>` builds every table from the originals stored in R2, in a separate folder, and compares each with the index. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only the tables meant to change should differ. Its `STEPS` list is the run order for the scripts from 10 to 35.
+`python3 -I scripts/rebuild.py <folder>` builds every table, every town's file and the county's file from the originals stored in R2, in a separate folder. It compares each table with the index, and each file with the one in the repository. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only what was meant to change should differ. Its `STEPS` list is the run order for the scripts.
 
 The rebuilt folder also has everything the checks read. Run them from inside it, by their full path (`python3 -I <repository>/scripts/30_checks.py`, then `34_spot_checks.py`), and copy `docs/checks.md` and `docs/spot-checks.md` back if they change. `30_checks.py` needs `tabulate`.
 
-It does not read scanned documents again. It uses the text the download session read from them, which is still in `munibudget-staging`, under `2026-12/interim/ocr/`.
+For the towns' files, it reads the scanned budgets again, with Tesseract, so another version of Tesseract may read them differently. For the tables, it does not read scans again. It uses the text the download session read from them, which is still in `munibudget-staging`, under `2026-12/interim/ocr/`.

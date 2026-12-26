@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Item 7: condominium parcels (class 2) from MOD-IV, per covered town.
-Usage: python3 -I scripts/66_condos_modiv.py <year> <modiv-year.zip, or a text file taken from it>
+Usage: python3 -I scripts/66_condos_modiv.py <year> [a text file taken from that year's modiv-<year>.zip]
 Fixed-width (1-based): COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-LOCATION 59-83,
 BUILDING-DESCRIPTION 84-98, PROPERTY-CLASS 56-58, NET-VALUE 439-447, NO-OF-DWELLINGS 351-352 (layout: MODIV Layout Descrip Re.pdf).
 Method: a condo unit = class-2 record whose QUALIFIER is C and a unit number (the Taxation condo unit qualifier, e.g. C0001), or a town's own form of it (condominium_codes.py).
@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from condominium_codes import is_condominium_code
 from covered_towns import read_covered_towns
 
-year, path = sys.argv[1], sys.argv[2]
+year = sys.argv[1]
+path = sys.argv[2] if len(sys.argv) > 2 else f'data/raw/nj_taxation/modiv/modiv-{year}.zip'
 TOWNS = {town.tax_code: town for town in read_covered_towns('.').values()}
 d = {c: dict(c2=0, c2_val=0, condo=[], other_q=collections.Counter()) for c in TOWNS}
 

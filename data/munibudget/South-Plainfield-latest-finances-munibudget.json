@@ -3523,7 +3523,7 @@
     "amount": 189.69,
     "inside_cap": false,
     "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
-    "category_rule": "no rule matched; named line kept",
+    "category_rule": "deferred charges",
     "source_page": 55,
     "source_sheet": "28",
     "other_name": "Ordinance 1624"
@@ -3535,7 +3535,7 @@
     "amount": 14707.0,
     "inside_cap": false,
     "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
-    "category_rule": "no rule matched; named line kept",
+    "category_rule": "deferred charges",
     "source_page": 55,
     "source_sheet": "28",
     "other_name": "Ordinance 1878"
@@ -3547,7 +3547,7 @@
     "amount": 6948.74,
     "inside_cap": false,
     "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
-    "category_rule": "no rule matched; named line kept",
+    "category_rule": "deferred charges",
     "source_page": 55,
     "source_sheet": "28",
     "other_name": "Ordinance 1991"
@@ -3559,7 +3559,7 @@
     "amount": 3154.57,
     "inside_cap": false,
     "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
-    "category_rule": "no rule matched; named line kept",
+    "category_rule": "deferred charges",
     "source_page": 55,
     "source_sheet": "28",
     "other_name": "Ordinance 2132"
@@ -5373,7 +5373,7 @@
       "amount": 10000.0,
       "inside_cap": false,
       "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
-      "category_rule": "no rule matched; named line kept",
+      "category_rule": "deferred charges",
       "source_page": 71,
       "source_sheet": "28",
       "other_name": "Ordinance 1494"

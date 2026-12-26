@@ -15,7 +15,7 @@ import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from covered_towns import towns_by_county
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ROOT = os.getcwd()
 COUNTIES = towns_by_county(ROOT)
 YEARS = [2024, 2025, 2026]
 COLS = {'net_taxable_value': 8, 'general_tax_rate_per_100': 9, 'county_equalization_ratio': 10, 'equalized_value_net_valuation_for_county': 15,

@@ -21,7 +21,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import NamedTuple
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path.cwd()
 RAW = ROOT / 'data/raw'
 OUTPUT = ROOT / 'data/counties/middlesex.json'
 

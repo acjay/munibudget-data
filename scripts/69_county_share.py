@@ -7,7 +7,7 @@ import itertools, os, sys, json, openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from covered_towns import towns_by_county
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ROOT = os.getcwd()
 COUNTIES = towns_by_county(ROOT)
 C = {'equalized_value': 15, 'total_county_taxes_apportioned': 16, 'net_county_taxes_apportioned_general': 21, 'county_library': 24, 'county_health_service': 25, 'county_open_space': 26}
 res = {town.code: {} for towns in COUNTIES.values() for town in towns}

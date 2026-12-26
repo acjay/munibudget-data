@@ -1,9 +1,10 @@
-"""Rebuild every derived table from the originals stored in R2, and compare them with tables/index.json.
+"""Rebuild every derived table and every town's file from the originals stored in R2, and compare them: the tables with
+tables/index.json, and the towns' and county's files with data/munibudget/ and data/counties/.
 
   python3 -I scripts/rebuild.py <folder>
 
-It downloads the originals (about 4 GB) and the text read from scanned documents to the folder, runs the
-scripts in `STEPS` there, and prints how each table compares. It exits with an error if any differs, or
+It downloads the originals (about 5 GB) and the text read from scanned documents to the folder, runs the
+scripts in `STEPS` there, and prints how each table and file compares. It exits with an error if any differs, or
 if a step fails. The repository's own data/ is not touched.
 
 A second run with the same folder starts from the originals already there, and builds everything again.
@@ -11,6 +12,7 @@ A second run with the same folder starts from the originals already there, and b
 
 import csv
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -20,11 +22,19 @@ from typing import NamedTuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
+from covered_towns import read_covered_towns
 from source_records import SOURCES
+from town_documents import TOWN_DOCUMENTS
 
 import tables
 
 SCRIPTS = Path(__file__).resolve().parent
+
+# The folders of the files that the site reads, one for each town or county.
+FILE_FOLDERS = ('data/munibudget', 'data/counties')
+
+# The day a file was made, which differs each time it is rebuilt.
+DATE_FIELD = 'prepared'
 
 # Text read from scanned documents by the download session. It is still only in staging.
 STAGED_DATA = '2026-12/'
@@ -67,6 +77,29 @@ STEPS = {
     'debt statements': Step('32_ads_debt.py', ['budgets']),
     'service providers': Step('33_service_providers.py', ['taxes', 'budgets', 'schools']),
     'spending outside the general budget': Step('35_outside_general_budget.py', ['service providers']),
+    'town documents': Step('75_read_town_documents.py', ['municipalities'], list(TOWN_DOCUMENTS)),
+    'census sections': Step('63_acs_towns.py', ['municipalities']),
+    'levies': Step('64_levy_split.py', ['taxes']),
+    'school sections': Step('65_school_munibudget.py', ['schools']),
+    'condominiums': Step('66_condos_modiv.py', ['municipalities'], ['2025']),
+    'county shares': Step('69_county_share.py', ['municipalities']),
+    'county budget': Step('73_county_budget.py', ['county shares']),
+    'town files': Step(
+        '70_munibudget_assemble.py',
+        [
+            'spending outside the general budget',
+            'ratables',
+            'debt statements',
+            'town documents',
+            'census sections',
+            'levies',
+            'school sections',
+            'condominiums',
+            'county shares',
+        ],
+        list(read_covered_towns(SCRIPTS.parent)),
+    ),
+    'source records': Step('71_cite_sources.py', ['town files', 'county budget']),
 }
 
 
@@ -126,11 +159,13 @@ def run_script(folder: Path, script: str, argument: str | None) -> None:
 
 def run_steps(folder: Path) -> None:
     """Run every step, each as soon as those it needs are done."""
-    for name in ('data/tidy', 'data/interim', 'docs', 'logs'):
+    for name in ('data/tidy', 'data/interim/munibudget', *FILE_FOLDERS, 'docs', 'logs'):
         (folder / name).mkdir(parents=True, exist_ok=True)
 
-    # Some scripts add to a table that is already there, so start without any.
-    for path in (folder / 'data/tidy').glob('*.csv'):
+    # Some scripts add to a table that is already there, and a file left from an earlier run would hide that its script no
+    # longer makes it, so start without any.
+    results = [*(folder / 'data/tidy').glob('*.csv'), *(folder / 'data/interim/munibudget').glob('*.json')]
+    for path in [*results, *(path for name in FILE_FOLDERS for path in (folder / name).glob('*.json'))]:
         path.unlink()
 
     finished: dict[str, Future[None]] = {}
@@ -187,6 +222,54 @@ def compare_tables(folder: Path) -> bool:
     return are_same
 
 
+def differing_fields(old: object, new: object, place: str = '') -> list[str]:
+    """Where two parsed JSON values differ, e.g. ".debt.net_debt.value", leaving out the date each file was made."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        return [
+            field
+            for name in dict.fromkeys([*old, *new])
+            if f'{place}.{name}' != f'.{DATE_FIELD}'
+            for field in (
+                differing_fields(old[name], new[name], f'{place}.{name}')
+                if name in old and name in new
+                else [f'{place}.{name}']
+            )
+        ]
+
+    if isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
+        return [
+            field
+            for position, (old_item, new_item) in enumerate(zip(old, new, strict=True))
+            for field in differing_fields(old_item, new_item, f'{place}[{position}]')
+        ]
+
+    return [] if old == new else [place]
+
+
+def compare_files(folder: Path) -> bool:
+    """Print each rebuilt town's or county's file that differs from the repository's. True if none does."""
+    are_same = True
+    for name in FILE_FOLDERS:
+        committed = {path.name: path for path in (SCRIPTS.parent / name).glob('*.json')}
+        rebuilt = {path.name: path for path in (folder / name).glob('*.json')}
+        for file_name in sorted(committed.keys() | rebuilt.keys()):
+            if file_name not in rebuilt or file_name not in committed:
+                print(f'{name}/{file_name}: {"not rebuilt" if file_name in committed else "not in the repository"}')
+                are_same = False
+                continue
+
+            fields = differing_fields(
+                json.loads(committed[file_name].read_text()), json.loads(rebuilt[file_name].read_text())
+            )
+            if fields:
+                print(f'{name}/{file_name}: DIFFERENT in {len(fields)} places: {", ".join(fields[:5])}')
+                are_same = False
+
+        print(f'{name}: {len(rebuilt)} files compared')
+
+    return are_same
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -194,7 +277,9 @@ def main() -> None:
     folder = Path(sys.argv[1]).resolve()
     restore(folder)
     run_steps(folder)
-    if not compare_tables(folder):
+    are_tables_same = compare_tables(folder)
+    are_files_same = compare_files(folder)
+    if not (are_tables_same and are_files_same):
         sys.exit(1)
 
 

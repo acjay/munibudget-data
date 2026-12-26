@@ -1,9 +1,12 @@
 """Tests of town_summary.py: the summary sections of the towns' files."""
 
 import json
+import sys
 from pathlib import Path
 
 import pandas
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import town_summary
 
 ROOT = Path(__file__).resolve().parent.parent

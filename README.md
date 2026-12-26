@@ -42,4 +42,10 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 - **Store a new version:** `python3 -I scripts/tables.py publish --commit <sha>`, after a script changes a table. Then commit the index.
 - **See what changed:** `python3 -I scripts/tables.py diff origin/main` lists the rows and cells that differ, as Markdown. Put its output in the pull request, so that changes to figures can be reviewed.
 
-The smaller tables are also still in git, in `data/tidy/`. Each one leaves once its script has been shown to rebuild it from the stored originals.
+The smaller tables are also still in git, in `data/tidy/`, until the scripts that read them from there fetch them instead. `park_restrooms.csv` is filled in by hand, so it stays.
+
+## Rebuilding the tables (2026-12-26)
+
+`python3 -I scripts/rebuild.py <folder>` builds every table from the originals stored in R2, in a separate folder, and compares each with the index. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only the tables meant to change should differ. Its `STEPS` list is the run order for the scripts from 10 to 35.
+
+It does not read scanned documents again. It uses the text the download session read from them, which is still in `munibudget-staging`, under `2026-12/interim/ocr/`.

@@ -4,7 +4,7 @@
   python3 -I scripts/tables.py fetch [table ...]                       download the current tables to data/tidy/
   python3 -I scripts/tables.py diff <git ref>                          Markdown summary of changes since a ref
 
-`publish` takes CSV files, or every one in data/tidy/ if none is named. SHA is the commit of the scripts
+`publish` takes CSV files, or every one in data/tidy/ that a script builds if none is named. SHA is the commit of the scripts
 that built them. It fails, storing nothing, if a file is not in `KEYS`, or if its key does not tell its
 rows apart. `fetch` and `diff` check each download against the index.
 
@@ -56,7 +56,6 @@ KEYS = {
     'muni_staffing': ['muni_code', 'year', 'measure'],
     'muni_state_aid': ['muni_code', 'year', 'aid_type'],
     'municipalities': ['muni_code'],
-    'park_restrooms': ['muni_code', 'park'],
     'pilots': ['muni_code', 'ufb_year', 'project_or_property'],
     'ratables': ['muni_code', 'year', 'property_class', 'source_file'],
     'school_districts': ['district_code'],
@@ -67,6 +66,9 @@ KEYS = {
     'tax_levies': ['muni_code', 'year', 'component', 'source_file', 'source_locator'],
     'tier6_candidates': ['muni_code'],
 }
+
+# Tables people fill in, which no script builds. They stay in git, in data/tidy/, and are not published.
+HAND_ENTERED = {'park_restrooms'}
 
 # How many of a table's changes `diff` lists. The rest are only counted.
 CHANGES_SHOWN = 20
@@ -328,7 +330,8 @@ def main() -> None:
     arguments = parser.parse_args()
 
     if arguments.command == 'publish':
-        publish(arguments.files or sorted(TIDY.glob('*.csv')), arguments.commit)
+        built = [path for path in sorted(TIDY.glob('*.csv')) if path.stem not in HAND_ENTERED]
+        publish(arguments.files or built, arguments.commit)
     elif arguments.command == 'fetch':
         fetch(arguments.tables)
     else:

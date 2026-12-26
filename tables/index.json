@@ -22,10 +22,10 @@
     {
       "table": "budget_pdf_key_figures",
       "partition": "all",
-      "sha256": "ca0f191616b7a4d48f52b2485a400f3e137defba08002633204f7d9d9c7b5919",
-      "bytes": 48808,
-      "csvSha256": "929be493d7b1b3a76ef38623cece912a1544b8e84e16a7828a8ec2b04fce9d70",
-      "rows": 1797,
+      "sha256": "fd24905772cd5e6f6f0cb0f5012e807ce066ac9626221565d42d6ddcc5564ada",
+      "bytes": 48962,
+      "csvSha256": "5a8b7d4f8367a2a0529768ec21d500b1a9c3b417b3ca2abfba1c10dbfd9c118f",
+      "rows": 1800,
       "columns": [
         "muni_code",
         "year",
@@ -34,14 +34,15 @@
         "n_distinct_values_in_doc",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "e915be3c33f908dbc0053f146fa8f65fb93e36e1"
     },
     {
       "table": "debt",
       "partition": "all",
-      "sha256": "4d4880b9a45212d261e89eb4cc5c0e580e674003537553f2995157b85accaf93",
-      "bytes": 343149,
-      "csvSha256": "9ac720e24532518630ed7a47f2e52b657b8f0387fb1e47aa1612abbee8dfed77",
+      "sha256": "959d24bfcd696b34b8ace4a83366c2f758f290384aefac54a8191f4e9b522fc1",
+      "bytes": 343229,
+      "csvSha256": "6c0305acc47c09855a7bd39582fdfd9a3c49de7dab66000bfdd3d9094bbb8550",
       "rows": 6129,
       "columns": [
         "muni_code",
@@ -58,7 +59,8 @@
         "total_interest_service",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "e915be3c33f908dbc0053f146fa8f65fb93e36e1"
     },
     {
       "table": "demographics",
@@ -184,23 +186,6 @@
         "tier",
         "source_file",
         "source_locator"
-      ]
-    },
-    {
-      "table": "park_restrooms",
-      "partition": "all",
-      "sha256": "1adbc77df1f194a4098ce1ae2d588202c029d52c65923b996f25467afdb70871",
-      "bytes": 85,
-      "csvSha256": "4e72f7ae97c69f15f61247094446ecd3f4d1f4aa5de980462b3f55a2c2db12ee",
-      "rows": 0,
-      "columns": [
-        "muni_code",
-        "park",
-        "has_restroom",
-        "public_access",
-        "hours_or_season",
-        "as_of_date",
-        "source_file"
       ]
     },
     {

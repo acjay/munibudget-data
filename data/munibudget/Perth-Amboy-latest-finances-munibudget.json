@@ -6729,6 +6729,176 @@
    }
   }
  },
+ "population_history": [
+  {
+   "year": 1900,
+   "population": 17699,
+   "kind": "census",
+   "source_file": "census_decennial/1920/41084484v1ch4.pdf",
+   "sources": [
+    {
+     "id": "census/decennial-census/1920/volume-1-new-jersey",
+     "sha256": "b163a28481e3cc818f82f147e44057ba653bc59f2dc8a7b4e572fd408f53ecec"
+    }
+   ]
+  },
+  {
+   "year": 1910,
+   "population": 32121,
+   "kind": "census",
+   "source_file": "census_decennial/1920/41084484v1ch4.pdf",
+   "sources": [
+    {
+     "id": "census/decennial-census/1920/volume-1-new-jersey",
+     "sha256": "b163a28481e3cc818f82f147e44057ba653bc59f2dc8a7b4e572fd408f53ecec"
+    }
+   ]
+  },
+  {
+   "year": 1920,
+   "population": 41707,
+   "kind": "census",
+   "source_file": "census_decennial/1920/41084484v1ch4.pdf",
+   "sources": [
+    {
+     "id": "census/decennial-census/1920/volume-1-new-jersey",
+     "sha256": "b163a28481e3cc818f82f147e44057ba653bc59f2dc8a7b4e572fd408f53ecec"
+    }
+   ]
+  },
+  {
+   "year": 1930,
+   "population": 43516,
+   "kind": "census",
+   "source_file": "census_decennial/1930/03815512v1ch07.pdf",
+   "sources": [
+    {
+     "id": "census/decennial-census/1930/volume-1-new-jersey",
+     "sha256": "06be2ba336351d3308b882334604027807c4c725453718a9e6bb799cdaf0034a"
+    }
+   ]
+  },
+  {
+   "year": 1940,
+   "population": 41242,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1950,
+   "population": 41330,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1960,
+   "population": 38007,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1970,
+   "population": 38798,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1980,
+   "population": 38951,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "population": 41967,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 2000,
+   "population": 47303,
+   "kind": "census",
+   "source_file": "nj_labor/population-trends-2000/njsdcp3.pdf",
+   "sources": [
+    {
+     "id": "nj-dol/population-trends/2000/statewide",
+     "sha256": "f70c9521316eb1d00f7cd30f8f1585e8eeb988b422b95ca5c84d0d01ec1957f2"
+    }
+   ]
+  },
+  {
+   "year": 2010,
+   "population": 50814,
+   "kind": "census",
+   "source_file": "nj_labor/municipal-estimates-2025/mcdest.xlsx",
+   "sources": [
+    {
+     "id": "nj-dol/municipal-population-estimates/2025/statewide",
+     "sha256": "467fef51b9cba15ebe0077da66f6a69f864b46809ce48c36826a4a22b4004a0b"
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "population": 55436,
+   "kind": "census",
+   "source_file": "nj_labor/municipal-estimates-2025/mcdest.xlsx",
+   "sources": [
+    {
+     "id": "nj-dol/municipal-population-estimates/2025/statewide",
+     "sha256": "467fef51b9cba15ebe0077da66f6a69f864b46809ce48c36826a4a22b4004a0b"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "population": 56739,
+   "kind": "estimate",
+   "source_file": "census_estimates/2025/sub-est2025_34.csv",
+   "sources": [
+    {
+     "id": "census/population-estimates/2025/nj-municipalities",
+     "sha256": "fdd702deb550777e7d8304664809037b9f7763e7b7e14bcffceee4a3eae2d84c"
+    }
+   ]
+  }
+ ],
  "debt_detail": {
   "year": 2025,
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",

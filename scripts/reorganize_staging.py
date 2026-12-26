@@ -105,6 +105,7 @@ MEDIA_TYPES = {
     'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     'zip': 'application/zip',
     'txt': 'text/plain',
+    'csv': 'text/csv',
     'dat': 'text/plain',
 }
 
@@ -208,6 +209,7 @@ TAXATION = 'New Jersey Division of Taxation'
 DLGS = 'New Jersey Division of Local Government Services'
 DOE = 'New Jersey Department of Education'
 CENSUS = 'U.S. Census Bureau'
+LABOR = 'NJ Department of Labor and Workforce Development'
 
 SERIES_TITLES = {
     'municipal-budget': 'municipal budget',
@@ -450,6 +452,26 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'Gazetteer, New Jersey county subdivisions, {match["year"]}'
 
         return statewide('census', CENSUS, 'gazetteer', match['year'], title, 'nj-county-subdivisions')
+
+    if match := re.fullmatch(r'census_decennial/(?P<year>\d{4})/\w+\.pdf', path):
+        title = f'Census of {match["year"]}, volume 1: population of counties by minor civil divisions, New Jersey'
+
+        return statewide('census', CENSUS, 'decennial-census', match['year'], title, 'volume-1-new-jersey')
+
+    if match := re.fullmatch(r'census_estimates/(?P<year>\d{4})/sub-est\d{4}_34\.csv', path):
+        title = f'Population estimates of New Jersey municipalities to {match["year"]}'
+
+        return statewide('census', CENSUS, 'population-estimates', match['year'], title, 'nj-municipalities')
+
+    if path == 'nj_labor/population-trends-2000/njsdcp3.pdf':
+        title = 'New Jersey Population Trends, 1790 to 2000'
+
+        return statewide('nj-dol', LABOR, 'population-trends', '2000', title)
+
+    if match := re.fullmatch(r'nj_labor/municipal-estimates-(?P<year>\d{4})/mcdest\.xlsx', path):
+        title = f'Census counts and population estimates of New Jersey municipalities, 2010 to {match["year"]}'
+
+        return statewide('nj-dol', LABOR, 'municipal-population-estimates', match['year'], title)
 
     raise ValueError(f'No rule for naming {path}')
 

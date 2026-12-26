@@ -8398,6 +8398,33 @@
    }
   }
  },
+ "population_history": [
+  {
+   "year": 2020,
+   "population": 30681,
+   "kind": "census",
+   "source_file": "nj_labor/municipal-estimates-2025/mcdest.xlsx",
+   "sources": [
+    {
+     "id": "nj-dol/municipal-population-estimates/2025/statewide",
+     "sha256": "467fef51b9cba15ebe0077da66f6a69f864b46809ce48c36826a4a22b4004a0b"
+    }
+   ],
+   "note": "Princeton Borough and Princeton Township merged in 2013, so earlier censuses did not count the town as a whole."
+  },
+  {
+   "year": 2025,
+   "population": 31469,
+   "kind": "estimate",
+   "source_file": "census_estimates/2025/sub-est2025_34.csv",
+   "sources": [
+    {
+     "id": "census/population-estimates/2025/nj-municipalities",
+     "sha256": "fdd702deb550777e7d8304664809037b9f7763e7b7e14bcffceee4a3eae2d84c"
+    }
+   ]
+  }
+ ],
  "debt_detail": {
   "year": 2025,
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",

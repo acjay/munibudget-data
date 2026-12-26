@@ -1,0 +1,57 @@
+line-length = 120
+
+extend-exclude = [
+  # Prettier formats Markdown.
+  "*.md",
+
+  # Imported from the download session and not formatted yet. When you rework one, take it off this
+  # list and format it.
+  "scripts/01_download_statewide.py",
+  "scripts/03_register_modiv.py",
+  "scripts/04_download_spr_acs.py",
+  "scripts/05_tier1_municipal_docs.py",
+  "scripts/06_tier1_school_docs.py",
+  "scripts/10_build_municipalities.py",
+  "scripts/12_modiv_aggregate.py",
+  "scripts/13_tax_tables.py",
+  "scripts/14_class_ratables_avgres.py",
+  "scripts/15_ufb_extract.py",
+  "scripts/16_ufb_tidy.py",
+  "scripts/17_demographics.py",
+  "scripts/18_spr_extract.py",
+  "scripts/19_school_tables.py",
+  "scripts/20_state_aid_calculators.py",
+  "scripts/21_state_context.py",
+  "scripts/22_housing_units_parcels.py",
+  "scripts/23_tier6_rule.py",
+  "scripts/30_checks.py",
+  "scripts/31_budget_pdf_key_figures.py",
+  "scripts/32_ads_debt.py",
+  "scripts/33_service_providers.py",
+  "scripts/34_spot_checks.py",
+  "scripts/35_grant_funded_derived.py",
+  "scripts/36_tier1_summary.py",
+  "scripts/37_coverage.py",
+  "scripts/40_tier2_town_docs.py",
+  "scripts/41_tier2_known_urls.py",
+  "scripts/43_tier2_school_docs.py",
+  "scripts/44_ocr_scanned.py",
+  "scripts/51_tier3_known_urls.py",
+  "scripts/60_munibudget_lines.py",
+  "scripts/61_munibudget_build.py",
+  "scripts/62_acs_munibudget_tables.py",
+  "scripts/63_acs_towns.py",
+  "scripts/64_levy_split.py",
+  "scripts/65_school_munibudget.py",
+  "scripts/66_condos_modiv.py",
+  "scripts/67_afs_surplus.py",
+  "scripts/68_ads_summary.py",
+  "scripts/69_county_share.py",
+  "scripts/70_munibudget_assemble.py",
+  "scripts/fetch_lib.py",
+  "scripts/recv_server.py",
+  "scripts/register_file.py",
+]
+
+[format]
+quote-style = "single"

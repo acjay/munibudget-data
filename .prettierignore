@@ -1,0 +1,14 @@
+package-lock.json
+node_modules/
+.wrangler/
+
+# Copies from acjay/devops, formatted there: a sync would overwrite any change made here.
+.claude/devops/
+.claude/skills/
+
+# Written by the pipeline.
+data/
+
+# Imported from the download session, or written by its scripts. Their wide tables would become
+# unreadable, and the plan splits most of them into recipes and records.
+docs/

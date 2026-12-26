@@ -10,13 +10,17 @@ Open data collection for explaining New Jersey town finances to residents and co
 Run order (Python 3.10, pandas, openpyxl, xlrd, pdfplumber, requests, msoffcrypto-tool; `pdftotext` and `unzip` on PATH; run from the repo root with `python3 -I scripts/<name>.py`): `01_download_statewide`, `02_modiv_resume.sh`, `03_register_modiv`, `04_download_spr_acs`, `05_tier1_municipal_docs`, `06_tier1_school_docs` (downloads; they skip files already present), then `10_build_municipalities`, `12_modiv_aggregate` (stdin from `unzip -p ... '*.txt'`), `13_tax_tables`, `14_class_ratables_avgres`, `15_ufb_extract`, `16_ufb_tidy`, `17_demographics`, `18_spr_extract <folder>`, `19_school_tables`, `20_state_aid_calculators`, `21_state_context`, `22_housing_units_parcels`, `31_budget_pdf_key_figures`, `32_ads_debt`, `33_service_providers`, `35_grant_funded_derived` (must run after 16), then the checks `30_checks`, `34_spot_checks`, `36_tier1_summary`, `37_coverage`. `recv_server.py` is an unused experiment and can be deleted.
 
 ## Tier 2 additions (2026-12-22)
+
 Run after the Tier 1 steps: `python3 -I scripts/40_tier2_town_docs.py --list <town>` (discover; review `data/raw/town_<slug>/_links.tsv`), then `python3 -I scripts/40_tier2_town_docs.py --reuse <town>` (download; repeat until complete, each call must stay under 3 minutes), `41_tier2_known_urls.py` (search-found URLs), `43_tier2_school_docs.py`, then `31_budget_pdf_key_figures.py <codes>`, `32_ads_debt.py`, `30_checks.py`, `37_coverage.py tier2`, `36_tier1_summary.py tier2`. Methodology for every source: `docs/methodology.md`.
 
 ## Tier 3 additions (2026-12-23)
+
 Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `--reuse <slug>` (slugs: westfield cranford summit bridgewater scotch_plains new_providence livingston south_orange glen_ridge chatham_borough chatham_township madison ridgewood princeton west_windsor; for a site that answers 429 add `--workers=1 --delay=1 --burst=12 --pause=60`). Search-found URLs: `scripts/51_tier3_known_urls.py`. Schools: `python3 -I scripts/43_tier2_school_docs.py tier3`. Tables: `python3 -I scripts/36_tier1_summary.py tier3`, `python3 -I scripts/37_coverage.py tier3`; parsers `31` and `32` include the Tier 3 codes. Details: `docs/methodology.md` 2.4, `docs/gaps.md` section F, `docs/report.md` section 11.
 
 ## OCR (2026-12-23)
+
 `scripts/44_ocr_scanned.py` (plan, run, rotate, assemble); method in `docs/methodology.md` 2.5; results in `docs/ocr-results.md`.
 
 ## R2 access (2026-12-26)
+
 `r2-gateway/` is the Cloudflare Worker through which the fetch session reads `munibudget-staging` and adds to `munibudget-data`; `scripts/r2.py` is its client. Rules, requests and deployment: `r2-gateway/README.md`.

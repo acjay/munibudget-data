@@ -1,0 +1,509 @@
+{
+  "tables": [
+    {
+      "table": "avg_residential_bill",
+      "partition": "all",
+      "sha256": "fcb10d4fec27ab5e843f5138d26bbfdff7883ae197830ddfc2c0da4ecf5a8aaf",
+      "bytes": 224446,
+      "csvSha256": "6260c754e6a2b9d7bf2448d1d801c505d9daae4e5b25938373524dab5ae42b1e",
+      "rows": 6765,
+      "columns": [
+        "muni_code",
+        "year",
+        "avg_assessed_value",
+        "avg_tax_bill",
+        "avg_res_line_items",
+        "n_sales",
+        "avg_sales_price",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "budget_pdf_key_figures",
+      "partition": "all",
+      "sha256": "ca0f191616b7a4d48f52b2485a400f3e137defba08002633204f7d9d9c7b5919",
+      "bytes": 48808,
+      "csvSha256": "929be493d7b1b3a76ef38623cece912a1544b8e84e16a7828a8ec2b04fce9d70",
+      "rows": 1797,
+      "columns": [
+        "muni_code",
+        "year",
+        "measure",
+        "amount",
+        "n_distinct_values_in_doc",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "debt",
+      "partition": "all",
+      "sha256": "4d4880b9a45212d261e89eb4cc5c0e580e674003537553f2995157b85accaf93",
+      "bytes": 343149,
+      "csvSha256": "9ac720e24532518630ed7a47f2e52b657b8f0387fb1e47aa1612abbee8dfed77",
+      "rows": 6129,
+      "columns": [
+        "muni_code",
+        "entity",
+        "basis",
+        "year",
+        "gross_debt",
+        "net_debt",
+        "statutory_limit_pct",
+        "annual_debt_service",
+        "net_debt_pct_of_3yr_avg_equalized_valuation",
+        "three_yr_avg_equalized_valuation",
+        "total_principal_outstanding_service",
+        "total_interest_service",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "demographics",
+      "partition": "all",
+      "sha256": "f355a4b68ba4100338052c95d7c01aa1bd30ff4de1364eb244343d5abfacc70c",
+      "bytes": 1538689,
+      "csvSha256": "e3de6fea95d7354141400c5d77284060ecb420449a23bb8c25d6301c1c374aff",
+      "rows": 113364,
+      "columns": [
+        "muni_code",
+        "acs_period",
+        "measure",
+        "estimate",
+        "margin_of_error",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "housing_units_parcels",
+      "partition": "all",
+      "sha256": "89086fa4e6a7c5e99d497fcc0aec58754d3be85fa93a601b507b5ce3397b9aba",
+      "bytes": 606293,
+      "csvSha256": "5b7d131f98a0215353a5c5362cd1a452a56e771bbecbd832408a4a404ee1477f",
+      "rows": 71615,
+      "columns": [
+        "muni_code",
+        "year",
+        "property_class",
+        "parcels",
+        "dwelling_units",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "muni_appropriations",
+      "partition": "all",
+      "sha256": "fda3d3e50ee1b2a519edb036971e967b4254afe4bb72e38b7a1d598e3fab8c36",
+      "bytes": 4163820,
+      "csvSha256": "b8e5fcc722df1b2271ff6c9555f19a8045d4cac71cf78b5c0df8853f0d6ef5e8",
+      "rows": 458625,
+      "columns": [
+        "muni_code",
+        "year",
+        "basis",
+        "line_label",
+        "function",
+        "object",
+        "caps",
+        "is_grant_offset",
+        "amount",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "muni_revenues",
+      "partition": "all",
+      "sha256": "0888330c556d84e9bca570f5254cfd07685b230cb737174e6621e0542df9dc2c",
+      "bytes": 2521595,
+      "csvSha256": "495418058d11eeb12006f39db72fde2dbf3594f7895b65d1aebf58f3aedbe41f",
+      "rows": 275213,
+      "columns": [
+        "muni_code",
+        "year",
+        "basis",
+        "line_label",
+        "category",
+        "amount",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "muni_staffing",
+      "partition": "all",
+      "sha256": "8b4ad1d53f2d8f1920983e78c62c85aeb84cd0e0ff0cacbe9f3573d41e149103",
+      "bytes": 826977,
+      "csvSha256": "030d04e1e74dd9247de2f0d10ee49245fc605aa0a813d554d7f9f6906c5e7a38",
+      "rows": 79680,
+      "columns": [
+        "muni_code",
+        "year",
+        "measure",
+        "value",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "muni_state_aid",
+      "partition": "all",
+      "sha256": "9689309792a01bb83042db7404647db3597ff214352cb949c3922aef9ce182ce",
+      "bytes": 402796,
+      "csvSha256": "80124eccac18b0c5baa19581abc0ab600dcb8eff6d02008d290e257af316f18d",
+      "rows": 18012,
+      "columns": [
+        "muni_code",
+        "year",
+        "aid_type",
+        "amount",
+        "rate_per_100_of_taxable_valuation",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "municipalities",
+      "partition": "all",
+      "sha256": "9904cb5fd6c41f98776551d1c3516bbbcf38fa6e691d0e208902d45bb767ee6f",
+      "bytes": 12747,
+      "csvSha256": "92a4428388d20f2432de063a37e6d78ff44fbb3d58af5d79e332ed8aa1417a59",
+      "rows": 564,
+      "columns": [
+        "muni_code",
+        "tax_cd_code",
+        "census_geoid",
+        "name",
+        "county",
+        "form",
+        "land_area_sq_mi",
+        "tier",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "park_restrooms",
+      "partition": "all",
+      "sha256": "1adbc77df1f194a4098ce1ae2d588202c029d52c65923b996f25467afdb70871",
+      "bytes": 85,
+      "csvSha256": "4e72f7ae97c69f15f61247094446ecd3f4d1f4aa5de980462b3f55a2c2db12ee",
+      "rows": 0,
+      "columns": [
+        "muni_code",
+        "park",
+        "has_restroom",
+        "public_access",
+        "hours_or_season",
+        "as_of_date",
+        "source_file"
+      ]
+    },
+    {
+      "table": "pilots",
+      "partition": "all",
+      "sha256": "7978656f07c275075a3c8072814b91574d5bde48744ce033076e529e0c21f197",
+      "bytes": 318806,
+      "csvSha256": "eccdb6251a0d4c030e35e1e92d58ca375d8e959a80fed4ea92e0fac5a6c45d72",
+      "rows": 48001,
+      "columns": [
+        "muni_code",
+        "year",
+        "project_or_property",
+        "amount",
+        "county_share",
+        "parcels",
+        "assessed_value",
+        "taxes_if_billed_at_full_rate",
+        "ufb_year",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "ratables",
+      "partition": "all",
+      "sha256": "e1c3a10d000f469b5015020ae25b35ab0db271ff77860dfb493564e787701572",
+      "bytes": 1143546,
+      "csvSha256": "d9bf55e014fe8533eca4ace272708f78586c971179bc667af44081f97f3f941d",
+      "rows": 100061,
+      "columns": [
+        "muni_code",
+        "year",
+        "property_class",
+        "parcel_count",
+        "assessed_value",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_districts",
+      "partition": "all",
+      "sha256": "76c587354f253d54ee066281a18d4d3f73ad78ae7e4223473f88da32901cb789",
+      "bytes": 13121,
+      "csvSha256": "739439dd228e703cb3c08fbd2ec85475232dd5f5393659ae401e18ca6a4944d0",
+      "rows": 666,
+      "columns": [
+        "district_code",
+        "name",
+        "grades",
+        "member_munis",
+        "county",
+        "membership_basis",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_finance",
+      "partition": "all",
+      "sha256": "36cdf032d66c9c03061fbd7906ab4abe240693839ba6906869b517b78aa84f09",
+      "bytes": 796795,
+      "csvSha256": "711186a72b2523e59463f11c5d3389ddda148d5a4e4e3019d9a24a6583fb90db",
+      "rows": 86977,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "value",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2017",
+      "sha256": "2b84054cec32e0834d6243d27ef883c97cca57aeb9242ec3e89a8a07ceff8860",
+      "bytes": 1816232,
+      "csvSha256": "dafeecc030223c89aee128a262f74bceea5dc23b918e1f3132a99f2c52eef716",
+      "rows": 263720,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2018",
+      "sha256": "526012508a49359c7f628fa31563f4e3d8dfd293f2391afbee59e39dfd2f2bf5",
+      "bytes": 1945873,
+      "csvSha256": "4e1e05a26139264b0b8f542b68b1613f0ea19338718a3e202f01cbfe58827672",
+      "rows": 286922,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2019",
+      "sha256": "4bb030ff66dd505b53422235ea8bfa73491a2317ae5ad949513a435ded5d1ff3",
+      "bytes": 2124701,
+      "csvSha256": "20eb56e13e30f4bf9b72e1425f5fc42923bd0885821f376547d925c6ddbab333",
+      "rows": 316707,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2020",
+      "sha256": "c52b1729c4501b065b93cff9395e9fc7763e41a5832c3e647db6680a69d26049",
+      "bytes": 249949,
+      "csvSha256": "416b7d36d9469f52bf05dc13bdcb1b7f0289384f160b62c83ff0166e45d187be",
+      "rows": 39387,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2021",
+      "sha256": "3de7ad41bd51c059cd63b1bcda8e146195914761399f376bf987dfd87e1b9ead",
+      "bytes": 388009,
+      "csvSha256": "d1470eec234c8531505df75abb62752b570986872f1e8d5f695f2e4e81bba98e",
+      "rows": 57733,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2022",
+      "sha256": "18d8ca859e2cf7b21abca94041e56fb7951ad177be1a83843a61ce0cffb20868",
+      "bytes": 1644348,
+      "csvSha256": "4e1d329d1cda2e9494ae986df794af272094c71da45f2060c3f536cd0134fb01",
+      "rows": 285439,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2023",
+      "sha256": "077f245f32c37ef9bdaae038be4554f86f71f7d85b0f7228a48c2f9477aebca2",
+      "bytes": 1607030,
+      "csvSha256": "43a3cf5c26e4b2c1064b9e0d6b19e422c5365971823a993d338a12c0b5573cbb",
+      "rows": 276521,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2024",
+      "sha256": "33c5e4ffc190937aecf1a4cf4110cd2d8e214dade923b555cda979e8e06531c1",
+      "bytes": 1657962,
+      "csvSha256": "c884650eb9c5779241dd026e040ab26e1132a9e53b6058a4b41b74fb540fdd4b",
+      "rows": 287152,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "school_outcomes",
+      "partition": "2025",
+      "sha256": "b51eacc0f163cf54aa7662886900dfa79da7b357e1c67f3a614237e8a7b4d241",
+      "bytes": 1241496,
+      "csvSha256": "a9884487088dde4e7329a1169c36fdc6ff832c239ecb7130878ccef1f34ca555",
+      "rows": 173493,
+      "columns": [
+        "district_code",
+        "year",
+        "measure",
+        "student_group",
+        "value",
+        "value_text",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "service_providers",
+      "partition": "all",
+      "sha256": "55eb959cb8061bdc398b3c68d4c79c97dbf615164232a74aab1b2dc6527eabcb",
+      "bytes": 1291,
+      "csvSha256": "5fec0943c8538c361a403272ec21af35d166bc5a8911de84dcddb64acec3b870",
+      "rows": 39,
+      "columns": [
+        "muni_code",
+        "service",
+        "provider_type",
+        "provider_name",
+        "funded_by",
+        "source_file",
+        "notes"
+      ]
+    },
+    {
+      "table": "state_context",
+      "partition": "all",
+      "sha256": "ecb6d835a438f68e070fcc71af190fa6458355ee327822a58e6a7f8716b481ed",
+      "bytes": 2740,
+      "csvSha256": "cce3dbbc4171ab5bb3c7de44cd5156d4fc94c956e7fb923eb78b24bc97cdfaa7",
+      "rows": 185,
+      "columns": [
+        "year",
+        "measure",
+        "value",
+        "source_file",
+        "source_locator"
+      ]
+    },
+    {
+      "table": "tax_levies",
+      "partition": "all",
+      "sha256": "9da10196eb45faeaa58d4997e3bd509fa7b12c6542e92edbd2708a1a94ea3cf1",
+      "bytes": 1040058,
+      "csvSha256": "e194af6877cdaa2efae80df7e9c1fa1436e5e132e145f98e5de43bb38b929a89",
+      "rows": 45034,
+      "columns": [
+        "muni_code",
+        "year",
+        "component",
+        "rate",
+        "levy",
+        "special_district_ratables",
+        "source_file",
+        "source_locator",
+        "rate_note"
+      ]
+    },
+    {
+      "table": "tier6_candidates",
+      "partition": "all",
+      "sha256": "21bee7c5f5f47aa31fbe326604f862a120ab454e9b516abb991d93e5c978a265",
+      "bytes": 11199,
+      "csvSha256": "3786228fd68b96fe10a9aad99aacb5ebc5f9767bf698d6b91394f231fb8f7372",
+      "rows": 564,
+      "columns": [
+        "muni_code",
+        "housing_units",
+        "seasonal_units",
+        "seasonal_share",
+        "name",
+        "county",
+        "tier6_by_acs_rule"
+      ]
+    }
+  ]
+}

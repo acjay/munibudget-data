@@ -1,0 +1,21 @@
+{
+  "id": "milltown-borough/audit/2025/2025-audit-milltown",
+  "title": "Milltown Borough audit report, 2025 (2025 Audit - Milltown)",
+  "publisher": "Milltown Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1212"
+  },
+  "originalUrl": "https://www.milltownnj.org/DocumentCenter/View/8202/2025-Audit---Milltown",
+  "foundAt": "https://www.milltownnj.org/404/Audit-Documents",
+  "recipe": "towns/milltown-borough",
+  "versions": [
+    {
+      "sha256": "639e20208f3c415e5f93bb5b782151dde6f58914a55d9a0102438ec0a5f01cfe",
+      "bytes": 2621692,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:23:10Z",
+      "origin": "fetched"
+    }
+  ]
+}

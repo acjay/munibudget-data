@@ -28,7 +28,7 @@ TOWNS = {
     '1217': dict(name='Piscataway', file='Piscataway', budgets={2026: 'piscataway_2026'},
                  surplus=['piscataway_2025'], ads=['piscataway_2024', 'piscataway_2025'], ufb_folder='4130_Piscataway', tges='4130'),
     '1225': dict(name='Woodbridge', file='Woodbridge', budgets={}, surplus=['woodbridge_2025'], ads=['woodbridge_2025'], ufb_folder='5850_Woodbridge', tges='5850'),
-    '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=[], ads=['highlandpark_2025'], ufb_folder='2150_Highland_Park', tges='2150'),
+    '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=['highlandpark_2025'], ads=['highlandpark_2025'], ufb_folder='2150_Highland_Park', tges='2150'),
 }
 SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207': '232150', '1222': '234910', '1217': '234130'}
 
@@ -36,19 +36,19 @@ SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207':
 # surplus and the debt statements that could be read. A town with none has only what the statewide tables give.
 TIER_2_DOCUMENTS = {
     '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
-    '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, ads=['dunellen_2024']),
+    '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, surplus=['dunellen_2025'], ads=['dunellen_2024']),
     '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
     '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025'], ads=['helmetta_2024']),
     '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
-    '1211': dict(budgets={2025: 'middlesex_2025'}, ads=['middlesex_2025']),
-    '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, ads=['milltown_2025']),
+    '1211': dict(budgets={2025: 'middlesex_2025'}, surplus=['middlesex_2025'], ads=['middlesex_2025']),
+    '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, surplus=['milltown_2025'], ads=['milltown_2025']),
     '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
-    '1214': dict(budgets={2025: 'newbrunswick_2025'}, ads=['newbrunswick_2024', 'newbrunswick_2025']),
-    '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, ads=['northbrunswick_2024', 'northbrunswick_2025']),
+    '1214': dict(budgets={2025: 'newbrunswick_2025'}, surplus=['newbrunswick_2025'], ads=['newbrunswick_2024', 'newbrunswick_2025']),
+    '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, surplus=['northbrunswick_2025'], ads=['northbrunswick_2024', 'northbrunswick_2025']),
     '1216': dict(budgets={2025: 'perthamboy_2025'}, ads=['perthamboy_2025']),
-    '1218': dict(budgets={2025: 'plainsboro_2025'}, ads=['plainsboro_2025']),
+    '1218': dict(budgets={2025: 'plainsboro_2025'}, surplus=['plainsboro_2025'], ads=['plainsboro_2025']),
     '1219': dict(budgets={2025: 'sayreville_2025'}, surplus=['sayreville_2025'], ads=['sayreville_2024', 'sayreville_2025']),
-    '1220': dict(budgets={2025: 'southamboy_2025'}, ads=['southamboy_2024', 'southamboy_2025']),
+    '1220': dict(budgets={2025: 'southamboy_2025'}, surplus=['southamboy_2025'], ads=['southamboy_2024', 'southamboy_2025']),
     '1221': dict(budgets={2025: 'southbrunswick_2025', 2026: 'southbrunswick_2026'}, surplus=['southbrunswick_2025'], ads=['southbrunswick_2024', 'southbrunswick_2025']),
     '1223': dict(budgets={2025: 'southriver_2025'}, ads=['southriver_2025']),
     '1224': dict(ads=['spotswood_2024']),
@@ -126,6 +126,22 @@ def woodbridge_surplus():
             r['reconciliation']['passes_after_other_rows'] = r['reconciliation']['opening+excess-utilized'] == r['closing_balance_dec31']
             return r
     return {'found': False, 'source_file': rel}
+
+def surplus_statement(name):
+    """One town's surplus for one year: copied from its audit or a scanned statement (data/manual/surplus_statements.json),
+    or read by script 67."""
+    if name == 'woodbridge_2025':
+        return woodbridge_surplus()
+
+    copied = json.load(open(os.path.join(ROOT, 'data', 'manual', 'surplus_statements.json'))).get(name)
+    if copied is None:
+        return J(f'surplus_{name}.json')
+
+    calculated = round(copied['opening_balance_jan1'] + copied['excess_from_operations'] - copied['appropriated_in_budget_cash'], 2)
+    return {'found': True, 'name': name, **copied,
+            'reconciliation': {'opening+excess-appropriated': calculated, 'closing_printed': copied['closing_balance_dec31'],
+                               'passes_after_other_rows': calculated == copied['closing_balance_dec31']}}
+
 
 # Towns whose budget year does not match the calendar year that the levy is for.
 FISCAL_YEAR_TOWNS = {
@@ -371,7 +387,7 @@ for mc, T in TOWNS.items():
             checks.append(chk(f'ADS {latest}: net debt / valuation basis equals the printed percent', abs(printed - computed) < tolerance, f'{computed:.4f} vs {printed}'))
     surplus = []
     for k in T['surplus']:
-        surplus.append(woodbridge_surplus() if k == 'woodbridge_2025' else J(f'surplus_{k}.json'))
+        surplus.append(surplus_statement(k))
     doc['surplus_detail'] = {'year': CHOSEN, 'source': 'Annual Financial Statement (current fund surplus sheet) or audit', 'statements': surplus}
     for s in surplus:
         if s.get('found'):
@@ -414,7 +430,7 @@ for mc, T in TOWNS.items():
         missing.append({'item': 'item 8: Annual Debt Statement for December 31, 2025', 'tried': ('no 2025 statement collected; ' + ('the most recent collected is ' + ', '.join(T['ads']) if T['ads'] else 'no statement was collected') + '; UFB-basis debt rows for 2024-2026 are given separately'),
                         'next': 'download the 2025 ADS from the municipality or DLGS'})
     if not surplus or not surplus[0].get('found'):
-        missing.append({'item': 'item 8: opening and closing surplus (AFS/audit)', 'tried': 'no Annual Financial Statement or audit for Highland Park was downloaded (hpboro.com 403)' if mc == '1207' else 'AFS sheet not found' if is_tier_1 else 'no Annual Financial Statement with readable text was collected', 'next': 'download from the town site'})
+        missing.append({'item': 'item 8: opening and closing surplus (AFS/audit)', 'tried': 'AFS sheet not found' if is_tier_1 else 'no 2025 Annual Financial Statement or audit was collected', 'next': 'download from the town site'})
     elif mc == '1225':
         missing.append({'item': 'Woodbridge surplus on a calendar-year basis', 'tried': 'the audit reports fiscal years ended June 30; the opening and closing balances given are July 1, 2024 and June 30, 2025 (fields named opening_balance_jan1 and closing_balance_dec31 hold those dates)', 'next': 'none needed unless the site wants a calendar year'})
     missing.append({'item': '2026 MOD-IV condominium counts and ACS vintages other than 2020-2024', 'tried': 'only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file', 'next': 'run script 66 on modiv-2026.zip if the site wants 2026'})

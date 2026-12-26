@@ -155,6 +155,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 - _2025 budget by line_: missing for Carteret, Old Bridge and Spotswood (G-22, G-24).
 - _Debt statement_: missing for Carteret and Old Bridge. Cranbury, Monroe, Perth Amboy and Plainsboro have none either, so their debt comes from a summary: Perth Amboy's in its appendix of financial information, the others' in their audits. Monroe's is for 2023, Dunellen's, Helmetta's, Jamesburg's and Spotswood's for 2024, and the others' for 2025. Those of Middlesex, Milltown, South Amboy, South River and Spotswood are scans, read by eye into `data/manual/debt_statements.json`.
+- _Surplus at the start and end of 2025_: missing for Carteret, Old Bridge, Perth Amboy, South River and Spotswood, whose 2025 financial statements and audits were not collected. Where the statement is a scan, the figures were copied from the audit, or from the scan by eye, into `data/manual/surplus_statements.json`. North Brunswick's are for its fiscal year, July 2024 to June 2025.
 - _Condominiums_: `null` for Cranbury, North Brunswick, Plainsboro and South Brunswick. Their tax lists do not mark the units, or give each a lot of its own, so a count of none would be wrong.
 - _Levy check_: North Brunswick's budget year runs from July to June, so its budget cannot be compared with the calendar-year levy.
 

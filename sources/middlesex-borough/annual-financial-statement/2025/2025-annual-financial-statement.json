@@ -1,0 +1,20 @@
+{
+  "id": "middlesex-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Middlesex Borough annual financial statement, 2025 (2025-Annual-Financial-Statement)",
+  "publisher": "Middlesex Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1211"
+  },
+  "originalUrl": "https://www.middlesexboro-nj.gov/s/2025-Annual-Financial-Statement.pdf",
+  "recipe": "towns/middlesex-borough",
+  "versions": [
+    {
+      "sha256": "c878e7ea1865dffb87fdd2ed274a12b65b9ddb7e4e14cef65bcaad00c0d290db",
+      "bytes": 8249349,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:23:09Z",
+      "origin": "fetched"
+    }
+  ]
+}

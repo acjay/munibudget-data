@@ -1,0 +1,23 @@
+{
+  "id": "dunellen-borough/audit/2025/2025-audit-report-dunellen",
+  "title": "Dunellen Borough audit report, 2025 (2025 AUDIT REPORT - Dunellen)",
+  "publisher": "Dunellen Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1203"
+  },
+  "originalUrl": "https://dunellen-nj.gov/Documents/Departments/Finance/Municipal%20Audits/2025%20AUDIT%20REPORT%20-%20Dunellen.pdf?t=202610191004140",
+  "foundAt": "https://dunellen-nj.gov/departments/finance/documents.php",
+  "recipe": "towns/dunellen-borough",
+  "versions": [
+    {
+      "sha256": "4cb554bf8291c65f5d999a5809e672a1abeb845dd7ce04142e1193d666e3caf0",
+      "bytes": 15917019,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:23:11Z",
+      "etag": "\"407550b6d25fdd1:0\"",
+      "lastModified": "2026-10-19T14:04:09Z",
+      "origin": "fetched"
+    }
+  ]
+}

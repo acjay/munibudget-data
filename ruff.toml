@@ -36,8 +36,6 @@ extend-exclude = [
   "scripts/43_tier2_school_docs.py",
   "scripts/44_ocr_scanned.py",
   "scripts/51_tier3_known_urls.py",
-  "scripts/60_munibudget_lines.py",
-  "scripts/61_munibudget_build.py",
   "scripts/62_acs_munibudget_tables.py",
   "scripts/63_acs_towns.py",
   "scripts/64_levy_split.py",

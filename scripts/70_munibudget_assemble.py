@@ -27,7 +27,7 @@ TOWNS = {
                  surplus=['southplainfield_2025'], ads=['southplainfield_2024'], ufb_folder='4910_South_Plainfield', tges='4910'),
     '1217': dict(name='Piscataway', file='Piscataway', budgets={2026: 'piscataway_2026'},
                  surplus=['piscataway_2025'], ads=['piscataway_2024', 'piscataway_2025'], ufb_folder='4130_Piscataway', tges='4130'),
-    '1225': dict(name='Woodbridge', file='Woodbridge', budgets={}, surplus=['woodbridge_2025'], ads=[], ufb_folder='5850_Woodbridge', tges='5850'),
+    '1225': dict(name='Woodbridge', file='Woodbridge', budgets={}, surplus=['woodbridge_2025'], ads=['woodbridge_2025'], ufb_folder='5850_Woodbridge', tges='5850'),
     '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=[], ads=['highlandpark_2025'], ufb_folder='2150_Highland_Park', tges='2150'),
 }
 SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207': '232150', '1222': '234910', '1217': '234130'}
@@ -35,16 +35,18 @@ SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207':
 # The other 19 towns' documents, by the names that scripts 60 to 68 were run with: the adopted budgets, the year-end
 # surplus and the debt statements that could be read. A town with none has only what the statewide tables give.
 TIER_2_DOCUMENTS = {
-    '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025']),
+    '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
     '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, ads=['dunellen_2024']),
     '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
     '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025']),
     '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
     '1212': dict(budgets={2026: 'milltown_2026'}, ads=['milltown_2025']),
-    '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025']),
+    '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
     '1214': dict(ads=['newbrunswick_2024', 'newbrunswick_2025']),
     '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, ads=['northbrunswick_2024', 'northbrunswick_2025']),
+    '1218': dict(ads=['plainsboro_2025']),
     '1219': dict(budgets={2025: 'sayreville_2025'}, surplus=['sayreville_2025'], ads=['sayreville_2024', 'sayreville_2025']),
+    '1220': dict(ads=['southamboy_2024']),
     '1221': dict(budgets={2025: 'southbrunswick_2025', 2026: 'southbrunswick_2026'}, surplus=['southbrunswick_2025'], ads=['southbrunswick_2024', 'southbrunswick_2025']),
 }
 COUNTY_TOWNS = read_county_towns(ROOT)
@@ -343,7 +345,7 @@ for mc, T in TOWNS.items():
     ufb_debt = tidy_rows('debt.csv', lambda r: r['muni_code'] == mc and r['basis'] == 'ufb' and r['year'] in ('2024', '2025', '2026'))
     app_cat_year = {y: b['appropriation_by_category'].get('debtService') for y, b in budgets.items()}
     doc['debt_detail'] = {'year': CHOSEN, 'source': 'Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given',
-                          'annual_debt_statements': {k: {**v, 'statement_as_of': f'December 31, {k.rsplit("_", 1)[1]}'} for k, v in ads.items()},
+                          'annual_debt_statements': {k: {**v, 'statement_as_of': v['statement_date'] if v.get('printed_in') == 'audit' else f'December 31, {k.rsplit("_", 1)[1]}'} for k, v in ads.items()},
                           'debt_service_in_budget_appropriations': {'definition': 'sum of lines categorised debtService in the adopted budget (item 3)', 'by_year': app_cat_year},
                           'ufb_basis_rows': [{k: r[k] for k in ('year', 'gross_debt', 'net_debt', 'annual_debt_service', 'total_principal_outstanding_service', 'total_interest_service', 'source_file', 'source_locator')} for r in ufb_debt],
                           'ufb_basis_note': 'Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison).'}
@@ -357,7 +359,9 @@ for mc, T in TOWNS.items():
         if latest:
             printed = doc['debt']['net_debt_pct_of_basis']['value']
             computed = 100 * doc['debt']['net_debt']['value'] / doc['debt']['equalized_valuation_basis_3yr_avg']['value']
-            checks.append(chk(f'ADS {latest}: net debt / valuation basis equals the printed percent', abs(printed - computed) < 0.001, f'{computed:.4f} vs {printed}'))
+            # The form prints three decimals; some audits round to two.
+            tolerance = 0.005 if ads[latest].get('printed_in') == 'audit' else 0.001
+            checks.append(chk(f'ADS {latest}: net debt / valuation basis equals the printed percent', abs(printed - computed) < tolerance, f'{computed:.4f} vs {printed}'))
     surplus = []
     for k in T['surplus']:
         surplus.append(woodbridge_surplus() if k == 'woodbridge_2025' else J(f'surplus_{k}.json'))

@@ -13,5 +13,163 @@
   "net_debt_pct_of_basis": 1.524,
   "equalized_valuations_3yr": {"2023": 1192310382.0, "2024": 1232694652.0, "2025": 1353005153.0},
   "statement_date": "December 31, 2025"
+ },
+ "woodbridge_2025": {
+  "source_file": "town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf",
+  "found": true,
+  "source_page": 79,
+  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+  "printed_in": "audit",
+  "rows": {
+   "general": {
+    "gross_debt": 174507411.0,
+    "deduction": 589547.0,
+    "net_debt": 173917864.0
+   },
+   "school_local": {
+    "gross_debt": 160835000.0,
+    "deduction": 160835000.0,
+    "net_debt": 0.0
+   },
+   "utility": {
+    "gross_debt": 59351944.0,
+    "deduction": 55240944.0,
+    "net_debt": 4111000.0
+   },
+   "total": {
+    "gross_debt": 394694355.0,
+    "deduction": 216665491.0,
+    "net_debt": 178028864.0
+   }
+  },
+  "net_debt_pct_of_basis": 1.16,
+  "equalized_valuation_basis": 15361298342.86,
+  "statement_date": "June 30, 2025",
+  "note": "The township's fiscal year ends on June 30. The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+ },
+ "cranbury_2025": {
+  "source_file": "town_cranbury/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+  "found": true,
+  "source_page": 44,
+  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+  "printed_in": "audit",
+  "rows": {
+   "school_local": {
+    "gross_debt": 16020000.0,
+    "deduction": 16020000.0,
+    "net_debt": 0.0
+   },
+   "general": {
+    "gross_debt": 20280376.0,
+    "deduction": 1020000.0,
+    "net_debt": 19260376.0
+   },
+   "total": {
+    "gross_debt": 36300376.0,
+    "deduction": 17040000.0,
+    "net_debt": 19260376.0
+   }
+  },
+  "net_debt_pct_of_basis": 0.743,
+  "equalized_valuation_basis": 2593587683.33,
+  "statement_date": "December 31, 2025",
+  "note": "The next page's borrowing power table prints net debt of 19,612,376 instead. The figure here is the one that the debt's own parts and the printed percent give."
+ },
+ "plainsboro_2025": {
+  "source_file": "town_plainsboro/2025/Archive.aspx__2025_Audit.pdf",
+  "found": true,
+  "source_page": 53,
+  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+  "printed_in": "audit",
+  "rows": {
+   "school_regional": {
+    "gross_debt": 34676742.3,
+    "deduction": 34676742.3,
+    "net_debt": 0.0
+   },
+   "assessment": {
+    "gross_debt": 300000.0,
+    "deduction": 0.0,
+    "net_debt": 300000.0
+   },
+   "general": {
+    "gross_debt": 27843000.0,
+    "deduction": 3736898.78,
+    "net_debt": 24106101.22
+   },
+   "total": {
+    "gross_debt": 62819742.3,
+    "deduction": 38413641.08,
+    "net_debt": 24406101.22
+   }
+  },
+  "net_debt_pct_of_basis": 0.452,
+  "equalized_valuation_basis": 5396465881.0,
+  "statement_date": "December 31, 2025"
+ },
+ "southamboy_2024": {
+  "source_file": "town_south_amboy/search_found/2024-Audit.pdf",
+  "found": true,
+  "source_page": 42,
+  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+  "printed_in": "audit",
+  "rows": {
+   "general": {
+    "gross_debt": 27675081.0,
+    "deduction": 139463.0,
+    "net_debt": 27535618.0
+   },
+   "guarantees": {
+    "gross_debt": 2265000.0,
+    "deduction": 2265000.0,
+    "net_debt": 0.0
+   },
+   "school_local": {
+    "gross_debt": 4890000.0,
+    "deduction": 4890000.0,
+    "net_debt": 0.0
+   },
+   "total": {
+    "gross_debt": 34830081.0,
+    "deduction": 7294463.0,
+    "net_debt": 27535618.0
+   }
+  },
+  "net_debt_pct_of_basis": 2.131,
+  "equalized_valuation_basis": 1292447485.71,
+  "statement_date": "December 31, 2024",
+  "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+ },
+ "monroe_2023": {
+  "source_file": "town_monroe/search_found/23_Monroe_Audit_Final.pdf",
+  "found": true,
+  "source_page": 48,
+  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+  "printed_in": "audit",
+  "rows": {
+   "school_local": {
+    "gross_debt": 89480000.0,
+    "deduction": 89480000.0,
+    "net_debt": 0.0
+   },
+   "utility": {
+    "gross_debt": 61349040.11,
+    "deduction": 61349040.11,
+    "net_debt": 0.0
+   },
+   "general": {
+    "gross_debt": 89009870.03,
+    "deduction": 20565513.3,
+    "net_debt": 68444356.73
+   },
+   "total": {
+    "gross_debt": 239838910.14,
+    "deduction": 171394553.41,
+    "net_debt": 68444356.73
+   }
+  },
+  "net_debt_pct_of_basis": 0.57,
+  "equalized_valuation_basis": 12009366172.67,
+  "statement_date": "December 31, 2023"
  }
 }

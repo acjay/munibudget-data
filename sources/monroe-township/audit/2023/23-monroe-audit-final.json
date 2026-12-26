@@ -1,0 +1,21 @@
+{
+  "id": "monroe-township/audit/2023/23-monroe-audit-final",
+  "title": "Monroe Township audit report, 2023 (23 Monroe Audit Final)",
+  "publisher": "Monroe Township",
+  "covers": {
+    "year": "2023",
+    "towns": "1213"
+  },
+  "originalUrl": "https://www.monroetwp.com/images/pdfs/23_Monroe_Audit_Final.pdf",
+  "recipe": "towns/monroe-township",
+  "versions": [
+    {
+      "sha256": "168544eaf9fc622fe0b11cbe4e2b969629315a07fb44143ab3e7e0206a729d41",
+      "bytes": 2198381,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:42:58Z",
+      "lastModified": "2024-10-07T22:31:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

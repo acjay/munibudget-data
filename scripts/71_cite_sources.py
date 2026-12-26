@@ -85,7 +85,10 @@ WORDED_CITATIONS: list[tuple[str, Callable[[Town, dict], list[str]]]] = [
         lambda town, section: ['nj_taxation/general_tax_rates/2024taxrates.pdf'],
     ),
     (r'.*adopted[- ]budget PDF, state-format budget', lambda town, section: budget_of_year(town, section['year'])),
-    (r'Annual Debt Statement(?: \d{4} .*)?', lambda town, section: debt_statements(town, section['year'])),
+    (
+        r'Annual Debt Statement(?: \d{4} .*|, as summarized in the audit)?',
+        lambda town, section: debt_statements(town, section['year']),
+    ),
     (
         r'Annual Debt Statements \(NJ DCA form\).*UFB-basis rows are given',
         lambda town, section: [*debt_statements(town), BUDGET_DATABASE],

@@ -142,19 +142,21 @@ def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: in
 
 
 def debt_from_statement(year: int, statement: dict) -> dict:
-    """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read."""
+    """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read, or its summary in an audit
+    (data/manual/debt_statements.json)."""
+    is_in_audit = statement.get('printed_in') == 'audit'
     valuations = statement.get('equalized_valuations_3yr')
     basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
     total = statement['rows']['total']
 
     return {
         'year': year,
-        'source': 'Annual Debt Statement',
+        'source': 'Annual Debt Statement' + (', as summarized in the audit' if is_in_audit else ''),
         'net_debt': {'value': total['net_debt'], 'unit': 'USD'},
         'equalized_valuation_basis_3yr_avg': {'value': round(basis, 2), 'unit': 'USD'},
         'net_debt_pct_of_basis': {
             'value': statement['net_debt_pct_of_basis'],
-            'note': 'the percent printed on the form',
+            'note': f'the percent printed {"in the audit" if is_in_audit else "on the form"}',
         },
         'gross_debt': {'value': total['gross_debt'], 'unit': 'USD'},
     }

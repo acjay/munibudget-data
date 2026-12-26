@@ -2,9 +2,13 @@
 """Item 5 (county share): the town's county levies and the Middlesex County totals from the printed total row of the Abstract of Ratables,
 plus the town's share of the county apportionment base. Output: data/interim/munibudget/county_<dlgs code>.json (years 2024-2026).
 County budget totals (the county's own adopted budget) are NOT in the Abstract and were not collected: listed as missing by the assembler."""
-import os, json, openpyxl
+import os, sys, json, openpyxl
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from county_towns import read_county_towns
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TOWNS = {'1210': '1209', '1205': '1205', '1225': '1225', '1207': '1207', '1222': '1222', '1217': '1217'}
+TOWNS = {code: town.tax_code for code, town in read_county_towns(ROOT).items()}
 C = {'equalized_value': 15, 'total_county_taxes_apportioned': 16, 'net_county_taxes_apportioned_general': 21, 'county_library': 24, 'county_health_service': 25, 'county_open_space': 26}
 res = {m: {} for m in TOWNS}
 for y in (2024, 2025, 2026):

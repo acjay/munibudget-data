@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/monroe-township",
+  "title": "Monroe Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1213"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_3290.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "75612acf1ae2991fec4f511aa886d02e30c7b248097414106500c8d5eec89cc2",
+      "bytes": 412459,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:35Z",
+      "etag": "\"64b2b-68e80fa7\"",
+      "lastModified": "2025-10-09T19:40:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

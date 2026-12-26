@@ -1,16 +1,66 @@
 #!/usr/bin/env python3
-"""School district section (munibudget item 4) for the Tier 1 towns.
+"""School district section (munibudget item 4) for each Middlesex County town.
  (a) NJDOE school User Friendly Budget Summary PDF for 2025-26 (text layer): every revenue and appropriation line with its account code, 2025-26 'Proposed' (budget-year) amount.
  (b) NJDOE Taxpayers' Guide to Education Spending (TGES 2026 release = 2025-26 budget): per-pupil amounts for the TGES indicators 1, 2, 6, 8, 10, 13, 15 with 2023-24 actual, 2024-25 actual, 2025-26 budgeted.
  (c) UFB advertised enrollment table.
 Check: general-fund + debt-service local tax levy equals the school levy on the Abstract of Ratables (munibudget item 1).
 usage: 65_school_munibudget.py   -> data/interim/munibudget/school_<dlgs>.json"""
-import os, re, json, subprocess, glob
+import csv, os, re, sys, json, subprocess, glob
 import openpyxl
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from county_towns import read_county_towns
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TOWNS = {'1210': ('3120_Metuchen', '3120', 'Metuchen Boro'), '1205': ('1290_Edison', '1290', 'Edison Twp'), '1225': ('5850_Woodbridge', '5850', 'Woodbridge Twp'),
-         '1207': ('2150_Highland_Park', '2150', 'Highland Park Boro'), '1222': ('4910_South_Plainfield', '4910', 'South Plainfield Boro'), '1217': ('4130_Piscataway', '4130', 'Piscataway Twp')}
+
+
+def read_districts():
+    """The school district that serves each town: its budget's folder, its code and its name.
+
+    Left out: a town that no district lists as a member (Helmetta), and one whose district's budget is not collected.
+    """
+    with open(os.path.join(ROOT, 'data', 'tidy', 'school_districts.csv'), newline='') as file:
+        districts = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
+
+    found = {}
+    for code in read_county_towns(ROOT):
+        for district in districts:
+            members = {member.split('(')[0] for member in district['member_munis'].split(';')}
+            state_code = district['district_code'][2:]
+            folders = glob.glob(os.path.join(ROOT, 'data', 'raw', 'njdoe_ufb', f'{state_code}_*'))
+            if code in members and folders:
+                found[code] = (os.path.basename(folders[0]), state_code, district['name'])
+
+    return found
+
+
+TOWNS = read_districts()
+
+# Helmetta runs no schools. Its district was merged into Spotswood's on July 1, 2009 (Spotswood's audit for 2025,
+# note 1), whose budget prints the levy of each of the two towns.
+if '1224' in TOWNS:
+    TOWNS['1206'] = TOWNS['1224']
+
+TAX_RATE_AMOUNT = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
+TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Township|Twp|City|Town))\s*$')
+
+
+def levies_by_town(path):
+    """The school levy of each town that a district taxes, as its budget prints them under "Estimated Tax Rates".
+
+    Each town's name is on a line of its own, below its levy and above its rates.
+    """
+    text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True, timeout=120).stdout
+    levies, levy = {}, None
+    for line in text.splitlines():
+        if amount := TAX_RATE_AMOUNT.search(line):
+            levy = float(amount['levy'].replace(',', ''))
+        elif levy is not None and (town := TAX_RATE_TOWN.match(line)):
+            levies[town['town'].strip()] = levy
+            levy = None
+
+    return levies
+
 NUM = re.compile(r'(?<![\w\-])-?\d{1,3}(?:,\d{3})+(?![\w\-])|(?<![\w\-])-?\d+(?![\w\-])')
 ACCT = re.compile(r'\b(\d{2}-(?:\d{3,4}|[0-9X]{3,4})(?:-[0-9Xx]{3})?(?:-[0-9Xx]{3})?|\d{2}-\d{3}|\d{2}-1XXX|\d{2}-32XX|\d{2}-121x)\b')
 
@@ -37,6 +87,10 @@ def parse_ufb(path):
                 m = re.match(r'\s*(On Roll Regular Full-Time|On Roll Special Ed Full-Time|On Roll Subtotal|In Private School Placements|Sent to Other Districts Special Ed|Received)\s+(.*)$', ln)
                 if m:
                     vals = [float(x.replace(',', '')) for x in re.findall(r'\d[\d,]*\.\d', m.group(2))]
+                    if len(vals) < len(hdr):
+                        # A cell is blank, so each value goes in the column whose heading it is nearest to.
+                        found = {min(range(len(hdr)), key=lambda column: abs(hdr[column] - n.end())): float(n.group().replace(',', '')) for n in re.finditer(r'\d[\d,]*\.\d', ln)}
+                        vals = [found.get(column) for column in range(len(hdr))]
                     enroll.append({'category': m.group(1), 'values': vals, 'page': pn})
             continue
         if kind == 'balances' or not hdr or len(hdr) < 3:
@@ -93,7 +147,7 @@ def tges(year_dir, code, district_label):
         rows = list(wb[wb.sheetnames[0]].iter_rows(values_only=True))
         hdr = [re.sub(r'\s+', ' ', str(c)).strip() if c is not None else None for c in rows[2]]
         for i, r in enumerate(rows):
-            if r and r[2] is not None and str(r[2]).strip() == code:
+            if r and r[2] is not None and str(r[2]).strip().zfill(4) == code:
                 rec = {'tges_group': r[0], 'file': f'njdoe_tges/{year_dir}/{csg}.xlsx', 'row': i + 1, 'per_pupil': {}}
                 for j, h in enumerate(hdr):
                     if h and 'Per Pupil Amount' in h:
@@ -127,7 +181,7 @@ for mc, (folder, tcode, tname) in TOWNS.items():
     printed_gf = [r['amount_2025_26'] for r in rev if r['description'] == 'Total Operating Budget']
     dl = [r['amount_2025_26'] for r in rev if r['account'] == '40-1210']
     lv = gf.get('local_tax_levy', 0) + (dl[0] if dl else 0)
-    res[mc] = {'muni_code': mc, 'district': tname, 'school_year': '2025-26',
+    res[mc] = {'levies_by_town': levies_by_town(pdf), 'muni_code': mc, 'district': tname, 'school_year': '2025-26',
                'source_file': f'njdoe_ufb/{folder}/UFB_2025-26.pdf (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
                'revenue_lines': rev, 'appropriation_lines': app, 'advertised_enrollment_rows': enroll,
                'local_levy_in_ufb': lv, 'local_levy_general_fund': gf.get('local_tax_levy'), 'local_levy_debt_service': dl[0] if dl else 0, 'general_fund_summary': {k: round(v, 2) for k, v in gf.items()}, 'general_fund_total_printed': printed_gf[0] if printed_gf else None, 'general_fund_lines_sum': round(sum(gf.values()), 2), 'tges_2025_26': tges('2026', tcode, tname)}

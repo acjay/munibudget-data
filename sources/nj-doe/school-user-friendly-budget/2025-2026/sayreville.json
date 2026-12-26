@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/sayreville",
+  "title": "Sayreville school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1219"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_4660.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "7a3a03c5b08807b67cf6e23e3c829255b0785d4a8d3dafaa6c0c0006829e550f",
+      "bytes": 380431,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:47Z",
+      "etag": "\"5ce0f-68e80fa8\"",
+      "lastModified": "2025-10-09T19:40:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

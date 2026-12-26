@@ -196,6 +196,13 @@ SERIES_TITLES = {
     'audit': 'audit report',
     'user-friendly-budget': 'User-Friendly Budget',
 }
+
+# The towns of each collected school district that serves more than one, by the state's district code.
+SHARED_DISTRICTS = {
+    '4970': '1206,1224',  # Spotswood: Helmetta and Spotswood
+    '5715': '1113,1218',  # West Windsor-Plainsboro: West Windsor and Plainsboro
+}
+
 DLGS_TABLES = {
     'abstract': ('property-tax-abstract', 'Property tax abstract'),
     'taxes': ('property-tax-table', 'Property tax table'),
@@ -270,7 +277,10 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
             series, year = RECIPE_DOCUMENTS[path]
         else:
             # Cited only by a town's JSON file. All of these name their year.
-            series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'
+            if re.search(r'debt.statement|(?<![a-z])ads(?![a-z])', name, re.IGNORECASE):
+                series = 'annual-debt-statement'
+            else:
+                series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'
             year = re.findall(r'(?<!\d)20\d\d(?!\d)', name)[-1]
 
         scope, label = town_scope(path)
@@ -362,12 +372,14 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
 
         return statewide('nj-doe', DOE, 'school-state-aid', '2026-2027', title, 'district-details')
 
-    if match := re.fullmatch(r'njdoe_ufb/\d{4}_(?P<district>\w+)/UFB_(?P<first>\d{4})-\d\d\.pdf', path):
-        code, town_name = towns[slug(match['district'])]
+    if match := re.fullmatch(r'njdoe_ufb/(?P<code>\d{4})_(?P<district>[\w-]+)/UFB_(?P<first>\d{4})-\d\d\.pdf', path):
+        # The folders of the first six towns' districts have only the town's name.
+        district = re.sub(r'(?:_Public|_Regional)?_School_District$', '', match['district'])
+        code = SHARED_DISTRICTS.get(match['code']) or towns[slug(district)][0]
         year = school_year(match['first'])
-        title = f'{match["district"].replace("_", " ")} school district user-friendly budget, {year}'
+        title = f'{district.replace("_", " ")} school district user-friendly budget, {year}'
 
-        return Source('nj-doe', 'school-user-friendly-budget', year, slug(match['district']), title, DOE, code)
+        return Source('nj-doe', 'school-user-friendly-budget', year, slug(district), title, DOE, code)
 
     if match := re.fullmatch(r'census_acs/(?P<year>\d{4})/acsdt5y\d{4}-(?P<table>\w+)\.dat', path):
         title = f'American Community Survey 5-year estimates to {match["year"]}, table {match["table"].upper()}'
@@ -424,7 +436,7 @@ def make_plan() -> None:
             writer.writerow([path, sizes.get(path, ''), row['url'] if row else '', note])
 
     print(
-        f'{len(moving)} files move, {sum(sizes[path] for path in moving) / 1e9:.2f} GB, as {len(set(first_ids.values()))} sources'
+        f'{len(moving)} files move, {sum(sizes.get(path, 0) for path in moving) / 1e9:.2f} GB, as {len(set(first_ids.values()))} sources'
     )
 
 
@@ -488,6 +500,30 @@ def file_key(sha256: str, path: str) -> str:
     return f'files/{sha256}{Path(path).suffix.lower()}'
 
 
+def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
+    """Store a file found after the download session, so it was never staged, straight from its publisher.
+
+    Its row in the manifest is added by hand. Raises ValueError if the publisher's file is not the one in the row.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        original = f'{folder}/original'
+        outcome, detail, fetched = fetch_original(row['url'], original)
+        if fetched is None or fetched.sha256 != row['sha256']:
+            raise ValueError(f'{path}: not staged, and its address gave: {outcome}, {detail}')
+
+        r2.put(original, file_key(fetched.sha256, path), media_type)
+
+        return Result(
+            path=path,
+            sha256=fetched.sha256,
+            bytes=fetched.bytes,
+            outcome=outcome,
+            detail=detail,
+            checked_at=now(),
+            fetched=fetched,
+        )
+
+
 def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
     """Check one staged file against the manifest, compare it with its original, and store both.
 
@@ -496,7 +532,14 @@ def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
     media_type = MEDIA_TYPES[Path(path).suffix.lower().removeprefix('.')]
     with tempfile.TemporaryDirectory() as folder:
         staged = f'{folder}/staged'
-        sha256 = r2.get('staging', STAGED + path, staged)
+        try:
+            sha256 = r2.get('staging', STAGED + path, staged)
+        except r2.GatewayError as error:
+            if error.status != 404:
+                raise
+
+            return store_new_file(path, row, media_type)
+
         if sha256 != row['sha256']:
             raise ValueError(f'{path}: staged file is {sha256}, not the hash in the manifest')
 

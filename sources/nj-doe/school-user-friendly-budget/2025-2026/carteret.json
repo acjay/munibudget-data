@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/carteret",
+  "title": "Carteret school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1201"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_0750.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "d02bf09711e95ca72bafe56fc3a88915aa19da88143fcc3d1e1a804e515a52c9",
+      "bytes": 277514,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:21Z",
+      "etag": "\"43c0a-68e80fa5\"",
+      "lastModified": "2025-10-09T19:40:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

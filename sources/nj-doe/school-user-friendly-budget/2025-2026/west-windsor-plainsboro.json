@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/west-windsor-plainsboro",
+  "title": "West Windsor-Plainsboro school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1113,1218"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/21/UFB26_5715.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "494f22168d13e7f28103904db773a17e32946411d7e61054f64d94eaa74c564c",
+      "bytes": 517408,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:58Z",
+      "etag": "\"7e520-68e80f86\"",
+      "lastModified": "2025-10-09T19:39:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

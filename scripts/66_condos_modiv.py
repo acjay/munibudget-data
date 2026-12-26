@@ -1,20 +1,40 @@
 #!/usr/bin/env python3
-"""Item 7: condominium parcels (class 2) from MOD-IV, per Tier 1 town.
-Usage: python3 -I scripts/66_condos_modiv.py <year> <modiv_extract.txt>
+"""Item 7: condominium parcels (class 2) from MOD-IV, per Middlesex County town.
+Usage: python3 -I scripts/66_condos_modiv.py <year> <modiv-year.zip, or a text file taken from it>
 Fixed-width (1-based): COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-LOCATION 59-83,
 BUILDING-DESCRIPTION 84-98, PROPERTY-CLASS 56-58, NET-VALUE 439-447, NO-OF-DWELLINGS 351-352 (layout: MODIV Layout Descrip Re.pdf).
-Method: a condo unit = class-2 record whose QUALIFIER matches ^C\\d{3,4}$ (the Taxation condo unit qualifier, e.g. C0001).
+Method: a condo unit = class-2 record whose QUALIFIER is C and a unit number (the Taxation condo unit qualifier, e.g. C0001, C-012 or CA001).
 Buildings of 5+ units cannot be identified from MOD-IV alone (no building identifier); two proxies are reported:
  (a) complex proxy: units in a block/lot ("master lot") with >=5 condo units;
  (b) address proxy: units sharing the same street address text once any trailing unit designator is removed, with >=5 units.
 Output: data/interim/munibudget/condos_<mc>.json"""
-import sys, re, json, collections
+import os, sys, re, json, collections, io, zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from county_towns import COUNTY, read_county_towns
+
 year, path = sys.argv[1], sys.argv[2]
-TAXTODLGS = {'1209': '1210'}
-TOWNS = {'1209': 'Metuchen', '1205': 'Edison', '1225': 'Woodbridge', '1207': 'Highland Park', '1222': 'South Plainfield', '1217': 'Piscataway'}
-Q = re.compile(r'^C\d{3,4}$')
+TOWNS = {town.tax_code: town for town in read_county_towns('.').values()}
+# Most towns write a condominium unit's qualifier as C0001. Others write C-012, C-12B, C01, CA001 or C01-2.
+Q = re.compile(r'^C[A-Z]?-?\d{1,4}(?:-\d)?[A-Z]?$')
 d = {c: dict(c2=0, c2_val=0, condo=[], other_q=collections.Counter()) for c in TOWNS}
-for ln in open(path, encoding='latin-1'):
+
+
+def tax_list_lines(path):
+    """The lines of the county's MOD-IV tax list, from the state's zip or a text file taken from it."""
+    if not path.endswith('.zip'):
+        with open(path, encoding='latin-1') as file:
+            yield from file
+        return
+
+    with zipfile.ZipFile(path) as archive:
+        for name in archive.namelist():
+            if name == f'{COUNTY}RE.txt':
+                with archive.open(name) as file:
+                    yield from io.TextIOWrapper(file, encoding='latin-1')
+
+
+for ln in tax_list_lines(path):
     c = ln[0:4]
     if c not in d or ln[55:58].strip() != '2':
         continue
@@ -33,7 +53,7 @@ def building_key(addr):
     a = re.sub(r'\s+[A-Z]?\d{1,4}[A-Z]?$', lambda m: '' if re.search(r'[A-Z]', a[:m.start()][-3:]) else m.group(0), a) if False else a
     return a
 for c, t in d.items():
-    mc = TAXTODLGS.get(c, c)
+    mc = TOWNS[c].code
     rows = t['condo']
     n = len(rows); val = sum(r[5] for r in rows)
     lots = collections.Counter((r[0], r[1]) for r in rows)
@@ -42,7 +62,7 @@ for c, t in d.items():
     ax5 = [k for k, v in addr.items() if v >= 5]
     lotset = set(cx5); aset = set(ax5)
     out = {
-        'municipality': TOWNS[c], 'taxation_code': c, 'dlgs_code': mc, 'year': int(year),
+        'municipality': TOWNS[c].place, 'taxation_code': c, 'dlgs_code': mc, 'year': int(year),
         'source': {'file': f'data/raw/nj_taxation/modiv/modiv-{year}.zip', 'layout': 'data/raw/nj_taxation/modiv_layout/MODIV Layout Descrip Re.pdf',
                    'fields': 'COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-CLASS 56-58, PROPERTY-LOCATION 59-83, BUILDING-DESCRIPTION 84-98, NET-VALUE 439-447'},
         'class2_parcels_all': t['c2'], 'class2_net_value_all': t['c2_val'],
@@ -54,9 +74,9 @@ for c, t in d.items():
         'value_in_master_lots_with_5plus_condo_units': sum(r[5] for r in rows if (r[0], r[1]) in lotset),
         'units_sharing_a_street_address_with_5plus_units': sum(v for k, v in addr.items() if k in aset),
         'value_sharing_a_street_address_with_5plus_units': sum(r[5] for r in rows if (r[0], r[1], building_key(r[3])) in aset),
-        'method': ('Condo unit = class-2 parcel whose qualifier is C followed by 3-4 digits. Net value = MOD-IV net (land + improvement) assessed value. '
+        'method': ('Condo unit = class-2 parcel whose qualifier is C followed by a unit number (e.g. C0001, C-012 or CA001). Net value = MOD-IV net (land + improvement) assessed value. '
                    'MOD-IV has no building identifier, so buildings of 5+ units cannot be counted directly. Two proxies: master lot with at least 5 condo units (an upper bound for building size: a complex of townhouse-style condos is counted although each building may hold fewer than 5 units), and units sharing the same property-location text with at least 5 units (a lower bound where addresses carry unit numbers).'),
         'qualifier_other_class2': dict(t['other_q']),
     }
     json.dump(out, open(f'data/interim/munibudget/condos_{mc}.json', 'w'), indent=1)
-    print(TOWNS[c], year, 'class2', t['c2'], 'condo', n, 'value', val, 'lots', len(lots), '5+lot units', out['units_in_master_lots_with_5plus_condo_units'], '5+addr units', out['units_sharing_a_street_address_with_5plus_units'])
+    print(TOWNS[c].place, year, 'class2', t['c2'], 'condo', n, 'value', val, 'lots', len(lots), '5+lot units', out['units_in_master_lots_with_5plus_condo_units'], '5+addr units', out['units_sharing_a_street_address_with_5plus_units'])

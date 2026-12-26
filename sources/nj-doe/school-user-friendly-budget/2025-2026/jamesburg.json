@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/jamesburg",
+  "title": "Jamesburg school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1208"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_2370.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "beb985d9a656cc36800a63a1610f01fd967bdc144ce2b8445a5ce4c8956e144c",
+      "bytes": 298519,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:29Z",
+      "etag": "\"48e17-68e80fa6\"",
+      "lastModified": "2025-10-09T19:40:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

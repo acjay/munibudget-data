@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/old-bridge-township",
+  "title": "Old Bridge Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1209"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_3845.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "49d2d1084a969b2598c20efb3c6cfede7983aa9f37d7e92488f268a7c6979206",
+      "bytes": 322604,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:42Z",
+      "etag": "\"4ec2c-68e80fa7\"",
+      "lastModified": "2025-10-09T19:40:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

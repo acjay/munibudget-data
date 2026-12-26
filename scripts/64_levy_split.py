@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Levy split (munibudget item 1) for the Tier 1 towns from the NJ Division of Taxation Abstract of Ratables (county file, one row per municipality)
+"""Levy split (munibudget item 1) for each Middlesex County town from the NJ Division of Taxation Abstract of Ratables (county file, one row per municipality)
 -> data/interim/munibudget/levy_<dlgs code>.json for tax years 2024, 2025, 2026.
 
 Columns used (0-based index in the sheet; header text read from the file and stored with every figure):
@@ -9,11 +9,14 @@ Columns used (0-based index in the sheet; header text read from the file and sto
  30 municipal budget, 31 municipal open space, 32 municipal library, 33 total levy on which the tax rate is computed.
 Fire districts and other special districts come from data/tidy/tax_levies.csv (script 13/14), which reads the district block of the same file.
 """
-import os, json, csv, math, re
+import os, json, csv, math, re, sys
 import openpyxl
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from county_towns import read_county_towns
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TOWNS = {'1210': ('1209', 'Metuchen'), '1205': ('1205', 'Edison'), '1225': ('1225', 'Woodbridge'), '1207': ('1207', 'Highland Park'), '1222': ('1222', 'South Plainfield'), '1217': ('1217', 'Piscataway')}
+TOWNS = {code: (town.tax_code, town.place) for code, town in read_county_towns(ROOT).items()}
 YEARS = [2024, 2025, 2026]
 COLS = {'net_taxable_value': 8, 'general_tax_rate_per_100': 9, 'county_equalization_ratio': 10, 'equalized_value_net_valuation_for_county': 15,
         'county_general': 21, 'county_library': 24, 'county_health_service': 25, 'county_open_space': 26,

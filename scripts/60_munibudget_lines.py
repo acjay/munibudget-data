@@ -69,6 +69,7 @@ for pn, pg in enumerate(pages, 1):
     block = None
     section_hdr = None
     parent = None
+    parent_fcoa = None
     for ln in lines:
         if not ln.strip() or 'Docusign' in ln:
             continue
@@ -115,11 +116,19 @@ for pn, pg in enumerate(pages, 1):
             META = r'FCOA|Appropriated|Appropriation|Expended|Emergency\s*$|Reserved|Paid or|CAPS|GENERAL APPROPRIATIONS|GENERAL REVENUES|Sheet|CURRENT FUND|ANTICIPATED|Anticipated|Realized|XXXX|^\d+\.|Modified|Charged|continued|Continued'
             if t and sum(ch.isalpha() for ch in t) >= 3 and len(t) < 150 and not re.search(META, t) and not re.match(r'^\(?[A-Z]\)', t):
                 parent = t
+                parent_fcoa = None
             continue
+
+        # Some budgets print a department's code on its heading, and none on the salaries and expenses below it.
+        # A line with a code but no "1" or "2" (salaries or other expenses) and no amount is such a heading.
+        if is_app and cm and not am and not suf and label:
+            parent, parent_fcoa = label, cm.group(1)
+            continue
+
         if cur is None:
             continue
         rec = {'page': pn, 'sheet': sheet, 'label': label, 'fcoa': cm.group(1) if cm else None,
-               'suffix': suf, 'amount': cur, 'parent': parent,
+               'suffix': suf, 'amount': cur, 'parent': parent, 'parent_fcoa': parent_fcoa,
                'section': sec if is_rev else section_hdr, 'block': block}
         if is_util:
             rec['utility'] = um.group(1).strip()

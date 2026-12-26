@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/south-river",
+  "title": "South River school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1223"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_4920.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "b9230f503239ba81df330b388a92c3ba1f3a6473b970a596f473dcaa487015c9",
+      "bytes": 317677,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:53Z",
+      "etag": "\"4d8ed-68e80fa8\"",
+      "lastModified": "2025-10-09T19:40:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

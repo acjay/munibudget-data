@@ -22,10 +22,10 @@
     {
       "table": "budget_pdf_key_figures",
       "partition": "all",
-      "sha256": "fd24905772cd5e6f6f0cb0f5012e807ce066ac9626221565d42d6ddcc5564ada",
-      "bytes": 48962,
-      "csvSha256": "5a8b7d4f8367a2a0529768ec21d500b1a9c3b417b3ca2abfba1c10dbfd9c118f",
-      "rows": 1800,
+      "sha256": "3b02496c411a04bc889f16b9e0df5d37b110ee6c97556a3bec36b1e5b70db6d2",
+      "bytes": 50035,
+      "csvSha256": "ef8d845ef1cc993b39d33f59dd102dc260e512fe133f1d2315c12c50110885b5",
+      "rows": 1836,
       "columns": [
         "muni_code",
         "year",
@@ -34,16 +34,15 @@
         "n_distinct_values_in_doc",
         "source_file",
         "source_locator"
-      ],
-      "builtByCommit": "e915be3c33f908dbc0053f146fa8f65fb93e36e1"
+      ]
     },
     {
       "table": "debt",
       "partition": "all",
-      "sha256": "959d24bfcd696b34b8ace4a83366c2f758f290384aefac54a8191f4e9b522fc1",
-      "bytes": 343229,
-      "csvSha256": "6c0305acc47c09855a7bd39582fdfd9a3c49de7dab66000bfdd3d9094bbb8550",
-      "rows": 6129,
+      "sha256": "a8afcc76fc663f72eebe03088717a083270bb5af622a0baf6a9402024522e965",
+      "bytes": 343333,
+      "csvSha256": "fde49238f03caf159b8172a50056255db3ba93f4368c219a6eb25a2572d4880a",
+      "rows": 6131,
       "columns": [
         "muni_code",
         "entity",
@@ -59,8 +58,7 @@
         "total_interest_service",
         "source_file",
         "source_locator"
-      ],
-      "builtByCommit": "e915be3c33f908dbc0053f146fa8f65fb93e36e1"
+      ]
     },
     {
       "table": "demographics",

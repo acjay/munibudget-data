@@ -149,6 +149,7 @@ Towns do not all fill in the form the same way: in the 2024 budget of Piscataway
 |        1205 |   2024 | True                |       0           |                       0           |                                 0           |             -9353.75        |
 |        1205 |   2025 | True                |       0           |                       0           |                                 0           |            -10478.8         |
 |        1205 |   2026 | True                |    2000           |                       0           |                                 0           |            -89569           |
+|        1206 |   2025 | True                |      -1.14102e+07 |                       0           |                                 0           |                 0           |
 |        1207 |   2022 | True                |       0           |                       0           |                                 0           |            458084           |
 |        1207 |   2023 | True                |       0           |                       0           |                                 0           |            -26916           |
 |        1207 |   2024 | False               |     nan           |                     nan           |                               nan           |               nan           |
@@ -193,6 +194,7 @@ Towns do not all fill in the form the same way: in the 2024 budget of Piscataway
 |        1215 |   2025 | True                |       0           |                 -881293           |                                -1.14092e+06 |            -15000           |
 |        1215 |   2026 | True                |       0           |                 -924865           |                                -1.12807e+06 |            -10000           |
 |        1215 |   2027 | True                |     nan           |                     nan           |                                 4.84296e+07 |            -10000           |
+|        1216 |   2025 | True                |       0           |                       0           |                                 0           |                 0           |
 |        1217 |   2017 | True                |      -0           |                       0           |                                 0           |            -50000           |
 |        1217 |   2018 | True                |      -0           |                       0           |                                 0           |            788011           |
 |        1217 |   2020 | True                |       0           |                       0           |                                 0           |           -100000           |
@@ -240,6 +242,8 @@ Towns do not all fill in the form the same way: in the 2024 budget of Piscataway
 |        1404 |   2025 | True                |       0           |                       0           |                                 0           |             -3750           |
 |        1404 |   2026 | True                |       0           |                       0           |                                 0           |             -3750           |
 |        1405 |   2023 | True                |       0           |                       0           |                                 0           |            -34000           |
+|        1405 |   2024 | True                |       0           |                       0           |                                 0           |            -34000           |
+|        1405 |   2025 | True                |       0           |                       0           |                                 0           |                 0           |
 |        1405 |   2026 | False               |       0           |                       0           |                               nan           |               nan           |
 |        1417 |   2016 | True                |      -0           |                       0           |                                 0           |             -3104.75        |
 |        1417 |   2018 | True                |       0           |                       0           |                                 0           |             -3104.25        |

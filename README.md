@@ -19,7 +19,7 @@ One JSON file for each covered town, which the site is built from. The aim is to
 
 1. `75_read_town_documents.py` reads a town's own documents: `60` and `61` read each adopted budget, after `59` if it is a scan, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
 2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.
-3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`).
+3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`). Every other section has its code in `town_sections/`, one module for each group of sections.
 4. `71_cite_sources.py` adds the source records.
 
 To change or add a town, edit those two lists, rebuild, and publish the rebuilt folder's files (below).

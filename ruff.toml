@@ -46,7 +46,6 @@ extend-exclude = [
   "scripts/67_afs_surplus.py",
   "scripts/68_ads_summary.py",
   "scripts/69_county_share.py",
-  "scripts/70_munibudget_assemble.py",
   "scripts/fetch_lib.py",
   "scripts/recv_server.py",
   "scripts/register_file.py",

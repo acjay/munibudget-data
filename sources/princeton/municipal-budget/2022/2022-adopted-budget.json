@@ -1,0 +1,21 @@
+{
+  "id": "princeton/municipal-budget/2022/2022-adopted-budget",
+  "title": "Princeton municipal budget, 2022 (2022 Adopted Budget)",
+  "publisher": "Princeton",
+  "covers": {
+    "year": "2022",
+    "towns": "1114"
+  },
+  "originalUrl": "https://www.princetonnj.gov/DocumentCenter/View/10657/2022-Adopted-Budget-PDF",
+  "foundAt": "https://www.princetonnj.gov/265",
+  "recipe": "towns/princeton",
+  "versions": [
+    {
+      "sha256": "8d48b6201a4951a3d8ffa032e142b6ae654942706575b2ac8f1244b91f5a86d4",
+      "bytes": 919891,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

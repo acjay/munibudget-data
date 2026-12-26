@@ -1,0 +1,21 @@
+{
+  "id": "livingston-township/annual-debt-statement/2022/annual-debt-statement-2022",
+  "title": "Livingston Township annual debt statement, 2022 (Annual Debt Statement 2022)",
+  "publisher": "Livingston Township",
+  "covers": {
+    "year": "2022",
+    "towns": "0710"
+  },
+  "originalUrl": "https://www.livingstonnj.org/Archive.aspx?ADID=671",
+  "foundAt": "https://www.livingstonnj.org/Archive.aspx?AMID=41",
+  "recipe": "towns/livingston-township",
+  "versions": [
+    {
+      "sha256": "1569a39fd262e9661d46bb75f6b9b4b02777ed9498cb07c821f8650c93ed2b0e",
+      "bytes": 132740,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

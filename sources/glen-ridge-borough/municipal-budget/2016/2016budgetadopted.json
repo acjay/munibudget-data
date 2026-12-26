@@ -1,0 +1,22 @@
+{
+  "id": "glen-ridge-borough/municipal-budget/2016/2016budgetadopted",
+  "title": "Glen Ridge Borough municipal budget, 2016 (2016BudgetAdopted)",
+  "publisher": "Glen Ridge Borough",
+  "covers": {
+    "year": "2016",
+    "towns": "0708"
+  },
+  "originalUrl": "https://www.glenridgenj.org/wp-content/uploads/2025/09/2016BudgetAdopted.pdf",
+  "foundAt": "https://www.glenridgenj.org/budgetinfo/",
+  "recipe": "towns/glen-ridge-borough",
+  "versions": [
+    {
+      "sha256": "fdf55cde04852b37bc34762ba2cd6e6858cc8441045277ad43b252a97ea81b2a",
+      "bytes": 278883,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:05Z",
+      "lastModified": "2025-09-03T19:26:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

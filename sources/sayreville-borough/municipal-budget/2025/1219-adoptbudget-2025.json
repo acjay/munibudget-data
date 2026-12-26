@@ -1,0 +1,26 @@
+{
+  "id": "sayreville-borough/municipal-budget/2025/1219-adoptbudget-2025",
+  "title": "Sayreville Borough municipal budget, 2025 (1219 adoptbudget 2025)",
+  "publisher": "Sayreville Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1219"
+  },
+  "originalUrl": "https://www.sayreville.com/documents/Finance/2025/1219_adoptbudget_2025.pdf",
+  "alsoAt": [
+    "https://www.sayreville.com:443/documents/Finance/2025/1219_adoptbudget_2025.pdf"
+  ],
+  "foundAt": "https://www.sayreville.com/cn/webpage.cfm?tpid=9428",
+  "recipe": "towns/sayreville-borough",
+  "versions": [
+    {
+      "sha256": "f37a5fe204438309798951febb45fb893c21716cdd19fa015a373e3db0f06113",
+      "bytes": 520331,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:17Z",
+      "etag": "\"f02fbeec8dbdb1:0\"",
+      "lastModified": "2025-06-11T19:42:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

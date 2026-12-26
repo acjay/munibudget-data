@@ -1,0 +1,21 @@
+{
+  "id": "east-brunswick-township/municipal-budget/2026/2026-budget-adopted",
+  "title": "East Brunswick Township municipal budget, 2026 (2026 Budget Adopted)",
+  "publisher": "East Brunswick Township",
+  "covers": {
+    "year": "2026",
+    "towns": "1204"
+  },
+  "originalUrl": "https://www.eastbrunswick.org/Archive.aspx?ADID=439",
+  "foundAt": "https://www.eastbrunswick.org/Archive.aspx?AMID=39",
+  "recipe": "towns/east-brunswick-township",
+  "versions": [
+    {
+      "sha256": "075a101f6c7550006ea4fe1dc21c780ae853145c10398bd46a749f6b8ac431ee",
+      "bytes": 1524385,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

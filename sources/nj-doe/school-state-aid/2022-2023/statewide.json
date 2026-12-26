@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-state-aid/2022-2023/statewide",
+  "title": "School state aid summaries, 2022-2023",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2022-2023",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/stateaid/zippedfiles/2223.zip",
+  "recipe": "nj-doe/school-state-aid",
+  "versions": [
+    {
+      "sha256": "958834f64b1ac644ab927d3afb14f905a0925e01213f703623325b38684fda64",
+      "bytes": 1760402,
+      "mediaType": "application/zip",
+      "retrievedAt": "2026-12-26T03:25:25Z",
+      "etag": "\"1adc92-67abb472\"",
+      "lastModified": "2025-02-11T20:34:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

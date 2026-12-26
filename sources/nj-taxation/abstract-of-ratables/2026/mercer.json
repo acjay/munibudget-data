@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2026/mercer",
+  "title": "2026 Abstract of Ratables, Mercer County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2026",
+    "towns": "county:11"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Mercer2026.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "786deb7df15c8b5e7fe186d0cca66bafe1bb4287cb543c0890a49d764f6162fc",
+      "bytes": 36439,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:09:11Z",
+      "etag": "\"8e57-6af33b6c\"",
+      "lastModified": "2026-11-10T15:42:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

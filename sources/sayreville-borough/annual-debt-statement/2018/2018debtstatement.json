@@ -1,0 +1,23 @@
+{
+  "id": "sayreville-borough/annual-debt-statement/2018/2018debtstatement",
+  "title": "Sayreville Borough annual debt statement, 2018 (2018DebtStatement)",
+  "publisher": "Sayreville Borough",
+  "covers": {
+    "year": "2018",
+    "towns": "1219"
+  },
+  "originalUrl": "http://www.sayreville.com/documents/2018DebtStatement.pdf",
+  "foundAt": "https://www.sayreville.com/cn/webpage.cfm?tpid=12336",
+  "recipe": "towns/sayreville-borough",
+  "versions": [
+    {
+      "sha256": "940d4d07d92799579ae911ae1bf9865d30b133c2c6d55a0622ba9d5e86cd8617",
+      "bytes": 291831,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:48Z",
+      "etag": "\"3029f23164fcd41:0\"",
+      "lastModified": "2019-04-26T19:13:56Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2026/burlington",
+  "title": "2026 Abstract of Ratables, Burlington County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2026",
+    "towns": "county:03"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Burlington2026.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "bf4396ab7496ae57f9f8074756bc02e4a3a0851ad869ad0676a38669f156e4ca",
+      "bytes": 57523,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:07:54Z",
+      "etag": "\"e0b3-6adf461c\"",
+      "lastModified": "2026-10-26T12:22:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

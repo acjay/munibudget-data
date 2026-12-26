@@ -1,0 +1,21 @@
+{
+  "id": "new-providence-borough/annual-debt-statement/2020/2020-annual-debt-statement",
+  "title": "New Providence Borough annual debt statement, 2020 (2020 Annual Debt Statement)",
+  "publisher": "New Providence Borough",
+  "covers": {
+    "year": "2020",
+    "towns": "2011"
+  },
+  "originalUrl": "https://www.newprov.us/Archive.aspx?ADID=236",
+  "foundAt": "https://www.newprov.us/Archive.aspx?AMID=43",
+  "recipe": "towns/new-providence-borough",
+  "versions": [
+    {
+      "sha256": "c6e01e26f6b02d9207e12accd66f06e8515ea65a5de2471a1ba3192079c74b7c",
+      "bytes": 127654,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

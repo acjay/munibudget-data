@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/municipal-budget/2016/2016-budget-adopted",
+  "title": "South Orange Village municipal budget, 2016 (2016 Budget Adopted)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2016",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/1221/2016-Budget-Adopted-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "c6e05918545687460ffcc655672aafff4347adcd31c8ac64668f15991e6cc4fd",
+      "bytes": 916760,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

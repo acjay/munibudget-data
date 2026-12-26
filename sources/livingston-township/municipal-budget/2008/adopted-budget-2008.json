@@ -1,0 +1,21 @@
+{
+  "id": "livingston-township/municipal-budget/2008/adopted-budget-2008",
+  "title": "Livingston Township municipal budget, 2008 (Adopted Budget 2008)",
+  "publisher": "Livingston Township",
+  "covers": {
+    "year": "2008",
+    "towns": "0710"
+  },
+  "originalUrl": "https://www.livingstonnj.org/Archive.aspx?ADID=47",
+  "foundAt": "https://www.livingstonnj.org/Archive.aspx?AMID=36",
+  "recipe": "towns/livingston-township",
+  "versions": [
+    {
+      "sha256": "1ebabed2e175a7932f845aff28c0572c0d3c381742d672370b4df5b961de64ea",
+      "bytes": 303704,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:40Z",
+      "origin": "fetched"
+    }
+  ]
+}

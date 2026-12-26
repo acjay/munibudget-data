@@ -1,0 +1,21 @@
+{
+  "id": "east-brunswick-township/annual-debt-statement/2018/2018-annual-debt-statement",
+  "title": "East Brunswick Township annual debt statement, 2018 (2018 Annual Debt Statement)",
+  "publisher": "East Brunswick Township",
+  "covers": {
+    "year": "2018",
+    "towns": "1204"
+  },
+  "originalUrl": "https://www.eastbrunswick.org/Archive.aspx?ADID=76",
+  "foundAt": "https://www.eastbrunswick.org/Archive.aspx?AMID=43",
+  "recipe": "towns/east-brunswick-township",
+  "versions": [
+    {
+      "sha256": "9461747b56b32cfa5ec353cf4a25c0286252c83e9112d739c05283bba48bbf89",
+      "bytes": 137545,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

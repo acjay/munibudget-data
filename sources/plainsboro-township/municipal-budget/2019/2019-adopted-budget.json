@@ -1,0 +1,21 @@
+{
+  "id": "plainsboro-township/municipal-budget/2019/2019-adopted-budget",
+  "title": "Plainsboro Township municipal budget, 2019 (2019 Adopted Budget)",
+  "publisher": "Plainsboro Township",
+  "covers": {
+    "year": "2019",
+    "towns": "1218"
+  },
+  "originalUrl": "https://www.plainsboronj.com/Archive.aspx?ADID=376",
+  "foundAt": "https://www.plainsboronj.com/Archive.aspx?AMID=36",
+  "recipe": "towns/plainsboro-township",
+  "versions": [
+    {
+      "sha256": "53aeb114f72e2304eb72db585ccc77b2e290193e9c9cd5fa879b23a6aeed7ed4",
+      "bytes": 3349967,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/mod-iv/2026/statewide",
+  "title": "2026 MOD-IV tax list, all counties",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2026",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-2026.zip",
+  "recipe": "nj-taxation/mod-iv",
+  "versions": [
+    {
+      "sha256": "d667f8218585d9cea0f0f12ab78284f1e85dbf630ffe17cfd0bf4fbedac9a25c",
+      "bytes": 268325509,
+      "mediaType": "application/zip",
+      "retrievedAt": "2026-12-26T03:22:48Z",
+      "etag": "\"ffe5285-6a70ccc2\"",
+      "lastModified": "2026-08-03T17:15:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

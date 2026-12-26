@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/taxpayers-guide-to-education-spending/2024/csg1",
+  "title": "Taxpayers' Guide to Education Spending, 2024, csg1",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2024",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/guide/docs/2024/CSG1.xlsx",
+  "recipe": "nj-doe/taxpayers-guide-to-education-spending",
+  "versions": [
+    {
+      "sha256": "84c169526221e80d20c5c2d7e67b54a60ca7675368a8525dc4e7d33906bdf01d",
+      "bytes": 66889,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:26:04Z",
+      "etag": "\"10549-67ca04ab\"",
+      "lastModified": "2025-03-06T20:25:15Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "sayreville-borough/municipal-budget/2023/budget2023",
+  "title": "Sayreville Borough municipal budget, 2023 (Budget2023)",
+  "publisher": "Sayreville Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1219"
+  },
+  "originalUrl": "https://www.sayreville.com/documents/Finance/Budget2023.pdf",
+  "foundAt": "https://www.sayreville.com/cn/webpage.cfm?tpid=9428",
+  "recipe": "towns/sayreville-borough",
+  "versions": [
+    {
+      "sha256": "a41eeb8cc391fd5278751dc8bf467a728e8975d80c01534b31b43d19cc776f48",
+      "bytes": 7463120,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:13Z",
+      "etag": "\"60a81f737ad91:0\"",
+      "lastModified": "2023-04-28T19:02:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

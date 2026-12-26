@@ -1,0 +1,23 @@
+{
+  "id": "sayreville-borough/annual-debt-statement/2020/2020-ads",
+  "title": "Sayreville Borough annual debt statement, 2020 (2020-ADS)",
+  "publisher": "Sayreville Borough",
+  "covers": {
+    "year": "2020",
+    "towns": "1219"
+  },
+  "originalUrl": "http://www.sayreville.com/documents/Finance/2020-ADS.pdf",
+  "foundAt": "https://www.sayreville.com/cn/webpage.cfm?tpid=12336",
+  "recipe": "towns/sayreville-borough",
+  "versions": [
+    {
+      "sha256": "e3290226b4b00acbe2119327cc19683a272c633312f2070d75dbbdb5856e695b",
+      "bytes": 364982,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:00Z",
+      "etag": "\"90e473bf8c14d81:0\"",
+      "lastModified": "2022-01-28T21:19:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cranford-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Cranford Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Cranford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "2003"
+  },
+  "originalUrl": "https://www.cranfordnj.org/DocumentCenter/View/888/2025-Adopted-Budget",
+  "alsoAt": [
+    "https://www.cranfordnj.org/DocumentCenter/View/888/2025_adopted_budget"
+  ],
+  "foundAt": "https://www.cranfordnj.org/2319/Previous-Years-Budgets-and-Audit-Reports",
+  "recipe": "towns/cranford-township",
+  "versions": [
+    {
+      "sha256": "4d8724efb509041b36bdc0154ef9dc6e1904cec810bf92960fcd8bc83adf2bcd",
+      "bytes": 343995,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:12Z",
+      "origin": "fetched"
+    }
+  ]
+}

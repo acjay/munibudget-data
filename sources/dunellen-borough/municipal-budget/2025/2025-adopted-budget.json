@@ -1,0 +1,26 @@
+{
+  "id": "dunellen-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Dunellen Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Dunellen Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1203"
+  },
+  "originalUrl": "https://dunellen-nj.gov/Documents/Departments/Finance/Budget%20Documents/2025%20Adopted%20Budget.pdf?t=202605260945190",
+  "alsoAt": [
+    "https://dunellen-nj.gov/Documents/Departments/Finance/Budget%20Documents/2025%20CY%20Budget.pdf?t=202605260941410"
+  ],
+  "foundAt": "https://dunellen-nj.gov/departments/finance/documents.php",
+  "recipe": "towns/dunellen-borough",
+  "versions": [
+    {
+      "sha256": "8599d126db0a778f9d4968f25fe603bca810a0f4619b120dcca8cb3d9e206f2e",
+      "bytes": 277561,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:56Z",
+      "etag": "\"b017278614eddc1:0\"",
+      "lastModified": "2026-05-26T13:35:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

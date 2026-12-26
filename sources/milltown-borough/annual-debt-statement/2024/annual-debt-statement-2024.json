@@ -1,0 +1,21 @@
+{
+  "id": "milltown-borough/annual-debt-statement/2024/annual-debt-statement-2024",
+  "title": "Milltown Borough annual debt statement, 2024 (Annual Debt Statement - 2024)",
+  "publisher": "Milltown Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1212"
+  },
+  "originalUrl": "https://www.milltownnj.org/DocumentCenter/View/6939/Annual-Debt-Statement---2024",
+  "foundAt": "https://www.milltownnj.org/406/Annual-Debt-Statements",
+  "recipe": "towns/milltown-borough",
+  "versions": [
+    {
+      "sha256": "7e81c6b0168f803e305a60a608fb0fbedbb85684c492d3cb272e99d82884f0a5",
+      "bytes": 3079245,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

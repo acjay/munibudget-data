@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2023/ocean",
+  "title": "2023 Abstract of Ratables, Ocean County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2023",
+    "towns": "county:15"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Ocean2023.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "fcefb47589806cfcfa661cc10bbde6cd08f09ffe85248ef19596a040541940c9",
+      "bytes": 50185,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:09:35Z",
+      "etag": "\"c409-65770c77\"",
+      "lastModified": "2023-12-11T13:19:51Z",
+      "origin": "fetched"
+    }
+  ]
+}

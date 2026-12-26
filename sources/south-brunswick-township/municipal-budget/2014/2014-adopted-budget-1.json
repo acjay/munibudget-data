@@ -1,0 +1,23 @@
+{
+  "id": "south-brunswick-township/municipal-budget/2014/2014-adopted-budget-1",
+  "title": "South Brunswick Township municipal budget, 2014 (2014 Adopted Budget-1)",
+  "publisher": "South Brunswick Township",
+  "covers": {
+    "year": "2014",
+    "towns": "1221"
+  },
+  "originalUrl": "https://southbrunswicknj.gov/wp-content/uploads/2022/06/2014_Adopted_Budget-1.pdf",
+  "foundAt": "https://southbrunswicknj.gov/finance/budgets-and-other-financial-documents/",
+  "recipe": "towns/south-brunswick-township",
+  "versions": [
+    {
+      "sha256": "faf13399369ee63de73118b494aade7997861bfdbdc300b9e05c7355ac0fec44",
+      "bytes": 266195,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:49Z",
+      "etag": "\"40fd3-5e22ba4541c00\"",
+      "lastModified": "2022-06-24T06:25:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

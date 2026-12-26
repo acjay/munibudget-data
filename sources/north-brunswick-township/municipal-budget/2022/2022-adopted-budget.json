@@ -1,0 +1,22 @@
+{
+  "id": "north-brunswick-township/municipal-budget/2022/2022-adopted-budget",
+  "title": "North Brunswick Township municipal budget, 2022 (2022 Adopted Budget)",
+  "publisher": "North Brunswick Township",
+  "covers": {
+    "year": "2022",
+    "towns": "1215"
+  },
+  "originalUrl": "https://www.northbrunswicknj.gov/Archive.aspx?ADID=173",
+  "foundAt": "https://www.northbrunswicknj.gov/Archive.aspx?AMID=46",
+  "recipe": "towns/north-brunswick-township",
+  "versions": [
+    {
+      "sha256": "979e17de1347cca07f75ef62e98fd43f9d03e7b362218db753bdcb37ea97bb46",
+      "bytes": 545953,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:13Z",
+      "lastModified": "2026-12-26T03:06:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

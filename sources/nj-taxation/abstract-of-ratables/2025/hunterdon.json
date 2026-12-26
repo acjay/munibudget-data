@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/hunterdon",
+  "title": "2025 Abstract of Ratables, Hunterdon County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:10"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Hunterdon2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "db50f2eaf88d8d86e12c25392f4ddaa426f770e5d5c12aaeb41256aad823f810",
+      "bytes": 46791,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:09:01Z",
+      "etag": "\"b6c7-68ffd0a7\"",
+      "lastModified": "2025-10-27T20:05:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

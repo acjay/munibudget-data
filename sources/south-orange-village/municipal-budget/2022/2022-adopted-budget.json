@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/municipal-budget/2022/2022-adopted-budget",
+  "title": "South Orange Village municipal budget, 2022 (2022 Adopted Budget)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2022",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/7393/2022-Adopted-Budget-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "ac1d07f8dcf892ece8885f28dde22ec4be6e2a55fc41d2649283322b11129e30",
+      "bytes": 1043241,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

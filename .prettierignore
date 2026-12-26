@@ -12,3 +12,7 @@ data/
 # Imported from the download session, or written by its scripts. Their wide tables would become
 # unreadable, and the plan splits most of them into recipes and records.
 docs/
+.pytest_cache/
+
+# Written by scripts/source_records.py
+sources/

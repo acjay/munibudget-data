@@ -1,0 +1,22 @@
+{
+  "id": "metuchen-borough/municipal-budget/2022/2022-adopted-budget",
+  "title": "Metuchen Borough municipal budget, 2022 (2022 Adopted Budget)",
+  "publisher": "Metuchen Borough",
+  "covers": {
+    "year": "2022",
+    "towns": "1210"
+  },
+  "originalUrl": "https://www.metuchennj.org/government/budgets/2022/294-2022-adopted-budget/file",
+  "foundAt": "https://www.metuchennj.org/government/budgets/2022",
+  "recipe": "towns/metuchen-borough",
+  "versions": [
+    {
+      "sha256": "d86cf26727b72926bc42597a73edb5fb37525fcf58ac8a5591f0c510defb2eea",
+      "bytes": 981811,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:48Z",
+      "lastModified": "2024-07-18T14:44:14Z",
+      "origin": "fetched"
+    }
+  ]
+}

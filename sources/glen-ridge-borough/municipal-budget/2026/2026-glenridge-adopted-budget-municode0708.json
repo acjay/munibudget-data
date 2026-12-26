@@ -1,0 +1,22 @@
+{
+  "id": "glen-ridge-borough/municipal-budget/2026/2026-glenridge-adopted-budget-municode0708",
+  "title": "Glen Ridge Borough municipal budget, 2026 (2026-GlenRidge-Adopted-Budget-municode0708)",
+  "publisher": "Glen Ridge Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0708"
+  },
+  "originalUrl": "https://www.glenridgenj.org/wp-content/uploads/2026/05/2026-GlenRidge-Adopted-Budget-municode0708.pdf",
+  "foundAt": "https://www.glenridgenj.org/budgetinfo/",
+  "recipe": "towns/glen-ridge-borough",
+  "versions": [
+    {
+      "sha256": "6659eb9ba0b6d3f2ea3c01016b6abba7859744178dcaca629f51de8dc11c815f",
+      "bytes": 791840,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:26Z",
+      "lastModified": "2026-05-12T14:52:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

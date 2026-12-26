@@ -1,0 +1,21 @@
+{
+  "id": "east-brunswick-township/municipal-budget/2021/2021-budget-adopted",
+  "title": "East Brunswick Township municipal budget, 2021 (2021 Budget Adopted)",
+  "publisher": "East Brunswick Township",
+  "covers": {
+    "year": "2021",
+    "towns": "1204"
+  },
+  "originalUrl": "https://www.eastbrunswick.org/Archive.aspx?ADID=165",
+  "foundAt": "https://www.eastbrunswick.org/Archive.aspx?AMID=39",
+  "recipe": "towns/east-brunswick-township",
+  "versions": [
+    {
+      "sha256": "9945d350865f56050722c98d618e4c8e6a04673db1045979d0ed5f5173a1b20b",
+      "bytes": 1785418,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:02Z",
+      "origin": "fetched"
+    }
+  ]
+}

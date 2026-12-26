@@ -1,0 +1,21 @@
+{
+  "id": "east-brunswick-township/municipal-budget/2025/2025-budget-adopted",
+  "title": "East Brunswick Township municipal budget, 2025 (2025 Budget Adopted)",
+  "publisher": "East Brunswick Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1204"
+  },
+  "originalUrl": "https://www.eastbrunswick.org/Archive.aspx?ADID=367",
+  "foundAt": "https://www.eastbrunswick.org/Archive.aspx?AMID=39",
+  "recipe": "towns/east-brunswick-township",
+  "versions": [
+    {
+      "sha256": "8570bab29fe20961849bf2434be000fd2847d2c43ba8de4951848a9ab83ec6f1",
+      "bytes": 2066846,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

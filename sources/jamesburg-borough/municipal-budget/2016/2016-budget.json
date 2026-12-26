@@ -1,0 +1,23 @@
+{
+  "id": "jamesburg-borough/municipal-budget/2016/2016-budget",
+  "title": "Jamesburg Borough municipal budget, 2016 (2016 Budget)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2016",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/document_center/Governments/Financial%20Transparency/Budgets/2016%20Budget.pdf?t=202402061356500",
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "e84e20411774f7d5198a9d45665ea7da4274a6d48ea412a6112ae9689789f3c2",
+      "bytes": 3618980,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:29Z",
+      "etag": "\"fe64bca1a50dd1:0\"",
+      "lastModified": "2026-09-29T13:59:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

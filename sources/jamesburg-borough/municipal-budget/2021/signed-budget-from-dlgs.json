@@ -1,0 +1,26 @@
+{
+  "id": "jamesburg-borough/municipal-budget/2021/signed-budget-from-dlgs",
+  "title": "Jamesburg Borough municipal budget, 2021 (SIgned Budget from DLGS)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2021",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/SIgned%20Budget%20from%20DLGS.pdf?t=202402061357180",
+  "alsoAt": [
+    "https://www.jamesburgborough.org/SIgned%20Budget%20from%20DLGS.pdf?t=202402061357180"
+  ],
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "652ba72a73605fd5a78a918e309dab0e62ecedeca80a5d0a233c27d936fc77e1",
+      "bytes": 1206756,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:55Z",
+      "etag": "\"3c5a8fce1a50dd1:0\"",
+      "lastModified": "2026-09-29T13:59:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

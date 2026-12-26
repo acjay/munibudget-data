@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/state-aid-calculator/2023/statewide",
+  "title": "State aid calculator, 2023",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2023",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/dlgs/resources/Property_Tax/2023aidcalculator.xls",
+  "recipe": "nj-dlgs/state-aid-calculator",
+  "versions": [
+    {
+      "sha256": "acc3e043ce862ed0b915cbe5d2adf94873eebb0628a25339dbd046ad2c03a0e4",
+      "bytes": 337920,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:07:05Z",
+      "etag": "\"52800-64ee4a0b\"",
+      "lastModified": "2023-08-29T19:42:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

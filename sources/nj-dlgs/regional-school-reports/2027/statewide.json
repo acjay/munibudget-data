@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/regional-school-reports/2027/statewide",
+  "title": "Regional school reports, 2027",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2027",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/dlgs/programs/mc_budget_docs/2027/2027%20Regional%20School%20Reports.xls",
+  "recipe": "nj-dlgs/regional-school-reports",
+  "versions": [
+    {
+      "sha256": "adbd64762615650e62bf0311ecaefdccab7ce5cbf349441426918b951200bde6",
+      "bytes": 280576,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:05:40Z",
+      "etag": "\"44800-6b296769\"",
+      "lastModified": "2026-12-21T17:52:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

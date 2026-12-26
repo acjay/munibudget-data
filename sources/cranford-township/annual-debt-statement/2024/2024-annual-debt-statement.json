@@ -1,0 +1,21 @@
+{
+  "id": "cranford-township/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Cranford Township annual debt statement, 2024 (2024 Annual Debt Statement)",
+  "publisher": "Cranford Township",
+  "covers": {
+    "year": "2024",
+    "towns": "2003"
+  },
+  "originalUrl": "https://www.cranfordnj.org/DocumentCenter/View/637/2024-Annual-Debt-Statement",
+  "foundAt": "https://www.cranfordnj.org/2319/Previous-Years-Budgets-and-Audit-Reports",
+  "recipe": "towns/cranford-township",
+  "versions": [
+    {
+      "sha256": "4fb5f9392f7f6aa4fa3b94e3beab54b9e86e8059bb0c07a42893d861024074a1",
+      "bytes": 124326,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

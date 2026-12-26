@@ -1,0 +1,23 @@
+{
+  "id": "new-brunswick-city/annual-debt-statement/2018/2018-annual-debt-statement-1",
+  "title": "New Brunswick City annual debt statement, 2018 (2018-Annual-Debt-Statement-1)",
+  "publisher": "New Brunswick City",
+  "covers": {
+    "year": "2018",
+    "towns": "1214"
+  },
+  "originalUrl": "https://www.cityofnewbrunswick.org/document_center/Finance/Debt%20Statement/2018-Annual-Debt-Statement-1.pdf?t=201902200849390",
+  "foundAt": "https://www.cityofnewbrunswick.org/residents/departments/finance/transparency.php",
+  "recipe": "towns/new-brunswick-city",
+  "versions": [
+    {
+      "sha256": "17b176dc30d5b333131c469e3d097d33fd7ba4b32ef84f2de6e7f7eb8d7d1ba8",
+      "bytes": 246567,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:49Z",
+      "etag": "\"90d25659a27cdb1:0\"",
+      "lastModified": "2025-02-11T16:31:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

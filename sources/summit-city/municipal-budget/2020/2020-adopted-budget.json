@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/municipal-budget/2020/2020-adopted-budget",
+  "title": "Summit City municipal budget, 2020 (2020 Adopted Budget)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2020",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/Archive.aspx?ADID=168",
+  "foundAt": "https://www.cityofsummit.org/Archive.aspx?AMID=39",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "3c5b30792d832db46a1d276fd3002cd30313ed1b6d67b9e091e524b497129a5f",
+      "bytes": 1855190,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:37Z",
+      "origin": "fetched"
+    }
+  ]
+}

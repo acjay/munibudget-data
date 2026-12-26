@@ -1,0 +1,23 @@
+{
+  "id": "edison-township/annual-debt-statement/2018/2018-annual-debt-statement",
+  "title": "Edison Township annual debt statement, 2018 (2018 Annual Debt Statement)",
+  "publisher": "Edison Township",
+  "covers": {
+    "year": "2018",
+    "towns": "1205"
+  },
+  "originalUrl": "https://www.edisonnj.org/Departments/Finance/Budget%20Documents/2018%20Annual%20Debt%20Statement.pdf?t=202409111411020",
+  "foundAt": "https://www.edisonnj.org/departments/finance/budget_documents.php",
+  "recipe": "towns/edison-township",
+  "versions": [
+    {
+      "sha256": "3a7b4995e722497aa75ce262eef5a1483d748f715c1fc1349f9cff049b4c2757",
+      "bytes": 128945,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:44Z",
+      "etag": "\"048c02bf31d51:0\"",
+      "lastModified": "2019-05-03T21:00:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

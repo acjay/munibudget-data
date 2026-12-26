@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/property-tax-abstract/2018/statewide",
+  "title": "Property tax abstract, 2018",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2018",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/divisions/dlgs/resources/property_docs/18_data/18abstract.xls",
+  "recipe": "nj-dlgs/property-tax-abstract",
+  "versions": [
+    {
+      "sha256": "85ccc9100ec0f3efca6664277ebf6f19e662e891043ccf7c15b4bfa048d71988",
+      "bytes": 545792,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:06:32Z",
+      "etag": "\"85400-5c6ee827\"",
+      "lastModified": "2019-02-21T18:04:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

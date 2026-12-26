@@ -1,0 +1,26 @@
+{
+  "id": "chatham-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Chatham Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Chatham Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1404"
+  },
+  "originalUrl": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2024-budget-documents/2741-2024-adopted-budget/file",
+  "alsoAt": [
+    "https://www.chathamborough.org/government/budgets/2024-budget-documents/2741-2024-adopted-budget/file",
+    "https://chathamborough.org/government/budgets/2024-budget-documents/2741-2024-adopted-budget/file"
+  ],
+  "foundAt": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2024-budget-documents",
+  "recipe": "towns/chatham-borough",
+  "versions": [
+    {
+      "sha256": "191ef47faf8196bd37bd4edc4d786fde9f6d179d5310e1bf4cd3848a4cc4a41b",
+      "bytes": 939342,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:02Z",
+      "lastModified": "2024-05-28T15:48:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

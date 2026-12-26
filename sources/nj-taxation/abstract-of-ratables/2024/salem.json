@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2024/salem",
+  "title": "2024 Abstract of Ratables, Salem County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2024",
+    "towns": "county:17"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Salem2024.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "cf9fb13151d53ea0ecae3e91c11ba88740d73569949a5efc86f3390c50f213f3",
+      "bytes": 37170,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:09:52Z",
+      "etag": "\"9132-6733957f\"",
+      "lastModified": "2024-11-12T17:50:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

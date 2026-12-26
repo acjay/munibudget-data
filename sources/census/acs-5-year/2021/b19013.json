@@ -1,0 +1,21 @@
+{
+  "id": "census/acs-5-year/2021/b19013",
+  "title": "American Community Survey 5-year estimates to 2021, table B19013",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "2021",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b19013.dat",
+  "recipe": "census/acs-5-year",
+  "versions": [
+    {
+      "sha256": "b5ec13b99f90a3b5311693b5067914979f19b2963b33272865c864c026f0485a",
+      "bytes": 17960309,
+      "mediaType": "text/plain",
+      "retrievedAt": "2026-12-26T03:05:56Z",
+      "lastModified": "2022-11-22T21:20:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

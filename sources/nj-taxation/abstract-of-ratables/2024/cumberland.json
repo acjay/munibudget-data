@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2024/cumberland",
+  "title": "2024 Abstract of Ratables, Cumberland County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2024",
+    "towns": "county:06"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Cumberland2024.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "b1353a2003220cb5f46f93e61e6b3586a2ea58810d54f8f9fad0d740e1ce1e86",
+      "bytes": 36556,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:08:13Z",
+      "etag": "\"8ecc-6735fa6d\"",
+      "lastModified": "2024-11-14T13:26:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

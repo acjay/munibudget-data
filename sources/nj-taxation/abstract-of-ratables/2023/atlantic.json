@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2023/atlantic",
+  "title": "2023 Abstract of Ratables, Atlantic County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2023",
+    "towns": "county:01"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Atlantic2023.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "b287ad5e1bb1d9d13afad3b9b6333f4710ae294a9b357f7bf6f4022e5f98c9b8",
+      "bytes": 45607,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:07:31Z",
+      "etag": "\"b227-652d3c7f\"",
+      "lastModified": "2023-10-16T13:37:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

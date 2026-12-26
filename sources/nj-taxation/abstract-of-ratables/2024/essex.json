@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2024/essex",
+  "title": "2024 Abstract of Ratables, Essex County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2024",
+    "towns": "county:07"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Essex2024.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "3ab9405b60c7f45d439c99c64cff30ffb6d958d2dae8a0ddc8b58a45d3bae913",
+      "bytes": 43106,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:08:21Z",
+      "etag": "\"a862-67602fd7\"",
+      "lastModified": "2024-12-16T13:49:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

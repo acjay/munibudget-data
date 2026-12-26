@@ -1,0 +1,21 @@
+{
+  "id": "milltown-borough/municipal-budget/2025/2025-adopted-budget-milltown",
+  "title": "Milltown Borough municipal budget, 2025 (2025 Adopted Budget - Milltown)",
+  "publisher": "Milltown Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1212"
+  },
+  "originalUrl": "https://www.milltownnj.org/DocumentCenter/View/7189/2025-Adopted-Budget---Milltown",
+  "foundAt": "https://www.milltownnj.org/403/Budget-Documents",
+  "recipe": "towns/milltown-borough",
+  "versions": [
+    {
+      "sha256": "9528291274ad86776a963ea51ebecb6feff6db0c7012437a06999c3f95d26f49",
+      "bytes": 29214225,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:09:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

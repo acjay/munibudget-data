@@ -1,0 +1,26 @@
+{
+  "id": "jamesburg-borough/municipal-budget/2020/1208-adopted-2020",
+  "title": "Jamesburg Borough municipal budget, 2020 (1208 adopted 2020)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2020",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/document_center/Governments/Financial%20Transparency/Budgets/1208_adopted_2020.pdf?t=202402061357140",
+  "alsoAt": [
+    "https://www.jamesburgborough.org/document_center/Governments/Financial%20Transparency/Budgets/1208_adopted_2020.pdf?t=202402061357140"
+  ],
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "3064fa08889249ef0f7f98c1e433513847b37f50e019663e314bc8e863e4571f",
+      "bytes": 221733,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:45Z",
+      "etag": "\"e5f9dcac1a50dd1:0\"",
+      "lastModified": "2026-09-29T13:58:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

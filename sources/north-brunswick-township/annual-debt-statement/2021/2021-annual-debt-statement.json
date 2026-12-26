@@ -1,0 +1,22 @@
+{
+  "id": "north-brunswick-township/annual-debt-statement/2021/2021-annual-debt-statement",
+  "title": "North Brunswick Township annual debt statement, 2021 (2021 Annual Debt Statement)",
+  "publisher": "North Brunswick Township",
+  "covers": {
+    "year": "2021",
+    "towns": "1215"
+  },
+  "originalUrl": "https://www.northbrunswicknj.gov/Archive.aspx?ADID=54",
+  "foundAt": "https://www.northbrunswicknj.gov/Archive.aspx?AMID=38",
+  "recipe": "towns/north-brunswick-township",
+  "versions": [
+    {
+      "sha256": "3469fe4335ec43ffbb32250dbf9b6c9b582f8949af8d23530029ca53ab7b1c4c",
+      "bytes": 128539,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:11Z",
+      "lastModified": "2026-12-26T03:06:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

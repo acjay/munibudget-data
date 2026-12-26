@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/municipal-budget/2021/2021-municipal-budget-adopted",
+  "title": "South Orange Village municipal budget, 2021 (2021 Municipal Budget Adopted)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2021",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/5826/2021-Municipal-Budget-Adopted-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "f51d6143a0782cededac4ab543a11aa5ddc6b3bc002cac503794d39aec076e9d",
+      "bytes": 1236883,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:08Z",
+      "origin": "fetched"
+    }
+  ]
+}

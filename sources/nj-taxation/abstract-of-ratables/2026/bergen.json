@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2026/bergen",
+  "title": "2026 Abstract of Ratables, Bergen County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2026",
+    "towns": "county:02"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Bergen2026.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "a764a0707f3caba36dc0ff6b6621b788770415a9dd4cb5f55866d33901cac0a9",
+      "bytes": 74408,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:07:46Z",
+      "etag": "\"122a8-6b2413b8\"",
+      "lastModified": "2026-12-17T16:54:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

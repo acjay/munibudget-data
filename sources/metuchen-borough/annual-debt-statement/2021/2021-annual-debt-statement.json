@@ -1,0 +1,22 @@
+{
+  "id": "metuchen-borough/annual-debt-statement/2021/2021-annual-debt-statement",
+  "title": "Metuchen Borough annual debt statement, 2021 (2021 Annual Debt Statement)",
+  "publisher": "Metuchen Borough",
+  "covers": {
+    "year": "2021",
+    "towns": "1210"
+  },
+  "originalUrl": "https://www.metuchennj.org/government/budgets/2021/647-2021-annual-debt-statement/file",
+  "foundAt": "https://www.metuchennj.org/government/budgets/2021",
+  "recipe": "towns/metuchen-borough",
+  "versions": [
+    {
+      "sha256": "0a53afe85e57f0332c486da1d20c60b2611e7e457ac088820578b063caf6afee",
+      "bytes": 128399,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:45Z",
+      "lastModified": "2024-08-20T14:20:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "livingston-township/municipal-budget/2010/adopted-budget-2010",
+  "title": "Livingston Township municipal budget, 2010 (Adopted Budget 2010)",
+  "publisher": "Livingston Township",
+  "covers": {
+    "year": "2010",
+    "towns": "0710"
+  },
+  "originalUrl": "https://www.livingstonnj.org/Archive.aspx?ADID=49",
+  "foundAt": "https://www.livingstonnj.org/Archive.aspx?AMID=36",
+  "recipe": "towns/livingston-township",
+  "versions": [
+    {
+      "sha256": "bc576d35f16976bf2c46c7a25e95cc17e9f69bdd02f4854be4bd062e29ce269d",
+      "bytes": 247956,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

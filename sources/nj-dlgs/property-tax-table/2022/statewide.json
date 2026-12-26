@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/property-tax-table/2022/statewide",
+  "title": "Property tax table, 2022",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2022",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/divisions/dlgs/resources/property_docs/22_data/22taxes.xls",
+  "recipe": "nj-dlgs/property-tax-table",
+  "versions": [
+    {
+      "sha256": "cb88c4703a78eb9911627f6b544492fe874e64e15242ee4bacbc6b6c73f71968",
+      "bytes": 2175488,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:07:29Z",
+      "etag": "\"213200-63fcd333\"",
+      "lastModified": "2023-02-27T15:58:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

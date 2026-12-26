@@ -1,0 +1,22 @@
+{
+  "id": "cranbury-township/municipal-budget/2022/2022-municipal-budget",
+  "title": "Cranbury Township municipal budget, 2022 (2022 Municipal Budget)",
+  "publisher": "Cranbury Township",
+  "covers": {
+    "year": "2022",
+    "towns": "1202"
+  },
+  "originalUrl": "https://www.cranburytownship.org/DocumentCenter/View/512/2022-Muncipal-Budget",
+  "foundAt": "https://www.cranburytownship.org/1352/Departments",
+  "recipe": "towns/cranbury-township",
+  "versions": [
+    {
+      "sha256": "32177c88271e1dc8c11e8245c27848834ae213f20dfc7748cf65652d5c08a613",
+      "bytes": 39823441,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:57Z",
+      "lastModified": "2026-12-26T03:08:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/annual-debt-statement/2025/2025-audited-debt-statement",
+  "title": "South Orange Village annual debt statement, 2025 (2025 Audited Debt Statement)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2025",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/16656/2025-Audited-Debt-Statement-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "c4aeafb492bfa2249639db61bc4171b50731de0afc279218ef8d7f0971606892",
+      "bytes": 404009,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

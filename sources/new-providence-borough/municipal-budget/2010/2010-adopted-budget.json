@@ -1,0 +1,21 @@
+{
+  "id": "new-providence-borough/municipal-budget/2010/2010-adopted-budget",
+  "title": "New Providence Borough municipal budget, 2010 (2010 Adopted Budget)",
+  "publisher": "New Providence Borough",
+  "covers": {
+    "year": "2010",
+    "towns": "2011"
+  },
+  "originalUrl": "https://www.newprov.us/DocumentCenter/View/148/2010-Adopted-Budget-PDF",
+  "foundAt": "https://www.newprov.us/537/Municipal-Budgets",
+  "recipe": "towns/new-providence-borough",
+  "versions": [
+    {
+      "sha256": "0c922fe3b5f4690c465eca5e30217e2f08ef418c8d497745f0ecd062f01d0c05",
+      "bytes": 7068608,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

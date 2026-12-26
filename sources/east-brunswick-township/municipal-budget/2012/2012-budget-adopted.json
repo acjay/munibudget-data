@@ -1,0 +1,21 @@
+{
+  "id": "east-brunswick-township/municipal-budget/2012/2012-budget-adopted",
+  "title": "East Brunswick Township municipal budget, 2012 (2012 Budget Adopted)",
+  "publisher": "East Brunswick Township",
+  "covers": {
+    "year": "2012",
+    "towns": "1204"
+  },
+  "originalUrl": "https://www.eastbrunswick.org/Archive.aspx?ADID=62",
+  "foundAt": "https://www.eastbrunswick.org/Archive.aspx?AMID=39",
+  "recipe": "towns/east-brunswick-township",
+  "versions": [
+    {
+      "sha256": "515d824b058ddbbe538629e9051c3b5c1f592bb9ea4b3df73ccd80f0224586dd",
+      "bytes": 7117935,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

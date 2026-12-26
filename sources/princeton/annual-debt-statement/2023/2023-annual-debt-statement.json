@@ -1,0 +1,21 @@
+{
+  "id": "princeton/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "Princeton annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "Princeton",
+  "covers": {
+    "year": "2023",
+    "towns": "1114"
+  },
+  "originalUrl": "https://www.princetonnj.gov/DocumentCenter/View/15601/2023-Annual-Debt-Statement-PDF",
+  "foundAt": "https://www.princetonnj.gov/265",
+  "recipe": "towns/princeton",
+  "versions": [
+    {
+      "sha256": "f677a6f53e1de118b4a8b32dda11a923a7f2528880312bac850af11861a58711",
+      "bytes": 129990,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

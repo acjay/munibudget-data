@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2026/sussex",
+  "title": "2026 Abstract of Ratables, Sussex County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2026",
+    "towns": "county:19"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Sussex2026.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "6a87cc66f25566c368f42c11140ce405dfc2e7e8873e60c4864c91d36d5efdf7",
+      "bytes": 65062,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:10:13Z",
+      "etag": "\"fe26-6b0d84a7\"",
+      "lastModified": "2026-11-30T14:13:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

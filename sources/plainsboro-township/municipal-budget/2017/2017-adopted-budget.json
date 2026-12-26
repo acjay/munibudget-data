@@ -1,0 +1,21 @@
+{
+  "id": "plainsboro-township/municipal-budget/2017/2017-adopted-budget",
+  "title": "Plainsboro Township municipal budget, 2017 (2017 Adopted Budget)",
+  "publisher": "Plainsboro Township",
+  "covers": {
+    "year": "2017",
+    "towns": "1218"
+  },
+  "originalUrl": "https://www.plainsboronj.com/Archive.aspx?ADID=329",
+  "foundAt": "https://www.plainsboronj.com/Archive.aspx?AMID=36",
+  "recipe": "towns/plainsboro-township",
+  "versions": [
+    {
+      "sha256": "bde67f0c12913bf57889c5094717919d0ef80f88b55fd27ae07bc1c2bd866e7e",
+      "bytes": 3667732,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

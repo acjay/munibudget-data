@@ -1,0 +1,23 @@
+{
+  "id": "south-plainfield-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "South Plainfield Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "South Plainfield Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1222"
+  },
+  "originalUrl": "https://www.southplainfieldnj.com/spnj/Mayor%20%26%20Council/Budget%20Information/2026%20Budget%20%26%20Audit/2025%20Annual%20Financial%20Statement%20.pdf?1797954717",
+  "foundAt": "https://www.southplainfieldnj.com/spnj/Mayor%20%26%20Council/Budget%20Information/2026%20Budget%20%26%20Audit/",
+  "recipe": "towns/south-plainfield-borough",
+  "versions": [
+    {
+      "sha256": "e441a873e8131694d6e1d66988651c6eecaa934f15297942a5038223d68d9cfc",
+      "bytes": 2063946,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:59Z",
+      "etag": "\"1f7e4a-653d56de83b5c\"",
+      "lastModified": "2026-06-09T17:26:37Z",
+      "origin": "fetched"
+    }
+  ]
+}

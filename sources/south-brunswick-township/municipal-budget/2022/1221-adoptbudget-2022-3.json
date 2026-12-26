@@ -1,0 +1,23 @@
+{
+  "id": "south-brunswick-township/municipal-budget/2022/1221-adoptbudget-2022-3",
+  "title": "South Brunswick Township municipal budget, 2022 (1221 adoptbudget 2022-3)",
+  "publisher": "South Brunswick Township",
+  "covers": {
+    "year": "2022",
+    "towns": "1221"
+  },
+  "originalUrl": "https://southbrunswicknj.gov/wp-content/uploads/2022/09/1221_adoptbudget_2022-3.pdf",
+  "foundAt": "https://southbrunswicknj.gov/finance/budgets-and-other-financial-documents/",
+  "recipe": "towns/south-brunswick-township",
+  "versions": [
+    {
+      "sha256": "ba47def811a9335a9cdb82fc386ed1686a2293c3f134b72fd1f4d89d1aef3b00",
+      "bytes": 837183,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:44Z",
+      "etag": "\"cc63f-5e98d51d30e00\"",
+      "lastModified": "2022-09-26T04:54:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

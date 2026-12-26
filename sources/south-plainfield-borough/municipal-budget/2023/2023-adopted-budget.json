@@ -1,0 +1,23 @@
+{
+  "id": "south-plainfield-borough/municipal-budget/2023/2023-adopted-budget",
+  "title": "South Plainfield Borough municipal budget, 2023 (2023 Adopted Budget)",
+  "publisher": "South Plainfield Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1222"
+  },
+  "originalUrl": "https://www.southplainfieldnj.com/spnj/Mayor%20%26%20Council/Budget%20Information/Archives/2023%20Budget%20%26%20Audit/2023%20Adopted%20Budget.pdf?1797954743",
+  "foundAt": "https://www.southplainfieldnj.com/spnj/Mayor%20%26%20Council/Budget%20Information/Archives/2023%20Budget%20%26%20Audit/",
+  "recipe": "towns/south-plainfield-borough",
+  "versions": [
+    {
+      "sha256": "c1d1581401defdd4c7d8aa6e0e08491fac33f9bf79f988acd95d924dd399cb84",
+      "bytes": 905345,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:29Z",
+      "etag": "\"dd081-600b2312bc2c8\"",
+      "lastModified": "2023-07-17T17:33:09Z",
+      "origin": "fetched"
+    }
+  ]
+}

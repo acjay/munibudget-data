@@ -174,6 +174,8 @@ for r in A:
         continue
     if code in ('50-899', '29-405') and any(a['fcoa'] == code for a in apps):
         continue            # the closing summary page prints the reserve, and any transfer to the school board, a second time
+    if re.search(r'\(Sheet \d+\)$', r['label'].strip()) and any(a['fcoa'] == code and a['amount'] == r2(r['amount']) for a in apps):
+        continue            # the summary page repeats a line, naming the sheet it is from: "(F) Judgments (Sheet 28)" (Old Bridge)
     # Cranbury prints a department's name only on its salaries line ("POLICE S&W"), with a bare "OE" line below it.
     salaries = re.fullmatch(r'(?P<department>.+?) S\s?&\s?W', previous_app['label'].strip()) if previous_app else None
     if r['label'].strip() == 'OE' and not r['parent'] and salaries and r['fcoa'] and r['fcoa'] == previous_app['fcoa']:
@@ -184,6 +186,8 @@ for r in A:
     cat, rule = classify_app(r, r['label'] if not r['parent'] else (r['label'] + ' | ' + r['parent']))
     sec = r['section'] or ''
     inside = True if ('within' in sec.lower() or 'statutory' in sec.lower()) else False if 'excluded' in sec.lower() else None
+    if code == '37-480':
+        inside = '40A:4-45.3cc' not in r['label']       # the form has judgments twice; the law named is the one that exempts them from the cap
     if code and re.match(r'48-9|29-40[5-9]', code):
         inside = False      # school lines of a town whose school district is part of the town government (Type I)
     rec = {'category': cat, 'label_in_source': lab, 'fcoa': code, 'amount': r2(r['amount']), 'inside_cap': inside, 'budget_section': sec[:60],

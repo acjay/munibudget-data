@@ -1,368 +1,375 @@
 {
- "milltown_2025": {
-  "source_file": "town_milltown/2025/Annual-Debt-Statement---2025__Annual_Debt_Statement_-_2025.pdf",
-  "found": true,
-  "source_page": 1,
-  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
-  "rows": {
-   "utility: Bonds and Notes for the Electric Utility": {
-    "gross_debt": 9642687.75,
-    "deduction": 3530918.95,
-    "net_debt": 6111768.8
-   },
-   "utility: Bonds and Notes for the Water & Sewer Utility": {
-    "gross_debt": 5633209.02,
-    "deduction": 5633209.02,
-    "net_debt": 0.0
-   },
-   "municipal_county_general_obligations": {
-    "gross_debt": 13077745.84,
-    "deduction": 0.0,
-    "net_debt": 13077745.84
-   },
-   "total": {
-    "gross_debt": 28353642.61,
-    "deduction": 9164127.97,
-    "net_debt": 19189514.64
-   }
+  "milltown_2025": {
+    "source_file": "town_milltown/2025/Annual-Debt-Statement---2025__Annual_Debt_Statement_-_2025.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "utility: Bonds and Notes for the Electric Utility": {
+        "gross_debt": 9642687.75,
+        "deduction": 3530918.95,
+        "net_debt": 6111768.8
+      },
+      "utility: Bonds and Notes for the Water & Sewer Utility": {
+        "gross_debt": 5633209.02,
+        "deduction": 5633209.02,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 13077745.84,
+        "deduction": 0.0,
+        "net_debt": 13077745.84
+      },
+      "total": {
+        "gross_debt": 28353642.61,
+        "deduction": 9164127.97,
+        "net_debt": 19189514.64
+      }
+    },
+    "net_debt_pct_of_basis": 1.524,
+    "equalized_valuations_3yr": {
+      "2023": 1192310382.0,
+      "2024": 1232694652.0,
+      "2025": 1353005153.0
+    },
+    "statement_date": "December 31, 2025"
   },
-  "net_debt_pct_of_basis": 1.524,
-  "equalized_valuations_3yr": {
-   "2023": 1192310382.0,
-   "2024": 1232694652.0,
-   "2025": 1353005153.0
+  "woodbridge_2025": {
+    "source_file": "town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf",
+    "found": true,
+    "source_page": 79,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 174507411.0,
+        "deduction": 589547.0,
+        "net_debt": 173917864.0
+      },
+      "school_local": {
+        "gross_debt": 160835000.0,
+        "deduction": 160835000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 59351944.0,
+        "deduction": 55240944.0,
+        "net_debt": 4111000.0
+      },
+      "total": {
+        "gross_debt": 394694355.0,
+        "deduction": 216665491.0,
+        "net_debt": 178028864.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.16,
+    "equalized_valuation_basis": 15361298342.86,
+    "statement_date": "June 30, 2025",
+    "note": "The township's fiscal year ends on June 30. The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
   },
-  "statement_date": "December 31, 2025"
- },
- "woodbridge_2025": {
-  "source_file": "town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf",
-  "found": true,
-  "source_page": 79,
-  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-  "printed_in": "audit",
-  "rows": {
-   "general": {
-    "gross_debt": 174507411.0,
-    "deduction": 589547.0,
-    "net_debt": 173917864.0
-   },
-   "school_local": {
-    "gross_debt": 160835000.0,
-    "deduction": 160835000.0,
-    "net_debt": 0.0
-   },
-   "utility": {
-    "gross_debt": 59351944.0,
-    "deduction": 55240944.0,
-    "net_debt": 4111000.0
-   },
-   "total": {
-    "gross_debt": 394694355.0,
-    "deduction": 216665491.0,
-    "net_debt": 178028864.0
-   }
+  "cranbury_2025": {
+    "source_file": "town_cranbury/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 44,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 16020000.0,
+        "deduction": 16020000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 20280376.0,
+        "deduction": 1020000.0,
+        "net_debt": 19260376.0
+      },
+      "total": {
+        "gross_debt": 36300376.0,
+        "deduction": 17040000.0,
+        "net_debt": 19260376.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.743,
+    "equalized_valuation_basis": 2593587683.33,
+    "statement_date": "December 31, 2025",
+    "note": "The next page's borrowing power table prints net debt of 19,612,376 instead. The figure here is the one that the debt's own parts and the printed percent give."
   },
-  "net_debt_pct_of_basis": 1.16,
-  "equalized_valuation_basis": 15361298342.86,
-  "statement_date": "June 30, 2025",
-  "note": "The township's fiscal year ends on June 30. The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
- },
- "cranbury_2025": {
-  "source_file": "town_cranbury/2025/2025-Audit-Report__2025_Audit_Report.pdf",
-  "found": true,
-  "source_page": 44,
-  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-  "printed_in": "audit",
-  "rows": {
-   "school_local": {
-    "gross_debt": 16020000.0,
-    "deduction": 16020000.0,
-    "net_debt": 0.0
-   },
-   "general": {
-    "gross_debt": 20280376.0,
-    "deduction": 1020000.0,
-    "net_debt": 19260376.0
-   },
-   "total": {
-    "gross_debt": 36300376.0,
-    "deduction": 17040000.0,
-    "net_debt": 19260376.0
-   }
+  "plainsboro_2025": {
+    "source_file": "town_plainsboro/2025/Archive.aspx__2025_Audit.pdf",
+    "found": true,
+    "source_page": 53,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 34676742.3,
+        "deduction": 34676742.3,
+        "net_debt": 0.0
+      },
+      "assessment": {
+        "gross_debt": 300000.0,
+        "deduction": 0.0,
+        "net_debt": 300000.0
+      },
+      "general": {
+        "gross_debt": 27843000.0,
+        "deduction": 3736898.78,
+        "net_debt": 24106101.22
+      },
+      "total": {
+        "gross_debt": 62819742.3,
+        "deduction": 38413641.08,
+        "net_debt": 24406101.22
+      }
+    },
+    "net_debt_pct_of_basis": 0.452,
+    "equalized_valuation_basis": 5396465881.0,
+    "statement_date": "December 31, 2025"
   },
-  "net_debt_pct_of_basis": 0.743,
-  "equalized_valuation_basis": 2593587683.33,
-  "statement_date": "December 31, 2025",
-  "note": "The next page's borrowing power table prints net debt of 19,612,376 instead. The figure here is the one that the debt's own parts and the printed percent give."
- },
- "plainsboro_2025": {
-  "source_file": "town_plainsboro/2025/Archive.aspx__2025_Audit.pdf",
-  "found": true,
-  "source_page": 53,
-  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-  "printed_in": "audit",
-  "rows": {
-   "school_regional": {
-    "gross_debt": 34676742.3,
-    "deduction": 34676742.3,
-    "net_debt": 0.0
-   },
-   "assessment": {
-    "gross_debt": 300000.0,
-    "deduction": 0.0,
-    "net_debt": 300000.0
-   },
-   "general": {
-    "gross_debt": 27843000.0,
-    "deduction": 3736898.78,
-    "net_debt": 24106101.22
-   },
-   "total": {
-    "gross_debt": 62819742.3,
-    "deduction": 38413641.08,
-    "net_debt": 24406101.22
-   }
+  "southamboy_2024": {
+    "source_file": "town_south_amboy/search_found/2024-Audit.pdf",
+    "found": true,
+    "source_page": 42,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 27675081.0,
+        "deduction": 139463.0,
+        "net_debt": 27535618.0
+      },
+      "guarantees": {
+        "gross_debt": 2265000.0,
+        "deduction": 2265000.0,
+        "net_debt": 0.0
+      },
+      "school_local": {
+        "gross_debt": 4890000.0,
+        "deduction": 4890000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 34830081.0,
+        "deduction": 7294463.0,
+        "net_debt": 27535618.0
+      }
+    },
+    "net_debt_pct_of_basis": 2.131,
+    "equalized_valuation_basis": 1292447485.71,
+    "statement_date": "December 31, 2024",
+    "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
   },
-  "net_debt_pct_of_basis": 0.452,
-  "equalized_valuation_basis": 5396465881.0,
-  "statement_date": "December 31, 2025"
- },
- "southamboy_2024": {
-  "source_file": "town_south_amboy/search_found/2024-Audit.pdf",
-  "found": true,
-  "source_page": 42,
-  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-  "printed_in": "audit",
-  "rows": {
-   "general": {
-    "gross_debt": 27675081.0,
-    "deduction": 139463.0,
-    "net_debt": 27535618.0
-   },
-   "guarantees": {
-    "gross_debt": 2265000.0,
-    "deduction": 2265000.0,
-    "net_debt": 0.0
-   },
-   "school_local": {
-    "gross_debt": 4890000.0,
-    "deduction": 4890000.0,
-    "net_debt": 0.0
-   },
-   "total": {
-    "gross_debt": 34830081.0,
-    "deduction": 7294463.0,
-    "net_debt": 27535618.0
-   }
+  "monroe_2023": {
+    "source_file": "town_monroe/search_found/23_Monroe_Audit_Final.pdf",
+    "found": true,
+    "source_page": 48,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 89480000.0,
+        "deduction": 89480000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 61349040.11,
+        "deduction": 61349040.11,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 89009870.03,
+        "deduction": 20565513.3,
+        "net_debt": 68444356.73
+      },
+      "total": {
+        "gross_debt": 239838910.14,
+        "deduction": 171394553.41,
+        "net_debt": 68444356.73
+      }
+    },
+    "net_debt_pct_of_basis": 0.57,
+    "equalized_valuation_basis": 12009366172.67,
+    "statement_date": "December 31, 2023"
   },
-  "net_debt_pct_of_basis": 2.131,
-  "equalized_valuation_basis": 1292447485.71,
-  "statement_date": "December 31, 2024",
-  "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
- },
- "monroe_2023": {
-  "source_file": "town_monroe/search_found/23_Monroe_Audit_Final.pdf",
-  "found": true,
-  "source_page": 48,
-  "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-  "printed_in": "audit",
-  "rows": {
-   "school_local": {
-    "gross_debt": 89480000.0,
-    "deduction": 89480000.0,
-    "net_debt": 0.0
-   },
-   "utility": {
-    "gross_debt": 61349040.11,
-    "deduction": 61349040.11,
-    "net_debt": 0.0
-   },
-   "general": {
-    "gross_debt": 89009870.03,
-    "deduction": 20565513.3,
-    "net_debt": 68444356.73
-   },
-   "total": {
-    "gross_debt": 239838910.14,
-    "deduction": 171394553.41,
-    "net_debt": 68444356.73
-   }
+  "middlesex_2025": {
+    "source_file": "town_middlesex/2025/2025-Annual-Debt-Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 5950000.0,
+        "deduction": 5950000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Swimming Pool Utility": {
+        "gross_debt": 156330.0,
+        "deduction": 0.0,
+        "net_debt": 156330.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 17768636.18,
+        "deduction": 40038.38,
+        "net_debt": 17728597.8
+      },
+      "total": {
+        "gross_debt": 23874966.18,
+        "deduction": 5990038.38,
+        "net_debt": 17884927.8
+      }
+    },
+    "net_debt_pct_of_basis": 0.723,
+    "equalized_valuations_3yr": {
+      "2023": 2324028172.0,
+      "2024": 2450877880.0,
+      "2025": 2650249282.0
+    },
+    "statement_date": "December 31, 2025"
   },
-  "net_debt_pct_of_basis": 0.57,
-  "equalized_valuation_basis": 12009366172.67,
-  "statement_date": "December 31, 2023"
- },
- "middlesex_2025": {
-  "source_file": "town_middlesex/2025/2025-Annual-Debt-Statement.pdf",
-  "found": true,
-  "source_page": 1,
-  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
-  "rows": {
-   "school_local": {
-    "gross_debt": 5950000.0,
-    "deduction": 5950000.0,
-    "net_debt": 0.0
-   },
-   "utility: Bonds and Notes for the Swimming Pool Utility": {
-    "gross_debt": 156330.0,
-    "deduction": 0.0,
-    "net_debt": 156330.0
-   },
-   "municipal_county_general_obligations": {
-    "gross_debt": 17768636.18,
-    "deduction": 40038.38,
-    "net_debt": 17728597.8
-   },
-   "total": {
-    "gross_debt": 23874966.18,
-    "deduction": 5990038.38,
-    "net_debt": 17884927.8
-   }
+  "southamboy_2025": {
+    "source_file": "town_south_amboy/2025/2025-ADS.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 4470000.0,
+        "deduction": 4470000.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 28301569.0,
+        "deduction": 254806.0,
+        "net_debt": 28046763.0
+      },
+      "total": {
+        "gross_debt": 32771569.0,
+        "deduction": 4724806.0,
+        "net_debt": 28046763.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.989,
+    "equalized_valuations_3yr": {
+      "2023": 1297821278.0,
+      "2024": 1401735519.0,
+      "2025": 1530169578.0
+    },
+    "statement_date": "December 31, 2025"
   },
-  "net_debt_pct_of_basis": 0.723,
-  "equalized_valuations_3yr": {
-   "2023": 2324028172.0,
-   "2024": 2450877880.0,
-   "2025": 2650249282.0
+  "southriver_2025": {
+    "source_file": "town_south_river/2025/Archive.aspx__2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 855000.0,
+        "deduction": 855000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Water Utility": {
+        "gross_debt": 10557000.0,
+        "deduction": 10557000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Electric Utility": {
+        "gross_debt": 500000.0,
+        "deduction": 500000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Parking Utility": {
+        "gross_debt": 15000.0,
+        "deduction": 15000.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 24307075.39,
+        "deduction": 0.0,
+        "net_debt": 24307075.39
+      },
+      "total": {
+        "gross_debt": 36234075.39,
+        "deduction": 11927000.0,
+        "net_debt": 24307075.39
+      }
+    },
+    "net_debt_pct_of_basis": 1.078,
+    "equalized_valuations_3yr": {
+      "2023": 2008559868.0,
+      "2024": 2250349319.0,
+      "2025": 2506631084.0
+    },
+    "statement_date": "December 31, 2025"
   },
-  "statement_date": "December 31, 2025"
- },
- "southamboy_2025": {
-  "source_file": "town_south_amboy/2025/2025-ADS.pdf",
-  "found": true,
-  "source_page": 1,
-  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
-  "rows": {
-   "school_local": {
-    "gross_debt": 4470000.0,
-    "deduction": 4470000.0,
-    "net_debt": 0.0
-   },
-   "municipal_county_general_obligations": {
-    "gross_debt": 28301569.0,
-    "deduction": 254806.0,
-    "net_debt": 28046763.0
-   },
-   "total": {
-    "gross_debt": 32771569.0,
-    "deduction": 4724806.0,
-    "net_debt": 28046763.0
-   }
+  "spotswood_2024": {
+    "source_file": "town_spotswood/2024/2024_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 18698000.0,
+        "deduction": 18698000.0,
+        "net_debt": 0.0
+      },
+      "utilities": {
+        "gross_debt": 5536374.37,
+        "deduction": 5536374.37,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 16377103.22,
+        "deduction": 0.0,
+        "net_debt": 16377103.22
+      },
+      "total": {
+        "gross_debt": 40611477.59,
+        "deduction": 24234374.37,
+        "net_debt": 16377103.22
+      }
+    },
+    "net_debt_pct_of_basis": 1.457,
+    "equalized_valuations_3yr": {
+      "2022": 1026866073.0,
+      "2023": 1107829113.0,
+      "2024": 1238104463.0
+    },
+    "statement_date": "December 31, 2024"
   },
-  "net_debt_pct_of_basis": 1.989,
-  "equalized_valuations_3yr": {
-   "2023": 1297821278.0,
-   "2024": 1401735519.0,
-   "2025": 1530169578.0
-  },
-  "statement_date": "December 31, 2025"
- },
- "southriver_2025": {
-  "source_file": "town_south_river/2025/Archive.aspx__2025_Annual_Debt_Statement.pdf",
-  "found": true,
-  "source_page": 1,
-  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
-  "rows": {
-   "school_local": {
-    "gross_debt": 855000.0,
-    "deduction": 855000.0,
-    "net_debt": 0.0
-   },
-   "utility: Bonds and Notes for the Water Utility": {
-    "gross_debt": 10557000.0,
-    "deduction": 10557000.0,
-    "net_debt": 0.0
-   },
-   "utility: Bonds and Notes for the Electric Utility": {
-    "gross_debt": 500000.0,
-    "deduction": 500000.0,
-    "net_debt": 0.0
-   },
-   "utility: Bonds and Notes for the Parking Utility": {
-    "gross_debt": 15000.0,
-    "deduction": 15000.0,
-    "net_debt": 0.0
-   },
-   "municipal_county_general_obligations": {
-    "gross_debt": 24307075.39,
-    "deduction": 0.0,
-    "net_debt": 24307075.39
-   },
-   "total": {
-    "gross_debt": 36234075.39,
-    "deduction": 11927000.0,
-    "net_debt": 24307075.39
-   }
-  },
-  "net_debt_pct_of_basis": 1.078,
-  "equalized_valuations_3yr": {
-   "2023": 2008559868.0,
-   "2024": 2250349319.0,
-   "2025": 2506631084.0
-  },
-  "statement_date": "December 31, 2025"
- },
- "spotswood_2024": {
-  "source_file": "town_spotswood/2024/2024_Annual_Debt_Statement.pdf",
-  "found": true,
-  "source_page": 1,
-  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
-  "rows": {
-   "school_local": {
-    "gross_debt": 18698000.0,
-    "deduction": 18698000.0,
-    "net_debt": 0.0
-   },
-   "utilities": {
-    "gross_debt": 5536374.37,
-    "deduction": 5536374.37,
-    "net_debt": 0.0
-   },
-   "municipal_county_general_obligations": {
-    "gross_debt": 16377103.22,
-    "deduction": 0.0,
-    "net_debt": 16377103.22
-   },
-   "total": {
-    "gross_debt": 40611477.59,
-    "deduction": 24234374.37,
-    "net_debt": 16377103.22
-   }
-  },
-  "net_debt_pct_of_basis": 1.457,
-  "equalized_valuations_3yr": {
-   "2022": 1026866073.0,
-   "2023": 1107829113.0,
-   "2024": 1238104463.0
-  },
-  "statement_date": "December 31, 2024"
- },
- "perthamboy_2025": {
-  "source_file": "town_perth_amboy/2025/Appendix_A_2026.pdf",
-  "found": true,
-  "source_page": 26,
-  "read_by": "copied from the city's debt summary, in its appendix of financial information for lenders",
-  "printed_in": "financial appendix",
-  "rows": {
-   "self_liquidating": {
-    "gross_debt": 323500051.11,
-    "deduction": 323500051.11,
-    "net_debt": 0.0
-   },
-   "other": {
-    "gross_debt": 85353642.02,
-    "deduction": 0.0,
-    "net_debt": 85353642.02
-   },
-   "total": {
-    "gross_debt": 408853693.13,
-    "deduction": 323500051.11,
-    "net_debt": 85353642.02
-   }
-  },
-  "net_debt_pct_of_basis": 1.72,
-  "equalized_valuation_basis": 4961403880.0,
-  "statement_date": "December 31, 2025",
-  "note": "The summary splits debt only into self-liquidating (paid from the income of what it built) and other."
- }
+  "carteret_2025": {
+    "source_file": "saved/12/Carteret - 2025 Annual Debt Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 36185000.0,
+        "deduction": 36185000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Sewer Utility": {
+        "gross_debt": 24991163.76,
+        "deduction": 24991163.76,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 105128184.46,
+        "deduction": 1515871.9,
+        "net_debt": 103612312.56
+      },
+      "total": {
+        "gross_debt": 166304348.22,
+        "deduction": 62692035.66,
+        "net_debt": 103612312.56
+      }
+    },
+    "net_debt_pct_of_basis": 2.342,
+    "equalized_valuations_3yr": {
+      "2023": 3795328475.0,
+      "2024": 4409759591.0,
+      "2025": 5066314475.0
+    },
+    "statement_date": "December 31, 2025"
+  }
 }

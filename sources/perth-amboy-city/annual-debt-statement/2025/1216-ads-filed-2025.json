@@ -1,0 +1,20 @@
+{
+  "id": "perth-amboy-city/annual-debt-statement/2025/1216-ads-filed-2025",
+  "title": "Perth Amboy City annual debt statement, 2025 (1216 ads filed 2025)",
+  "publisher": "Perth Amboy City",
+  "covers": {
+    "year": "2025",
+    "towns": "1216"
+  },
+  "originalUrl": "https://www.perthamboynj.org/government/departments/finance_office",
+  "recipe": "towns/perth-amboy-city",
+  "versions": [
+    {
+      "sha256": "65ddc3655e6c0945c853c6e0938dcbeaa9959dc0fb7ca30a09711e21b566aa5b",
+      "bytes": 615357,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

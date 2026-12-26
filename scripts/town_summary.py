@@ -145,7 +145,6 @@ def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: in
 DEBT_PRINTED_IN = {
     None: ('Annual Debt Statement', 'on the form'),
     'audit': ('Annual Debt Statement, as summarized in the audit', 'in the audit'),
-    'financial appendix': ("the town's debt summary, in its appendix of financial information", 'in the summary'),
 }
 
 

@@ -1,0 +1,20 @@
+{
+  "id": "carteret-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Carteret Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Carteret Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1201"
+  },
+  "originalUrl": "https://portal.laserfiche.com/Portal/Browse.aspx?id=13437&repo=r-e165aebc",
+  "recipe": "towns/carteret-borough",
+  "versions": [
+    {
+      "sha256": "6949b6d99008885c6ba71af60cfaae6700dab666312daf3bf0e9def15e4e3e12",
+      "bytes": 8298587,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

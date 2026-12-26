@@ -41,6 +41,8 @@ Differences are the database less the document. Grants are the document’s spen
 | New Brunswick City | 2025 | 112,446,339 | 0 | -1,077,292 | 1,077,292 |
 | North Brunswick Township | 2025 | 65,495,000 | 0 | -2,954,607 | 2,954,607 |
 | North Brunswick Township | 2026 | 67,556,254 | 0 | -2,146,103 | 2,156,103 |
+| Old Bridge Township | 2025 | 73,382,378 | 0 | -1,215,678 | 1,225,678 |
+| Old Bridge Township | 2026 | 79,446,817 | 0 | -2,046,549 | 2,056,549 |
 | Perth Amboy City | 2025 | 99,955,544 | 0 | -3,372,905 | 3,372,905 |
 | Piscataway Township | 2026 | 98,666,034 | 0 | -497,542 | 497,542 |
 | Plainsboro Township | 2025 | 39,581,001 | 0 | -446,392 | 446,392 |
@@ -61,13 +63,11 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | --- | ---: | ---: | ---: | ---: |
 | Carteret Borough | 60,499,921 | 1,593,398 | 1,146,786 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
-| Old Bridge Township | 73,382,378 | 1,215,678 | 805,551 | 0 |
 | Piscataway Township | 86,250,688 | 0 | 10,000 | 0 |
 | Spotswood Borough | not in the database | | | |
 | Woodbridge Township | 205,649,521 | 3,324,662 | 3,319,662 | -5,817,009 |
 
 - **Usable:** Carteret, Highland Park, Piscataway and Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.
-- **Usable with a note:** Old Bridge, whose gap is about $400,000 more than its grants. The cause was not found.
 - **Not usable:** Spotswood (none).
 
 ## Entries copied from another town
@@ -93,20 +93,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 26 of 28 | 0.0% | 5.7% |
-| Revenues | Surplus | 26 of 28 | 0.0% | 5.8% |
-| Revenues | State aid | 28 of 28 | 0.0% | 0.3% |
-| Revenues | Grants | 25 of 28 | 0.0% | 12.4% |
-| Revenues | Local and other revenue, with PILOTs | 23 of 28 | 0.0% | 12.4% |
-| Appropriations | General government | 26 of 28 | 0.3% | 2.5% |
-| Appropriations | Police, fire and EMS | 19 of 28 | 0.6% | 7.4% |
-| Appropriations | Public works | 17 of 28 | 0.4% | 8.8% |
-| Appropriations | Parks and recreation | 26 of 28 | 0.1% | 1.1% |
-| Appropriations | Library | 26 of 28 | 0.0% | 3.4% |
-| Appropriations | Insurance | 25 of 28 | 0.0% | 3.4% |
-| Appropriations | Utilities | 18 of 28 | 0.0% | 8.8% |
-| Appropriations | Pensions | 28 of 28 | 0.0% | 0.5% |
-| Appropriations | Capital | 26 of 28 | 0.0% | 2.4% |
-| Appropriations | Debt service | 27 of 28 | 0.0% | 1.1% |
-| Appropriations | Reserve for uncollected taxes | 28 of 28 | 0.0% | 0.4% |
-| Appropriations | Other | 18 of 28 | 0.7% | 5.7% |
+| Revenues | Property tax | 28 of 30 | 0.0% | 5.7% |
+| Revenues | Surplus | 28 of 30 | 0.0% | 5.8% |
+| Revenues | State aid | 30 of 30 | 0.0% | 0.3% |
+| Revenues | Grants | 27 of 30 | 0.0% | 12.4% |
+| Revenues | Local and other revenue, with PILOTs | 25 of 30 | 0.0% | 12.4% |
+| Appropriations | General government | 28 of 30 | 0.2% | 2.5% |
+| Appropriations | Police, fire and EMS | 21 of 30 | 0.6% | 7.4% |
+| Appropriations | Public works | 19 of 30 | 0.4% | 8.8% |
+| Appropriations | Parks and recreation | 28 of 30 | 0.2% | 1.1% |
+| Appropriations | Library | 28 of 30 | 0.0% | 3.4% |
+| Appropriations | Insurance | 27 of 30 | 0.0% | 3.4% |
+| Appropriations | Utilities | 20 of 30 | 0.1% | 8.8% |
+| Appropriations | Pensions | 30 of 30 | 0.0% | 0.5% |
+| Appropriations | Capital | 28 of 30 | 0.0% | 2.4% |
+| Appropriations | Debt service | 29 of 30 | 0.0% | 1.1% |
+| Appropriations | Reserve for uncollected taxes | 30 of 30 | 0.0% | 0.4% |
+| Appropriations | Other | 20 of 30 | 0.6% | 5.7% |

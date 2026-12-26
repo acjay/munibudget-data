@@ -1,0 +1,20 @@
+{
+  "id": "old-bridge-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Old Bridge Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Old Bridge Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1209"
+  },
+  "originalUrl": "https://www.oldbridge.com/documents/156458",
+  "recipe": "towns/old-bridge-township",
+  "versions": [
+    {
+      "sha256": "7a812b0750613d0a2724be0d8b5c5a1c8920b60831f86fe991366c3cd25eb67f",
+      "bytes": 883849,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

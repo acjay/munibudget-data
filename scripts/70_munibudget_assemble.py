@@ -35,11 +35,13 @@ SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207':
 # The other 19 towns' documents, by the names that scripts 60 to 68 were run with: the adopted budgets, the year-end
 # surplus and the debt statements that could be read. A town with none has only what the statewide tables give.
 TIER_2_DOCUMENTS = {
+    '1201': dict(ads=['carteret_2025']),
     '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
     '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, surplus=['dunellen_2025'], ads=['dunellen_2024']),
     '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
     '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025'], ads=['helmetta_2024']),
     '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
+    '1209': dict(budgets={y: f'oldbridge_{y}' for y in (2025, 2026)}, ads=['oldbridge_2025']),
     '1211': dict(budgets={2025: 'middlesex_2025'}, surplus=['middlesex_2025'], ads=['middlesex_2025']),
     '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, surplus=['milltown_2025'], ads=['milltown_2025']),
     '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
@@ -149,10 +151,8 @@ FISCAL_YEAR_TOWNS = {
 }
 
 # Why each town without a 2025 budget has none.
-SITE_NOT_READ = 'the town\'s website could not be read by a script (docs/gaps.md, G-22)'
 TIER_2_BUDGET_GAPS = {
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
-    '1209': SITE_NOT_READ,
     '1224': 'the borough\'s website has only the budget as introduced in May 2025, not as adopted',
 }
 

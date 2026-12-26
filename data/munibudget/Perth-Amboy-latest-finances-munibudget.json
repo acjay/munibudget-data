@@ -5250,8 +5250,8 @@
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
   "sources": [
    {
-    "id": "perth-amboy-city/financial-appendix/2025/appendix-a-2026",
-    "sha256": "18416fe1556552e3af8faa62a4440ae8bb903ecba7599e17541bb8a9c9bd4755"
+    "id": "perth-amboy-city/annual-debt-statement/2025/1216-ads-filed-2025",
+    "sha256": "65ddc3655e6c0945c853c6e0938dcbeaa9959dc0fb7ca30a09711e21b566aa5b"
    },
    {
     "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
@@ -5260,24 +5260,42 @@
   ],
   "annual_debt_statements": {
    "perthamboy_2025": {
-    "source_file": "town_perth_amboy/2025/Appendix_A_2026.pdf",
+    "source_file": "saved/12/Perth Amboy - 1216_ads_filed_2025.pdf",
     "sources": [
      {
-      "id": "perth-amboy-city/financial-appendix/2025/appendix-a-2026",
-      "sha256": "18416fe1556552e3af8faa62a4440ae8bb903ecba7599e17541bb8a9c9bd4755"
+      "id": "perth-amboy-city/annual-debt-statement/2025/1216-ads-filed-2025",
+      "sha256": "65ddc3655e6c0945c853c6e0938dcbeaa9959dc0fb7ca30a09711e21b566aa5b"
      }
     ],
     "found": true,
-    "source_page": 26,
-    "read_by": "copied from the city's debt summary, in its appendix of financial information for lenders",
-    "printed_in": "financial appendix",
+    "source_page": 1,
     "rows": {
-     "self_liquidating": {
-      "gross_debt": 323500051.11,
-      "deduction": 323500051.11,
+     "school_local": {
+      "gross_debt": 0.0,
+      "deduction": 0.0,
       "net_debt": 0.0
      },
-     "other": {
+     "school_regional": {
+      "gross_debt": 0.0,
+      "deduction": 0.0,
+      "net_debt": 0.0
+     },
+     "utility: Bonds and Notes for the Water & Sewer Utility": {
+      "gross_debt": 321769551.11,
+      "deduction": 321769551.11,
+      "net_debt": 0.0
+     },
+     "utility: Bonds and Notes for the Parking Utility": {
+      "gross_debt": 1130500.0,
+      "deduction": 1130500.0,
+      "net_debt": 0.0
+     },
+     "utility: Bonds and Notes for the Marina Utility": {
+      "gross_debt": 600000.0,
+      "deduction": 600000.0,
+      "net_debt": 0.0
+     },
+     "municipal_county_general_obligations": {
       "gross_debt": 85353642.02,
       "deduction": 0.0,
       "net_debt": 85353642.02
@@ -5288,10 +5306,18 @@
       "net_debt": 85353642.02
      }
     },
+    "layout": "2025",
     "net_debt_pct_of_basis": 1.72,
-    "equalized_valuation_basis": 4961403880.0,
+    "equalized_valuations_3yr": {
+     "2023": 4418182910.0,
+     "2024": 4772616612.0,
+     "2025": 5693412118.0
+    },
     "statement_date": "December 31, 2025",
-    "note": "The summary splits debt only into self-liquidating (paid from the income of what it built) and other.",
+    "checks": {
+     "gross_minus_deduction_equals_net": true,
+     "categories_sum_to_total_gross": true
+    },
     "statement_as_of": "December 31, 2025"
    }
   },
@@ -5355,11 +5381,11 @@
  },
  "debt": {
   "year": 2025,
-  "source": "the town's debt summary, in its appendix of financial information",
+  "source": "Annual Debt Statement",
   "sources": [
    {
-    "id": "perth-amboy-city/financial-appendix/2025/appendix-a-2026",
-    "sha256": "18416fe1556552e3af8faa62a4440ae8bb903ecba7599e17541bb8a9c9bd4755"
+    "id": "perth-amboy-city/annual-debt-statement/2025/1216-ads-filed-2025",
+    "sha256": "65ddc3655e6c0945c853c6e0938dcbeaa9959dc0fb7ca30a09711e21b566aa5b"
    }
   ],
   "net_debt": {
@@ -5372,7 +5398,7 @@
   },
   "net_debt_pct_of_basis": {
    "value": 1.72,
-   "note": "the percent printed in the summary"
+   "note": "the percent printed on the form"
   },
   "gross_debt": {
    "value": 408853693.13,
@@ -5716,6 +5742,16 @@
    "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",
    "result": "passed",
    "detail": "extract 7664 parcels / 1,913,896,500.00 vs tidy 7664.0 / 1,913,896,500.00"
+  },
+  {
+   "name": "ADS perthamboy_2025: gross minus deduction equals net",
+   "result": "passed",
+   "detail": "{'gross_debt': 408853693.13, 'deduction': 323500051.11, 'net_debt': 85353642.02}"
+  },
+  {
+   "name": "ADS perthamboy_2025: categories sum to total gross",
+   "result": "passed",
+   "detail": "{'gross_debt': 408853693.13, 'deduction': 323500051.11, 'net_debt': 85353642.02}"
   },
   {
    "name": "ADS perthamboy_2025: net debt / valuation basis equals the printed percent",

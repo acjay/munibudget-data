@@ -99,9 +99,9 @@
     {
       "table": "muni_appropriations",
       "partition": "all",
-      "sha256": "fda3d3e50ee1b2a519edb036971e967b4254afe4bb72e38b7a1d598e3fab8c36",
-      "bytes": 4163820,
-      "csvSha256": "b8e5fcc722df1b2271ff6c9555f19a8045d4cac71cf78b5c0df8853f0d6ef5e8",
+      "sha256": "8d1b03534db15f5ecca0c32c87b1d834bdb850299ee0c1de9ce8ee2748cb9fd3",
+      "bytes": 4177614,
+      "csvSha256": "f8c14ddf45bc055bf9682a40bf7021c62f85f17ab5f990b9297aeaaad4764c1f",
       "rows": 458625,
       "columns": [
         "muni_code",
@@ -111,11 +111,11 @@
         "function",
         "object",
         "caps",
-        "is_grant_offset",
         "amount",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "f663a4ae855b67ed4382cdf6b34007880f9a596d"
     },
     {
       "table": "muni_revenues",

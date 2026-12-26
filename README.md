@@ -17,3 +17,6 @@ Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `-
 
 ## OCR (2026-12-23)
 `scripts/44_ocr_scanned.py` (plan, run, rotate, assemble); method in `docs/methodology.md` 2.5; results in `docs/ocr-results.md`.
+
+## R2 access (2026-12-26)
+`r2-gateway/` is the Cloudflare Worker through which the fetch session reads `munibudget-staging` and adds to `munibudget-data`; `scripts/r2.py` is its client. Rules, requests and deployment: `r2-gateway/README.md`.

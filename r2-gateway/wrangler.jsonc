@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "munibudget-r2-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // The secret ACCESS_TOKEN is set with `wrangler secret put ACCESS_TOKEN`, never here.
+  "r2_buckets": [
+    { "binding": "STAGING", "bucket_name": "munibudget-staging" },
+    { "binding": "DATA", "bucket_name": "munibudget-data" }
+  ]
+}

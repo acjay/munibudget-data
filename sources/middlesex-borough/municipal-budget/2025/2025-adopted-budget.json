@@ -1,0 +1,20 @@
+{
+  "id": "middlesex-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Middlesex Borough municipal budget, 2025 (2025-Adopted-Budget)",
+  "publisher": "Middlesex Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1211"
+  },
+  "originalUrl": "https://www.middlesexboro-nj.gov/s/2025-Adopted-Budget.pdf",
+  "recipe": "towns/middlesex-borough",
+  "versions": [
+    {
+      "sha256": "3e8e4ad50e8e248b2b7347fc1a66056caa0975e215b0385cebbcdc154d9204be",
+      "bytes": 1198309,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:39Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -2775,11 +2775,58 @@
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
   "sources": [
    {
+    "id": "spotswood-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+    "sha256": "349c3b73b93d278641c0665c59c25d441d4b35f2ce4997e37f7bc85b06bfb986"
+   },
+   {
     "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
     "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
    }
   ],
-  "annual_debt_statements": {},
+  "annual_debt_statements": {
+   "spotswood_2024": {
+    "source_file": "town_spotswood/2024/2024_Annual_Debt_Statement.pdf",
+    "sources": [
+     {
+      "id": "spotswood-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+      "sha256": "349c3b73b93d278641c0665c59c25d441d4b35f2ce4997e37f7bc85b06bfb986"
+     }
+    ],
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+     "school_local": {
+      "gross_debt": 18698000.0,
+      "deduction": 18698000.0,
+      "net_debt": 0.0
+     },
+     "utilities": {
+      "gross_debt": 5536374.37,
+      "deduction": 5536374.37,
+      "net_debt": 0.0
+     },
+     "municipal_county_general_obligations": {
+      "gross_debt": 16377103.22,
+      "deduction": 0.0,
+      "net_debt": 16377103.22
+     },
+     "total": {
+      "gross_debt": 40611477.59,
+      "deduction": 24234374.37,
+      "net_debt": 16377103.22
+     }
+    },
+    "net_debt_pct_of_basis": 1.457,
+    "equalized_valuations_3yr": {
+     "2022": 1026866073.0,
+     "2023": 1107829113.0,
+     "2024": 1238104463.0
+    },
+    "statement_date": "December 31, 2024",
+    "statement_as_of": "December 31, 2024"
+   }
+  },
   "debt_service_in_budget_appropriations": {
    "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
    "by_year": {}
@@ -2836,7 +2883,32 @@
   ],
   "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
  },
- "debt": null,
+ "debt": {
+  "year": 2024,
+  "source": "Annual Debt Statement",
+  "sources": [
+   {
+    "id": "spotswood-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+    "sha256": "349c3b73b93d278641c0665c59c25d441d4b35f2ce4997e37f7bc85b06bfb986"
+   }
+  ],
+  "net_debt": {
+   "value": 16377103.22,
+   "unit": "USD"
+  },
+  "equalized_valuation_basis_3yr_avg": {
+   "value": 1124266549.67,
+   "unit": "USD"
+  },
+  "net_debt_pct_of_basis": {
+   "value": 1.457,
+   "note": "the percent printed on the form"
+  },
+  "gross_debt": {
+   "value": 40611477.59,
+   "unit": "USD"
+  }
+ },
  "surplus_detail": {
   "year": 2025,
   "source": "Annual Financial Statement (current fund surplus sheet) or audit",
@@ -3063,12 +3135,17 @@
    "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",
    "result": "passed",
    "detail": "extract 2529 parcels / 655,427,600.00 vs tidy 2529.0 / 655,427,600.00"
+  },
+  {
+   "name": "ADS spotswood_2024: net debt / valuation basis equals the printed percent",
+   "result": "passed",
+   "detail": "1.4567 vs 1.457"
   }
  ],
  "missing_from_this_draft": [
   {
    "item": "2025 municipal budget by line",
-   "tried": "the town's website could not be read by a script (docs/gaps.md, G-22 to G-24)",
+   "tried": "the borough's website has only the budget as introduced in May 2025, not as adopted",
    "next": "see docs/gaps.md"
   },
   {
@@ -3088,7 +3165,7 @@
   },
   {
    "item": "Annual Debt Statement for December 31, 2025",
-   "tried": "no 2025 statement collected; no statement was collected; UFB-basis debt rows for 2024-2026 are given separately",
+   "tried": "no 2025 statement collected; the most recent collected is spotswood_2024; UFB-basis debt rows for 2024-2026 are given separately",
    "next": "download the 2025 ADS from the municipality or DLGS"
   },
   {

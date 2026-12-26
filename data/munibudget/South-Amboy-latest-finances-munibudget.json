@@ -142,7 +142,18 @@
     }
    ]
   },
-  "budget_total_revenues": null
+  "budget_total_revenues": {
+   "value": 23174709.24,
+   "year": 2025,
+   "fcoa": "13-299",
+   "source": "town_south_amboy/2025/2025-Adopted-Budget.pdf",
+   "sources": [
+    {
+     "id": "south-amboy-city/municipal-budget/2025/2025-adopted-budget",
+     "sha256": "3db9415d9eb0436eabbbf690a8f720b886be8bc9995b2293829a9c36cfaed3b5"
+    }
+   ]
+  }
  },
  "levy_split": {
   "year": 2025,
@@ -749,14 +760,1435 @@
  },
  "budget_revenues": {
   "year": 2025,
-  "lines": null,
-  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for South Amboy.",
+  "source": "town_south_amboy/2025/2025-Adopted-Budget.pdf",
+  "sources": [
+   {
+    "id": "south-amboy-city/municipal-budget/2025/2025-adopted-budget",
+    "sha256": "3db9415d9eb0436eabbbf690a8f720b886be8bc9995b2293829a9c36cfaed3b5"
+   }
+  ],
+  "lines": [
+   {
+    "category": "surplus",
+    "label_in_source": "Surplus Anticipated",
+    "fcoa": "08-101",
+    "amount": 1980000.0,
+    "budget_section": "surplus",
+    "category_rule": "FCOA 08-101 surplus anticipated",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Alcoholic Beverages",
+    "fcoa": "08-103",
+    "amount": 26900.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Other",
+    "fcoa": "08-104",
+    "amount": 15200.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Fees and Permits",
+    "fcoa": "08-105",
+    "amount": 41800.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Municipal Court",
+    "fcoa": "08-110",
+    "amount": 89800.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Interest and Costs on Taxes",
+    "fcoa": "08-112",
+    "amount": 30000.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Interest on Investments and Deposits",
+    "fcoa": "08-113",
+    "amount": 300000.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Sewer User Fees",
+    "fcoa": "08-123",
+    "amount": 1558200.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Housing Inspection Program",
+    "fcoa": "08-134",
+    "amount": 158900.0,
+    "budget_section": "A",
+    "category_rule": "budget Section A (local revenues)",
+    "source_page": 11,
+    "source_sheet": "4"
+   },
+   {
+    "category": "stateAid",
+    "label_in_source": "Energy Receipts Tax (P.L. 1997, Chapters 162 & 167)",
+    "fcoa": "09-202",
+    "amount": 3918452.56,
+    "budget_section": "B",
+    "category_rule": "budget Section B state aid without offsetting appropriations",
+    "source_page": 15,
+    "source_sheet": "5",
+    "state_aid_type": "energy_receipts_tax"
+   },
+   {
+    "category": "localRevenues",
+    "label_in_source": "Uniform Construction Code Fees",
+    "fcoa": "08-160",
+    "amount": 290750.0,
+    "budget_section": "C",
+    "category_rule": "budget Section C (dedicated Uniform Construction Code fees, mapped to local revenues as in the UFB mapping)",
+    "source_page": 16,
+    "source_sheet": "6"
+   },
+   {
+    "category": "grants",
+    "label_in_source": "Emergency Management Agency Assistance (EMAA) Grant",
+    "fcoa": "10-537",
+    "amount": 10000.0,
+    "budget_section": "F",
+    "category_rule": "budget Section F public and private revenues offset with appropriations",
+    "source_page": 21,
+    "source_sheet": "9"
+   },
+   {
+    "category": "grants",
+    "label_in_source": "Body Armor Replacement Fund",
+    "fcoa": "10-505",
+    "amount": 2446.53,
+    "budget_section": "F",
+    "category_rule": "budget Section F public and private revenues offset with appropriations",
+    "source_page": 21,
+    "source_sheet": "9"
+   },
+   {
+    "category": "grants",
+    "label_in_source": "Municipal Alliance Against Alcoholism and Drug Abuse",
+    "fcoa": "10-506",
+    "amount": 8288.0,
+    "budget_section": "F",
+    "category_rule": "budget Section F public and private revenues offset with appropriations",
+    "source_page": 21,
+    "source_sheet": "9"
+   },
+   {
+    "category": "grants",
+    "label_in_source": "Local Recreation Improvement Grant",
+    "fcoa": "10-671",
+    "amount": 68000.0,
+    "budget_section": "F",
+    "category_rule": "budget Section F public and private revenues offset with appropriations",
+    "source_page": 21,
+    "source_sheet": "9"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "C.A.T.V. Franchise Fees",
+    "fcoa": "08-117",
+    "amount": 53784.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "C.A.T.V. Franchise Fees"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "M.C.U.A. - Refund",
+    "fcoa": "08-240",
+    "amount": 21280.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "M.C.U.A. - Refund"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - Woodmont",
+    "fcoa": "08-130",
+    "amount": 630000.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - Robert Noble Manor",
+    "fcoa": "08-130",
+    "amount": 7800.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - South Amboy Housing Authority",
+    "fcoa": "08-130",
+    "amount": 50000.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - Hillcrest Manor",
+    "fcoa": "08-130",
+    "amount": 40800.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - Shoregate",
+    "fcoa": "08-130",
+    "amount": 145000.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "pilots",
+    "label_in_source": "Payment in Lieu of Taxes (PILOT) - Station Bay",
+    "fcoa": "08-130",
+    "amount": 1300000.0,
+    "budget_section": "G",
+    "category_rule": "label names a payment in lieu of taxes",
+    "source_page": 23,
+    "source_sheet": "10"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "Police Off Duty - Administrative Charges",
+    "fcoa": "08-133",
+    "amount": 100500.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "Police Off Duty - Administrative Charges"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "South Amboy Redevelopement Authority Contribution",
+    "fcoa": "08-240",
+    "amount": 200000.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "South Amboy Redevelopement Authority Contribution"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "Reserve for Debt Service",
+    "fcoa": "08-227",
+    "amount": 73500.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "Reserve for Debt Service"
+   },
+   {
+    "category": "otherRevenue",
+    "label_in_source": "Excess Loan Proceeds",
+    "fcoa": "08-243",
+    "amount": 17723.0,
+    "budget_section": "G",
+    "category_rule": "budget Section G other special item",
+    "source_page": 23,
+    "source_sheet": "10",
+    "other_name": "Excess Loan Proceeds"
+   },
+   {
+    "category": "propertyTax",
+    "label_in_source": "Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes",
+    "fcoa": "07-190",
+    "amount": 11568340.44,
+    "budget_section": "summary",
+    "category_rule": "FCOA 07-190 amount to be raised by taxes (municipal purposes)",
+    "source_page": 25,
+    "source_sheet": "11",
+    "part": "municipal_purposes"
+   },
+   {
+    "category": "propertyTax",
+    "label_in_source": "Minimum Library Tax",
+    "fcoa": "07-192",
+    "amount": 467244.71,
+    "budget_section": "summary",
+    "category_rule": "FCOA 07-192 minimum library tax (counted in propertyTax; library part shown separately)",
+    "source_page": 25,
+    "source_sheet": "11",
+    "part": "library"
+   }
+  ],
+  "by_category": {
+   "surplus": 1980000.0,
+   "localRevenues": 2511550.0,
+   "stateAid": 3918452.56,
+   "grants": 88734.53,
+   "otherRevenue": 466787.0,
+   "pilots": 2173600.0,
+   "propertyTax": 12035585.15
+  },
+  "printed_totals": {
+   "08-100": 1980000.0,
+   "08-001": 2220800.0,
+   "09-001": 3918452.56,
+   "08-002": 290750.0,
+   "10-001": 88734.53,
+   "08-004": 2640387.0,
+   "08-101": 1980000.0,
+   "13-099": 9159124.09,
+   "13-199": 11139124.09,
+   "07-199": 12035585.15,
+   "13-299": 23174709.24
+  },
   "other_years": {}
  },
  "budget_appropriations": {
   "year": 2025,
-  "lines": null,
-  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for South Amboy.",
+  "source": "town_south_amboy/2025/2025-Adopted-Budget.pdf",
+  "sources": [
+   {
+    "id": "south-amboy-city/municipal-budget/2025/2025-adopted-budget",
+    "sha256": "3db9415d9eb0436eabbbf690a8f720b886be8bc9995b2293829a9c36cfaed3b5"
+   }
+  ],
+  "lines": [
+   {
+    "category": "generalGovernment",
+    "label_in_source": "General Administration - Salaries & Wages",
+    "fcoa": "20-100",
+    "amount": 455000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "General Administration - Other Expenses",
+    "fcoa": "20-100",
+    "amount": 137000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Mayor & Council - Salaries & Wages",
+    "fcoa": "20-110",
+    "amount": 56630.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Mayor & Council - Other Expenses",
+    "fcoa": "20-110",
+    "amount": 13000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Municipal Clerk - Salaries & Wages",
+    "fcoa": "20-120",
+    "amount": 175000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Municipal Clerk - Other Expenses",
+    "fcoa": "20-120",
+    "amount": 16000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Codification of Ordinances - Other Expenses",
+    "fcoa": "20-120",
+    "amount": 12000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Financial Administration - Salaries & Wages",
+    "fcoa": "20-130",
+    "amount": 242000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Financial Administration - Other Expenses",
+    "fcoa": "20-130",
+    "amount": 45000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Audit Services - Other Expenses",
+    "fcoa": "20-135",
+    "amount": 62000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Revenue Administration - Salaries & Wages",
+    "fcoa": "20-145",
+    "amount": 194000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Revenue Administration - Other Expenses",
+    "fcoa": "20-145",
+    "amount": 19500.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Tax Assessment Administration - Salaries & Wages",
+    "fcoa": "20-150",
+    "amount": 38000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Tax Assessment Administration - Other Expenses",
+    "fcoa": "20-150",
+    "amount": 6500.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\"",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 26,
+    "source_sheet": "12"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Legal Services - Other Expenses",
+    "fcoa": "20-155",
+    "amount": 180000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Engineering Services - Other Expenses",
+    "fcoa": "20-165",
+    "amount": 330000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Planning Board - Salaries & Wages",
+    "fcoa": "21-180",
+    "amount": 7400.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Planning Board - Other Expenses",
+    "fcoa": "21-180",
+    "amount": 58000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Liability Insurance - Other Expenses",
+    "fcoa": "23-210",
+    "amount": 439000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Workers Compensation Insurance - Other Expenses",
+    "fcoa": "23-215",
+    "amount": 458000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Employee Group Insurance - Other Expenses",
+    "fcoa": "23-220",
+    "amount": 2632760.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Health Benefits Waiver - Salaries & Wages",
+    "fcoa": "23-222",
+    "amount": 55000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Disability Insurance - Other Expenses",
+    "fcoa": "23-225",
+    "amount": 9000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "police",
+    "label_in_source": "Police Department - Salaries & Wages",
+    "fcoa": "25-240",
+    "amount": 5239000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "heading names the police department (court and public defender share FCOA 25-240 but are general government)",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "police",
+    "label_in_source": "Police Department - Other Expenses",
+    "fcoa": "25-240",
+    "amount": 220000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "heading names the police department (court and public defender share FCOA 25-240 but are general government)",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Office of Emergency Management - Salaries & Wages",
+    "fcoa": "25-252",
+    "amount": 26500.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Office of Emergency Management - Other Expenses",
+    "fcoa": "25-252",
+    "amount": 11000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 27,
+    "source_sheet": "13"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Aid to Volunteer Fire Companies - Other Expenses",
+    "fcoa": "25-255",
+    "amount": 100000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 28,
+    "source_sheet": "14",
+    "expense_type": "other_expenses"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Aid to Volunteer Ambulance Squad - Other Expenses",
+    "fcoa": "25-260",
+    "amount": 20000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "E.M.S. - Other Expenses",
+    "fcoa": "25-261",
+    "amount": 38000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Fire Department - Other Expenses",
+    "fcoa": "25-265",
+    "amount": 64000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Municipal Prosecuter's Office - Salaries & Wages",
+    "fcoa": "25-275",
+    "amount": 19720.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 25-275 prosecutor",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Streets and Road Maintenance - Salaries & Wages",
+    "fcoa": "26-290",
+    "amount": 706000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Streets and Road Maintenance - Other Expenses",
+    "fcoa": "26-290",
+    "amount": 90000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Sewer Maintenance - Salaries & Wages",
+    "fcoa": "26-295",
+    "amount": 161000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Sewer Maintenance - Other Expenses",
+    "fcoa": "26-295",
+    "amount": 145000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Shade Tree Commission - Other Expenses",
+    "fcoa": "26-300",
+    "amount": 10000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Solid Waste Collection - Salaries & Wages",
+    "fcoa": "26-305",
+    "amount": 466000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Solid Waste Collection - Other Expenses",
+    "fcoa": "26-305",
+    "amount": 613000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Recycling Program - Salaries & Wages",
+    "fcoa": "26-305",
+    "amount": 2790.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Recycling Program - Other Expenses",
+    "fcoa": "26-305",
+    "amount": 800.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 28,
+    "source_sheet": "14",
+    "expense_type": "other_expenses"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Buildings and Grounds - Salaries & Wages",
+    "fcoa": "26-310",
+    "amount": 88000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Buildings and Grounds - Other Expenses",
+    "fcoa": "26-310",
+    "amount": 190000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Vehicle Maintenance - Salaries & Wages",
+    "fcoa": "26-315",
+    "amount": 204000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Vehicle Maintenance - Other Expenses",
+    "fcoa": "26-315",
+    "amount": 120000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Board of Health - Salaries & Wages",
+    "fcoa": "27-330",
+    "amount": 4884.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Board of Health - Salaries & Wages"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Board of Health - Other Expenses",
+    "fcoa": "27-330",
+    "amount": 82000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Board of Health - Other Expenses"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Registrar of Vital Statistics - Salaries & Wages",
+    "fcoa": "27-330",
+    "amount": 11770.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Registrar of Vital Statistics - Salaries & Wages"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Registrar of Vital Statistics - Other Expenses",
+    "fcoa": "27-330",
+    "amount": 1800.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Registrar of Vital Statistics - Other Expenses"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Animal Control Services - Other Expenses",
+    "fcoa": "27-340",
+    "amount": 30000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Animal Control Services - Other Expenses"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Senior Citizen Services & Programs - Salaries & Wages",
+    "fcoa": "27-365",
+    "amount": 144000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Senior Citizen Services & Programs - Salaries & Wages"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Senior Citizen Services & Programs - Other Expenses",
+    "fcoa": "27-365",
+    "amount": 20000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "health and human services",
+    "source_page": 29,
+    "source_sheet": "15",
+    "other_name": "Senior Citizen Services & Programs - Other Expenses"
+   },
+   {
+    "category": "parksAndRecreation",
+    "label_in_source": "Recreation Services & Programs - Salaries & Wages",
+    "fcoa": "28-370",
+    "amount": 88000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 28 recreation and parks (as printed, including items such as the cable channel and public events that carry code 28-370)",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "parksAndRecreation",
+    "label_in_source": "Recreation Services & Programs - Other Expenses",
+    "fcoa": "28-370",
+    "amount": 47000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 28 recreation and parks (as printed, including items such as the cable channel and public events that carry code 28-370)",
+    "source_page": 29,
+    "source_sheet": "15"
+   },
+   {
+    "category": "parksAndRecreation",
+    "label_in_source": "Historical Society of South Amboy - Other Expenses",
+    "fcoa": "28-370",
+    "amount": 9000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 28 recreation and parks (as printed, including items such as the cable channel and public events that carry code 28-370)",
+    "source_page": 30,
+    "source_sheet": "15a",
+    "expense_type": "other_expenses"
+   },
+   {
+    "category": "parksAndRecreation",
+    "label_in_source": "South Amboy Arts District - Other Expenses",
+    "fcoa": "28-370",
+    "amount": 9000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "FCOA 28 recreation and parks (as printed, including items such as the cable channel and public events that carry code 28-370)",
+    "source_page": 30,
+    "source_sheet": "15a"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Municipal Court - Salaries & Wages",
+    "fcoa": "43-490",
+    "amount": 148000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "municipal court, public defender and prosecutor are general government (as in the UFB mapping)",
+    "source_page": 30,
+    "source_sheet": "15a"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Municipal Court - Other Expenses",
+    "fcoa": "43-490",
+    "amount": 14000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "municipal court, public defender and prosecutor are general government (as in the UFB mapping)",
+    "source_page": 30,
+    "source_sheet": "15a"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Public Defender - Other Expenses",
+    "fcoa": "43-495",
+    "amount": 8000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within\"CAPS\" - (continued)",
+    "category_rule": "municipal court, public defender and prosecutor are general government (as in the UFB mapping)",
+    "source_page": 30,
+    "source_sheet": "15a"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Construction Official - Salaries and Wages",
+    "fcoa": "22-195",
+    "amount": 482000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 35,
+    "source_sheet": "16",
+    "expense_type": "salaries_and_wages"
+   },
+   {
+    "category": "generalGovernment",
+    "label_in_source": "Construction Official - Other Expenses",
+    "fcoa": "22-195",
+    "amount": 10000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 20s general government, land use or construction code",
+    "source_page": 35,
+    "source_sheet": "16",
+    "expense_type": "other_expenses"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Celebration of Public Events - Other Expenses",
+    "fcoa": "30-420",
+    "amount": 55000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 30 unclassified",
+    "source_page": 37,
+    "source_sheet": "17",
+    "expense_type": "other_expenses",
+    "other_name": "Celebration of Public Events - Other Expenses"
+   },
+   {
+    "category": "utilities",
+    "label_in_source": "Electricity - Other Expenses",
+    "fcoa": "31-435",
+    "amount": 235000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "electricity, street lighting, telephone, gas and fuel (FCOA 31 utilities and bulk purchases)",
+    "source_page": 37,
+    "source_sheet": "17"
+   },
+   {
+    "category": "utilities",
+    "label_in_source": "Telecommunications - Other Expenses",
+    "fcoa": "31-440",
+    "amount": 280000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "electricity, street lighting, telephone, gas and fuel (FCOA 31 utilities and bulk purchases)",
+    "source_page": 37,
+    "source_sheet": "17"
+   },
+   {
+    "category": "utilities",
+    "label_in_source": "Water - Other Expenses",
+    "fcoa": "31-445",
+    "amount": 295000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "electricity, street lighting, telephone, gas and fuel (FCOA 31 utilities and bulk purchases)",
+    "source_page": 37,
+    "source_sheet": "17"
+   },
+   {
+    "category": "utilities",
+    "label_in_source": "Natural Gas - Other Expenses",
+    "fcoa": "31-446",
+    "amount": 25000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "electricity, street lighting, telephone, gas and fuel (FCOA 31 utilities and bulk purchases)",
+    "source_page": 37,
+    "source_sheet": "17"
+   },
+   {
+    "category": "utilities",
+    "label_in_source": "Petroleum Products - Other Expenses",
+    "fcoa": "31-447",
+    "amount": 175000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "electricity, street lighting, telephone, gas and fuel (FCOA 31 utilities and bulk purchases)",
+    "source_page": 37,
+    "source_sheet": "17"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Salary and Wage Adjustments",
+    "fcoa": "30-425",
+    "amount": 30000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "FCOA 30 unclassified",
+    "source_page": 37,
+    "source_sheet": "17",
+    "other_name": "Salary and Wage Adjustments"
+   },
+   {
+    "category": "other",
+    "label_in_source": "B. Contingent",
+    "fcoa": "35-470",
+    "amount": 4000.0,
+    "inside_cap": true,
+    "budget_section": "(A) Operations - within \"CAPS\" - (continued)",
+    "category_rule": "no rule matched; named line kept",
+    "source_page": 38,
+    "source_sheet": "17a",
+    "expense_type": "other_expenses",
+    "other_name": "B. Contingent"
+   },
+   {
+    "category": "pensions",
+    "label_in_source": "Public Employees’ Retirement System",
+    "fcoa": "36-471",
+    "amount": 452123.0,
+    "inside_cap": true,
+    "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
+    "category_rule": "FCOA 36 statutory pension and social-security contributions",
+    "source_page": 41,
+    "source_sheet": "19"
+   },
+   {
+    "category": "pensions",
+    "label_in_source": "Social Security System (0.A.S.I.)",
+    "fcoa": "36-472",
+    "amount": 365000.0,
+    "inside_cap": true,
+    "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
+    "category_rule": "FCOA 36 statutory pension and social-security contributions",
+    "source_page": 41,
+    "source_sheet": "19"
+   },
+   {
+    "category": "pensions",
+    "label_in_source": "Police and Firemen's Retirement System of NJ",
+    "fcoa": "36-475",
+    "amount": 1412233.0,
+    "inside_cap": true,
+    "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
+    "category_rule": "FCOA 36 statutory pension and social-security contributions",
+    "source_page": 41,
+    "source_sheet": "19"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "(N.J.S.A. 43:21-3 et seq.)",
+    "fcoa": "23-225",
+    "amount": 10000.0,
+    "inside_cap": true,
+    "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 41,
+    "source_sheet": "19"
+   },
+   {
+    "category": "pensions",
+    "label_in_source": "Defined Contribution Retirement Program (DCRP)",
+    "fcoa": "36-477",
+    "amount": 10000.0,
+    "inside_cap": true,
+    "budget_section": "(E) Deferred Charges and Statutory Expenditures -",
+    "category_rule": "FCOA 36 statutory pension and social-security contributions",
+    "source_page": 41,
+    "source_sheet": "19"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Sewerage Processing & Disposal - Other Expenses",
+    "fcoa": "31-456",
+    "amount": 787500.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations Excluded from \"CAPS\"",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 42,
+    "source_sheet": "20"
+   },
+   {
+    "category": "library",
+    "label_in_source": "Municipal Library - Other Expenses",
+    "fcoa": "29-391",
+    "amount": 467244.71,
+    "inside_cap": false,
+    "budget_section": "(A) Operations Excluded from \"CAPS\"",
+    "category_rule": "label or FCOA 29-390 is the free public library",
+    "source_page": 42,
+    "source_sheet": "20"
+   },
+   {
+    "category": "fireAndEms",
+    "label_in_source": "Length of Service Award Program",
+    "fcoa": "25-286",
+    "amount": 150000.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations Excluded from \"CAPS\"",
+    "category_rule": "fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)",
+    "source_page": 42,
+    "source_sheet": "20"
+   },
+   {
+    "category": "publicWorks",
+    "label_in_source": "Recycling Tax",
+    "fcoa": "32-465",
+    "amount": 16000.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations Excluded from \"CAPS\"",
+    "category_rule": "FCOA 26 and 32 public works, sanitation and landfill; sewer system and sewerage authority charges",
+    "source_page": 42,
+    "source_sheet": "20"
+   },
+   {
+    "category": "insurance",
+    "label_in_source": "Employee Group Insurance - Other Expenses",
+    "fcoa": "23-220",
+    "amount": 168740.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations Excluded from \"CAPS\"",
+    "category_rule": "FCOA 23 or insurance heading/label",
+    "source_page": 42,
+    "source_sheet": "20"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Matching Funds for Grants",
+    "fcoa": "41-899",
+    "amount": 3000.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 49,
+    "source_sheet": "24"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Municipal Alliance Against Alcoholism & Drug Abuse",
+    "fcoa": "41-506",
+    "amount": 8288.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 49,
+    "source_sheet": "24"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Municipal Alliance Against Alcoholism & Drug Abuse LM",
+    "fcoa": "41-899",
+    "amount": 1572.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 49,
+    "source_sheet": "24"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Body Armor Replacement Fund",
+    "fcoa": "41-505",
+    "amount": 2446.53,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 49,
+    "source_sheet": "24"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Emergency Management Agency Assistance Grant",
+    "fcoa": "41-537",
+    "amount": 10000.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 49,
+    "source_sheet": "24"
+   },
+   {
+    "category": "grantFundedPrograms",
+    "label_in_source": "Local Recreation Improvement Grant",
+    "fcoa": "41-671",
+    "amount": 68000.0,
+    "inside_cap": false,
+    "budget_section": "(A) Operations - Excluded from \"CAPS\"",
+    "category_rule": "public and private programs offset by revenues (FCOA 40-999 block)",
+    "source_page": 50,
+    "source_sheet": "24a",
+    "expense_type": "other_expenses"
+   },
+   {
+    "category": "capital",
+    "label_in_source": "Capital Improvement Fund",
+    "fcoa": "44-901",
+    "amount": 75000.0,
+    "inside_cap": false,
+    "budget_section": "(C) Capital Improvements - Excluded from \"CAPS\"",
+    "category_rule": "listed under (C) Capital Improvements on the budget form",
+    "source_page": 52,
+    "source_sheet": "26"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Payment of Bond Principal",
+    "fcoa": "45-920",
+    "amount": 1310000.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Payment of Bond Anticipation Notes and Capital Notes",
+    "fcoa": "45-925",
+    "amount": 100.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Interest on Bonds",
+    "fcoa": "45-930",
+    "amount": 694850.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Interest on Notes",
+    "fcoa": "45-935",
+    "amount": 200000.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Principal",
+    "fcoa": "45-941",
+    "amount": 253300.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "debtService",
+    "label_in_source": "Interest",
+    "fcoa": "45-941",
+    "amount": 62200.0,
+    "inside_cap": false,
+    "budget_section": "(D) Municipal Debt Service - Excluded from \"CAPS\"",
+    "category_rule": "listed under (D) Municipal Debt Service on the budget form",
+    "source_page": 54,
+    "source_sheet": "27"
+   },
+   {
+    "category": "other",
+    "label_in_source": "Emergency Authorizations",
+    "fcoa": "46-870",
+    "amount": 39558.0,
+    "inside_cap": false,
+    "budget_section": "(E) Deferred Charges - Municipal - Excluded from \"CAPS\"",
+    "category_rule": "deferred charges",
+    "source_page": 56,
+    "source_sheet": "28",
+    "other_name": "Emergency Authorizations"
+   },
+   {
+    "category": "uncollectedTaxReserve",
+    "label_in_source": "Reserve for Uncollected Taxes",
+    "fcoa": "50-899",
+    "amount": 223500.0,
+    "inside_cap": null,
+    "budget_section": "(M) Reserve for Uncollected Taxes",
+    "category_rule": "FCOA 50-899 reserve for uncollected taxes",
+    "source_page": 57,
+    "source_sheet": "29"
+   }
+  ],
+  "by_category": {
+   "generalGovernment": 2728750.0,
+   "insurance": 3772500.0,
+   "police": 5459000.0,
+   "fireAndEms": 409500.0,
+   "publicWorks": 3600090.0,
+   "other": 423012.0,
+   "parksAndRecreation": 153000.0,
+   "utilities": 1010000.0,
+   "pensions": 2239356.0,
+   "library": 467244.71,
+   "grantFundedPrograms": 93306.53,
+   "capital": 75000.0,
+   "debtService": 2520450.0,
+   "uncollectedTaxReserve": 223500.0
+  },
+  "printed_totals": {
+   "34-199": 16380054.0,
+   "34-201": 16384054.0,
+   "34-209": 2249356.0,
+   "34-299": 18633410.0,
+   "34-300": 1589484.71,
+   "40-999": 93306.53,
+   "34-305": 1682791.24,
+   "44-999": 75000.0,
+   "45-999": 2520450.0,
+   "34-309": 4317799.24,
+   "34-399": 4317799.24,
+   "34-400": 22951209.24,
+   "34-499": 23174709.24,
+   "46-999": 39558.0
+  },
+  "utility_budgets": {},
   "other_years": {}
  },
  "school_district": {
@@ -2753,6 +4185,10 @@
     "sha256": "8a12d421d0839d3a9ad9c425d75b1ee59ba6e336c0e6e1cddede051f922b4afc"
    },
    {
+    "id": "south-amboy-city/annual-debt-statement/2025/2025-ads",
+    "sha256": "6d191748fee8ceeb14b849bfe71f3c91bf8951293c656d2a8e28b77262c3aa74"
+   },
+   {
     "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
     "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
    }
@@ -2797,11 +4233,50 @@
     "statement_date": "December 31, 2024",
     "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035.",
     "statement_as_of": "December 31, 2024"
+   },
+   "southamboy_2025": {
+    "source_file": "town_south_amboy/2025/2025-ADS.pdf",
+    "sources": [
+     {
+      "id": "south-amboy-city/annual-debt-statement/2025/2025-ads",
+      "sha256": "6d191748fee8ceeb14b849bfe71f3c91bf8951293c656d2a8e28b77262c3aa74"
+     }
+    ],
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+     "school_local": {
+      "gross_debt": 4470000.0,
+      "deduction": 4470000.0,
+      "net_debt": 0.0
+     },
+     "municipal_county_general_obligations": {
+      "gross_debt": 28301569.0,
+      "deduction": 254806.0,
+      "net_debt": 28046763.0
+     },
+     "total": {
+      "gross_debt": 32771569.0,
+      "deduction": 4724806.0,
+      "net_debt": 28046763.0
+     }
+    },
+    "net_debt_pct_of_basis": 1.989,
+    "equalized_valuations_3yr": {
+     "2023": 1297821278.0,
+     "2024": 1401735519.0,
+     "2025": 1530169578.0
+    },
+    "statement_date": "December 31, 2025",
+    "statement_as_of": "December 31, 2025"
    }
   },
   "debt_service_in_budget_appropriations": {
    "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
-   "by_year": {}
+   "by_year": {
+    "2025": 2520450.0
+   }
   },
   "ufb_basis_rows": [
    {
@@ -2856,28 +4331,28 @@
   "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
  },
  "debt": {
-  "year": 2024,
-  "source": "Annual Debt Statement, as summarized in the audit",
+  "year": 2025,
+  "source": "Annual Debt Statement",
   "sources": [
    {
-    "id": "south-amboy-city/audit/2024/2024-audit",
-    "sha256": "8a12d421d0839d3a9ad9c425d75b1ee59ba6e336c0e6e1cddede051f922b4afc"
+    "id": "south-amboy-city/annual-debt-statement/2025/2025-ads",
+    "sha256": "6d191748fee8ceeb14b849bfe71f3c91bf8951293c656d2a8e28b77262c3aa74"
    }
   ],
   "net_debt": {
-   "value": 27535618.0,
+   "value": 28046763.0,
    "unit": "USD"
   },
   "equalized_valuation_basis_3yr_avg": {
-   "value": 1292447485.71,
+   "value": 1409908791.67,
    "unit": "USD"
   },
   "net_debt_pct_of_basis": {
-   "value": 2.131,
-   "note": "the percent printed in the audit"
+   "value": 1.989,
+   "note": "the percent printed on the form"
   },
   "gross_debt": {
-   "value": 34830081.0,
+   "value": 32771569.0,
    "unit": "USD"
   }
  },
@@ -2891,7 +4366,52 @@
   "year": 2025,
   "by_agreement": null,
   "not_available": "No per-agreement PILOT list (project, parcel, amount) was collected. Given instead: PILOT revenue lines in the adopted budget and the aggregate long-term exemption/PILOT total from the UFB database.",
-  "budget_pilot_revenue_lines": {},
+  "budget_pilot_revenue_lines": {
+   "2025": [
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - Woodmont",
+     "fcoa": "08-130",
+     "amount": 630000.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    },
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - Robert Noble Manor",
+     "fcoa": "08-130",
+     "amount": 7800.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    },
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - South Amboy Housing Authority",
+     "fcoa": "08-130",
+     "amount": 50000.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    },
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - Hillcrest Manor",
+     "fcoa": "08-130",
+     "amount": 40800.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    },
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - Shoregate",
+     "fcoa": "08-130",
+     "amount": 145000.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    },
+    {
+     "label_in_source": "Payment in Lieu of Taxes (PILOT) - Station Bay",
+     "fcoa": "08-130",
+     "amount": 1300000.0,
+     "source_page": 23,
+     "source_sheet": "10"
+    }
+   ]
+  },
   "ufb_aggregate_long_term_exemptions_and_pilots": [
    {
     "year": "2024",
@@ -2975,9 +4495,9 @@
    "detail": "902341000 x 3.217 / 100 = 29028309.97 vs 29022839.86; difference 5470.11; allowed +/- 9024.41"
   },
   {
-   "name": "levy 2025: municipal purpose + municipal library = budget 07-199",
-   "result": "not run",
-   "detail": "no line-level adopted budget for 2025 for South Amboy"
+   "name": "levy 2025: municipal purpose + municipal library = budget amount to be raised by taxes (07-199)",
+   "result": "passed",
+   "detail": "municipal 11,568,340.44 + library 467,244.71 = 12,035,585.15 vs 07-199 12,035,585.15"
   },
   {
    "name": "levy split 2026: components sum to published total levy",
@@ -2993,6 +4513,41 @@
    "name": "levy 2026: municipal purpose + municipal library = budget 07-199",
    "result": "not run",
    "detail": "no line-level adopted budget for 2026 for South Amboy"
+  },
+  {
+   "name": "budget 2025: revenue lines sum to total revenues (13-299)",
+   "result": "passed",
+   "detail": "lines 23174709.24 vs printed total 23174709.24"
+  },
+  {
+   "name": "budget 2025: appropriation lines sum to total appropriations (34-499)",
+   "result": "passed",
+   "detail": "lines 23174709.24 vs printed total 23174709.24"
+  },
+  {
+   "name": "budget 2025: total revenues equal total appropriations",
+   "result": "passed",
+   "detail": "revenues 23174709.24, appropriations 23174709.24"
+  },
+  {
+   "name": "budget 2025: grantFundedPrograms equals grants",
+   "result": "failed",
+   "detail": "difference 4572.00 is the local matching-funds line(s) (labelled match / 41-899, 4572.00); revenue grants 88734.53, grant-funded appropriations 93306.53, printed 10-001 88734.53, printed 40-999 93306.53"
+  },
+  {
+   "name": "budget 2025: property tax lines (07-190, 07-191, 07-192) equal 07-199",
+   "result": "passed",
+   "detail": "lines 12035585.15 vs printed 07-199 12035585.15"
+  },
+  {
+   "name": "budget 2025: lines excluded from the cap (before the uncollected-tax reserve) sum to printed 34-399 (34-309)",
+   "result": "passed",
+   "detail": "lines 4317799.24 vs printed 34-399 4317799.24"
+  },
+  {
+   "name": "budget 2025: lines inside the cap sum to printed 34-299 (operations 34-199 plus deferred/statutory 34-209)",
+   "result": "passed",
+   "detail": "lines 18633410.00 vs printed 34-299 18633410.0 (34-199 16380054.0, 34-209 2249356.0)"
   },
   {
    "name": "school: the town's levy printed in the school budget equals the Abstract school levy (item 1)",
@@ -3109,17 +4664,12 @@
    "detail": "extract 2758 parcels / 759,520,200.00 vs tidy 2758.0 / 759,520,200.00"
   },
   {
-   "name": "ADS southamboy_2024: net debt / valuation basis equals the printed percent",
+   "name": "ADS southamboy_2025: net debt / valuation basis equals the printed percent",
    "result": "passed",
-   "detail": "2.1305 vs 2.131"
+   "detail": "1.9893 vs 1.989"
   }
  ],
  "missing_from_this_draft": [
-  {
-   "item": "2025 municipal budget by line",
-   "tried": "the town's website could not be read by a script (docs/gaps.md, G-22 to G-24)",
-   "next": "see docs/gaps.md"
-  },
   {
    "item": "a printed apportionment ratio for the county levy",
    "tried": "the Abstract of Ratables gives each town's levy but not the ratio; the share here is computed from it",
@@ -3134,11 +4684,6 @@
    "item": "PILOTs by agreement",
    "tried": "tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected",
    "next": "DLGS PILOT filings or the town's PILOT list"
-  },
-  {
-   "item": "Annual Debt Statement for December 31, 2025",
-   "tried": "no 2025 statement collected; the most recent collected is southamboy_2024; UFB-basis debt rows for 2024-2026 are given separately",
-   "next": "download the 2025 ADS from the municipality or DLGS"
   },
   {
    "item": "opening and closing surplus (AFS/audit)",

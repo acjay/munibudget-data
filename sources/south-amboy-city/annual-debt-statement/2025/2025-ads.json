@@ -1,0 +1,22 @@
+{
+  "id": "south-amboy-city/annual-debt-statement/2025/2025-ads",
+  "title": "South Amboy City annual debt statement, 2025 (2025-ADS)",
+  "publisher": "South Amboy City",
+  "covers": {
+    "year": "2025",
+    "towns": "1220"
+  },
+  "originalUrl": "https://www.southamboynj.gov/_Content/pdf/budgets/2025-ADS.pdf",
+  "recipe": "towns/south-amboy-city",
+  "versions": [
+    {
+      "sha256": "6d191748fee8ceeb14b849bfe71f3c91bf8951293c656d2a8e28b77262c3aa74",
+      "bytes": 6446966,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:39Z",
+      "etag": "\"37a77d082f3dc1:0\"",
+      "lastModified": "2026-06-03T18:00:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

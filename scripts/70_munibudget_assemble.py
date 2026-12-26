@@ -38,16 +38,20 @@ TIER_2_DOCUMENTS = {
     '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
     '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, ads=['dunellen_2024']),
     '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
-    '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025']),
+    '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025'], ads=['helmetta_2024']),
     '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
+    '1211': dict(budgets={2025: 'middlesex_2025'}, ads=['middlesex_2025']),
     '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, ads=['milltown_2025']),
     '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
     '1214': dict(budgets={2025: 'newbrunswick_2025'}, ads=['newbrunswick_2024', 'newbrunswick_2025']),
     '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, ads=['northbrunswick_2024', 'northbrunswick_2025']),
+    '1216': dict(budgets={2025: 'perthamboy_2025'}, ads=['perthamboy_2025']),
     '1218': dict(budgets={2025: 'plainsboro_2025'}, ads=['plainsboro_2025']),
     '1219': dict(budgets={2025: 'sayreville_2025'}, surplus=['sayreville_2025'], ads=['sayreville_2024', 'sayreville_2025']),
-    '1220': dict(ads=['southamboy_2024']),
+    '1220': dict(budgets={2025: 'southamboy_2025'}, ads=['southamboy_2024', 'southamboy_2025']),
     '1221': dict(budgets={2025: 'southbrunswick_2025', 2026: 'southbrunswick_2026'}, surplus=['southbrunswick_2025'], ads=['southbrunswick_2024', 'southbrunswick_2025']),
+    '1223': dict(budgets={2025: 'southriver_2025'}, ads=['southriver_2025']),
+    '1224': dict(ads=['spotswood_2024']),
 }
 COUNTY_TOWNS = read_county_towns(ROOT)
 for code, town in COUNTY_TOWNS.items():
@@ -129,11 +133,11 @@ FISCAL_YEAR_TOWNS = {
 }
 
 # Why each town without a 2025 budget has none.
-SITE_NOT_READ = 'the town\'s website could not be read by a script (docs/gaps.md, G-22 to G-24)'
+SITE_NOT_READ = 'the town\'s website could not be read by a script (docs/gaps.md, G-22)'
 TIER_2_BUDGET_GAPS = {
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
-    '1209': SITE_NOT_READ, '1211': SITE_NOT_READ,
-    '1216': SITE_NOT_READ, '1220': SITE_NOT_READ, '1223': SITE_NOT_READ, '1224': SITE_NOT_READ,
+    '1209': SITE_NOT_READ,
+    '1224': 'the borough\'s website has only the budget as introduced in May 2025, not as adopted',
 }
 
 
@@ -348,7 +352,7 @@ for mc, T in TOWNS.items():
     ufb_debt = tidy_rows('debt.csv', lambda r: r['muni_code'] == mc and r['basis'] == 'ufb' and r['year'] in ('2024', '2025', '2026'))
     app_cat_year = {y: b['appropriation_by_category'].get('debtService') for y, b in budgets.items()}
     doc['debt_detail'] = {'year': CHOSEN, 'source': 'Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given',
-                          'annual_debt_statements': {k: {**v, 'statement_as_of': v['statement_date'] if v.get('printed_in') == 'audit' else f'December 31, {k.rsplit("_", 1)[1]}'} for k, v in ads.items()},
+                          'annual_debt_statements': {k: {**v, 'statement_as_of': v['statement_date'] if v.get('printed_in') else f'December 31, {k.rsplit("_", 1)[1]}'} for k, v in ads.items()},
                           'debt_service_in_budget_appropriations': {'definition': 'sum of lines categorised debtService in the adopted budget (item 3)', 'by_year': app_cat_year},
                           'ufb_basis_rows': [{k: r[k] for k in ('year', 'gross_debt', 'net_debt', 'annual_debt_service', 'total_principal_outstanding_service', 'total_interest_service', 'source_file', 'source_locator')} for r in ufb_debt],
                           'ufb_basis_note': 'Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison).'}

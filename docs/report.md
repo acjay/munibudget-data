@@ -24,7 +24,7 @@ Date: 2026-12-23 (first written 2026-12-22). Scope delivered: section A (statewi
 | muni_revenues / muni_appropriations | 275,213 / 458,625 | 2015-2026 | UFB bases; see `category-mapping.md` (never add across `basis`) |
 | debt | 6,062 | 2016-2026 | UFB for all towns; Annual Debt Statement rows (`basis = annual_debt_statement`) for Metuchen 2019-2024, Edison 2018-2021 and 2023-2025, Piscataway 2018, 2019, 2021, 2024, 2025, South Plainfield 2023-2024; 42 Tier 2 rows (section 10.1) |
 | pilots | 48,001 | 2015-2025 | UFB aggregates by exemption/abatement category + town total (`PY PILOT Billing`); `county_share` blank (G-14) |
-| school_districts / school_finance / school_outcomes_<year> | 666 / 86,977 / 1,987,074 | FY2014-2027 / 2017-2025 | 530 districts matched to member municipalities |
+| school_districts / school_finance / school_outcomes_<year> | 666 / 86,977 / 1,850,270 | FY2014-2027 / 2017-2025 | 530 districts matched to member municipalities |
 | demographics | 113,364 | ACS 2017-2021 ... 2020-2024 | |
 | service_providers | 39 | | only what sources state (G-19) |
 | park_restrooms | 0 | | headers only (G-20) |

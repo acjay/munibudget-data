@@ -8,11 +8,11 @@ A Cloudflare Worker that gives the fetch session limited access to the project's
 
 ## What it allows
 
-|                    | `munibudget-staging` | `munibudget-data`                 |
-| ------------------ | -------------------- | --------------------------------- |
-| List and read      | yes                  | yes                               |
-| Add an object      | no                   | yes, if its SHA-256 matches       |
-| Overwrite, delete  | no                   | no                                |
+|                   | `munibudget-staging` | `munibudget-data`           |
+| ----------------- | -------------------- | --------------------------- |
+| List and read     | yes                  | yes                         |
+| Add an object     | no                   | yes, if its SHA-256 matches |
+| Overwrite, delete | no                   | no                          |
 
 These limits are in the code (`src/index.ts`), not in Cloudflare's settings: a Worker's binding to a bucket always allows everything.
 
@@ -28,14 +28,14 @@ Large files are joined under `incoming/`, checked, and copied to their real key.
 
 Every request needs `Authorization: Bearer <token>`. Keys go in the query string, percent-encoded.
 
-| Request                                                    | Does                                                     |
-| ---------------------------------------------------------- | -------------------------------------------------------- |
-| `GET /{staging,data}/list?prefix=&cursor=&limit=`          | Lists up to 1,000 objects; `cursor` is null at the end   |
-| `GET /{staging,data}/object?key=`                          | Reads an object; `Range: bytes=N-` resumes a download    |
-| `PUT /data/object?key=&sha256=`                            | Adds an object of up to 100 MB (Cloudflare's body limit) |
-| `POST /data/upload?key=&sha256=`                           | Starts a large upload; returns `uploadId`                |
-| `PUT /data/upload?key=&sha256=&uploadId=&part=`            | Adds a part: equal sizes of at least 5 MiB, except the last |
-| `POST /data/upload/complete?key=&sha256=&uploadId=`        | Joins and checks the parts, given as `[{partNumber, etag}]` |
+| Request                                             | Does                                                        |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| `GET /{staging,data}/list?prefix=&cursor=&limit=`   | Lists up to 1,000 objects; `cursor` is null at the end      |
+| `GET /{staging,data}/object?key=`                   | Reads an object; `Range: bytes=N-` resumes a download       |
+| `PUT /data/object?key=&sha256=`                     | Adds an object of up to 100 MB (Cloudflare's body limit)    |
+| `POST /data/upload?key=&sha256=`                    | Starts a large upload; returns `uploadId`                   |
+| `PUT /data/upload?key=&sha256=&uploadId=&part=`     | Adds a part: equal sizes of at least 5 MiB, except the last |
+| `POST /data/upload/complete?key=&sha256=&uploadId=` | Joins and checks the parts, given as `[{partNumber, etag}]` |
 
 `sha256` is optional where the key contains it. Adding an object that is already there answers `"status": "exists"`; other contents under the same key answer 409, and a wrong hash 422.
 

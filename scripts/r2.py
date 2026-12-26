@@ -8,6 +8,7 @@
 R2_GATEWAY_URL holds the gateway's address. The agent proxy adds the access
 token, so there is no token here to set.
 """
+
 import hashlib, http.client, json, mimetypes, os, sys, time
 import urllib.error, urllib.parse, urllib.request
 
@@ -66,6 +67,7 @@ def _json(method, path, params, make_body=lambda: None, headers=None):
     def once():
         with _open(method, path, params, make_body(), headers) as r:
             return json.load(r)
+
     return _retry(once)
 
 
@@ -126,11 +128,15 @@ def put(path, key, content_type=None):
         parts = []
         for n, offset in enumerate(range(0, size, PART), 1):
             length = min(PART, size - offset)
-            parts.append(_json('PUT', '/data/upload', {**at, 'part': n},
-                               lambda: _Slice(path, offset, length), part_headers(length)))
+            parts.append(
+                _json(
+                    'PUT', '/data/upload', {**at, 'part': n}, lambda: _Slice(path, offset, length), part_headers(length)
+                )
+            )
         # Not repeated on its own: once joined, the upload id is spent.
-        with _open('POST', '/data/upload/complete', at, json.dumps(parts).encode(),
-                   {'Content-Type': 'application/json'}) as r:
+        with _open(
+            'POST', '/data/upload/complete', at, json.dumps(parts).encode(), {'Content-Type': 'application/json'}
+        ) as r:
             return json.load(r)['status']
 
     return _retry(upload, tries=3)
@@ -139,6 +145,7 @@ def put(path, key, content_type=None):
 def check():
     """List and read staging, then write to and read back from the data bucket."""
     import tempfile
+
     first = next(list_objects('staging'), None)
     if first is None:
         raise SystemExit('staging is empty')

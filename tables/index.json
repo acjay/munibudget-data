@@ -265,164 +265,182 @@
     {
       "table": "school_outcomes",
       "partition": "2017",
-      "sha256": "2b84054cec32e0834d6243d27ef883c97cca57aeb9242ec3e89a8a07ceff8860",
-      "bytes": 1816232,
-      "csvSha256": "dafeecc030223c89aee128a262f74bceea5dc23b918e1f3132a99f2c52eef716",
-      "rows": 263720,
+      "sha256": "5b12463bba7024bc1c29273cbd574c738ad55f6b6c48ff51e24e932b5bdd8cf1",
+      "bytes": 1760598,
+      "csvSha256": "3cc08ada205e11f0e48a0256975780c0448170cd1fb585f23545f834f74594f5",
+      "rows": 244329,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2018",
-      "sha256": "526012508a49359c7f628fa31563f4e3d8dfd293f2391afbee59e39dfd2f2bf5",
-      "bytes": 1945873,
-      "csvSha256": "4e1e05a26139264b0b8f542b68b1613f0ea19338718a3e202f01cbfe58827672",
-      "rows": 286922,
+      "sha256": "cd4e4ade987eb631e9a843b55de45db700179cc07ab5e94173919d1ef7df47fe",
+      "bytes": 1935119,
+      "csvSha256": "4c0d0a42981d3bf3841f74c96b4bbb67682f90e116d12e561339736e312282f9",
+      "rows": 277414,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2019",
-      "sha256": "4bb030ff66dd505b53422235ea8bfa73491a2317ae5ad949513a435ded5d1ff3",
-      "bytes": 2124701,
-      "csvSha256": "20eb56e13e30f4bf9b72e1425f5fc42923bd0885821f376547d925c6ddbab333",
-      "rows": 316707,
+      "sha256": "93b07324ecb18f14fe920400a67c2b38257f6b74257bf9d93020e66ef1355ac4",
+      "bytes": 2106910,
+      "csvSha256": "dbb15c4690a4f51bd6309cefed2072455be6f5c7bacb5da1323a277b3458be1e",
+      "rows": 304718,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2020",
-      "sha256": "c52b1729c4501b065b93cff9395e9fc7763e41a5832c3e647db6680a69d26049",
-      "bytes": 249949,
-      "csvSha256": "416b7d36d9469f52bf05dc13bdcb1b7f0289384f160b62c83ff0166e45d187be",
-      "rows": 39387,
+      "sha256": "016f0bc539fe371ba676e35490ecaff1754b4e382ae574ef8e88b0c20af55cb0",
+      "bytes": 242028,
+      "csvSha256": "1d6d7b5993fd90e8ed5fcf5ac772402c2deea781a8634377eb97cfcafafac03b",
+      "rows": 35703,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2021",
-      "sha256": "3de7ad41bd51c059cd63b1bcda8e146195914761399f376bf987dfd87e1b9ead",
-      "bytes": 388009,
-      "csvSha256": "d1470eec234c8531505df75abb62752b570986872f1e8d5f695f2e4e81bba98e",
-      "rows": 57733,
+      "sha256": "b13c23a88b8b9b60786b5801a5c079b44161775aee5c56ade21090066249f376",
+      "bytes": 376662,
+      "csvSha256": "087dcb6289487a83e7315b35385d3ce4817b7ddf523e5c69b026a02f8c67919d",
+      "rows": 54025,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2022",
-      "sha256": "18d8ca859e2cf7b21abca94041e56fb7951ad177be1a83843a61ce0cffb20868",
-      "bytes": 1644348,
-      "csvSha256": "4e1d329d1cda2e9494ae986df794af272094c71da45f2060c3f536cd0134fb01",
-      "rows": 285439,
+      "sha256": "58b5dbaa836f9ec341c2aa1f33a9b24ed7cb54a90700c6ee7a60647c64222014",
+      "bytes": 1800295,
+      "csvSha256": "5db48c9a7fe9a46778bc9aad7cfed0397d377e1132200e3b070e72e84ebf66fb",
+      "rows": 255999,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2023",
-      "sha256": "077f245f32c37ef9bdaae038be4554f86f71f7d85b0f7228a48c2f9477aebca2",
-      "bytes": 1607030,
-      "csvSha256": "43a3cf5c26e4b2c1064b9e0d6b19e422c5365971823a993d338a12c0b5573cbb",
-      "rows": 276521,
+      "sha256": "a0ac18d746881606d98a1e236186abb08a430c75b5e10b05391cd95648aded28",
+      "bytes": 1757076,
+      "csvSha256": "9af671676f60ef2510647c134502aa34b811e321d3eefbd0c9337469be73996f",
+      "rows": 247069,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2024",
-      "sha256": "33c5e4ffc190937aecf1a4cf4110cd2d8e214dade923b555cda979e8e06531c1",
-      "bytes": 1657962,
-      "csvSha256": "c884650eb9c5779241dd026e040ab26e1132a9e53b6058a4b41b74fb540fdd4b",
-      "rows": 287152,
+      "sha256": "b4b4106d36ff41ce86d1fba7d115116ee3ab787e3215686c72b05b4b486b8cd8",
+      "bytes": 1808654,
+      "csvSha256": "531b7b45df5bc113104a1d7906de49db438698da8eeb57f7042304e13a0bba0f",
+      "rows": 257520,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "school_outcomes",
       "partition": "2025",
-      "sha256": "b51eacc0f163cf54aa7662886900dfa79da7b357e1c67f3a614237e8a7b4d241",
-      "bytes": 1241496,
-      "csvSha256": "a9884487088dde4e7329a1169c36fdc6ff832c239ecb7130878ccef1f34ca555",
+      "sha256": "be4fe5df1d3dc917110201464cbc4d30145169ad790057027bb900bb65062893",
+      "bytes": 1244472,
+      "csvSha256": "b372f9ba0cdb489c79c353a4c74f4666b7327ddf0b5b95f3d3bb5832fc13ecd9",
       "rows": 173493,
       "columns": [
         "district_code",
         "year",
         "measure",
         "student_group",
+        "breakdown",
         "value",
         "value_text",
         "source_file",
         "source_locator"
-      ]
+      ],
+      "builtByCommit": "a2fd5b9035ba4ba2913118ebc589f36fc2c76078"
     },
     {
       "table": "service_providers",

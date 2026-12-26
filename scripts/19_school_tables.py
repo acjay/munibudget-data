@@ -4,7 +4,7 @@
  finance:   NJDOE TGES (Total Spending 2024-26 editions, CSG1 budgetary cost per pupil 2016-2026 editions, Vital Statistics 2024-26), NJDOE State Aid district details FY17-FY27.
  outcomes:  data/interim/spr_<year>.csv from 18_spr_extract.py.
 district_code = NJDOE county code (2) + NJDOE district code (4); year = fiscal/school year END year (2021-22 -> 2022)."""
-import pandas as pd, numpy as np, openpyxl, xlrd, zipfile, io, re, glob, os, difflib, csv, warnings
+import pandas as pd, numpy as np, openpyxl, xlrd, zipfile, io, re, glob, os, difflib, csv, sys, warnings
 warnings.filterwarnings('ignore')
 RAW = 'data/raw'; OUT = 'data/tidy'; INT = 'data/interim'
 muni = pd.read_csv(f'{OUT}/municipalities.csv', dtype=str)
@@ -173,9 +173,12 @@ so = pd.concat(parts, ignore_index=True)
 so['district_code'] = so.county_code.astype(str).str.zfill(2) + so.district_code4.astype(str).str.zfill(4)
 so['year'] = so.school_year.str[:4].astype(int) + 1
 so['measure'] = so.sheet + '|' + so.measure
-res = pd.DataFrame({'district_code': so.district_code, 'year': so.year, 'measure': so.measure, 'student_group': so.student_group.fillna(''), 'value': so.value, 'value_text': so.value_text,
+res = pd.DataFrame({'district_code': so.district_code, 'year': so.year, 'measure': so.measure, 'student_group': so.student_group.fillna(''), 'breakdown': so.breakdown.fillna(''), 'value': so.value, 'value_text': so.value_text,
                     'source_file': 'njdoe_spr/' + so.school_year.str[:4] + '-' + (so.school_year.str[:2] + so.school_year.str[-2:]) + '/Database_DistrictStateDetail.xlsx', 'source_locator': so.source_locator})
 res = res[res.district_code.isin(set(sd.district_code))]
 res['value_text'] = np.where(res.value.notna(), '', res.value_text)   # keep original text only for suppressed / non-numeric cells
+labels = ['district_code', 'year', 'measure', 'student_group', 'breakdown']
+unclear = res[res.duplicated(labels, keep=False)]
+if len(unclear): sys.exit(f'{len(unclear)} school outcomes share all their labels with another, so do not say what they describe:\n{unclear.head(10).to_string()}')
 for y, g in res.groupby('year'): g.to_csv(f'{OUT}/school_outcomes_{y}.csv', index=False)   # split by year: GitHub 100 MB file limit
 print('school_outcomes', len(res), res.year.value_counts().sort_index().to_dict())

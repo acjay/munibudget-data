@@ -33,3 +33,13 @@ Every original file that a table or a town's JSON file cites is stored in R2 (`m
 - `sources/staging-unused.csv` lists the staged files that nothing cites. They stay in `munibudget-staging`, under `2026-12/`, and each one moves across when a table first uses it. Do not delete that folder: it is the only copy the project has of them.
 - `scripts/reorganize_staging.py` did the move. It needs `requests` and `pydantic`.
 - `python3 -I scripts/check_sources.py` checks that every recorded version is stored, and `python3 -m pytest tests` tests how files are matched to sources.
+
+## Derived tables (2026-12-26)
+
+Everything built from the original files is stored in R2, gzipped, under `tables/`. `tables/index.json` says which version of each table is current: its hash, row count and columns. `scripts/tables.py` works with them:
+
+- **Get them:** `python3 -I scripts/tables.py fetch` downloads every table to `data/tidy/`, or name the ones you need.
+- **Store a new version:** `python3 -I scripts/tables.py publish --commit <sha>`, after a script changes a table. Then commit the index.
+- **See what changed:** `python3 -I scripts/tables.py diff origin/main` lists the rows and cells that differ, as Markdown. Put its output in the pull request, so that changes to figures can be reviewed.
+
+The smaller tables are also still in git, in `data/tidy/`. Each one leaves once its script has been shown to rebuild it from the stored originals.

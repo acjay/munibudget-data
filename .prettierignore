@@ -14,5 +14,6 @@ data/
 docs/
 .pytest_cache/
 
-# Written by scripts/source_records.py
+# Written by scripts/source_records.py and scripts/tables.py
 sources/
+tables/

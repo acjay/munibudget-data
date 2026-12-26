@@ -130,6 +130,20 @@ TOWN_DOCUMENTS = {
             2025: 'town_collingswood/2025/2025_Annual_Debt_Statement.pdf',
         },
     ),
+    # Voorhees
+    '0434': TownDocuments(
+        budgets={
+            2024: 'saved/54/2024-Adopted-Budget.pdf',
+            2025: 'saved/54/2025-Adopted-Budget.pdf',
+            2026: 'saved/54/2026-Adopted-Budget.pdf',
+        },
+        surplus={
+            2025: 'saved/54/2025-Annual-Financial-Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
     # Haddonfield
     '0417': TownDocuments(
         budgets={

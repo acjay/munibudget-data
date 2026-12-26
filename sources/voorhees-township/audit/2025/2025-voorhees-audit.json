@@ -1,0 +1,20 @@
+{
+  "id": "voorhees-township/audit/2025/2025-voorhees-audit",
+  "title": "Voorhees Township audit report, 2025 (2025 Voorhees Audit)",
+  "publisher": "Voorhees Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0434"
+  },
+  "originalUrl": "https://voorheesnj.com/",
+  "recipe": "towns/voorhees-township",
+  "versions": [
+    {
+      "sha256": "6af1bb96f253d17a5a9a937c3d706b98ba492ee20e762d18717d0dfc97030b79",
+      "bytes": 8955074,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

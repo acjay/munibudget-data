@@ -57,6 +57,7 @@ DOCUMENTS = {
         ),
         # The year is the one the table read in the document, not the one in its name.
         ('town_sayreville/2021/2021-ADS.pdf', 'sayreville-borough/annual-debt-statement/2022/2021-ads', '1219'),
+        ('saved/54/2025-Voorhees-Audit.pdf', 'voorhees-township/audit/2025/2025-voorhees-audit', '0434'),
     ],
 )
 def test_describe(path: str, source_id: str, towns: str) -> None:

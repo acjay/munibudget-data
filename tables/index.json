@@ -171,9 +171,9 @@
     {
       "table": "municipalities",
       "partition": "all",
-      "sha256": "a3e0fea67cbf39f1d9c37ab9c33620302b7bf4060d2654e10536c410d9486e47",
-      "bytes": 12733,
-      "csvSha256": "29817bf2652c5375b2e17c6488b33496ca7d221e98153ab842f5e67964afa913",
+      "sha256": "4f4a72dcb234aabf6084d38fdbe3d668bb3b9b113b1d35af3d1ae1cfb7f406bf",
+      "bytes": 12731,
+      "csvSha256": "7de1f328127c24bb6879d4322b07a04a36d2fa0990af4e0bad095908e7671ccf",
       "rows": 564,
       "columns": [
         "muni_code",
@@ -187,7 +187,7 @@
         "source_file",
         "source_locator"
       ],
-      "builtByCommit": "07c859b8e7cc471697e8b37bd94e6a49745232b2"
+      "builtByCommit": "e3eb8dba0f0749bad6b1ac4a864a3030451ba672"
     },
     {
       "table": "pilots",
@@ -478,9 +478,9 @@
     {
       "table": "tier6_candidates",
       "partition": "all",
-      "sha256": "219c1367f666925859cbbc767cd702477e882a2877e1035cfccbc42557628752",
+      "sha256": "9f2cb1d716c0854666c2bd0e2965dca0defe04349312d738a4c8cbe9b5f9c6d2",
       "bytes": 11188,
-      "csvSha256": "d1c53217cccb015238201f5707a7c7fe177ee4f2c12a058aef7dce33ba5071fb",
+      "csvSha256": "09c4615619be39b5fb30d54a1479030374336779a2b19089d45bb7b667ee4892",
       "rows": 564,
       "columns": [
         "muni_code",
@@ -491,7 +491,7 @@
         "county",
         "tier6_by_acs_rule"
       ],
-      "builtByCommit": "07c859b8e7cc471697e8b37bd94e6a49745232b2"
+      "builtByCommit": "e3eb8dba0f0749bad6b1ac4a864a3030451ba672"
     }
   ]
 }

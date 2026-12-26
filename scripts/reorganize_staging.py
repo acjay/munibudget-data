@@ -61,9 +61,13 @@ SLOW_WEBSITES = {'chathamborough.org': 6.0, 'www.chathamborough.org': 6.0}
 # Its site refuses scripts, so a person saved these files. Never request it.
 SAVED_BY_HAND = {'www.hpboro.com'}
 
-# Read by a script, but named in no table: 17_demographics.py, then 34_spot_checks.py.
+# Read by a script, but named in no table: 17_demographics.py and 63_acs_towns.py for the Census tables,
+# then 34_spot_checks.py.
 RECIPE_INPUTS = {
     'census_acs/2024/ACS2024_Table_Shells.xlsx',
+    'census_acs/2024/acsdt5y2024-b25032.dat',
+    'census_acs/2024/acsdt5y2024-b25033.dat',
+    'census_acs/2024/acsdt5y2024-b26001.dat',
     'nj_taxation/county_equalization/2024Middlesex.xlsx',
     'nj_taxation/avg_residential/AvgTax2024.pdf',
     'nj_taxation/general_tax_rates/2024taxrates.pdf',

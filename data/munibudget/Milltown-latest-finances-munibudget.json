@@ -770,7 +770,7 @@
   "lines": [
    {
     "category": "surplus",
-    "label_in_source": "1 Surplus Anticipated",
+    "label_in_source": "Surplus Anticipated",
     "fcoa": "08-101",
     "amount": 1639271.08,
     "budget_section": "surplus",

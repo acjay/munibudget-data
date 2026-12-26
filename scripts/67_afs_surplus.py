@@ -1,40 +1,134 @@
-#!/usr/bin/env python3
-"""Item 8 (surplus): opening and closing current-fund surplus from the Annual Financial Statement (AFS) 'SURPLUS - CURRENT FUND' sheet.
-Usage: python3 -I scripts/67_afs_surplus.py <name> <pdf under data/raw> <year>
-Writes data/interim/munibudget/surplus_<name>.json. Nothing is estimated: a missing line is written as null."""
-import sys, re, json, subprocess, os
-name, rel, year = sys.argv[1], sys.argv[2], sys.argv[3]
-pdf = os.path.join('data', 'raw', rel)
-txt = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
-pages = txt.split('\f')
-NUM = r'\(?-?[\d,]+\.\d\d\)?'
-def num(s):
-    s = s.strip(); neg = s.startswith('(') or s.startswith('-')
-    v = float(s.strip('()-').replace(',', '')); return -v if neg else v
-res = dict(name=name, year=int(year), source_file=rel, found=False)
-for i, p in enumerate(pages):
-    if re.search(r'SURPLUS\s*-\s*CURRENT FUND', p) and re.search(r'Balance\s*-\s*January 1', p, re.I):
-        res['found'] = True; res['source_page'] = i + 1
-        def grab(pat):
-            m = re.search(pat + r'[^\n]*?(' + NUM + r')\s*(?:xxxxxxxxx)?\s*$', p, re.I | re.M)
-            if m: return num(m.group(1))
-            m = re.search(pat + r'.*?(' + NUM + r')', p, re.I)
-            return num(m.group(1)) if m else None
-        res['opening_balance_jan1'] = grab(r'Balance\s*-\s*January 1')
-        res['excess_from_operations'] = grab(r'Excess Resulting from \d{4} Operations')
-        res['appropriated_in_budget_cash'] = grab(r'Amount Appropriated in the \d{4} Budget\s*-\s*Cash')
-        res['closing_balance_dec31'] = grab(r'Balance\s*-\s*December 31')
-        adj = []
-        for m in re.finditer(r'^\s*([26])\.\s+(\S[^\n]*?)\s{2,}(' + NUM + r')\s*(?:xxxxxxxxx)?\s*$', p, re.M):
-            if 'xxxxxxxxx' in m.group(2): continue
-            adj.append({'row': int(m.group(1)), 'label': m.group(2).strip(), 'amount': num(m.group(3))})
-        res['other_rows'] = adj
-        res['line_text'] = [l.strip()[:150] for l in p.splitlines() if re.search(r'Balance\s*-\s*(January|December)|Excess Resulting|Appropriated in', l, re.I)]
-        break
-if res['found']:
-    o, e, a, c = (res.get(k) for k in ('opening_balance_jan1', 'excess_from_operations', 'appropriated_in_budget_cash', 'closing_balance_dec31'))
-    adjs = sum(x['amount'] for x in res['other_rows'])  # rows 2 and 6 are debits (reduce) in this form when shown in the debit column
-    res['reconciliation'] = {'opening+excess-appropriated': round(o + e - a, 2), 'closing_printed': c, 'difference': round(o + e - a - c, 2), 'other_rows_total': round(adjs, 2),
-                             'passes_after_other_rows': abs(o + e - a - adjs - c) < 0.01 if res['other_rows'] else abs(o + e - a - c) < 0.01}
-json.dump(res, open(f'data/interim/munibudget/surplus_{name}.json', 'w'), indent=1)
-print(json.dumps({k: v for k, v in res.items() if k != 'line_text'}), res.get('line_text'))
+"""Reads what a town had left in its general budget from its Annual Financial Statement (AFS), a state form.
+
+  python3 -I scripts/67_afs_surplus.py <name> <statement> <year>
+
+Run it in a folder made by rebuild.py. The statement is a PDF's path in data/raw/. It writes
+data/interim/munibudget/surplus_<name>.json, from the form's sheet "SURPLUS - CURRENT FUND", which gives the balance on
+January 1, what was added and used in the year, and the balance on December 31. If the PDF has no such sheet, `found` is
+false.
+"""
+
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+
+RESULTS = Path('data/interim/munibudget')
+
+# An amount with cents, in parentheses or after a minus sign if it is negative.
+AMOUNT = r'(?P<amount>\(?-?[\d,]+\.\d\d\)?)'
+
+# The rest of a line after its amount. The form prints x's in the column, debit or credit, that a line does not use.
+LINE_END = r'\s*(?:x{9})?\s*$'
+
+SHEET_TITLE = re.compile(r'SURPLUS\s*-\s*CURRENT FUND')
+
+# The labels of the lines that are read, by the name of each in the result.
+LINES = {
+    'opening_balance_jan1': r'Balance\s*-\s*January 1',
+    'excess_from_operations': r'Excess Resulting from \d{4} Operations',
+    'appropriated_in_budget_cash': r'Amount Appropriated in the \d{4} Budget\s*-\s*Cash',
+    'closing_balance_dec31': r'Balance\s*-\s*December 31',
+}
+
+# Lines 2 and 6 of the sheet are blank, for a town to write in. What it writes there reduces the balance.
+OTHER_LINE = re.compile(r'^\s*(?P<line>[26])\.\s+(?P<label>\S[^\n]*?)\s{2,}' + AMOUNT + LINE_END, re.MULTILINE)
+
+# The lines whose text is kept, to compare with the figures.
+KEPT_LINE = re.compile(r'Balance\s*-\s*(?:January|December)|Excess Resulting|Appropriated in', re.IGNORECASE)
+KEPT_LENGTH = 150
+
+# Sums of cents are not exact.
+TOLERANCE = 0.01
+
+
+def parse_amount(text: str) -> float:
+    amount = float(text.strip('()-').replace(',', ''))
+
+    return -amount if text.startswith(('(', '-')) else amount
+
+
+def find_amount(sheet: str, label: str) -> float | None:
+    """The amount on the line with a label: the one that ends the line or, if other text does, the first."""
+    at_end = re.search(label + r'[^\n]*?' + AMOUNT + LINE_END, sheet, re.IGNORECASE | re.MULTILINE)
+    match = at_end or re.search(label + '.*?' + AMOUNT, sheet, re.IGNORECASE)
+
+    return parse_amount(match['amount']) if match else None
+
+
+def is_surplus_sheet(page: str) -> bool:
+    has_opening = re.search(LINES['opening_balance_jan1'], page, re.IGNORECASE)
+
+    return SHEET_TITLE.search(page) is not None and has_opening is not None
+
+
+def reconcile(amounts: dict[str, float | None], other_total: float) -> dict:
+    """Whether the opening balance and the year's changes give the closing balance.
+
+    Raises ValueError if a line could not be read.
+    """
+    missing = [name for name, amount in amounts.items() if amount is None]
+    if missing:
+        raise ValueError(f'the surplus sheet has no amount for {", ".join(missing)}')
+
+    closing = amounts['closing_balance_dec31']
+    calculated = (
+        amounts['opening_balance_jan1'] + amounts['excess_from_operations'] - amounts['appropriated_in_budget_cash']
+    )
+
+    return {
+        'opening+excess-appropriated': round(calculated, 2),
+        'closing_printed': closing,
+        'difference': round(calculated - closing, 2),
+        'other_rows_total': round(other_total, 2),
+        'passes_after_other_rows': abs(calculated - other_total - closing) < TOLERANCE,
+    }
+
+
+def read_statement(text: str) -> dict:
+    """The surplus sheet's figures, from the text of a statement with a form feed between pages."""
+    sheets = ((number, page) for number, page in enumerate(text.split('\f'), start=1) if is_surplus_sheet(page))
+    number, sheet = next(sheets, (None, None))
+    if sheet is None:
+        return {'found': False}
+
+    amounts = {name: find_amount(sheet, label) for name, label in LINES.items()}
+    other_lines = [
+        {'row': int(match['line']), 'label': match['label'].strip(), 'amount': parse_amount(match['amount'])}
+        for match in OTHER_LINE.finditer(sheet)
+        if 'xxxxxxxxx' not in match['label']
+    ]
+
+    return {
+        'found': True,
+        'source_page': number,
+        **amounts,
+        'other_rows': other_lines,
+        'line_text': [line.strip()[:KEPT_LENGTH] for line in sheet.splitlines() if KEPT_LINE.search(line)],
+        'reconciliation': reconcile(amounts, sum(line['amount'] for line in other_lines)),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('name')
+    parser.add_argument('statement')
+    parser.add_argument('year', type=int)
+    options = parser.parse_args()
+
+    text = subprocess.run(
+        ['pdftotext', '-layout', Path('data/raw') / options.statement, '-'], capture_output=True, text=True, check=True
+    ).stdout
+    result = {'name': options.name, 'year': options.year, 'source_file': options.statement, **read_statement(text)}
+    (RESULTS / f'surplus_{options.name}.json').write_text(json.dumps(result, indent=1))
+
+    if result['found']:
+        outcome = 'adds up' if result['reconciliation']['passes_after_other_rows'] else 'DOES NOT add up'
+        print(f'{options.name}: surplus at the end of the year {result["closing_balance_dec31"]:,.2f}; {outcome}')
+    else:
+        print(f'{options.name}: no surplus sheet found')
+
+
+if __name__ == '__main__':
+    main()

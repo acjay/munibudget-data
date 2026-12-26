@@ -8,7 +8,6 @@ Census Bureau has others. Neither lists the DLGS codes, so their entries are mat
 prints each match that it had to guess, and stops if a town has no match, or if two have the same one.
 """
 
-import re
 import sys
 from pathlib import Path
 from typing import NamedTuple
@@ -16,7 +15,7 @@ from typing import NamedTuple
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from town_names import COUNTIES, NamedPlace, match_towns
+from town_names import COUNTIES, NamedPlace, match_towns, read_code
 
 RAW = Path('data/raw')
 OUTPUT = Path('data/tidy/municipalities.csv')
@@ -96,11 +95,11 @@ def read_taxation_towns() -> list[NamedPlace]:
     for path in sorted(RAW.glob(ABSTRACTS)):
         sheet = pd.read_excel(path, header=None, dtype=str).iloc[ABSTRACT_FIRST_ROW:]
         for cell, name in zip(sheet[0], sheet[1], strict=True):
-            # Excel has the codes as numbers. Rows without one are totals or notes.
-            if not re.fullmatch(r'\d+(?:\.0)?', str(cell).strip()):
+            # Rows without a code are totals or notes.
+            code = read_code(cell)
+            if code is None:
                 continue
 
-            code = f'{int(float(cell)):04}'
             towns.append(NamedPlace(code, COUNTIES[int(code[:2]) - 1], str(name).strip()))
 
     return towns

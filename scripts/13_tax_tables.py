@@ -1,144 +1,516 @@
-#!/usr/bin/env python3
-"""Build tidy tables ratables(base rows), tax_levies, avg_residential_bill from statewide Abstract-of-Ratables data.
- 2016-2022: DLGS NNabstract.xls (sheet 'Abstracts' + 'Taxing Districts') and DLGS NNtaxes.xls ('Municipal Tax Summary').
- 2023-2026: Taxation county xlsx (Abstract of Ratables, SR-1A). Columns located by header text (DLGS) or by position validated against component sums (Taxation).
-Writes data/tidy/{tax_levies,avg_residential_bill}.csv and data/interim/ratables_base.csv ; failures to data/interim/tax_tables_warnings.txt"""
-import pandas as pd, numpy as np, xlrd, glob, os, re, difflib, warnings, sys
-warnings.filterwarnings('ignore')
-RAW = 'data/raw'; OUT = 'data/tidy'; INT = 'data/interim'
-muni = pd.read_csv(f'{OUT}/municipalities.csv', dtype=str)
-by_tax = muni.set_index('tax_cd_code'); by_dlgs = muni.set_index('muni_code')
-WARN = []
-def warn(m): WARN.append(m); print('WARN', m)
-def num(v):
+"""Makes the table of tax levies, and the first rows of the tables of property values and average tax bills.
+
+  python3 -I scripts/13_tax_tables.py
+
+Run it in a folder made by rebuild.py. Each county board of taxation's Abstract of Ratables gives each town's taxable
+property and the levy it pays for each purpose. The script reads it from two publishers:
+
+- for 2016 to 2022, the Division of Local Government Services (DLGS), in one workbook for the state each year;
+- from 2023, the Division of Taxation, in one workbook for each county and year.
+
+It writes data/tidy/tax_levies.csv, and two files that 14_class_ratables_avgres.py adds to: ratables_base.csv and
+avg_residential_dlgs.csv, in data/interim/.
+"""
+
+import math
+import re
+import sys
+from collections.abc import Iterator
+from pathlib import Path
+from typing import NamedTuple
+
+import pandas as pd
+import xlrd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from town_names import COUNTIES, NamedPlace, find_town, read_code
+
+RAW = Path('data/raw')
+TABLES = Path('data/tidy')
+INTERIM = Path('data/interim')
+
+DLGS_YEARS = range(2016, 2023)
+TAXATION_YEARS = range(2023, 2027)
+
+
+class Column(NamedTuple):
+    """Where a figure is in the two publishers' workbooks."""
+
+    # How the column's heading starts in DLGS's, and words that a heading must not have.
+    heading: str
+    excluded: tuple[str, ...]
+
+    # The column in Taxation's, from 0.
+    number: int
+
+
+# The parts of the levy.
+LEVIES = {
+    'county': Column('Net County Taxes Apportioned Less State Aid', (), 23),
+    'county_library': Column('Net County Library', (), 24),
+    'county_health': Column('Net County Health', (), 25),
+    'county_open_space': Column('Net County Open Space', (), 26),
+    'local_school': Column('District School', (), 27),
+    'regional_school': Column('Reg. Consol', (), 28),
+    'type1_school_municipal_budget': Column('Local School', (), 29),
+    'municipal': Column('Municipal Budget', ('State Aid', 'BPP Aid'), 30),
+    'municipal_open_space': Column('Municipal Open Space', (), 31),
+    'library': Column('Municipal Library', (), 32),
+}
+VALUES = {
+    'net_taxable': Column('Net Taxable Value  ', ('Land',), 8),
+    'equalized_value': Column('Net Valuation For County', (), 15),
+    'equalization_ratio': Column('County Equalization Ratio', (), 10),
+    'land_value': Column('Land Value', (), 2),
+    'improvement_value': Column('Improvement Value', (), 3),
+}
+TAX_RATE = Column('General Tax Rate', (), 9)
+TOTAL_LEVY = Column('Total Levy on Which', (), 33)
+
+# What the abstract itself calls the columns of VALUES, for a figure's locator.
+VALUE_LOCATORS = {
+    'net_taxable': 'col 6',
+    'equalized_value': 'col 11',
+    'equalization_ratio': 'col 8 (percent; x100 if source cell was a fraction <2)',
+    'land_value': 'col 1a',
+    'improvement_value': 'col 1b',
+}
+
+# The rows, from 0, of DLGS's headings, and of the first town in Taxation's workbooks.
+ABSTRACT_HEADINGS = 2
+SUMMARY_HEADINGS = 1
+DISTRICT_HEADINGS = 1
+TAXATION_FIRST_ROW = 5
+
+# The columns of Taxation's list of special tax districts, which is beside the towns, with rows of its own.
+DISTRICT_TOWN, DISTRICT_NAME, DISTRICT_VALUE, DISTRICT_LEVY, DISTRICT_RATE = range(88, 93)
+
+# DLGS gives the ratio of assessed to market value as a percentage in some cells and a fraction in others. No town's
+# ratio is as low as 2%.
+LARGEST_FRACTION = 2
+
+# How far the parts of a levy may be from its total, as a fraction of it.
+LEVY_TOLERANCE = 0.002
+
+# How much of a heading a locator quotes.
+LEVY_HEADING_LENGTH = 40
+AVERAGE_HEADING_LENGTH = 30
+
+# The county whose list for 2022 has the number of properties in the column for the districts' property value, and that
+# value in the column for the levy.
+SHIFTED_DISTRICTS = (2022, 'Warren')
+
+# Names in the lists of districts that could be either of two towns, by county. The state has called this one Chester
+# Township and Chester Borough in different years (docs/gaps.md, G-59).
+UNCLEAR_TOWNS = {('Morris', 'chester'): '1407'}
+
+RATE_NOTES = {
+    'district': 'published rate per $100 (special district)',
+    'total': 'published general tax rate per $100; levy = published total levy (sum of components)',
+    'part': 'computed: levy / net_taxable * 100',
+}
+
+
+class LevyRow(NamedTuple):
+    """A row of tax_levies.csv."""
+
+    muni_code: str
+    year: int
+    component: str
+    rate: float
+    levy: float
+    special_district_ratables: float
+    source_file: str
+    source_locator: str
+    rate_note: str
+
+
+class ValueRow(NamedTuple):
+    """A row of ratables_base.csv."""
+
+    muni_code: str
+    year: int
+    property_class: str
+    parcel_count: float
+    assessed_value: float
+    source_file: str
+    source_locator: str
+
+
+class AverageRow(NamedTuple):
+    """A row of avg_residential_dlgs.csv."""
+
+    muni_code: str
+    year: int
+    avg_assessed_value: float
+    avg_tax_bill: float
+    source_file: str
+    source_locator: str
+
+
+class Figure(NamedTuple):
+    amount: float
+
+    # Where it is in its row.
+    locator: str
+
+
+class TownTaxes(NamedTuple):
+    """One town's row of an abstract."""
+
+    muni_code: str
+    year: int
+    source_file: str
+
+    # Where the row is.
+    locator: str
+
+    values: dict[str, Figure]
+    levies: dict[str, Figure]
+    rate: float
+    total: Figure
+
+
+class District(NamedTuple):
+    """One row of a list of special tax districts, such as fire districts, which tax only part of a town."""
+
+    county: str
+
+    # The town's name as listed.
+    town: str
+
+    name: str
+    value: float
+    levy: float
+    rate: float
+    source_file: str
+    locator: str
+
+
+class Towns(NamedTuple):
+    """The codes of every town, to find it by."""
+
+    codes: set[str]
+    by_tax_code: dict[str, str]
+    places: list[NamedPlace]
+
+
+def read_towns() -> Towns:
+    towns = pd.read_csv(TABLES / 'municipalities.csv', dtype=str)
+
+    return Towns(
+        codes=set(towns.muni_code),
+        by_tax_code=dict(zip(towns.tax_cd_code, towns.muni_code, strict=True)),
+        places=[NamedPlace(*town) for town in zip(towns.muni_code, towns.county, towns.name, strict=True)],
+    )
+
+
+def parse_number(cell: object) -> float:
+    """A cell's number, or NaN if it is empty or has words, such as "no data"."""
     try:
-        if v in ('', None): return np.nan
-        return float(v)
-    except (ValueError, TypeError): return np.nan
-# ---------- name -> muni_code for special taxing district lists (county + name) ----------
-def _norm(s):
-    s = str(s).lower().strip().replace('.', '').replace('-', ' '); s = re.sub(r'\s+', ' ', s)
-    s = re.sub(r'\bst\b', 'saint', s); s = re.sub(r'\bmt\b', 'mount', s); s = re.sub(r'\bpt\b', 'point', s)
-    s = re.sub(r'\btwp\b', 'township', s); s = re.sub(r'\bboro\b', 'borough', s)
-    return s
-def _stem(s): return re.sub(r'\s+(city|borough|township|town|village)$', '', _norm(s))
-STEM = {(r.county, _stem(r['name'])): r.muni_code for _, r in muni.iterrows()}
-# Several counties have two towns that differ only in their kind, such as Freehold Borough and Freehold Township, so the whole name comes first.
-WHOLE = {(r.county, _norm(r['name'])): r.muni_code for _, r in muni.iterrows()}
-def name_to_code(county, nm):
-    nm = re.sub(r'^\d{2,4}\s+', '', str(nm).strip()); nm = re.sub(r'^city of\s+', '', nm, flags=re.I); nm = re.sub(r'\s+-\s+.*$', '', nm)
-    if nm.lower() in ('nan', '**', ''): return None
-    if (county, _norm(nm)) in WHOLE: return WHOLE[(county, _norm(nm))]
-    k = (county, _stem(nm))
-    if k in STEM: return STEM[k]
-    cand = [s for (c, s) in STEM if c == county]
-    pre = [x for x in cand if x.startswith(_stem(nm)) or _stem(nm).startswith(x)]
-    if len(pre) == 1: return STEM[(county, pre[0])]
-    h = difflib.get_close_matches(_stem(nm), cand, n=1, cutoff=0.8)
-    return STEM[(county, h[0])] if h else None
-# =============== DLGS 2016-2022 ===============
-def hdr_col(hdrs, start, exclude=()):
-    hits = [i for i, h in enumerate(hdrs) if h.lower().startswith(start.lower()) and not any(e.lower() in h.lower() for e in exclude)]
-    if len(hits) != 1: raise ValueError(f'header {start!r} matched {len(hits)} columns')
-    return hits[0]
-def fixratio(v):
-    # DLGS abstracts store the county equalization ratio as a fraction in some cells (e.g. 0.4460) and as a percent in others (44.60) -- mixed within one column.
-    # Normalise to percent: no real ratio is below 2%, so values in (0, 2) are fractions and are multiplied by 100. (Locator notes this.)
-    return v * 100 if (v == v and 0 < v < 2) else v
-levy_rows, base_rows, avg_rows = [], [], []
-COMP = [  # (component, DLGS abstract header start, exclude)
- ('county', 'Net County Taxes Apportioned Less State Aid', ()), ('county_library', 'Net County Library', ()), ('county_health', 'Net County Health', ()),
- ('county_open_space', 'Net County Open Space', ()), ('local_school', 'District School', ()), ('regional_school', 'Reg. Consol', ()),
- ('type1_school_municipal_budget', 'Local School', ()), ('municipal', 'Municipal Budget', ('State Aid', 'BPP Aid')),
- ('municipal_open_space', 'Municipal Open Space', ()), ('library', 'Municipal Library', ())]
-for yy in range(16, 23):
-    year = 2000 + yy; f_ab = f'dlgs/property_tax/{yy}abstract.xls'; f_tx = f'dlgs/property_tax/{yy}taxes.xls'
-    sh = xlrd.open_workbook(f'{RAW}/{f_ab}').sheet_by_name('Abstracts')
-    hd = [str(v).strip() for v in sh.row_values(2)]
-    c = {k: hdr_col(hd, v, ex) for k, v, ex in COMP}
-    c_land = hdr_col(hd, 'Land Value'); c_imp = hdr_col(hd, 'Improvement Value'); c_nt = hdr_col(hd, 'Net Taxable Value  ', ('Land',))
-    c_rate = hdr_col(hd, 'General Tax Rate'); c_ratio = hdr_col(hd, 'County Equalization Ratio'); c_eqv = hdr_col(hd, 'Net Valuation For County'); c_tot = hdr_col(hd, 'Total Levy on Which')
-    for r in range(3, sh.nrows):
-        row = sh.row_values(r); code = str(row[0]).strip()
-        if not re.fullmatch(r'\d{4}', code): continue
-        if code not in by_dlgs.index: warn(f'{year} abstract code {code} not in municipalities'); continue
-        loc = f'{f_ab}|Abstracts|row {r+1}'
-        nt = num(row[c_nt]); tot = num(row[c_tot])
-        for k, v in (('net_taxable', nt), ('equalized_value', num(row[c_eqv])), ('equalization_ratio', fixratio(num(row[c_ratio]))), ('land_value', num(row[c_land])), ('improvement_value', num(row[c_imp]))):
-            base_rows.append((code, year, k, v, f_ab, f'{loc}|{ {"net_taxable":"col 6","equalized_value":"col 11","equalization_ratio":"col 8 (percent; x100 if source cell was a fraction <2)","land_value":"col 1a","improvement_value":"col 1b"}[k] }'))
-        ssum = 0
-        for k, ci in c.items():
-            lv = num(row[ci]); ssum += 0 if np.isnan(lv) else lv
-            if np.isnan(lv) or lv == 0: continue
-            levy_rows.append((code, year, k, lv / nt * 100 if nt else np.nan, lv, np.nan, f_ab, f'{loc}|{hd[ci][:40]}'))
-        if tot and abs(ssum - tot) / tot > 0.002: warn(f'{year} {code} levy components {ssum:.0f} != total {tot:.0f}')
-        levy_rows.append((code, year, 'total_general', num(row[c_rate]), tot, np.nan, f_ab, f'{loc}|published general tax rate + total levy (for checks; not a component)'))
-    # special taxing districts
-    td = xlrd.open_workbook(f'{RAW}/{f_ab}').sheet_by_name('Taxing Districts')
-    for r in range(2, td.nrows):
-        cty, mn, d, rat, bud, rt = td.row_values(r)[:6]
-        if not cty: continue
-        code = name_to_code(str(cty).strip(), mn)
-        if not code: warn(f'{year} taxing district muni not matched: {cty}/{mn}'); continue
-        loc = f'Taxing Districts|row {r+1}|rate=col Tax Rate, levy=Budget, ratables in notes'
-        if (year, str(cty).strip()) == (2022, 'Warren'):
-            # Warren's rows have the number of properties under Ratables, and the ratables under Budget. The budget is missing.
-            rat, bud, loc = bud, None, f'Taxing Districts|row {r+1}|rate=col Tax Rate, ratables=Budget (misplaced in this county), levy not given'
-        levy_rows.append((code, year, f'fire_district:{str(d).strip()}' if str(d).strip().upper().startswith('F') else f'special_district:{str(d).strip()}', num(rt), num(bud), num(rat), f_ab, loc))
-    # Municipal Tax Summary: avg residential, published rates
-    ts = xlrd.open_workbook(f'{RAW}/{f_tx}').sheet_by_name('Municipal Tax Summary'); th = [str(v).strip() for v in ts.row_values(1)]
-    c_av = hdr_col(th, 'Average Residential Property Value'); c_at = hdr_col(th, 'Average Total Property Taxes')
-    for r in range(2, ts.nrows):
-        row = ts.row_values(r); code = str(row[0]).strip()
-        if not re.fullmatch(r'\d{4}', code) or code not in by_dlgs.index: continue
-        avg_rows.append((code, year, num(row[c_av]), num(row[c_at]), f_tx, f'Municipal Tax Summary|row {r+1}|{th[c_av][:30]} / {th[c_at][:30]}'))
-# =============== Taxation 2023-2026 ===============
-POS = dict(code=0, land=2, imp=3, net=8, rate=9, ratio=10, eqv=15, county=23, county_library=24, county_health=25, county_open_space=26, local_school=27,
-           regional_school=28, type1_school_municipal_budget=29, municipal=30, municipal_open_space=31, library=32, total=33)
-for year in range(2023, 2027):
-    for f in sorted(glob.glob(f'{RAW}/nj_taxation/abstract_of_ratables/*{year}.xlsx')):
-        rel = os.path.relpath(f, RAW); d = pd.read_excel(f, header=None, dtype=object)
-        # sanity: the header text in row 1 must still say Net Taxable Value at col 8 and General Tax Rate at col 9
-        h1 = ' '.join(str(d.iat[j, i]) for j in range(1, 5) for i in (8, 9)).replace('\n', ' ')
-        if 'Net Taxable' not in h1 or 'General Tax Rate' not in h1: warn(f'{rel}: header check failed: {h1[:80]}')
-        district_town = None
-        for r in range(5, len(d)):
-            try: code = '%04d' % int(float(d.iat[r, 0]))
-            except (ValueError, TypeError): code = None
-            nm = d.iat[r, 1]
-            if code and code in by_tax.index:
-                mc = by_tax.at[code, 'muni_code']; nt = num(d.iat[r, POS['net']]); tot = num(d.iat[r, POS['total']]); loc = f'{rel}|row {r+1}'
-                for k, v, col in (('net_taxable', nt, 8), ('equalized_value', num(d.iat[r, POS['eqv']]), 15), ('equalization_ratio', num(d.iat[r, POS['ratio']]), 10), ('land_value', num(d.iat[r, 2]), 2), ('improvement_value', num(d.iat[r, 3]), 3)):
-                    base_rows.append((mc, year, k, v, rel, f'{loc}|col index {col}'))
-                ssum = 0
-                for k in [x[0] for x in COMP]:
-                    lv = num(d.iat[r, POS[k]]); ssum += 0 if np.isnan(lv) else lv
-                    if np.isnan(lv) or lv == 0: continue
-                    levy_rows.append((mc, year, k, lv / nt * 100 if nt else np.nan, lv, np.nan, rel, f'{loc}|col index {POS[k]}'))
-                if tot and abs(ssum - tot) / tot > 0.002: warn(f'{year} {mc} levy components {ssum:.0f} != total {tot:.0f} ({rel})')
-                levy_rows.append((mc, year, 'total_general', num(d.iat[r, POS['rate']]), tot, np.nan, rel, f'{loc}|col index 9 (published general rate), 33 (total levy); not a component'))
-            # special districts columns 88-92 (independent list)
-            sd = d.iat[r, 89] if d.shape[1] > 92 else None
-            if isinstance(sd, str) and sd.strip():
-                # Essex's list for 2023 names a town only on the first of its rows.
-                if isinstance(d.iat[r, 88], str) and d.iat[r, 88].strip('* '): district_town = d.iat[r, 88].strip()
-                m88 = str(d.iat[r, 88]).strip()
-                if m88 == 'nan' and district_town: m88 = district_town
-                mm = re.match(r'(\d{2})\s+(.*)', m88)
-                cty_file = os.path.basename(f)[:-9]
-                ctyname = {'CapeMay': 'Cape May'}.get(cty_file, cty_file)
-                mc = None
-                nm2 = mm.group(2) if mm else m88
-                mc = name_to_code(ctyname, nm2)
-                if not mc: warn(f'{year} special district muni not matched: {ctyname}/{m88}'); continue
-                is_f = sd.strip().upper().startswith('F')
-                levy_rows.append((mc, year, f'fire_district:{sd.strip()}' if is_f else f'special_district:{sd.strip()}', num(d.iat[r, 92]), num(d.iat[r, 91]), num(d.iat[r, 90]), rel, f'{rel}|row {r+1}|cols 88-92 (rate=col 92, levy=Budget col 91)'))
-levies = pd.DataFrame(levy_rows, columns=['muni_code', 'year', 'component', 'rate', 'levy', 'special_district_ratables', 'source_file', 'source_locator'])
-levies['rate_note'] = np.where(levies.component.str.contains(':'), 'published rate per $100 (special district)', np.where(levies.component == 'total_general', 'published general tax rate per $100; levy = published total levy (sum of components)', 'computed: levy / net_taxable * 100'))
-levies.sort_values(['muni_code', 'year', 'component']).to_csv(f'{OUT}/tax_levies.csv', index=False)
-base = pd.DataFrame(base_rows, columns=['muni_code', 'year', 'property_class', 'assessed_value', 'source_file', 'source_locator'])
-base.insert(3, 'parcel_count', np.nan); base.to_csv(f'{INT}/ratables_base.csv', index=False)
-avg = pd.DataFrame(avg_rows, columns=['muni_code', 'year', 'avg_assessed_value', 'avg_tax_bill', 'source_file', 'source_locator'])
-avg.to_csv(f'{INT}/avg_residential_dlgs.csv', index=False)
-open(f'{INT}/tax_tables_warnings.txt', 'w').write('\n'.join(WARN))
-print(len(levies), 'levy rows;', len(base), 'base rows;', len(avg), 'avg rows;', len(WARN), 'warnings')
+        return float(cell)
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def find_column(headings: list[str], column: Column) -> int:
+    """The one column whose heading fits. Raises ValueError if there is not exactly one."""
+    fitting = [
+        number
+        for number, heading in enumerate(headings)
+        if heading.lower().startswith(column.heading.lower())
+        and not any(words.lower() in heading.lower() for words in column.excluded)
+    ]
+    if len(fitting) != 1:
+        raise ValueError(f'{len(fitting)} columns have the heading {column.heading!r}')
+
+    return fitting[0]
+
+
+def read_headings(sheet: xlrd.sheet.Sheet, row: int) -> list[str]:
+    return [str(cell).strip() for cell in sheet.row_values(row)]
+
+
+def to_percent(ratio: float) -> float:
+    return ratio * 100 if 0 < ratio < LARGEST_FRACTION else ratio
+
+
+def read_dlgs_abstract(year: int, towns: Towns) -> Iterator[TownTaxes]:
+    """Every town's row of the state's abstract for a year up to 2022."""
+    source_file = f'dlgs/property_tax/{year % 100}abstract.xls'
+    sheet = xlrd.open_workbook(RAW / source_file).sheet_by_name('Abstracts')
+    headings = read_headings(sheet, ABSTRACT_HEADINGS)
+    levy_columns = {name: find_column(headings, column) for name, column in LEVIES.items()}
+    value_columns = {name: find_column(headings, column) for name, column in VALUES.items()}
+    rate_column, total_column = find_column(headings, TAX_RATE), find_column(headings, TOTAL_LEVY)
+
+    for number in range(ABSTRACT_HEADINGS + 1, sheet.nrows):
+        cells = sheet.row_values(number)
+        code = str(cells[0]).strip()
+        if not re.fullmatch(r'\d{4}', code):
+            continue
+
+        if code not in towns.codes:
+            print(f'{year}: no town has the code {code}')
+            continue
+
+        values = {
+            name: Figure(parse_number(cells[column]), VALUE_LOCATORS[name]) for name, column in value_columns.items()
+        }
+        ratio = values['equalization_ratio']
+        values['equalization_ratio'] = ratio._replace(amount=to_percent(ratio.amount))
+
+        yield TownTaxes(
+            muni_code=code,
+            year=year,
+            source_file=source_file,
+            locator=f'{source_file}|Abstracts|row {number + 1}',
+            values=values,
+            levies={
+                name: Figure(parse_number(cells[column]), headings[column][:LEVY_HEADING_LENGTH])
+                for name, column in levy_columns.items()
+            },
+            rate=parse_number(cells[rate_column]),
+            total=Figure(
+                parse_number(cells[total_column]),
+                'published general tax rate + total levy (for checks; not a component)',
+            ),
+        )
+
+
+def read_dlgs_districts(year: int) -> Iterator[District]:
+    """The state's list of special tax districts for a year up to 2022."""
+    source_file = f'dlgs/property_tax/{year % 100}abstract.xls'
+    sheet = xlrd.open_workbook(RAW / source_file).sheet_by_name('Taxing Districts')
+    for number in range(DISTRICT_HEADINGS + 1, sheet.nrows):
+        county, town, name, value, levy, rate = sheet.row_values(number)[:6]
+        county = str(county).strip()
+        if not county:
+            continue
+
+        locator = f'Taxing Districts|row {number + 1}|rate=col Tax Rate, levy=Budget, ratables in notes'
+        if (year, county) == SHIFTED_DISTRICTS:
+            value, levy = levy, None
+            locator = (
+                f'Taxing Districts|row {number + 1}|rate=col Tax Rate, ratables=Budget (misplaced in this county), levy '
+                'not given'
+            )
+
+        yield District(
+            county=county,
+            town=str(town).strip(),
+            name=str(name).strip(),
+            value=parse_number(value),
+            levy=parse_number(levy),
+            rate=parse_number(rate),
+            source_file=source_file,
+            locator=locator,
+        )
+
+
+def read_dlgs_averages(year: int, towns: Towns) -> Iterator[AverageRow]:
+    """Every town's average home value and tax bill, from the state's tax summary for a year up to 2022."""
+    source_file = f'dlgs/property_tax/{year % 100}taxes.xls'
+    sheet = xlrd.open_workbook(RAW / source_file).sheet_by_name('Municipal Tax Summary')
+    headings = read_headings(sheet, SUMMARY_HEADINGS)
+    value_column, tax_column = (
+        next(number for number, heading in enumerate(headings) if heading.startswith(start))
+        for start in ('Average Residential Property Value', 'Average Total Property Taxes')
+    )
+    quoted = ' / '.join(headings[column][:AVERAGE_HEADING_LENGTH] for column in (value_column, tax_column))
+
+    for number in range(SUMMARY_HEADINGS + 1, sheet.nrows):
+        cells = sheet.row_values(number)
+        code = str(cells[0]).strip()
+        if code in towns.codes:
+            yield AverageRow(
+                muni_code=code,
+                year=year,
+                avg_assessed_value=parse_number(cells[value_column]),
+                avg_tax_bill=parse_number(cells[tax_column]),
+                source_file=source_file,
+                source_locator=f'Municipal Tax Summary|row {number + 1}|{quoted}',
+            )
+
+
+def read_taxation_abstract(sheet: pd.DataFrame, source_file: str, year: int, towns: Towns) -> Iterator[TownTaxes]:
+    """Every town's row of a county's abstract for a year from 2023. Raises ValueError if the columns have moved."""
+    for column in (VALUES['net_taxable'], TAX_RATE):
+        heading = ' '.join(str(cell) for cell in sheet.iloc[1:TAXATION_FIRST_ROW, column.number])
+        if column.heading.strip() not in heading:
+            raise ValueError(f'{source_file}: column {column.number} is not {column.heading.strip()!r}')
+
+    for number in range(TAXATION_FIRST_ROW, len(sheet)):
+        cells = sheet.iloc[number]
+        muni_code = towns.by_tax_code.get(read_code(cells[0]))
+        if muni_code is None:
+            continue
+
+        def read_figures(columns: dict[str, Column], cells: pd.Series = cells) -> dict[str, Figure]:
+            return {
+                name: Figure(parse_number(cells[column.number]), f'col index {column.number}')
+                for name, column in columns.items()
+            }
+
+        yield TownTaxes(
+            muni_code=muni_code,
+            year=year,
+            source_file=source_file,
+            locator=f'{source_file}|row {number + 1}',
+            values=read_figures(VALUES),
+            levies=read_figures(LEVIES),
+            rate=parse_number(cells[TAX_RATE.number]),
+            total=Figure(
+                parse_number(cells[TOTAL_LEVY.number]),
+                f'col index {TAX_RATE.number} (published general rate), {TOTAL_LEVY.number} (total levy); not a component',
+            ),
+        )
+
+
+def read_taxation_districts(sheet: pd.DataFrame, source_file: str, county: str) -> Iterator[District]:
+    """The list of special tax districts in a county's abstract for a year from 2023, if it has one."""
+    if sheet.shape[1] <= DISTRICT_RATE:
+        return
+
+    town = ''
+    for number in range(TAXATION_FIRST_ROW, len(sheet)):
+        cells = sheet.iloc[number]
+        name = cells[DISTRICT_NAME]
+        if not isinstance(name, str) or not name.strip():
+            continue
+
+        # Some lists name a town only on the first of its rows.
+        if isinstance(cells[DISTRICT_TOWN], str):
+            listed_town = cells[DISTRICT_TOWN].strip()
+
+            # Asterisks stand for a district without figures.
+            if not listed_town.strip('*'):
+                continue
+
+            town = listed_town
+
+        yield District(
+            county=county,
+            town=town,
+            name=name.strip(),
+            value=parse_number(cells[DISTRICT_VALUE]),
+            levy=parse_number(cells[DISTRICT_LEVY]),
+            rate=parse_number(cells[DISTRICT_RATE]),
+            source_file=source_file,
+            locator=(
+                f'{source_file}|row {number + 1}|cols {DISTRICT_TOWN}-{DISTRICT_RATE} (rate=col {DISTRICT_RATE}, '
+                f'levy=Budget col {DISTRICT_LEVY})'
+            ),
+        )
+
+
+def make_value_rows(taxes: TownTaxes) -> list[ValueRow]:
+    return [
+        ValueRow(
+            muni_code=taxes.muni_code,
+            year=taxes.year,
+            property_class=name,
+            parcel_count=math.nan,
+            assessed_value=figure.amount,
+            source_file=taxes.source_file,
+            source_locator=f'{taxes.locator}|{figure.locator}',
+        )
+        for name, figure in taxes.values.items()
+    ]
+
+
+def make_levy_rows(taxes: TownTaxes) -> list[LevyRow]:
+    """A row for each part of the town's levy, with the tax rate that raises it, and one for the total."""
+    net_taxable = taxes.values['net_taxable'].amount
+    parts = {name: figure for name, figure in taxes.levies.items() if figure.amount and not math.isnan(figure.amount)}
+    part_sum = sum(figure.amount for figure in parts.values())
+    total = taxes.total.amount
+    if total and abs(part_sum - total) / total > LEVY_TOLERANCE:
+        print(f'{taxes.year}: the parts of the levy of {taxes.muni_code} add up to {part_sum:,.0f}, not {total:,.0f}')
+
+    def make_row(component: str, rate: float, figure: Figure, note: str) -> LevyRow:
+        return LevyRow(
+            muni_code=taxes.muni_code,
+            year=taxes.year,
+            component=component,
+            rate=rate,
+            levy=figure.amount,
+            special_district_ratables=math.nan,
+            source_file=taxes.source_file,
+            source_locator=f'{taxes.locator}|{figure.locator}',
+            rate_note=RATE_NOTES[note],
+        )
+
+    return [
+        *(
+            make_row(name, figure.amount / net_taxable * 100 if net_taxable else math.nan, figure, 'part')
+            for name, figure in parts.items()
+        ),
+        make_row('total_general', taxes.rate, taxes.total, 'total'),
+    ]
+
+
+def find_district_town(county: str, listed_name: str, towns: Towns) -> str:
+    """The code of a district's town. Raises ValueError if it is not clear which town the list means.
+
+    The list may put a number before the town's name, "City of", or a part of the town after a dash.
+    """
+    name = re.sub(r'^\d{2,4}\s+', '', listed_name)
+    name = re.sub(r'^city of\s+', '', name, flags=re.IGNORECASE)
+    name = re.sub(r'\s+-\s+.*$', '', name)
+    code = UNCLEAR_TOWNS.get((county, name.lower())) or find_town(name, county, towns.places)
+    if code is None:
+        raise ValueError(f'no town in {county} is clearly {listed_name!r}')
+
+    return code
+
+
+def make_district_row(district: District, year: int, towns: Towns) -> LevyRow:
+    kind = 'fire_district' if district.name.upper().startswith('F') else 'special_district'
+
+    return LevyRow(
+        muni_code=find_district_town(district.county, district.town, towns),
+        year=year,
+        component=f'{kind}:{district.name}',
+        rate=district.rate,
+        levy=district.levy,
+        special_district_ratables=district.value,
+        source_file=district.source_file,
+        source_locator=district.locator,
+        rate_note=RATE_NOTES['district'],
+    )
+
+
+def main() -> None:
+    towns = read_towns()
+    taxes: list[TownTaxes] = []
+    districts: list[tuple[int, District]] = []
+    averages: list[AverageRow] = []
+    for year in DLGS_YEARS:
+        taxes += read_dlgs_abstract(year, towns)
+        districts += [(year, district) for district in read_dlgs_districts(year)]
+        averages += read_dlgs_averages(year, towns)
+
+    counties = {county.replace(' ', ''): county for county in COUNTIES}
+    for year in TAXATION_YEARS:
+        for path in sorted((RAW / 'nj_taxation/abstract_of_ratables').glob(f'*{year}.xlsx')):
+            sheet = pd.read_excel(path, header=None, dtype=object)
+            source_file = str(path.relative_to(RAW))
+            county = counties[path.stem.removesuffix(str(year))]
+            taxes += read_taxation_abstract(sheet, source_file, year, towns)
+            districts += [(year, district) for district in read_taxation_districts(sheet, source_file, county)]
+
+    levies = [row for town in taxes for row in make_levy_rows(town)]
+    levies += [make_district_row(district, year, towns) for year, district in districts]
+    values = [row for town in taxes for row in make_value_rows(town)]
+
+    # The sort keeps the order of rows that are the same in all three.
+    levies.sort(key=lambda row: (row.muni_code, row.year, row.component))
+    pd.DataFrame(levies).to_csv(TABLES / 'tax_levies.csv', index=False)
+    pd.DataFrame(values).to_csv(INTERIM / 'ratables_base.csv', index=False)
+    pd.DataFrame(averages).to_csv(INTERIM / 'avg_residential_dlgs.csv', index=False)
+    print(f'{len(levies):,} levies, {len(values):,} property values and {len(averages):,} average tax bills')
+
+
+if __name__ == '__main__':
+    main()

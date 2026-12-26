@@ -29,6 +29,16 @@ def test_a_budget_adds_up_to_its_printed_total(name: str) -> None:
     assert total == pytest.approx(sum(appropriations['by_category'].values()), abs=1)
 
 
+@pytest.mark.parametrize('name', TOWNS)
+def test_every_budget_balances(name: str) -> None:
+    for section, printed_total in [('budget_revenues', '13-299'), ('budget_appropriations', '34-499')]:
+        budgets = [TOWNS[name][section], *TOWNS[name][section]['other_years'].values()]
+        for budget in budgets:
+            if budget.get('lines'):
+                total = sum(line['amount'] for line in budget['lines'])
+                assert total == pytest.approx(budget['printed_totals'][printed_total], abs=1)
+
+
 def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
     shares = {name: town['school_district'].get('town_share') for name, town in TOWNS.items()}
     assert {name for name, share in shares.items() if share} == {

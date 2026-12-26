@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Summit City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2025",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/Archive.aspx?ADID=899",
+  "foundAt": "https://www.cityofsummit.org/Archive.aspx?AMID=39",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "930fd3a32b6bbce56068345fb9f010592c461185a7bd3e2613289986004cf70c",
+      "bytes": 51631994,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

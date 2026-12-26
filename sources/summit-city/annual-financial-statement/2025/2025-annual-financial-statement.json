@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Summit City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2025",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/DocumentCenter/View/16478/2025-Annual-Financial-Statement",
+  "foundAt": "https://www.cityofsummit.org/235/Finance-Reports",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "ffbb1781b20b1be1a6354daa72eedd08bcea72ba8f87f390e06aea3cbd78bbac",
+      "bytes": 1330014,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "west-windsor-township/annual-financial-statement/2025/2025-annual-financial-statement-unaudited",
+  "title": "West Windsor Township annual financial statement, 2025 (2025 Annual Financial Statement Unaudited)",
+  "publisher": "West Windsor Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1113"
+  },
+  "originalUrl": "https://www.westwindsortwp.gov/Documents/Departments%20And%20Divisions/Finance/Financial%20Documents/2025/2025%20Annual%20Financial%20Statement%20Unaudited.pdf?t=202603061456410",
+  "foundAt": "https://www.westwindsortwp.gov/departments/finance/financial_documents.php",
+  "recipe": "towns/west-windsor-township",
+  "versions": [
+    {
+      "sha256": "e6d713a24e867800ad1f38cf64fd5dca9faf370c992798bc323e5779c33d015f",
+      "bytes": 2436910,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:25Z",
+      "etag": "\"857dd35ca3addc1:0\"",
+      "lastModified": "2026-03-06T19:56:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

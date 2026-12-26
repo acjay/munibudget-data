@@ -41,6 +41,19 @@ SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207':
 # The other towns' documents, by the names that scripts 60 to 68 were run with: the adopted budgets, the year-end
 # surplus and the debt statements that could be read. A town with none has only what the statewide tables give.
 OTHER_TOWN_DOCUMENTS = {
+    '0251': dict(budgets={2025: 'ridgewood_2025'}, surplus=['ridgewood_2025'], ads=['ridgewood_2025']),
+    '0708': dict(budgets={y: f'glenridge_{y}' for y in (2024, 2025, 2026)}, surplus=['glenridge_2025'], ads=['glenridge_2025']),
+    '0710': dict(budgets={2025: 'livingston_2025', 2026: 'livingston_2026'}, surplus=['livingston_2025'], ads=['livingston_2025']),
+    '0719': dict(budgets={y: f'southorange_{y}' for y in (2024, 2025, 2026)}, surplus=['southorange_2025'], ads=['southorange_2025']),
+    '1113': dict(budgets={2025: 'westwindsor_2025'}, surplus=['westwindsor_2025'], ads=['westwindsor_2025']),
+    '1114': dict(budgets={2025: 'princeton_2025', 2026: 'princeton_2026'}, surplus=['princeton_2025'], ads=['princeton_2025']),
+    '1404': dict(budgets={2025: 'chathamborough_2025', 2026: 'chathamborough_2026'}, surplus=['chathamborough_2025'], ads=['chathamborough_2025']),
+    '1417': dict(budgets={2025: 'madison_2025', 2026: 'madison_2026'}, surplus=['madison_2025'], ads=['madison_2025']),
+    '1806': dict(budgets={2025: 'bridgewater_2025', 2026: 'bridgewater_2026'}, surplus=['bridgewater_2025'], ads=['bridgewater_2025']),
+    '2003': dict(budgets={2025: 'cranford_2025', 2026: 'cranford_2026'}, surplus=['cranford_2025'], ads=['cranford_2025']),
+    '2011': dict(budgets={2025: 'newprovidence_2025', 2026: 'newprovidence_2026'}, surplus=['newprovidence_2025'], ads=['newprovidence_2025']),
+    '2018': dict(budgets={2025: 'summit_2025'}, surplus=['summit_2025'], ads=['summit_2025']),
+    '2020': dict(surplus=['westfield_2025'], ads=['westfield_2025']),
     '1201': dict(ads=['carteret_2025']),
     '1202': dict(budgets={2024: 'cranbury_2024', 2025: 'cranbury_2025'}, surplus=['cranbury_2025'], ads=['cranbury_2025']),
     '1203': dict(budgets={2025: 'dunellen_2025', 2026: 'dunellen_2026'}, surplus=['dunellen_2025'], ads=['dunellen_2024']),
@@ -158,6 +171,13 @@ FISCAL_YEAR_TOWNS = {
 
 # Why each town without a 2025 budget has none.
 BUDGET_GAPS = {
+    '0711': 'its website refuses scripts, so its documents were not collected',
+    '0712': 'its website refuses scripts, so its documents were not collected',
+    '0713': 'its website refuses scripts, so its documents were not collected',
+    '1405': 'the documents collected do not include an adopted budget',
+    '2001': 'its website was not identified, so its documents were not collected',
+    '2016': 'the documents collected do not include a budget',
+    '2020': 'the budgets collected are as introduced, not as adopted',
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
     '1224': 'the borough\'s website has only the budget as introduced in May 2025, not as adopted',
 }

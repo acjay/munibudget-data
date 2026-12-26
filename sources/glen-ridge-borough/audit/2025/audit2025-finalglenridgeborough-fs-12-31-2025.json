@@ -1,0 +1,22 @@
+{
+  "id": "glen-ridge-borough/audit/2025/audit2025-finalglenridgeborough-fs-12-31-2025",
+  "title": "Glen Ridge Borough audit report, 2025 (Audit2025-FINALGlenRidgeBorough-FS 12-31-2025)",
+  "publisher": "Glen Ridge Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0708"
+  },
+  "originalUrl": "https://www.glenridgenj.org/wp-content/uploads/2026/06/Audit2025-FINALGlenRidgeBorough-FS_12-31-2025.pdf",
+  "foundAt": "https://www.glenridgenj.org/budgetinfo/",
+  "recipe": "towns/glen-ridge-borough",
+  "versions": [
+    {
+      "sha256": "36e87ef6aad199e3a5be27b4da4a7e303156f9e7ee4e538a39396010ed2d1fd6",
+      "bytes": 1638179,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:20Z",
+      "lastModified": "2026-06-15T20:59:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -79,5 +79,45 @@
     "excess_from_operations": 2165990.52,
     "appropriated_in_budget_cash": 2450000.0,
     "closing_balance_dec31": 4448387.75
+  },
+  "westfield_2025": {
+    "year": 2025,
+    "source_file": "town_westfield/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+    "source_page": 17,
+    "read_from": "text",
+    "opening_balance_jan1": 14046332.68,
+    "excess_from_operations": 6442489.19,
+    "appropriated_in_budget_cash": 6840000.0,
+    "closing_balance_dec31": 13648821.87
+  },
+  "ridgewood_2025": {
+    "year": 2025,
+    "source_file": "town_ridgewood/2025/Archive.aspx__2025_Audit_PDF.pdf",
+    "source_page": 23,
+    "read_from": "text",
+    "opening_balance_jan1": 6142268,
+    "excess_from_operations": 5178117,
+    "appropriated_in_budget_cash": 3898000,
+    "closing_balance_dec31": 7422385
+  },
+  "westwindsor_2025": {
+    "year": 2025,
+    "source_file": "town_west_windsor/2025/2025_Annual_Financial_Statement_Unaudited.pdf",
+    "source_page": 40,
+    "read_from": "text",
+    "opening_balance_jan1": 23439794.68,
+    "excess_from_operations": 11735816.33,
+    "appropriated_in_budget_cash": 13425000.0,
+    "closing_balance_dec31": 21750611.01
+  },
+  "newprovidence_2025": {
+    "year": 2025,
+    "source_file": "town_new_providence/2025/Archive.aspx__2025_Annual_Financial_Statement_PDF.pdf",
+    "source_page": 40,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 7830745.94,
+    "excess_from_operations": 3845948.64,
+    "appropriated_in_budget_cash": 4600000.0,
+    "closing_balance_dec31": 7076694.58
   }
 }

@@ -100,3 +100,13 @@ def test_reads_a_line_of_averages(line: str, tax: str | None, price: str) -> Non
 
 def test_skips_a_line_without_a_town() -> None:
     assert averages.AVERAGE_LINE.fullmatch('Statewide average 2,911 $168,900 120 $250,000') is None
+
+
+@pytest.mark.parametrize('name', ['Fire District #1', 'F01', '01          Fire District', 'Special Fire District'])
+def test_knows_a_fire_district_by_its_name(name: str) -> None:
+    assert tax_tables.is_fire_district(name)
+
+
+@pytest.mark.parametrize('name', ['S01', 'Garbage District #1', 'Water District', 'LINDEN, CITY'])
+def test_other_districts_are_not_fire_districts(name: str) -> None:
+    assert not tax_tables.is_fire_district(name)

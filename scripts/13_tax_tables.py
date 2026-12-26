@@ -465,8 +465,16 @@ def find_district_town(county: str, listed_name: str, towns: Towns) -> str:
     return code
 
 
+def is_fire_district(name: str) -> bool:
+    """Whether a district pays for fire protection, from its name.
+
+    Most names start with "Fire" or a code such as "F01". Some lists put a number first, e.g. "01 Fire District".
+    """
+    return name.upper().startswith('F') or 'FIRE' in name.upper()
+
+
 def make_district_row(district: District, year: int, towns: Towns) -> LevyRow:
-    kind = 'fire_district' if district.name.upper().startswith('F') else 'special_district'
+    kind = 'fire_district' if is_fire_district(district.name) else 'special_district'
 
     return LevyRow(
         muni_code=find_district_town(district.county, district.town, towns),

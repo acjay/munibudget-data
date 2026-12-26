@@ -1,5 +1,5 @@
 {
- "_about": "DRAFT, partial. Built only from figures already written in the project docs (report.md, gaps.md). The tidy tables (revenues and appropriations by category, levy components, school and county shares, per-year debt rows) could not be read because the desktop connection was offline, so they are not in this file. Nothing here is estimated. Years differ by measure; each item carries its own year and source.",
+ "_about": "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.",
  "prepared": "2026-12-23",
  "town": {
   "name": "Metuchen Borough",

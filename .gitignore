@@ -11,6 +11,9 @@ data/raw/*
 data/tidy/*
 !data/tidy/municipalities.csv
 !data/tidy/park_restrooms.csv
+# the towns' and the county's files live in R2 (site-files/index.json)
+data/munibudget/
+data/counties/
 .venv/
 node_modules/
 .ruff_cache/

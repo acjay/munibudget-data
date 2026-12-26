@@ -68,6 +68,7 @@ UPLOADED = 'saved/'
 # Read by a script, but named in no table: 17_demographics.py and 63_acs_towns.py for the Census tables,
 # then 34_spot_checks.py.
 RECIPE_INPUTS = {
+    'census_boundaries/2024/cb_2024_34_cousub_500k.zip',
     'census_acs/2024/ACS2024_Table_Shells.xlsx',
     'census_acs/2024/acsdt5y2024-b01002.dat',
     'census_acs/2024/acsdt5y2024-b03002.dat',
@@ -438,6 +439,11 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'American Community Survey 5-year estimates to {match["year"]}, table shells'
 
         return statewide('census', CENSUS, 'acs-5-year', match['year'], title, 'table-shells')
+
+    if match := re.fullmatch(r'census_boundaries/(?P<year>\d{4})/cb_\d{4}_34_cousub_500k\.zip', path):
+        title = f'Boundaries of New Jersey county subdivisions, 1:500,000, {match["year"]}'
+
+        return statewide('census', CENSUS, 'cartographic-boundaries', match['year'], title, 'nj-county-subdivisions')
 
     if match := re.fullmatch(r'census_gazetteer/(?P<year>\d{4})_gaz_cousubs_34\.txt', path):
         title = f'Gazetteer, New Jersey county subdivisions, {match["year"]}'

@@ -4,6 +4,9 @@
  * Staging can be listed and read. In the data bucket, objects can also be
  * added, but never overwritten or deleted, and an object is stored only if its
  * SHA-256 is the one the caller declared. See README.md for the requests.
+ *
+ * Anyone can read the files that the site is built from, without a token. They
+ * are public in the repository too. Everything else needs the token.
  */
 
 export interface Env {
@@ -25,6 +28,15 @@ const TABLE_KEY = new RegExp(`^tables/(?:${SEGMENT}/)+([0-9a-f]{64})\\.[a-z0-9.]
 const DERIVED_KEY = new RegExp(`^derived/(?:${SEGMENT}/)+${SEGMENT}$`)
 const SHA256 = /^[0-9a-f]{64}$/
 
+/**
+ * The address of a public file: the name of a town's or county's file, and the hash of one version of it. The
+ * pattern allows no other characters, so an address cannot lead to any other object.
+ */
+const PUBLIC_PATH = /^\/public\/site-files\/(?<name>[A-Za-z0-9_-]+)\/(?<sha256>[0-9a-f]{64})\.json\.gz$/
+
+/** A version of a public file never changes, because its address holds its hash, so it can be kept for a year. */
+const PUBLIC_CACHE_CONTROL = 'public, max-age=31536000, immutable, no-transform'
+
 class HttpError extends Error {
   constructor(
     readonly status: number,
@@ -37,6 +49,9 @@ class HttpError extends Error {
 export default {
   async fetch(request, env): Promise<Response> {
     try {
+      const publicFile = new URL(request.url).pathname.match(PUBLIC_PATH)?.groups
+      if (request.method === 'GET' && publicFile) return await readPublicFile(env.DATA, publicFile)
+
       await authorize(request, env)
       return await route(request, env)
     } catch (error) {
@@ -120,6 +135,22 @@ async function read(bucket: R2Bucket, url: URL, request: Request): Promise<Respo
   if (start > 0) headers.set('content-range', `bytes ${start}-${object.size - 1}/${object.size}`)
   headers.set('content-length', String(object.size - start))
   return new Response(object.body, { status: start > 0 ? 206 : 200, headers })
+}
+
+/** Answers with one version of a file that the site is built from, still gzipped. Throws a 404 if there is none. */
+async function readPublicFile(bucket: R2Bucket, { name, sha256 }: Record<string, string>): Promise<Response> {
+  const object = await bucket.get(`tables/site_files/${name}/${sha256}.json.gz`)
+  if (!object) throw new HttpError(404, 'No such file')
+
+  return new Response(object.body, {
+    headers: {
+      'cache-control': PUBLIC_CACHE_CONTROL,
+      'content-type': 'application/gzip',
+      'content-length': String(object.size),
+      'x-content-type-options': 'nosniff',
+      etag: object.httpEtag,
+    },
+  })
 }
 
 /** Only "from here to the end", which is what resuming a download needs. */

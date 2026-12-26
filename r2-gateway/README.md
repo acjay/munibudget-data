@@ -24,9 +24,11 @@ New objects can only have these keys:
 
 Large files are joined under `incoming/`, checked, and copied to their real key. The Worker then deletes its temporary copy, the only thing it ever deletes.
 
+**Public files.** Anyone can read the files that the site is built from, the objects under `tables/site_files/`, without a token. They are the towns' and counties' files, which this repository has made public anyway. Nobody can list them this way: the index in the repository gives their hashes.
+
 ## Requests
 
-Every request needs `Authorization: Bearer <token>`. Keys go in the query string, percent-encoded.
+Every request but the public one needs `Authorization: Bearer <token>`. Keys go in the query string, percent-encoded.
 
 | Request                                             | Does                                                        |
 | --------------------------------------------------- | ----------------------------------------------------------- |
@@ -36,6 +38,7 @@ Every request needs `Authorization: Bearer <token>`. Keys go in the query string
 | `POST /data/upload?key=&sha256=`                    | Starts a large upload; returns `uploadId`                   |
 | `PUT /data/upload?key=&sha256=&uploadId=&part=`     | Adds a part: equal sizes of at least 5 MiB, except the last |
 | `POST /data/upload/complete?key=&sha256=&uploadId=` | Joins and checks the parts, given as `[{partNumber, etag}]` |
+| `GET /public/site-files/<name>/<sha256>.json.gz`    | Reads one of the site's files, gzipped, without a token     |
 
 `sha256` is optional where the key contains it. Adding an object that is already there answers `"status": "exists"`; other contents under the same key answer 409, and a wrong hash 422.
 
@@ -66,7 +69,7 @@ Cloudflare deploys the Worker whenever a change to this folder is merged to `mai
    Then deploy. Its address is `https://munibudget-data.alanjay1.workers.dev`.
 
 3. **Build only for this folder:** in the Worker's **Settings** → **Build** → **Build watch paths**, set the include path to `r2-gateway/*`. Check under **Branch control** that preview builds are off.
-4. **Give the Worker its token.** Make a random one, of letters and digits and at least 32 characters, with a password manager or `openssl rand -hex 32`. In the Worker's **Settings** → **Variables and Secrets**, add it as a **Secret** named `ACCESS_TOKEN`. Until then the Worker refuses every request. Later deployments keep it.
+4. **Give the Worker its token.** Make a random one, of letters and digits and at least 32 characters, with a password manager or `openssl rand -hex 32`. In the Worker's **Settings** → **Variables and Secrets**, add it as a **Secret** named `ACCESS_TOKEN`. Until then the Worker refuses every request but those for public files. Later deployments keep it.
 5. **Give the fetch session the same token,** in its cloud environment, as a **network secret**: type Bearer, host `munibudget-data.alanjay1.workers.dev`. Do not paste it into a chat.
 6. **Add the address** to the same environment, as an ordinary environment variable `R2_GATEWAY_URL`.
 

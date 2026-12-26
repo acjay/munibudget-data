@@ -70,6 +70,66 @@ describe('access', () => {
   })
 })
 
+describe('public files', () => {
+  const HASH = 'a'.repeat(64)
+  const OTHER_HASH = 'b'.repeat(64)
+
+  /** Asks for a path without a token. */
+  function callWithoutToken(path: string, method = 'GET'): Promise<Response> {
+    return (exports as any).default.fetch(new Request(`https://gateway.test${path}`, { method }))
+  }
+
+  beforeEach(async () => {
+    await DATA.put(`tables/site_files/Metuchen/${HASH}.json.gz`, 'the file')
+    await DATA.put(`tables/debt/all/${HASH}.csv.gz`, 'private')
+    await DATA.put(`files/${HASH}.pdf`, 'private')
+    await STAGING.put(`tables/site_files/Metuchen/${OTHER_HASH}.json.gz`, 'private')
+  })
+
+  it('reads a site file without a token', async () => {
+    const response = await callWithoutToken(`/public/site-files/Metuchen/${HASH}.json.gz`)
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe('the file')
+    expect(response.headers.get('content-type')).toBe('application/gzip')
+    expect(response.headers.get('content-encoding')).toBeNull()
+    expect(response.headers.get('cache-control')).toContain('immutable')
+  })
+
+  it('reads a site file even when the secret is not set', async () => {
+    const request = new Request(`https://gateway.test/public/site-files/Metuchen/${HASH}.json.gz`)
+    const response = await worker.fetch(request as any, { STAGING, DATA })
+    expect(response.status).toBe(200)
+    await response.body?.cancel()
+  })
+
+  it('answers 404 for a version that is not in the data bucket', async () => {
+    const response = await callWithoutToken(`/public/site-files/Metuchen/${OTHER_HASH}.json.gz`)
+    expect(response.status).toBe(404)
+  })
+
+  it.each([
+    `/public/site-files/Metuchen/${HASH}.csv.gz`,
+    `/public/site-files/Metuchen/`,
+    `/public/site-files/../debt/all/${HASH}.csv.gz`,
+    `/public/site-files/..%2Fdebt%2Fall/${HASH}.json.gz`,
+    `/public/site-files/a/b/${HASH}.json.gz`,
+    `/public/files/${HASH}.pdf`,
+    `/data/object?key=files/${HASH}.pdf`,
+    `/data/object?key=tables/site_files/Metuchen/${HASH}.json.gz`,
+    '/data/list?prefix=tables/site_files/',
+    '/staging/list',
+  ])('still needs the token for %s', async (path) => {
+    expect((await callWithoutToken(path)).status).toBe(401)
+  })
+
+  it.each(['PUT', 'POST', 'DELETE'])('cannot be changed with %s', async (method) => {
+    const path = `/public/site-files/Metuchen/${HASH}.json.gz`
+    expect((await callWithoutToken(path, method)).status).toBe(401)
+    expect((await call(method, path)).status).toBe(404)
+    expect(await (await DATA.get(`tables/site_files/Metuchen/${HASH}.json.gz`))!.text()).toBe('the file')
+  })
+})
+
 describe('reading', () => {
   it('reads keys with spaces and symbols', async () => {
     const key = '2026-12/raw/town/2024 Budget #1 & audit+100%.pdf'

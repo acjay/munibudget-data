@@ -1,0 +1,23 @@
+{
+  "id": "washington-township-gloucester/audit/2025/2025-audit-report",
+  "title": "Washington Township (Gloucester) audit report, 2025 (2025 Audit Report)",
+  "publisher": "Washington Township (Gloucester)",
+  "covers": {
+    "year": "2025",
+    "towns": "0818"
+  },
+  "originalUrl": "https://www.twp.washington.nj.us/2025%20Audit%20Report.pdf",
+  "foundAt": "https://www.twp.washington.nj.us/government/boards_commissions/budget_audit_information.php",
+  "recipe": "towns/washington-township-gloucester",
+  "versions": [
+    {
+      "sha256": "a985463445d42a09005a2a2f8a17734ccad0790dd6cd61e877a966e9ff48da2d",
+      "bytes": 2132695,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:41Z",
+      "etag": "\"d0a77a40b367dd1:0\"",
+      "lastModified": "2026-10-29T14:39:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "haddonfield-borough/municipal-budget/2026/2026-haddonfield-adopted-budget",
+  "title": "Haddonfield Borough municipal budget, 2026 (2026 Haddonfield Adopted Budget)",
+  "publisher": "Haddonfield Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0417"
+  },
+  "originalUrl": "https://www.haddonfieldnj.org/Finance%20Office/2026%20Haddonfield%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.haddonfieldnj.org/government/departments/finance_department/index.php",
+  "recipe": "towns/haddonfield-borough",
+  "versions": [
+    {
+      "sha256": "dd6d7502d9eeff8d3e273969cc9c000cde21f5f3eb085eca46d6d01817e2a7b1",
+      "bytes": 777914,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:43Z",
+      "etag": "\"f0aeec2cf4dd1:0\"",
+      "lastModified": "2026-06-25T18:18:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

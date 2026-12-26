@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/moorestown-township",
+  "title": "Moorestown Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0322"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_3360.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "590185be44e1fbe8e180e0bbc2f2f19123654265eaed7d1b4e27dd741ab364d5",
+      "bytes": 364294,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:47Z",
+      "etag": "\"58f06-68e80d95\"",
+      "lastModified": "2025-10-09T19:31:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

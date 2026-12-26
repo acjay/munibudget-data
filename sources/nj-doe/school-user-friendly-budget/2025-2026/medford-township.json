@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/medford-township",
+  "title": "Medford Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0320"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_3080.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "fb96653e09c60f4b5faf02bbb6b74c1114fcd90f46883489a1fca37214aed252",
+      "bytes": 388106,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:45Z",
+      "etag": "\"5ec0a-68e80d95\"",
+      "lastModified": "2025-10-09T19:31:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/mount-laurel-township",
+  "title": "Mount Laurel Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0324"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_3440.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8537d1ff87a546f92e47b51f225a0b13dba9865b78d07457d818aa61128f211a",
+      "bytes": 329538,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:49Z",
+      "etag": "\"50742-68e80d95\"",
+      "lastModified": "2025-10-09T19:31:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

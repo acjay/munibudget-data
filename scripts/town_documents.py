@@ -49,6 +49,115 @@ TOWN_DOCUMENTS = {
             2025: COPIED_BY_EYE,
         },
     ),
+    # Evesham
+    '0313': TownDocuments(
+        budgets={
+            2024: 'town_evesham/2024/2024_Adopted_Budget.pdf',
+            2025: Scan('town_evesham/2025/2025_Adopted_Budget.pdf'),
+            2026: 'town_evesham/2026/2026_Adopted_Budget_Certified.pdf',
+        },
+        surplus={
+            2025: 'town_evesham/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_evesham/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Medford
+    '0320': TownDocuments(
+        budgets={
+            2024: 'town_medford/2024/2024-Adopted-Budget-pdf-1.pdf',
+            2025: 'town_medford/2025/2025-Approved-Budget.pdf',
+            2026: 'town_medford/2026/0320_adoptbudget_2026.pdf',
+        },
+        surplus={
+            2025: 'town_medford/2025/0320_afs_2025.pdf',
+        },
+        debt_statements={
+            2025: 'town_medford/2025/0320_ads_filed_2025.pdf',
+        },
+    ),
+    # Moorestown
+    '0322': TownDocuments(
+        budgets={
+            2025: 'town_moorestown/2025/2025-State-Budget-Document.pdf',
+            2026: 'town_moorestown/2026/2026-Adopted-Budget.pdf',
+        },
+        surplus={
+            2025: 'town_moorestown/2025/2025-Annual-Financial-Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_moorestown/2025/2025-Annual-Debt-Statement.pdf',
+        },
+    ),
+    # Mount Laurel
+    '0324': TownDocuments(
+        budgets={
+            2024: 'town_mount_laurel/2024/0324_certifiedadoptbudget_2024.pdf',
+            2025: 'town_mount_laurel/2025/0324_certifiedadoptbudget_2025.pdf',
+            2026: 'town_mount_laurel/2026/0324_certifiedadoptbudget_2026.pdf',
+        },
+        surplus={
+            2025: 'town_mount_laurel/2025/2025_Mount_Laurel_AFS1.pdf',
+        },
+        debt_statements={
+            2025: 'town_mount_laurel/2025/printed_2025_ads.pdf',
+        },
+    ),
+    # Cherry Hill
+    '0409': TownDocuments(
+        budgets={
+            2025: 'town_cherry_hill/2025/FY-2025-Adopted-Budget.pdf',
+            2026: 'town_cherry_hill/2026/FY-2026-Adopted-Budget-DLGS.pdf',
+        },
+        surplus={
+            2025: 'town_cherry_hill/2025/FY-2025-AFS.pdf',
+        },
+        debt_statements={
+            2025: 'town_cherry_hill/2025/FY-2025-Annual-Debt-Statement.pdf',
+            2026: 'town_cherry_hill/2026/FY-2026-Annual-Debt-Statement.pdf',
+        },
+    ),
+    # Collingswood
+    '0412': TownDocuments(
+        budgets={
+            2024: Scan('town_collingswood/2024/2024_adopted_budget.pdf'),
+            2026: 'town_collingswood/2026/2026_Adopted_budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_collingswood/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Haddonfield
+    '0417': TownDocuments(
+        budgets={
+            2024: 'town_haddonfield/2024/2024_Haddonfield_Budget_-_Adopted_06-24-2024.pdf',
+            2025: 'town_haddonfield/2025/0417_adoptbudget_2025_-_Adopted.pdf',
+            2026: 'town_haddonfield/2026/2026_Haddonfield_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_haddonfield/2025/2025_Haddonfield_AFS.pdf',
+        },
+        debt_statements={
+            2025: 'town_haddonfield/2025/2025_Haddonfield_ADS.pdf',
+        },
+    ),
+    # Haddon Heights
+    '0418': TownDocuments(
+        budgets={
+            2024: Scan('town_haddon_heights/2024/2024-Adopted-Budget.pdf'),
+            2025: 'town_haddon_heights/2025/2025-Adopted-Budget.pdf',
+        },
+        surplus={
+            2025: 'town_haddon_heights/2025/2025-Annual-Financial-Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_haddon_heights/2025/2025-Annual-Debt-Statement.pdf',
+        },
+    ),
     # Glen Ridge
     '0708': TownDocuments(
         budgets={
@@ -88,6 +197,34 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: 'town_south_orange/2025/2025-Audited-Debt-Statement-PDF__2025_Audited_Debt_Statement_PDF.pdf',
+        },
+    ),
+    # Harrison
+    '0808': TownDocuments(
+        budgets={
+            2024: 'town_harrison_township/2024/Harrison-Township-2024-Budget.pdf',
+            2025: 'town_harrison_township/2025/0808_adoptbudget_2025.pdf',
+            2026: 'town_harrison_township/2026/0808_adoptbudget_2026.pdf',
+        },
+        surplus={
+            2025: 'town_harrison_township/2025/Annual-Financial-Statement-2025.pdf',
+        },
+        debt_statements={
+            2025: 'town_harrison_township/2025/annual-debt-statement-2025.pdf',
+        },
+    ),
+    # Washington
+    '0818': TownDocuments(
+        budgets={
+            2024: 'town_washington_township_gloucester/2024/0818_adoptedbudget_2024.pdf',
+            2025: 'town_washington_township_gloucester/2025/0818_certifiedadoptbudget_2025.pdf',
+            2026: 'town_washington_township_gloucester/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_washington_township_gloucester/2025/0818_afs_2025_PDF.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
     # West Windsor

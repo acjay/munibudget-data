@@ -1,0 +1,23 @@
+{
+  "id": "haddonfield-borough/annual-financial-statement/2025/2025-haddonfield-afs",
+  "title": "Haddonfield Borough annual financial statement, 2025 (2025 Haddonfield AFS)",
+  "publisher": "Haddonfield Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0417"
+  },
+  "originalUrl": "https://www.haddonfieldnj.org/Finance%20Office/2025%20Haddonfield%20AFS.pdf",
+  "foundAt": "https://www.haddonfieldnj.org/government/departments/finance_department/index.php",
+  "recipe": "towns/haddonfield-borough",
+  "versions": [
+    {
+      "sha256": "5edd0e436f37dc044ebfea55419a436d40995786de10b68f3e0f939f94aeca40",
+      "bytes": 440306,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:40Z",
+      "etag": "\"4092a3d2691dc1:0\"",
+      "lastModified": "2026-01-29T13:50:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

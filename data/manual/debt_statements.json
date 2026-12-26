@@ -619,5 +619,33 @@
     "net_debt_pct_of_basis": 0.738,
     "equalized_valuation_basis": 10850544563.33,
     "statement_date": "December 31, 2025"
+  },
+  "washington_2025": {
+    "source_file": "town_washington_township_gloucester/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 59,
+    "read_by": "copied from the audit's note on capital debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 48948522.8,
+        "deduction": 302912.22,
+        "net_debt": 48645610.58
+      },
+      "school_local": {
+        "gross_debt": 21380000.0,
+        "deduction": 21380000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 70328522.8,
+        "deduction": 21682912.22,
+        "net_debt": 48645610.58
+      }
+    },
+    "net_debt_pct_of_basis": 0.676,
+    "equalized_valuation_basis": 7199616526.33,
+    "statement_date": "December 31, 2025",
+    "note": "The percent is the one the audit prints beside its calculation; the page before says .680%. The audit says that the township should file a revised Annual Debt Statement."
   }
 }

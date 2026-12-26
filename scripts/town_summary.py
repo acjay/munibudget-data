@@ -37,7 +37,13 @@ TAXED_CLASSES = {
 KIND_ABBREVIATIONS = {'Borough': 'BORO', 'Township': 'TWP', 'City': 'CITY', 'Town': 'TOWN', 'Village': 'VILLAGE'}
 
 # Towns that the report names in another way, by code. It calls Glen Ridge, a borough, a township.
-TAX_RATE_NAMES = {'0708': 'GLEN RIDGE TWP', '0719': 'SOUTH ORANGE VILLAGE TWP', '1114': 'PRINCETON'}
+TAX_RATE_NAMES = {
+    '0324': 'MT LAUREL TWP',
+    '0409': 'CHERRY HILL TWNSHP',
+    '0708': 'GLEN RIDGE TWP',
+    '0719': 'SOUTH ORANGE VILLAGE TWP',
+    '1114': 'PRINCETON',
+}
 
 
 def rows_of(root: Path, table: str, code: str, year: int) -> list[dict[str, str]]:

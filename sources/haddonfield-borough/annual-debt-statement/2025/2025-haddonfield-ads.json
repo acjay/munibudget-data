@@ -1,0 +1,23 @@
+{
+  "id": "haddonfield-borough/annual-debt-statement/2025/2025-haddonfield-ads",
+  "title": "Haddonfield Borough annual debt statement, 2025 (2025 Haddonfield ADS)",
+  "publisher": "Haddonfield Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0417"
+  },
+  "originalUrl": "https://www.haddonfieldnj.org/Finance%20Office/2025%20Haddonfield%20ADS.pdf",
+  "foundAt": "https://www.haddonfieldnj.org/government/departments/finance_department/index.php",
+  "recipe": "towns/haddonfield-borough",
+  "versions": [
+    {
+      "sha256": "19f47e01aa0befcce540aa7a7e3ed0d70585bc28cb8b604f1f9ad5e4fae10caa",
+      "bytes": 282460,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:38Z",
+      "etag": "\"a0588a912691dc1:0\"",
+      "lastModified": "2026-01-29T13:52:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

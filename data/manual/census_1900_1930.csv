@@ -72,6 +72,85 @@ Bergen,Wood Ridge borough,582,1043,1923,5159
 Bergen,Woodcliff Lake borough,329,470,587,871
 Bergen,Bergen township,346,,,
 Bergen,Ridgefield township,2612,,,
+Burlington,County total,58241,66565,81770,93541
+Burlington,Bass River township,800,685,612,700
+Burlington,Beverly city,1950,2140,2562,2864
+Burlington,Bordentown city,4110,4250,4371,4405
+Burlington,Bordentown township,488,608,596,818
+Burlington,Burlington city,7392,8336,9049,10844
+Burlington,Burlington township,1061,1220,1520,2587
+Burlington,Chester township,4420,5069,7273,5117
+Burlington,Chesterfield township,1143,1130,1133,1269
+Burlington,Cinnaminson township,1078,1266,1587,2277
+Burlington,Delanco township,1804,2337,2794,2349
+Burlington,Delran township,890,1031,1475,2015
+Burlington,Easthampton township,584,508,539,503
+Burlington,Edgewater Park township,,,,1243
+Burlington,Evesham township,1429,1408,1284,1694
+Burlington,Fieldsboro borough,459,480,530,493
+Burlington,Florence township,1955,4731,7100,7824
+Burlington,Hainesport township,,,,984
+Burlington,Lumberton township,1624,1768,1571,905
+Burlington,Mansfield township,1518,1526,1517,1709
+Burlington,Medford township,1969,1903,1891,2021
+Burlington,Moorestown township,,,,7247
+Burlington,Mount Laurel township,1644,1573,1667,1929
+Burlington,New Hanover township,1827,948,5604,646
+Burlington,North Hanover township,,696,651,675
+Burlington,Northampton township,5168,5652,5901,6573
+Burlington,Palmyra borough,2300,2801,3834,4968
+Burlington,Pemberton borough,771,797,800,783
+Burlington,Pemberton township,1493,1679,1444,1929
+Burlington,Riverside township,2581,4011,6018,7061
+Burlington,Riverton borough,1332,1788,2341,2483
+Burlington,Shamong township,910,483,414,475
+Burlington,Southampton township,1904,1778,1641,1637
+Burlington,Springfield township,1382,1278,1223,1326
+Burlington,Tabernacle township,,487,431,460
+Burlington,Washington township,617,597,500,478
+Burlington,Westhampton township,567,564,478,491
+Burlington,Willingboro township,673,562,601,613
+Burlington,Woodland township,398,475,548,970
+Burlington,Wrightstown borough,,,270,176
+Camden,County total,107643,142029,190508,252312
+Camden,Audubon borough,,1343,4740,8904
+Camden,Barrington borough,,,1333,2252
+Camden,Bellmawr borough,,,,1123
+Camden,Berlin borough,,,,1955
+Camden,Berlin township,,1611,2093,1537
+Camden,Brooklawn borough,,,,1753
+Camden,Camden city,75935,94538,116309,118700
+Camden,Centre township,2192,3200,4004,
+Camden,Chesilhurst borough,283,246,287,298
+Camden,Clementon borough,,,,2605
+Camden,Clementon township,,2794,3491,
+Camden,Collingswood borough,1633,4795,8714,12723
+Camden,Delaware township,1679,1706,2331,5734
+Camden,Gibbsboro borough,,,,622
+Camden,Gloucester city,6840,9462,12162,13796
+Camden,Gloucester township,4018,2380,3097,5820
+Camden,Haddon township,2012,1465,2708,9198
+Camden,Haddon Heights borough,,1452,2950,5394
+Camden,Haddonfield borough,2776,4142,5646,8857
+Camden,Hi-Nella borough,,,,160
+Camden,Laurel Springs borough,,,911,1343
+Camden,Lawnside borough,,,,1379
+Camden,Lindenwold borough,,,,2523
+Camden,Magnolia borough,,,1245,1522
+Camden,Merchantville borough,1608,1996,2749,3592
+Camden,Mount Ephraim borough,,,,2319
+Camden,Oaklyn borough,,653,1148,3843
+Camden,Pennsauken township,3145,4169,6474,16915
+Camden,Pine Hill borough,,,,1392
+Camden,Pine Valley borough,,,,40
+Camden,Runnemede borough,,,,2436
+Camden,Somerdale borough,,,,1151
+Camden,Stratford borough,,,,958
+Camden,Tavistock borough,,,,20
+Camden,Voorhees township,969,1174,1305,1405
+Camden,Waterford township,2161,1484,1917,2421
+Camden,Winslow township,2392,2919,3379,4744
+Camden,Woodlynne borough,,500,1515,2878
 Essex,County total,359053,512886,652089,833513
 Essex,Belleville town,5907,9891,15660,26974
 Essex,Bloomfield town,9668,15070,22019,38077
@@ -98,6 +177,32 @@ Essex,West Orange town,6889,10980,15573,24327
 Essex,Clinton township,1325,,,
 Essex,Verona township,2139,,,
 Essex,Vailsburg borough,2779,,,
+Gloucester,County total,31905,37368,48224,70802
+Gloucester,Clayton borough,1951,1926,1905,2351
+Gloucester,Clayton township,38,,,
+Gloucester,Deptford township,2114,2524,2224,4507
+Gloucester,East Greenwich township,1323,1406,1483,2031
+Gloucester,Elk township,997,1022,951,1623
+Gloucester,Franklin township,2252,2603,3448,3563
+Gloucester,Glassboro borough,2677,2821,3073,4799
+Gloucester,Greenwich township,2252,874,1751,2361
+Gloucester,Harrison township,1569,1682,1633,1827
+Gloucester,Logan township,1444,1523,1510,1860
+Gloucester,Mantua township,2101,1529,2002,2677
+Gloucester,Monroe township,2402,3015,3292,4064
+Gloucester,National Park borough,,325,1000,1828
+Gloucester,Newfield borough,,,,880
+Gloucester,Paulsboro borough,,2121,4352,7121
+Gloucester,Pitman borough,,1950,3385,5411
+Gloucester,South Harrison township,706,694,583,680
+Gloucester,Swedesboro borough,,1477,1838,2123
+Gloucester,Washington township,1252,1396,1460,2068
+Gloucester,Wenonah borough,498,645,918,1245
+Gloucester,West Deptford township,1951,2057,1781,3956
+Gloucester,Westville borough,,,2380,3462
+Gloucester,Woodbury city,4087,4642,5801,8172
+Gloucester,Woodbury Heights borough,,,481,997
+Gloucester,Woolwich township,2291,1136,973,1196
 Mercer,County total,95365,125657,159881,187143
 Mercer,East Windsor township,894,941,733,922
 Mercer,Ewing township,1333,1889,3475,6942

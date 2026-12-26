@@ -1,0 +1,23 @@
+{
+  "id": "washington-township-gloucester/annual-financial-statement/2025/0818-afs-2025",
+  "title": "Washington Township (Gloucester) annual financial statement, 2025 (0818 afs 2025)",
+  "publisher": "Washington Township (Gloucester)",
+  "covers": {
+    "year": "2025",
+    "towns": "0818"
+  },
+  "originalUrl": "https://www.twp.washington.nj.us/Documents/Government/Boards%20and%20Commissions/Budget%20and%20Audit%20Information/0818_afs_2025%20PDF.pdf",
+  "foundAt": "https://www.twp.washington.nj.us/government/boards_commissions/budget_audit_information.php",
+  "recipe": "towns/washington-township-gloucester",
+  "versions": [
+    {
+      "sha256": "62a01f1bb8aeb3dea22de862b1cfb157fdd8fb1501f81e52daccde6a95c254dc",
+      "bytes": 525206,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:36Z",
+      "etag": "\"a063b6a5f2add1:0\"",
+      "lastModified": "2026-07-03T13:48:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

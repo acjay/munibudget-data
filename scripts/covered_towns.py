@@ -17,15 +17,26 @@ from typing import NamedTuple
 # The counties whose towns are all covered. To add a whole county, add its name here.
 COMPLETE_COUNTIES = ('Middlesex',)
 
-# The covered towns in other counties, by code: nearby towns that people compare with Middlesex County's.
+# The covered towns in other counties, by code: towns near Middlesex County, and suburbs in South Jersey.
 OTHER_TOWN_CODES = (
     '0251',  # Ridgewood
+    '0313',  # Evesham
+    '0320',  # Medford
+    '0322',  # Moorestown
+    '0324',  # Mount Laurel
+    '0409',  # Cherry Hill
+    '0412',  # Collingswood
+    '0417',  # Haddonfield
+    '0418',  # Haddon Heights
+    '0434',  # Voorhees
     '0708',  # Glen Ridge
     '0710',  # Livingston
     '0711',  # Maplewood
     '0712',  # Millburn
     '0713',  # Montclair
     '0719',  # South Orange
+    '0808',  # Harrison Township, in Gloucester County
+    '0818',  # Washington Township, in Gloucester County
     '1113',  # West Windsor
     '1114',  # Princeton
     '1404',  # Chatham Borough

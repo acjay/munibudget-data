@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/harrison-township",
+  "title": "Harrison Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0808"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/15/UFB26_2070.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "0b7d58f5fd906400cfc84878d5a589e17a162eca4fedc32d4d3bee3c864fc4f6",
+      "bytes": 286961,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:41Z",
+      "etag": "\"460f1-68e80f09\"",
+      "lastModified": "2025-10-09T19:37:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

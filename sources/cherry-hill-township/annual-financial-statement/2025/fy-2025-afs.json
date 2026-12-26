@@ -1,0 +1,21 @@
+{
+  "id": "cherry-hill-township/annual-financial-statement/2025/fy-2025-afs",
+  "title": "Cherry Hill Township annual financial statement, 2025 (FY-2025-AFS)",
+  "publisher": "Cherry Hill Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0409"
+  },
+  "originalUrl": "https://www.chnj.gov/DocumentCenter/View/19591/FY-2025-AFS-PDF",
+  "foundAt": "https://www.chnj.gov/174/Finance",
+  "recipe": "towns/cherry-hill-township",
+  "versions": [
+    {
+      "sha256": "6c1fa576b95b5355ae57d1904a0f0212bc7986d2d684092ecc2b8a6f2da1b7ff",
+      "bytes": 417594,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "chatham-township/municipal-budget/2025/1405-adoptbudget-2025",
+  "title": "Chatham Township municipal budget, 2025 (1405 adoptbudget 2025)",
+  "publisher": "Chatham Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1405"
+  },
+  "originalUrl": "https://chathamtownship.org/wp-content/uploads/1405_adoptbudget_2025.pdf",
+  "foundAt": "https://chathamtownship.org/departments/finance/documents-files/",
+  "recipe": "towns/chatham-township",
+  "versions": [
+    {
+      "sha256": "6b55448a61747934d284807fe969d08adf59d3c663d1b92769037fed47c66496",
+      "bytes": 858609,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:24:01Z",
+      "etag": "\"6810fe9c-d19f1\"",
+      "lastModified": "2025-04-29T16:30:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -119,5 +119,15 @@
     "excess_from_operations": 3845948.64,
     "appropriated_in_budget_cash": 4600000.0,
     "closing_balance_dec31": 7076694.58
+  },
+  "berkeleyheights_2025": {
+    "year": 2025,
+    "source_file": "town_berkeley_heights/2025/Archive.aspx__2025_Annual_Audit.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 7077731.73,
+    "excess_from_operations": 6137691.14,
+    "appropriated_in_budget_cash": 4900000.0,
+    "closing_balance_dec31": 8315422.87
   }
 }

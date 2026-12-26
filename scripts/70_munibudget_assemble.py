@@ -28,7 +28,7 @@ TOWNS = {
     '1217': dict(name='Piscataway', file='Piscataway', budgets={2026: 'piscataway_2026'},
                  surplus=['piscataway_2025'], ads=['piscataway_2024', 'piscataway_2025'], ufb_folder='4130_Piscataway', tges='4130'),
     '1225': dict(name='Woodbridge', file='Woodbridge', budgets={}, surplus=['woodbridge_2025'], ads=[], ufb_folder='5850_Woodbridge', tges='5850'),
-    '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=[], ads=[], ufb_folder='2150_Highland_Park', tges='2150'),
+    '1207': dict(name='Highland Park', file='Highland-Park', budgets={}, surplus=[], ads=['highlandpark_2025'], ufb_folder='2150_Highland_Park', tges='2150'),
 }
 SCHOOL_DISTRICT = {'1210': '233120', '1205': '231290', '1225': '235850', '1207': '232150', '1222': '234910', '1217': '234130'}
 
@@ -350,7 +350,8 @@ for mc, T in TOWNS.items():
     for k, v in ads.items():
         for ck, cv in (v.get('checks') or {}).items():
             checks.append(chk(f'ADS {k}: {ck.replace("_", " ")}', cv, str(v['rows'].get('total'))))
-    if not is_tier_1:
+    # The drafts of the other Tier 1 towns with a statement have this section already.
+    if not is_tier_1 or (ads and 'debt' not in doc):
         latest = max(ads, key=lambda name: name.rsplit('_', 1)[1], default=None)
         doc['debt'] = debt_from_statement(int(latest.rsplit('_', 1)[1]), ads[latest]) if latest else None
         if latest:

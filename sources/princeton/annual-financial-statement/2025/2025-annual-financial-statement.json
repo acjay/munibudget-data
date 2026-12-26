@@ -1,0 +1,21 @@
+{
+  "id": "princeton/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Princeton annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Princeton",
+  "covers": {
+    "year": "2025",
+    "towns": "1114"
+  },
+  "originalUrl": "https://www.princetonnj.gov/DocumentCenter/View/23547/2025-Annual-Financial-Statement-PDF",
+  "foundAt": "https://www.princetonnj.gov/265",
+  "recipe": "towns/princeton",
+  "versions": [
+    {
+      "sha256": "dea225ba0c9d336d60c4584cb489c5dead3d9c241354d8a89d5598470b30e624",
+      "bytes": 2063770,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

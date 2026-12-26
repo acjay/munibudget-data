@@ -169,15 +169,17 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-52 Cranbury's (1202) 2025 audit prints two figures for net debt.** Its debt summary says $19,260,376, and its borrowing power table $19,612,376. The state's User-Friendly Budget database has the second. The town's file uses the first, because the debt's parts add up to it and the printed percent (0.743%) matches it. To settle it: Cranbury's 2025 Annual Debt Statement.
 
-**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** They were first made from the statewide sources only.
+**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** Twelve have their own budget, debt statement and surplus for 2025.
 
-- _The town's own documents_: 2025 budget by line, debt statement and surplus are `null` for all 19 until their documents are read. The rows of the state's User-Friendly Budget database are in `debt_detail`.
+- _2025 budget by line_: missing for 7. The websites of Maplewood, Millburn and Montclair refuse scripts, Berkeley Heights's was not identified, Scotch Plains keeps its budgets in Google Drive, Chatham Township's documents have none, and Westfield's are as introduced, not as adopted (G-30 to G-33).
+- _Debt and surplus_: missing for the same towns except Westfield, whose audit has both. The rows of the state's User-Friendly Budget database are in `debt_detail`.
+- _2026 budgets not used_: Ridgewood's and West Windsor's were read from scans that do not add up to their printed totals, and Summit's file is not a valid PDF.
 - _2026 tax levy_: missing for the Essex County towns (Glen Ridge, Livingston, Maplewood, Millburn, Montclair and South Orange), as in G-7.
 - _County budgets_: only Middlesex County's was collected, so the files have each town's share of its county's levy but not what the county spends it on.
 - _Condominiums_: `null` for Berkeley Heights, Chatham Township, Madison, Princeton, Ridgewood and West Windsor. Their tax lists do not mark the units, or give most of them a lot of their own, so the count of units in large complexes would be far too low.
 
 **G-54 Special districts without a name.** The Abstract of Ratables names the 2025 special districts of Cranford, New Providence, Summit and Westfield only by the town ("SUMMIT, CITY"). It does not say what they are for. They are probably business improvement districts, like the ones it calls "Special Imp District" in Maplewood and Montclair, but this was not checked.
 
-**G-55 School tax that a town raises in its own budget.** Summit ($4,247,030) and Montclair ($7,744,101) have a "local school" levy for 2025 on top of the school district's, which the school district's budget does not include. The levy section has both, and `school_district.town_school_levy_note` gives the amount. Such a levy usually pays for school debt, but these towns' budgets have not been read yet to confirm it.
+**G-55 School tax that a town raises in its own budget.** Summit ($4,247,030) and Montclair ($7,744,101) have a "local school" levy for 2025 on top of the school district's, which the school district's budget does not include. The levy section has both, and `school_district.town_school_levy_note` gives the amount. In Summit it helps to pay for school debt: the city's budget has the same $4,247,030 on its own line, and $4,847,658 of payments on school bonds. Montclair's budget has not been collected.
 
 **G-56 Keansburg's (1321) point is in the water.** Its latitude and longitude in `municipalities.csv`, from the Census Gazetteer, are in Raritan Bay: 15.4 of the borough's 16.4 square miles are water. So the point is outside its shape in `data/boundaries/municipalities.geojson`, which stops at the shore. Every other municipality's point is inside its shape, and none lacks a shape.

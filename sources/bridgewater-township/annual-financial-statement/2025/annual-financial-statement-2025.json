@@ -1,0 +1,21 @@
+{
+  "id": "bridgewater-township/annual-financial-statement/2025/annual-financial-statement-2025",
+  "title": "Bridgewater Township annual financial statement, 2025 (Annual Financial Statement 2025)",
+  "publisher": "Bridgewater Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1806"
+  },
+  "originalUrl": "https://www.bridgewaternj.gov/government/documents/resident-forms/financial-documents/2025/1765-annual-financial-statement-2025/file",
+  "foundAt": "https://www.bridgewaternj.gov/government/documents/resident-forms/financial-documents/2025",
+  "recipe": "towns/bridgewater-township",
+  "versions": [
+    {
+      "sha256": "d313a3c6542189e6c6e2eb285799f1e8b001acf5d595215488e9529e903beaca",
+      "bytes": 1114121,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-23",
+      "origin": "staged"
+    }
+  ]
+}

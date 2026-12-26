@@ -371,5 +371,253 @@
       "2025": 5066314475.0
     },
     "statement_date": "December 31, 2025"
+  },
+  "livingston_2025": {
+    "source_file": "town_livingston/2025/Archive.aspx__Annual_Debt_Statement_2025_PDF.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 42200000.0,
+        "deduction": 42200000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Water Utility": {
+        "gross_debt": 74819700.0,
+        "deduction": 74819700.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Sewer Utility": {
+        "gross_debt": 30419357.0,
+        "deduction": 30419357.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Swimming Pool Utility": {
+        "gross_debt": 670950.0,
+        "deduction": 0.0,
+        "net_debt": 670950.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 123950955.28,
+        "deduction": 385857.32,
+        "net_debt": 123565097.96
+      },
+      "total": {
+        "gross_debt": 272060962.28,
+        "deduction": 147824914.32,
+        "net_debt": 124236047.96
+      }
+    },
+    "net_debt_pct_of_basis": 1.079,
+    "equalized_valuations_3yr": {
+      "2023": 10355437193.0,
+      "2024": 11607225832.0,
+      "2025": 12565631541.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "summit_2025": {
+    "source_file": "town_summit/2025/2025-Annual-Debt-Statement__2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_local": {
+        "gross_debt": 57746055.0,
+        "deduction": 57746055.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Sewer Utility": {
+        "gross_debt": 29839150.83,
+        "deduction": 29839150.83,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Parking Utility": {
+        "gross_debt": 5372167.65,
+        "deduction": 5372167.65,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 63019481.74,
+        "deduction": 2193.23,
+        "net_debt": 63017288.51
+      },
+      "total": {
+        "gross_debt": 155976855.22,
+        "deduction": 92959566.71,
+        "net_debt": 63017288.51
+      }
+    },
+    "net_debt_pct_of_basis": 0.625,
+    "equalized_valuations_3yr": {
+      "2023": 9146400280.0,
+      "2024": 10135820381.0,
+      "2025": 10964078870.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "westwindsor_2025": {
+    "source_file": "town_west_windsor/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied from the scan's text, which splits its figures; they pass the checks below",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 58893257.7,
+        "deduction": 58893257.7,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 74022146.58,
+        "deduction": 853716.63,
+        "net_debt": 73168429.95
+      },
+      "total": {
+        "gross_debt": 132915404.28,
+        "deduction": 59746974.33,
+        "net_debt": 73168429.95
+      }
+    },
+    "net_debt_pct_of_basis": 0.798,
+    "equalized_valuations_3yr": {
+      "2023": 8381784225.0,
+      "2024": 9415530609.0,
+      "2025": 9697954452.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "glenridge_2025": {
+    "source_file": "town_glen_ridge/2026/Audit2025-FINALGlenRidgeBorough-FS_12-31-2025.pdf",
+    "found": true,
+    "source_page": 63,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 17638000.0,
+        "deduction": 17638000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 4483090.78,
+        "deduction": 4483090.78,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 5011156.67,
+        "deduction": 50000.0,
+        "net_debt": 4961156.67
+      },
+      "total": {
+        "gross_debt": 27132247.45,
+        "deduction": 22171090.78,
+        "net_debt": 4961156.67
+      }
+    },
+    "net_debt_pct_of_basis": 0.18374,
+    "equalized_valuation_basis": 2700034926.34,
+    "statement_date": "December 31, 2025"
+  },
+  "ridgewood_2025": {
+    "source_file": "town_ridgewood/2025/Archive.aspx__2025_Audit_PDF.pdf",
+    "found": true,
+    "source_page": 31,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 28340000.0,
+        "deduction": 28340000.0,
+        "net_debt": 0.0
+      },
+      "utility: Water Utility Debt": {
+        "gross_debt": 177638222.0,
+        "deduction": 177638222.0,
+        "net_debt": 0.0
+      },
+      "utility: Parking Utility Debt": {
+        "gross_debt": 14863385.0,
+        "deduction": 14863385.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 79219617.0,
+        "deduction": 791880.0,
+        "net_debt": 78427737.0
+      },
+      "total": {
+        "gross_debt": 300061224.0,
+        "deduction": 221633487.0,
+        "net_debt": 78427737.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.862,
+    "equalized_valuation_basis": 9100753332.0,
+    "statement_date": "December 31, 2025"
+  },
+  "chathamborough_2025": {
+    "source_file": "town_chatham_borough/2025/file__pdf_Chatham_Borough_of_2025_Audit.pdf",
+    "found": true,
+    "source_page": 52,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 13421345.21,
+        "deduction": 13421345.21,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 5611375.0,
+        "deduction": 5611375.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 22850554.17,
+        "deduction": 846.61,
+        "net_debt": 22849707.56
+      },
+      "total": {
+        "gross_debt": 41883274.38,
+        "deduction": 19033566.82,
+        "net_debt": 22849707.56
+      }
+    },
+    "net_debt_pct_of_basis": 0.666,
+    "equalized_valuation_basis": 3432158066.67,
+    "statement_date": "December 31, 2025"
+  },
+  "westfield_2025": {
+    "source_file": "town_westfield/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 51,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 233857242.0,
+        "deduction": 233857242.0,
+        "net_debt": 0.0
+      },
+      "utility: Swim Pool Debt": {
+        "gross_debt": 415000.0,
+        "deduction": 415000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 80029497.13,
+        "deduction": 1187.62,
+        "net_debt": 80028309.51
+      },
+      "total": {
+        "gross_debt": 314301739.13,
+        "deduction": 234273429.62,
+        "net_debt": 80028309.51
+      }
+    },
+    "net_debt_pct_of_basis": 0.738,
+    "equalized_valuation_basis": 10850544563.33,
+    "statement_date": "December 31, 2025"
   }
 }

@@ -24,6 +24,9 @@ AMT = re.compile(r'(?<![\w.,:/\-])\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?![\d])\)?')
 DASH = re.compile(r'(?<=\s)-(?=\s|$)')
 CODE = re.compile(r'(?<![\d-])(\d{2}-\d{3})(?!\d)(?:\s+([12])(?=\s))?')
 
+# A code as Cranford prints it: "20.100- 2" for "20-100 2". It is rewritten, at the same width, before the line is read.
+DOTTED_CODE = re.compile(r'(?<![\d.,])(?P<group>\d{2})\.(?P<account>\d{3})-(?=\s)')
+
 
 def val(s):
     neg = s.startswith('(')
@@ -33,7 +36,8 @@ def val(s):
 
 def fix(t):
     t = re.sub(r'(\d) ,', r'\1,', t)
-    return t
+
+    return DOTTED_CODE.sub(lambda code: f'{code["group"]}-{code["account"]} ', t)
 
 
 # A line that names only the kind of expense, under a department's heading.
@@ -111,7 +115,8 @@ for pn, pg in enumerate(pages, 1):
         if 'Surplus Anticipated' in s and is_rev and not summary_page and sec is None:
             sec = 'surplus'
         m = re.search(r'\(([A-Z])\)\s+([A-Za-z ,&\-]+?(?:within|Excluded from)\s*"?CAPS"?[^"]*|[A-Za-z ,&\-]+?)(?:\s{2,}|$)', s.strip())
-        if is_app and re.match(r'\s*\([A-Z]\)', s):
+        # A scan's reading can lose either parenthesis.
+        if is_app and re.match(r'\s*(?:\(?[A-Z]\)|\([A-Z]\s)' if is_scan else r'\s*\([A-Z]\)', s):
             section_hdr = re.sub(r'\s{2,}.*', '', s.strip())
             if is_scan:
                 # A scan's gaps between words vary, so cut at the column heads instead.

@@ -4171,11 +4171,55 @@
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
   "sources": [
    {
+    "id": "westfield-town/audit/2025/2025-audit-report",
+    "sha256": "93af5cb8f76d3d54d1700c3215852db6a876de2c84ab95a97875d66454657fa6"
+   },
+   {
     "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
     "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
    }
   ],
-  "annual_debt_statements": {},
+  "annual_debt_statements": {
+   "westfield_2025": {
+    "source_file": "town_westfield/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+    "sources": [
+     {
+      "id": "westfield-town/audit/2025/2025-audit-report",
+      "sha256": "93af5cb8f76d3d54d1700c3215852db6a876de2c84ab95a97875d66454657fa6"
+     }
+    ],
+    "found": true,
+    "source_page": 51,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+     "school_local": {
+      "gross_debt": 233857242.0,
+      "deduction": 233857242.0,
+      "net_debt": 0.0
+     },
+     "utility: Swim Pool Debt": {
+      "gross_debt": 415000.0,
+      "deduction": 415000.0,
+      "net_debt": 0.0
+     },
+     "general": {
+      "gross_debt": 80029497.13,
+      "deduction": 1187.62,
+      "net_debt": 80028309.51
+     },
+     "total": {
+      "gross_debt": 314301739.13,
+      "deduction": 234273429.62,
+      "net_debt": 80028309.51
+     }
+    },
+    "net_debt_pct_of_basis": 0.738,
+    "equalized_valuation_basis": 10850544563.33,
+    "statement_date": "December 31, 2025",
+    "statement_as_of": "December 31, 2025"
+   }
+  },
   "debt_service_in_budget_appropriations": {
    "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
    "by_year": {}
@@ -4232,12 +4276,66 @@
   ],
   "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
  },
- "debt": null,
+ "debt": {
+  "year": 2025,
+  "source": "Annual Debt Statement, as summarized in the audit",
+  "sources": [
+   {
+    "id": "westfield-town/audit/2025/2025-audit-report",
+    "sha256": "93af5cb8f76d3d54d1700c3215852db6a876de2c84ab95a97875d66454657fa6"
+   }
+  ],
+  "net_debt": {
+   "value": 80028309.51,
+   "unit": "USD"
+  },
+  "equalized_valuation_basis_3yr_avg": {
+   "value": 10850544563.33,
+   "unit": "USD"
+  },
+  "net_debt_pct_of_basis": {
+   "value": 0.738,
+   "note": "the percent printed in the audit"
+  },
+  "gross_debt": {
+   "value": 314301739.13,
+   "unit": "USD"
+  }
+ },
  "surplus_detail": {
   "year": 2025,
   "source": "Annual Financial Statement (current fund surplus sheet) or audit",
-  "sources": [],
-  "statements": []
+  "sources": [
+   {
+    "id": "westfield-town/audit/2025/2025-audit-report",
+    "sha256": "93af5cb8f76d3d54d1700c3215852db6a876de2c84ab95a97875d66454657fa6"
+   }
+  ],
+  "statements": [
+   {
+    "found": true,
+    "name": "westfield_2025",
+    "year": 2025,
+    "source_file": "town_westfield/2025/2025-Audit-Report__2025_Audit_Report.pdf",
+    "sources": [
+     {
+      "id": "westfield-town/audit/2025/2025-audit-report",
+      "sha256": "93af5cb8f76d3d54d1700c3215852db6a876de2c84ab95a97875d66454657fa6"
+     }
+    ],
+    "source_page": 17,
+    "read_from": "text",
+    "opening_balance_jan1": 14046332.68,
+    "excess_from_operations": 6442489.19,
+    "appropriated_in_budget_cash": 6840000.0,
+    "closing_balance_dec31": 13648821.87,
+    "reconciliation": {
+     "opening+excess-appropriated": 13648821.87,
+     "closing_printed": 13648821.87,
+     "passes_after_other_rows": true
+    }
+   }
+  ]
  },
  "pilots_by_agreement": {
   "year": 2025,
@@ -4464,6 +4562,16 @@
    "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",
    "result": "passed",
    "detail": "extract 9290 parcels / 7,679,954,600.00 vs tidy 9290.0 / 7,679,954,600.00"
+  },
+  {
+   "name": "ADS westfield_2025: net debt / valuation basis equals the printed percent",
+   "result": "passed",
+   "detail": "0.7376 vs 0.738"
+  },
+  {
+   "name": "surplus westfield_2025: opening + excess - appropriated = closing",
+   "result": "passed",
+   "detail": "{\"opening+excess-appropriated\": 13648821.87, \"closing_printed\": 13648821.87, \"passes_after_other_rows\": true}"
   }
  ],
  "missing_from_this_draft": [
@@ -4474,7 +4582,7 @@
   },
   {
    "item": "2025 municipal budget by line",
-   "tried": "the town's own documents have not been read yet",
+   "tried": "the budgets collected are as introduced, not as adopted",
    "next": "see docs/gaps.md"
   },
   {
@@ -4491,16 +4599,6 @@
    "item": "PILOTs by agreement",
    "tried": "tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected",
    "next": "DLGS PILOT filings or the town's PILOT list"
-  },
-  {
-   "item": "Annual Debt Statement for December 31, 2025",
-   "tried": "no 2025 statement collected; no statement was collected; UFB-basis debt rows for 2024-2026 are given separately",
-   "next": "download the 2025 ADS from the municipality or DLGS"
-  },
-  {
-   "item": "opening and closing surplus (AFS/audit)",
-   "tried": "no 2025 Annual Financial Statement or audit was collected",
-   "next": "download from the town site"
   },
   {
    "item": "2026 MOD-IV condominium counts and ACS vintages other than 2020-2024",

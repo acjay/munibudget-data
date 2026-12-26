@@ -1,0 +1,23 @@
+{
+  "id": "west-windsor-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "West Windsor Township municipal budget, 2025 (2025-Adopted-Budget)",
+  "publisher": "West Windsor Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1113"
+  },
+  "originalUrl": "https://www.westwindsortwp.gov/Documents/Departments%20And%20Divisions/Finance/Financial%20Documents/2025/2025-Adopted-Budget.pdf?t=202512121230520",
+  "foundAt": "https://www.westwindsortwp.gov/departments/finance/financial_documents.php",
+  "recipe": "towns/west-windsor-township",
+  "versions": [
+    {
+      "sha256": "fb61656846be1ceacfaa02f418afe7729830bb534dbf33323e191f5677d5660a",
+      "bytes": 1932296,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:19Z",
+      "etag": "\"9332c3b8f6bdc1:0\"",
+      "lastModified": "2025-12-12T17:45:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

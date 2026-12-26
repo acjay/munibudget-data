@@ -1,0 +1,23 @@
+{
+  "id": "west-windsor-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "West Windsor Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "West Windsor Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1113"
+  },
+  "originalUrl": "https://www.westwindsortwp.gov/Documents/Departments%20And%20Divisions/Finance/Financial%20Documents/2025/2025%20Annual%20Debt%20Statement.pdf?t=202601201704410",
+  "foundAt": "https://www.westwindsortwp.gov/departments/finance/financial_documents.php",
+  "recipe": "towns/west-windsor-township",
+  "versions": [
+    {
+      "sha256": "dcb98b6e4d820a6637af88fac2208f1277ae9d3646fd9730325a060b0e45a827",
+      "bytes": 725583,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:10:22Z",
+      "etag": "\"06f85c9588adc1:0\"",
+      "lastModified": "2026-01-20T22:04:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

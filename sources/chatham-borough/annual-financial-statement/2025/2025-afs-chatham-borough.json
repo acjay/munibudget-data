@@ -1,0 +1,21 @@
+{
+  "id": "chatham-borough/annual-financial-statement/2025/2025-afs-chatham-borough",
+  "title": "Chatham Borough annual financial statement, 2025 (2025 AFS Chatham Borough)",
+  "publisher": "Chatham Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1404"
+  },
+  "originalUrl": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2025-2/2949-chatham-boorugh-2025-afs/file",
+  "foundAt": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2025-2",
+  "recipe": "towns/chatham-borough",
+  "versions": [
+    {
+      "sha256": "209158d8c04c37f3ad81654b5d803c6b26096696bcaa9eea105fe2dfa7d8ea8e",
+      "bytes": 1234332,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-23",
+      "origin": "staged"
+    }
+  ]
+}

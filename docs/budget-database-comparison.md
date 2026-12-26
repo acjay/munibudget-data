@@ -20,8 +20,14 @@ Differences are the database less the document. Grants are the document’s spen
 
 | Town | Year | Revenue in the document | Revenue difference | Spending difference | Grants |
 | --- | --- | ---: | ---: | ---: | ---: |
+| Bridgewater Township | 2025 | 51,528,534 | 0 | -2,464,992 | 979,760 |
+| Bridgewater Township | 2026 | 54,903,723 | 0 | -404,300 | 404,300 |
+| Chatham Borough | 2025 | 18,410,232 | 0 | -20,846 | 20,846 |
+| Chatham Borough | 2026 | 19,064,516 | 0 | -6,487 | 6,487 |
 | Cranbury Township | 2024 | 14,010,482 | 0 | 0 | 374,783 |
 | Cranbury Township | 2025 | 14,096,480 | 0 | 0 | 1,910 |
+| Cranford Township | 2025 | 48,243,383 | 0 | 0 | 109,474 |
+| Cranford Township | 2026 | 51,315,979 | 0 | 0 | 780,370 |
 | Dunellen Borough | 2025 | 11,043,715 | 0 | 0 | 0 |
 | Dunellen Borough | 2026 | 11,676,642 | 0 | -2,579 | 2,579 |
 | East Brunswick Township | 2025 | 81,469,456 | +386,861 | -201,599 | 201,599 |
@@ -29,9 +35,16 @@ Differences are the database less the document. Grants are the document’s spen
 | Edison Township | 2024 | 175,929,229 | 0 | -7,135,996 | 7,135,996 |
 | Edison Township | 2025 | 175,549,333 | 0 | -2,256,604 | 2,256,604 |
 | Edison Township | 2026 | 181,851,487 | -2,000 | -2,196,921 | 2,196,921 |
+| Glen Ridge Borough | 2024 | 17,945,980 | 0 | -40,740 | 40,740 |
+| Glen Ridge Borough | 2025 | 18,485,308 | 0 | -30,299 | 30,299 |
+| Glen Ridge Borough | 2026 | 19,875,835 | 0 | -16,153 | 16,153 |
 | Helmetta Borough | 2025 | 2,686,255 | +11,410,225 | +11,410,225 | 114,313 |
 | Jamesburg Borough | 2024 | 9,844,741 | -639,333 | +7,685,966 | 1,701,549 |
 | Jamesburg Borough | 2026 | 9,834,607 | +58,921 | +58,921 | 34,297 |
+| Livingston Township | 2025 | 69,255,671 | 0 | -3,880,366 | 3,880,366 |
+| Livingston Township | 2026 | 68,995,066 | 0 | -144,084 | 144,084 |
+| Madison Borough | 2025 | 38,161,664 | 0 | -267,824 | 267,824 |
+| Madison Borough | 2026 | 37,647,681 | 0 | -219,702 | 219,702 |
 | Metuchen Borough | 2024 | 27,470,635 | 0 | -3,373,374 | 3,373,374 |
 | Metuchen Borough | 2025 | 26,578,726 | 0 | -441,006 | 528,159 |
 | Middlesex Borough | 2025 | 24,865,085 | 0 | -125,311 | 125,311 |
@@ -39,6 +52,8 @@ Differences are the database less the document. Grants are the document’s spen
 | Milltown Borough | 2026 | 12,977,944 | 0 | 0 | 74,629 |
 | Monroe Township | 2025 | 76,443,090 | 0 | -317,766 | 317,766 |
 | New Brunswick City | 2025 | 112,446,339 | 0 | -1,077,292 | 1,077,292 |
+| New Providence Borough | 2025 | 26,573,376 | 0 | -13,421 | 297,372 |
+| New Providence Borough | 2026 | 28,138,727 | 0 | -22,400 | 38,780 |
 | North Brunswick Township | 2025 | 65,495,000 | 0 | -2,954,607 | 2,954,607 |
 | North Brunswick Township | 2026 | 67,556,254 | 0 | -2,146,103 | 2,156,103 |
 | Old Bridge Township | 2025 | 73,382,378 | 0 | -1,215,678 | 1,225,678 |
@@ -46,14 +61,21 @@ Differences are the database less the document. Grants are the document’s spen
 | Perth Amboy City | 2025 | 99,955,544 | 0 | -3,372,905 | 3,372,905 |
 | Piscataway Township | 2026 | 98,666,034 | 0 | -497,542 | 497,542 |
 | Plainsboro Township | 2025 | 39,581,001 | 0 | -446,392 | 446,392 |
+| Princeton | 2025 | 77,982,417 | 0 | -64,747 | 64,747 |
+| Princeton | 2026 | 84,909,338 | 0 | -96,956 | 96,956 |
 | Sayreville Borough | 2025 | 80,049,893 | 0 | 0 | 2,088,009 |
 | South Amboy City | 2025 | 23,174,709 | 0 | -90,307 | 93,307 |
+| South Orange Village | 2024 | 45,120,812 | 0 | -339,659 | 339,659 |
+| South Orange Village | 2025 | 48,076,820 | 0 | -372,514 | 372,514 |
+| South Orange Village | 2026 | 50,197,018 | 0 | -68,259 | 68,259 |
 | South Plainfield Borough | 2024 | 41,078,701 | 0 | 0 | 216,145 |
 | South Plainfield Borough | 2025 | 42,832,191 | 0 | 0 | 374,533 |
 | South Plainfield Borough | 2026 | 44,773,847 | 0 | -209,777 | 209,777 |
 | South River Borough | 2025 | 22,665,711 | 0 | 0 | 168,224 |
+| Summit City | 2025 | 59,769,230 | 0 | -608,531 | 608,531 |
+| West Windsor Township | 2025 | 53,465,919 | 0 | -7,356 | 7,356 |
 
-Not in the database for that year: East Brunswick Township 2024, Jamesburg Borough 2025, Metuchen Borough 2026, South Brunswick Township 2025, South Brunswick Township 2026.
+Not in the database for that year: East Brunswick Township 2024, Jamesburg Borough 2025, Metuchen Borough 2026, Ridgewood Village 2025, South Brunswick Township 2025, South Brunswick Township 2026.
 
 ## Towns whose 2025 budget was not read
 
@@ -61,10 +83,17 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 
 | Town | Revenue | Revenue less spending | Grants in revenue | Levy difference |
 | --- | ---: | ---: | ---: | ---: |
+| Berkeley Heights Township | 30,535,150 | 159,840 | 159,840 | 0 |
 | Carteret Borough | 60,499,921 | 1,593,398 | 1,146,786 | 0 |
+| Chatham Township | 20,925,032 | 1,520,930 | 1,520,930 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
+| Maplewood Township | 60,209,438 | 848,938 | 456,493 | +621,065 |
+| Millburn Township | 71,564,430 | 559,985 | 559,985 | 0 |
+| Montclair Township | 108,016,334 | 3,011,366 | 2,961,366 | +7,744,101 |
 | Piscataway Township | 86,250,688 | 0 | 10,000 | 0 |
+| Scotch Plains Township | 34,657,250 | 1,012,500 | 1,012,500 | +300 |
 | Spotswood Borough | not in the database | | | |
+| Westfield Town | 57,991,254 | 25,507 | 25,507 | 0 |
 | Woodbridge Township | 205,649,521 | 3,324,662 | 3,319,662 | -5,817,009 |
 
 - **Usable:** Carteret, Highland Park, Piscataway and Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.
@@ -93,20 +122,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 28 of 30 | 0.0% | 5.7% |
-| Revenues | Surplus | 28 of 30 | 0.0% | 5.8% |
-| Revenues | State aid | 30 of 30 | 0.0% | 0.3% |
-| Revenues | Grants | 27 of 30 | 0.0% | 12.4% |
-| Revenues | Local and other revenue, with PILOTs | 25 of 30 | 0.0% | 12.4% |
-| Appropriations | General government | 28 of 30 | 0.2% | 2.5% |
-| Appropriations | Police, fire and EMS | 21 of 30 | 0.6% | 7.4% |
-| Appropriations | Public works | 19 of 30 | 0.4% | 8.8% |
-| Appropriations | Parks and recreation | 28 of 30 | 0.2% | 1.1% |
-| Appropriations | Library | 28 of 30 | 0.0% | 3.4% |
-| Appropriations | Insurance | 27 of 30 | 0.0% | 3.4% |
-| Appropriations | Utilities | 20 of 30 | 0.1% | 8.8% |
-| Appropriations | Pensions | 30 of 30 | 0.0% | 0.5% |
-| Appropriations | Capital | 28 of 30 | 0.0% | 2.4% |
-| Appropriations | Debt service | 29 of 30 | 0.0% | 1.1% |
-| Appropriations | Reserve for uncollected taxes | 30 of 30 | 0.0% | 0.4% |
-| Appropriations | Other | 20 of 30 | 0.6% | 5.7% |
+| Revenues | Property tax | 50 of 52 | 0.0% | 5.7% |
+| Revenues | Surplus | 49 of 52 | 0.0% | 5.8% |
+| Revenues | State aid | 52 of 52 | 0.0% | 0.3% |
+| Revenues | Grants | 48 of 52 | 0.0% | 12.4% |
+| Revenues | Local and other revenue, with PILOTs | 45 of 52 | 0.0% | 12.4% |
+| Appropriations | General government | 47 of 52 | 0.2% | 2.5% |
+| Appropriations | Police, fire and EMS | 29 of 52 | 0.8% | 15.3% |
+| Appropriations | Public works | 27 of 52 | 0.6% | 8.8% |
+| Appropriations | Parks and recreation | 49 of 52 | 0.1% | 1.5% |
+| Appropriations | Library | 50 of 52 | 0.0% | 3.4% |
+| Appropriations | Insurance | 49 of 52 | 0.0% | 3.4% |
+| Appropriations | Utilities | 26 of 52 | 1.5% | 8.8% |
+| Appropriations | Pensions | 52 of 52 | 0.0% | 0.5% |
+| Appropriations | Capital | 49 of 52 | 0.0% | 2.4% |
+| Appropriations | Debt service | 51 of 52 | 0.0% | 1.1% |
+| Appropriations | Reserve for uncollected taxes | 52 of 52 | 0.0% | 0.4% |
+| Appropriations | Other | 29 of 52 | 0.7% | 15.3% |

@@ -48,4 +48,6 @@ None of these tables is in git, so **run `fetch` first in a new clone**: the scr
 
 `python3 -I scripts/rebuild.py <folder>` builds every table from the originals stored in R2, in a separate folder, and compares each with the index. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only the tables meant to change should differ. Its `STEPS` list is the run order for the scripts from 10 to 35.
 
+The rebuilt folder also has everything the checks read. Run them from inside it, by their full path (`python3 -I <repository>/scripts/30_checks.py`, then `34_spot_checks.py`), and copy `docs/checks.md` and `docs/spot-checks.md` back if they change. `30_checks.py` needs `tabulate`.
+
 It does not read scanned documents again. It uses the text the download session read from them, which is still in `munibudget-staging`, under `2026-12/interim/ocr/`.

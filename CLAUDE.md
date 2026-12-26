@@ -15,7 +15,7 @@ The shared workflow (below) refers to these.
 - **Format:** `npm run format` (Prettier) and `ruff format` (Python), from the repository's root. **Check it:** `npm run format:check` and `ruff format --check`.
   - The scripts and documents imported from the download session are not formatted yet, and are listed in `ruff.toml` and `.prettierignore`. When you rework one, take it off the list and format it.
 - **Type-check and test the gateway:** `npm run typecheck` and `npm test`, in `r2-gateway/`.
-- **Check the data:** `python3 -I scripts/30_checks.py` and `python3 -I scripts/34_spot_checks.py`. They read the original files and large tables, which are not in git, so say in the pull request if they could not be run.
+- **Check the data:** `python3 -I scripts/30_checks.py` and `python3 -I scripts/34_spot_checks.py`. They read the original files, which are not in git, so run them in a folder made by `scripts/rebuild.py` (`README.md`). If they could not be run, say so in the pull request.
 
 ## Working with the data
 

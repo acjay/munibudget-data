@@ -67,7 +67,12 @@ RECIPE_INPUTS = {
     'nj_taxation/county_equalization/2024Middlesex.xlsx',
     'nj_taxation/avg_residential/AvgTax2024.pdf',
     'nj_taxation/general_tax_rates/2024taxrates.pdf',
+    'town_piscataway/2024_municipal_budget_adopted.pdf',
 }
+
+# Documents in RECIPE_INPUTS that no table gives a series and year for. Despite its name, this one is the
+# town's User-Friendly Budget (34_spot_checks.py).
+RECIPE_DOCUMENTS = {'town_piscataway/2024_municipal_budget_adopted.pdf': ('user-friendly-budget', '2024')}
 
 MEDIA_TYPES = {
     'pdf': 'application/pdf',
@@ -185,6 +190,7 @@ SERIES_TITLES = {
     'annual-debt-statement': 'annual debt statement',
     'annual-financial-statement': 'annual financial statement',
     'audit': 'audit report',
+    'user-friendly-budget': 'User-Friendly Budget',
 }
 DLGS_TABLES = {
     'abstract': ('property-tax-abstract', 'Property tax abstract'),
@@ -256,6 +262,8 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         if path in documents:
             table, year = documents[path]
             series = {'budget_pdf_key_figures': 'municipal-budget', 'debt': 'annual-debt-statement'}[table]
+        elif path in RECIPE_DOCUMENTS:
+            series, year = RECIPE_DOCUMENTS[path]
         else:
             # Cited only by a town's JSON file. All of these name their year.
             series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'

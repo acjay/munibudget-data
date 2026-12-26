@@ -1,0 +1,132 @@
+"""The `missing_from_this_draft` section: what a town's file lacks, what was tried, and what to try next."""
+
+from town_documents import document_name
+
+from town_sections.condominiums import condominium_problem
+from town_sections.inputs import SITE_YEAR, TownInputs
+from town_sections.levies import COUNTY_BUDGETS
+from town_sections.surplus import WOODBRIDGE
+
+# Why each town without a budget for SITE_YEAR has none, by code.
+BUDGET_GAPS = {
+    '0711': 'its website refuses scripts, so its documents were not collected',
+    '0712': 'its website refuses scripts, so its documents were not collected',
+    '0713': 'its website refuses scripts, so its documents were not collected',
+    '2016': 'the documents collected do not include a budget',
+    '2020': 'the budgets collected are as introduced, not as adopted',
+    '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
+    '1207': 'the adopted budgets collected are scanned, and could not be read line by line',
+    '1217': "the town's documents for 2025 have only a summary with no budget lines, so its 2026 budget is in "
+    'other_years',
+    '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
+    '1224': "the borough's website has only the budget as introduced in May 2025, not as adopted",
+}
+
+
+def missing_item(item: str, tried: str, next_step: str) -> dict:
+    return {'item': item, 'tried': tried, 'next': next_step}
+
+
+def missing_debt_statement(inputs: TownInputs) -> dict:
+    names = [document_name(inputs.town.place, year) for year in inputs.documents.debt_statements]
+    collected = f'the most recent collected is {", ".join(names)}' if names else 'no statement was collected'
+
+    return missing_item(
+        f'Annual Debt Statement for December 31, {SITE_YEAR}',
+        f'no {SITE_YEAR} statement collected; {collected}; UFB-basis debt rows for 2024-2026 are given separately',
+        f'download the {SITE_YEAR} ADS from the municipality or DLGS',
+    )
+
+
+def missing_items(inputs: TownInputs, surplus: dict[int, dict]) -> list[dict]:
+    """Everything that a town's file lacks. `surplus` holds its surplus statements by year."""
+    county = inputs.town.county
+    problem = condominium_problem(inputs.condominiums)
+    items = []
+    if problem:
+        items.append(missing_item('condominiums', problem, "the municipal tax map, or the associations' filings"))
+
+    if 2026 not in inputs.levies:
+        items.append(
+            missing_item(
+                '2026 tax levy',
+                f'the state had not published the 2026 Abstract of Ratables for {county} County',
+                "check the Division of Taxation's site again",
+            )
+        )
+
+    if county not in COUNTY_BUDGETS:
+        items.append(
+            missing_item(
+                "the county's own budget",
+                f'the budget of {county} County was not collected',
+                "the county's website",
+            )
+        )
+
+    if SITE_YEAR not in inputs.budgets:
+        items.append(
+            missing_item(
+                f'{SITE_YEAR} municipal budget by line',
+                BUDGET_GAPS.get(inputs.town.code, "the town's own documents have not been read yet"),
+                'see docs/gaps.md',
+            )
+        )
+
+    items.append(
+        missing_item(
+            'a printed apportionment ratio for the county levy',
+            "the Abstract of Ratables gives each town's levy but not the ratio; the share here is computed from it",
+            "the county board of taxation's equalization table may print it",
+        )
+    )
+    if not problem:
+        items.append(
+            missing_item(
+                'condominium parcels in buildings of 5 or more units',
+                'MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are '
+                'given (units in master lots with 5+ units: upper bound; units sharing the same street address text '
+                'with 5+ units: lower bound)',
+                'a building count needs the municipal tax map or the condominium association filings',
+            )
+        )
+
+    items.append(
+        missing_item(
+            'PILOTs by agreement',
+            'tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; '
+            'no per-agreement list was found in the files collected',
+            "DLGS PILOT filings or the town's PILOT list",
+        )
+    )
+    if SITE_YEAR not in inputs.documents.debt_statements:
+        items.append(missing_debt_statement(inputs))
+
+    # The first statement is the one shown.
+    if not surplus or not next(iter(surplus.values()))['found']:
+        items.append(
+            missing_item(
+                'opening and closing surplus (AFS/audit)',
+                f'no {SITE_YEAR} Annual Financial Statement or audit was collected',
+                'download from the town site',
+            )
+        )
+    elif inputs.town.code == WOODBRIDGE:
+        items.append(
+            missing_item(
+                'Woodbridge surplus on a calendar-year basis',
+                'the audit reports fiscal years ended June 30; the opening and closing balances given are July 1, 2024 '
+                'and June 30, 2025 (fields named opening_balance_jan1 and closing_balance_dec31 hold those dates)',
+                'none needed unless the site wants a calendar year',
+            )
+        )
+
+    items.append(
+        missing_item(
+            '2026 MOD-IV condominium counts and ACS vintages other than 2020-2024',
+            'only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file',
+            'run script 66 on modiv-2026.zip if the site wants 2026',
+        )
+    )
+
+    return items

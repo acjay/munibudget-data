@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/taxpayers-guide-to-education-spending/2017/all-files",
+  "title": "Taxpayers' Guide to Education Spending, 2017, all files",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2017",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/guide/docs/2017_TGES.zip",
+  "recipe": "nj-doe/taxpayers-guide-to-education-spending",
+  "versions": [
+    {
+      "sha256": "62c8f28665ecc53ee415357160217903c4da7c149367e93a6456643b65b15e49",
+      "bytes": 810538,
+      "mediaType": "application/zip",
+      "retrievedAt": "2026-12-26T03:25:43Z",
+      "etag": "\"c5e2a-67e6faf3\"",
+      "lastModified": "2025-03-28T19:39:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

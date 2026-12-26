@@ -1,0 +1,22 @@
+{
+  "id": "bridgewater-township/municipal-budget/2025/2025-budget-adopted",
+  "title": "Bridgewater Township municipal budget, 2025 (2025 Budget Adopted)",
+  "publisher": "Bridgewater Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1806"
+  },
+  "originalUrl": "https://www.bridgewaternj.gov/government/documents/resident-forms/financial-documents/2025/227-2025-budget-adopted/file",
+  "foundAt": "https://www.bridgewaternj.gov/government/documents/resident-forms/financial-documents/2025",
+  "recipe": "towns/bridgewater-township",
+  "versions": [
+    {
+      "sha256": "03a215614ae94aba7f31bee1e9f8e310e75db25c2ca12ce54515e029123521eb",
+      "bytes": 2095447,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:27Z",
+      "lastModified": "2025-12-05T22:08:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "new-providence-borough/municipal-budget/2021/2021-adopted-budget",
+  "title": "New Providence Borough municipal budget, 2021 (2021 Adopted Budget)",
+  "publisher": "New Providence Borough",
+  "covers": {
+    "year": "2021",
+    "towns": "2011"
+  },
+  "originalUrl": "https://www.newprov.us/DocumentCenter/View/116/2021-Adopted-Budget-PDF",
+  "foundAt": "https://www.newprov.us/537/Municipal-Budgets",
+  "recipe": "towns/new-providence-borough",
+  "versions": [
+    {
+      "sha256": "e1e68e1d21f76255c7bae3c327533777c0a36f7fbe719b1221da01757223268c",
+      "bytes": 786451,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-performance-reports/2019-2020/district-state-detail",
+  "title": "School Performance Reports database, 2019-2020, district state detail",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2019-2020",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/sprreports/download/DataFiles/2019-2020/Database_DistrictStateDetail.xlsx",
+  "recipe": "nj-doe/school-performance-reports",
+  "versions": [
+    {
+      "sha256": "74eac80f1a8e9cafa9a52233d92ac6ad5bd4c8962408dbe4e925aaee276257a8",
+      "bytes": 5637107,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:23:37Z",
+      "etag": "\"5603f3-689219d7\"",
+      "lastModified": "2025-08-05T14:48:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

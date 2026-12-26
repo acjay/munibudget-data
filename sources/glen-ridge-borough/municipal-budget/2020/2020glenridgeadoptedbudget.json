@@ -1,0 +1,22 @@
+{
+  "id": "glen-ridge-borough/municipal-budget/2020/2020glenridgeadoptedbudget",
+  "title": "Glen Ridge Borough municipal budget, 2020 (2020GlenRidgeAdoptedBudget)",
+  "publisher": "Glen Ridge Borough",
+  "covers": {
+    "year": "2020",
+    "towns": "0708"
+  },
+  "originalUrl": "https://www.glenridgenj.org/wp-content/uploads/2025/09/2020GlenRidgeAdoptedBudget.pdf",
+  "foundAt": "https://www.glenridgenj.org/budgetinfo/",
+  "recipe": "towns/glen-ridge-borough",
+  "versions": [
+    {
+      "sha256": "7ffa116c642fc13157a358f23d6d03396424138006743724f9c90b5d678e6ca0",
+      "bytes": 343751,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:08Z",
+      "lastModified": "2025-09-03T19:32:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

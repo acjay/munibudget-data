@@ -1,0 +1,21 @@
+{
+  "id": "census/acs-5-year/2023/b11001",
+  "title": "American Community Survey 5-year estimates to 2023, table B11001",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "2023",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/acsdt5y2023-b11001.dat",
+  "recipe": "census/acs-5-year",
+  "versions": [
+    {
+      "sha256": "e7e08fc142c94611413e263f6c33a31cb7b5d6dcd08d76725acd4bbce51b6b01",
+      "bytes": 45754553,
+      "mediaType": "text/plain",
+      "retrievedAt": "2026-12-26T03:07:41Z",
+      "lastModified": "2024-10-31T14:50:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

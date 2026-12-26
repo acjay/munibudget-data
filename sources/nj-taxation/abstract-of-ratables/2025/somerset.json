@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/somerset",
+  "title": "2025 Abstract of Ratables, Somerset County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:18"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Somerset2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "050c333de761901b2b61b8ddd00f03b6505129929274e928945aeff96f28d0de",
+      "bytes": 42587,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:10:03Z",
+      "etag": "\"a65b-68fa262a\"",
+      "lastModified": "2025-10-23T12:57:14Z",
+      "origin": "fetched"
+    }
+  ]
+}

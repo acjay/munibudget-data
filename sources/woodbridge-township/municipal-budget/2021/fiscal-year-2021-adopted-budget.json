@@ -1,0 +1,21 @@
+{
+  "id": "woodbridge-township/municipal-budget/2021/fiscal-year-2021-adopted-budget",
+  "title": "Woodbridge Township municipal budget, 2021 (Fiscal Year 2021 Adopted Budget)",
+  "publisher": "Woodbridge Township",
+  "covers": {
+    "year": "2021",
+    "towns": "1225"
+  },
+  "originalUrl": "https://www.twp.woodbridge.nj.us/Archive.aspx?ADID=315",
+  "foundAt": "https://www.twp.woodbridge.nj.us/Archive.aspx?AMID=36",
+  "recipe": "towns/woodbridge-township",
+  "versions": [
+    {
+      "sha256": "aba8266b4e930e8899213101a92d8e17012067a7cca6fc10f937cd4f1191acc7",
+      "bytes": 3185077,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:09:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

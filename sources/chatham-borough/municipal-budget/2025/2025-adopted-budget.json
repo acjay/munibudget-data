@@ -1,0 +1,26 @@
+{
+  "id": "chatham-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Chatham Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Chatham Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1404"
+  },
+  "originalUrl": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2025-2/2861-2025-adopted-budget/file",
+  "alsoAt": [
+    "https://chathamborough.org/government/budgets/2025-2/2861-2025-adopted-budget/file",
+    "https://www.chathamborough.org/government/budgets/2025-2/2861-2025-adopted-budget/file"
+  ],
+  "foundAt": "https://www.chathamborough.org/forms-documents/forms/financial-documents/2025-2",
+  "recipe": "towns/chatham-borough",
+  "versions": [
+    {
+      "sha256": "98ec7332bb1764a316ecb80a09789fcb8cfed8b6dfb11b7a8cb026517b6d3206",
+      "bytes": 890334,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:18Z",
+      "lastModified": "2025-06-03T15:13:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

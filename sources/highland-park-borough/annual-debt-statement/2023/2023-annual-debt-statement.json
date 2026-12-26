@@ -1,0 +1,20 @@
+{
+  "id": "highland-park-borough/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "Highland Park Borough annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "Highland Park Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1207"
+  },
+  "originalUrl": "https://www.hpboro.com/home/showpublisheddocument/4819/638421341830100000",
+  "recipe": "towns/highland-park-borough",
+  "versions": [
+    {
+      "sha256": "e2b03193d26a8bbf3d53561a4a2afa554e48b98d570db10e83712f7c6c656c8a",
+      "bytes": 127740,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-24",
+      "origin": "saved"
+    }
+  ]
+}

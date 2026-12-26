@@ -1,0 +1,21 @@
+{
+  "id": "westfield-town/municipal-budget/2020/2020-adopted-municipal-budget",
+  "title": "Westfield Town municipal budget, 2020 (2020 Adopted Municipal Budget)",
+  "publisher": "Westfield Town",
+  "covers": {
+    "year": "2020",
+    "towns": "2020"
+  },
+  "originalUrl": "https://www.westfieldnj.gov/DocumentCenter/View/85/2020-Adopted-Municipal-Budget-PDF",
+  "foundAt": "https://www.westfieldnj.gov/162/2020-Westfield-Municipal-Budget",
+  "recipe": "towns/westfield-town",
+  "versions": [
+    {
+      "sha256": "1988ea4e447a85bc048d1f8288c3f88dd589ae8ed6ed0a40c8b5e17879e69094",
+      "bytes": 260302,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:09:04Z",
+      "origin": "fetched"
+    }
+  ]
+}

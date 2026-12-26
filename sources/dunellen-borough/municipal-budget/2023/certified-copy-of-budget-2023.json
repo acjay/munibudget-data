@@ -1,0 +1,23 @@
+{
+  "id": "dunellen-borough/municipal-budget/2023/certified-copy-of-budget-2023",
+  "title": "Dunellen Borough municipal budget, 2023 (Certified Copy of Budget 2023)",
+  "publisher": "Dunellen Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1203"
+  },
+  "originalUrl": "https://dunellen-nj.gov/Documents/Departments/Finance/Budget%20Documents/Certified%20Copy%20of%20Budget%202023.pdf?t=202605260928440",
+  "foundAt": "https://dunellen-nj.gov/departments/finance/documents.php",
+  "recipe": "towns/dunellen-borough",
+  "versions": [
+    {
+      "sha256": "27b86628b0ffa111789d4c0d868d35998b60e51b56d7cafdce3f281915b8d410",
+      "bytes": 1012641,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:51Z",
+      "etag": "\"50a3565e13eddc1:0\"",
+      "lastModified": "2026-05-26T13:27:15Z",
+      "origin": "fetched"
+    }
+  ]
+}

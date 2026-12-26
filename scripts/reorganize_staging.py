@@ -1,0 +1,628 @@
+"""The one-time move of the download session's files from munibudget-staging to munibudget-data.
+
+It follows "Reorganizing staging" in the plan (docs/data-pipeline.md in acjay/munibudget):
+
+  python3 -I scripts/reorganize_staging.py plan     choose the files, and write sources/staging-*.csv
+  python3 -I scripts/reorganize_staging.py run      check, fetch again and upload each one
+  python3 -I scripts/reorganize_staging.py records  write the source records from the results
+
+`run` appends each result to data/interim/reorganize/results.jsonl and skips files already there, so it
+can be stopped and started again. It holds at most one file per website on disk at a time.
+Set TIDY_DIR to a folder with every tidy table, including those too large for git.
+
+## Which files move
+
+Those a table or a town's JSON file cites, and those a script reads to make or check them
+(`RECIPE_INPUTS`). The rest are only listed, in sources/staging-unused.csv, for the user to decide on:
+the gateway cannot delete, so an unwanted upload could not be taken back from here.
+"""
+
+import csv
+import datetime
+import email.utils
+import fnmatch
+import hashlib
+import os
+import re
+import sys
+import tempfile
+import threading
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Literal, NamedTuple
+from urllib.parse import unquote, urlsplit
+
+import requests
+from pydantic import BaseModel
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import r2
+from source_records import SOURCES, Covers, SourceRecord, Version, write_record
+
+ROOT = Path(__file__).resolve().parent.parent
+STAGED = '2026-12/raw/'
+RESULTS = ROOT / 'data/interim/reorganize/results.jsonl'
+PATHS_CSV = SOURCES / 'staging-paths.csv'
+UNUSED_CSV = SOURCES / 'staging-unused.csv'
+
+# Names the project and links to it, as the plan asks, rather than imitating a browser.
+USER_AGENT = 'munibudget-data/1.0 (+https://github.com/acjay/munibudget-data)'
+
+# Websites worked on at once. Each one gets a single request at a time.
+WEBSITES_AT_ONCE = 8
+SECONDS_BETWEEN_REQUESTS = 1.0
+
+# Chatham Borough answers HTTP 429 above about 12 files a minute (docs/methodology.md, 2.4).
+SLOW_WEBSITES = {'chathamborough.org': 6.0, 'www.chathamborough.org': 6.0}
+
+# Its site refuses scripts, so a person saved these files. Never request it.
+SAVED_BY_HAND = {'www.hpboro.com'}
+
+# Read by a script, but named in no table: 17_demographics.py, then 34_spot_checks.py.
+RECIPE_INPUTS = {
+    'census_acs/2024/ACS2024_Table_Shells.xlsx',
+    'nj_taxation/county_equalization/2024Middlesex.xlsx',
+    'nj_taxation/avg_residential/AvgTax2024.pdf',
+    'nj_taxation/general_tax_rates/2024taxrates.pdf',
+}
+
+MEDIA_TYPES = {
+    'pdf': 'application/pdf',
+    'xls': 'application/vnd.ms-excel',
+    'xlsm': 'application/vnd.ms-excel.sheet.macroEnabled.12',
+    'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'zip': 'application/zip',
+    'txt': 'text/plain',
+    'dat': 'text/plain',
+}
+
+# 'web page' is a page in place of the file, which is usually a bot check. 'saved' and 'skipped' files were
+# not requested: a person saved the first, and the website had refused an earlier file for the second.
+Outcome = Literal['same', 'changed', 'gone', 'refused', 'web page', 'failed', 'saved', 'skipped']
+
+# After one of these answers, nothing more is requested from the website: the project respects blocks.
+REFUSALS = {'refused', 'web page'}
+
+
+class Source(NamedTuple):
+    """The parts of a source record that a staged file's path gives."""
+
+    publisher: str
+    series: str
+    year: str
+    scope: str
+    title: str
+    publisher_name: str
+    towns: str
+
+    @property
+    def id(self) -> str:
+        return f'{self.publisher}/{self.series}/{self.year}/{self.scope}'
+
+
+class Fetched(BaseModel):
+    """The file its original address gives now."""
+
+    sha256: str
+    bytes: int
+    retrieved_at: datetime.datetime
+    etag: str | None
+    last_modified: datetime.datetime | None
+
+
+class Result(BaseModel):
+    """What `run` found for one staged file."""
+
+    path: str
+    sha256: str
+    bytes: int
+    outcome: Outcome
+    detail: str
+    checked_at: datetime.datetime
+    fetched: Fetched | None = None
+
+
+# --- Choosing the files ----------------------------------------------------------------------------
+
+
+def read_manifest() -> dict[str, dict[str, str]]:
+    """The manifest's rows by path under data/raw/. Where a path has two rows, the first one."""
+    rows: dict[str, dict[str, str]] = {}
+    with open(ROOT / 'data/raw/manifest.csv', newline='') as file:
+        for row in csv.DictReader(file):
+            rows.setdefault(row['path'].removeprefix('data/raw/'), row)
+
+    return rows
+
+
+def cited_paths(manifest: dict[str, dict[str, str]]) -> tuple[set[str], dict[str, tuple[str, str]]]:
+    """The staged files that figures cite, and each cited town document's (table, year)."""
+    csv.field_size_limit(2**31 - 1)
+    citations: set[str] = set()
+    documents: dict[str, tuple[str, str]] = {}
+
+    tables = sorted(Path(os.environ.get('TIDY_DIR', ROOT / 'data/tidy')).glob('*.csv'))
+    missing = {'muni_appropriations', 'muni_revenues', 'school_outcomes_2024'} - {table.stem for table in tables}
+    if missing:
+        sys.exit(f'Set TIDY_DIR to a folder with every tidy table: {", ".join(sorted(missing))} not found.')
+
+    for table in tables:
+        with open(table, newline='') as file:
+            for row in csv.DictReader(file):
+                citation = row.get('source_file') or ''
+                citations.add(citation)
+                if citation.startswith('town_'):
+                    documents[citation] = (table.stem, row['year'])
+
+    # A citation can name several files, a pattern, or a file inside a zip. Some of the manifest's paths
+    # are percent-encoded, where the tables' are not.
+    by_plain_path = {unquote(path): path for path in manifest}
+    cited: set[str] = set()
+    for citation in citations:
+        for part in citation.split('; '):
+            part = re.sub(r'\.zip:.*', '.zip', part)
+            cited.update(by_plain_path[plain] for plain in fnmatch.filter(by_plain_path, part))
+
+    for town_file in sorted((ROOT / 'data/munibudget').glob('*.json')):
+        text = town_file.read_text()
+        cited.update(path for path in manifest if path in text)
+
+    return cited, documents
+
+
+# --- Naming the sources ----------------------------------------------------------------------------
+
+TAXATION = 'New Jersey Division of Taxation'
+DLGS = 'New Jersey Division of Local Government Services'
+DOE = 'New Jersey Department of Education'
+CENSUS = 'U.S. Census Bureau'
+
+SERIES_TITLES = {
+    'municipal-budget': 'municipal budget',
+    'annual-debt-statement': 'annual debt statement',
+    'annual-financial-statement': 'annual financial statement',
+    'audit': 'audit report',
+}
+DLGS_TABLES = {
+    'abstract': ('property-tax-abstract', 'Property tax abstract'),
+    'taxes': ('property-tax-table', 'Property tax table'),
+    'lirateables': ('property-value-by-class', 'Parcels and property value by class'),
+}
+
+
+def slug(text: str) -> str:
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+
+
+def school_year(first: str) -> str:
+    """The school year that starts in a two- or four-digit year: 24 or 2024 is 2024-2025."""
+    start = int(first[-2:]) + 2000
+
+    return f'{start}-{start + 1}'
+
+
+def read_towns() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    """Each town's (code, name) by its slug, with and without its form, and county codes by name."""
+    towns: dict[str, tuple[str, str]] = {}
+    counties: dict[str, str] = {}
+    with open(ROOT / 'data/tidy/municipalities.csv', newline='') as file:
+        rows = list(csv.DictReader(file))
+
+    for row in rows:
+        counties[slug(row['county'])] = row['muni_code'][:2]
+        towns[slug(row['name'])] = (row['muni_code'], row['name'])
+
+    # The download session's folders leave out "Borough" and so on, except where two towns share a name.
+    short_names = Counter(re.sub(r'-(?:borough|township|city|town|village)$', '', name) for name in towns)
+    for name in list(towns):
+        short = re.sub(r'-(?:borough|township|city|town|village)$', '', name)
+        if short_names[short] == 1:
+            towns.setdefault(short, towns[name])
+
+    return towns, counties
+
+
+def town_scope(path: str) -> tuple[str, str]:
+    """A town document's scope and a readable label, from its file name."""
+    label = re.sub(r'__[0-9a-f]{8}$', '', Path(path).stem)
+    label = re.sub(r'^(?:Archive\.aspx|file)__', '', label)
+    label = re.sub(r'(?:__pdf)?_[\d.]+_[KM]B$', '', label)
+
+    # The crawler joined the address's own name and the link's text, often the same words.
+    head, _, link_text = label.partition('__')
+    if link_text and slug(link_text) != 'file':
+        label = link_text
+    elif link_text:
+        label = head
+
+    label = re.sub(r'^pdf_|[_ ]pdf$', '', re.sub(r'[_\s]+', '_', label), flags=re.IGNORECASE)
+
+    return slug(label)[:80].strip('-'), label.replace('_', ' ').strip()
+
+
+def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) -> Source:
+    """The source a staged file is a copy of. Raises ValueError for a path with no rule here."""
+    folder, _, _ = path.partition('/')
+    name = Path(unquote(path)).stem
+
+    def statewide(publisher: str, publisher_name: str, series: str, year: str, title: str, scope='statewide') -> Source:
+        return Source(publisher, series, year, scope, title, publisher_name, 'statewide')
+
+    if folder.startswith('town_'):
+        code, town_name = towns[slug(folder.removeprefix('town_'))]
+        if path in documents:
+            table, year = documents[path]
+            series = {'budget_pdf_key_figures': 'municipal-budget', 'debt': 'annual-debt-statement'}[table]
+        else:
+            # Cited only by a town's JSON file. All of these name their year.
+            series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'
+            year = re.findall(r'(?<!\d)20\d\d(?!\d)', name)[-1]
+
+        scope, label = town_scope(path)
+        title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
+
+        return Source(slug(town_name), series, year, scope, title, town_name, code)
+
+    if match := re.fullmatch(r'nj_taxation/abstract_of_ratables/(?P<county>\D+)(?P<year>\d{4})\.xlsx', path):
+        county = slug(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', match['county'].replace('_', ' ').replace('%20', ' ')))
+        title = f'{match["year"]} Abstract of Ratables, {county.replace("-", " ").title()} County'
+
+        return Source(
+            'nj-taxation', 'abstract-of-ratables', match['year'], county, title, TAXATION, f'county:{counties[county]}'
+        )
+
+    if match := re.fullmatch(r'nj_taxation/county_equalization/(?P<year>\d{4})(?P<county>\w+)\.xlsx', path):
+        county = slug(match['county'])
+        title = f'{match["year"]} Table of Equalized Valuations, {match["county"].title()} County'
+
+        return Source(
+            'nj-taxation', 'county-equalization', match['year'], county, title, TAXATION, f'county:{counties[county]}'
+        )
+
+    if match := re.fullmatch(r'nj_taxation/modiv/modiv-(?P<year>\d{4})\.zip', path):
+        return statewide(
+            'nj-taxation', TAXATION, 'mod-iv', match['year'], f'{match["year"]} MOD-IV tax list, all counties'
+        )
+
+    if match := re.fullmatch(r'nj_taxation/avg_residential/(?P<year>\d{4})AvgResStat\.pdf', path):
+        title = f'{match["year"]} average residential statistics'
+
+        return statewide('nj-taxation', TAXATION, 'average-residential-statistics', match['year'], title)
+
+    if match := re.fullmatch(r'nj_taxation/avg_residential/AvgTax(?P<year>\d{4})\.pdf', path):
+        return statewide(
+            'nj-taxation',
+            TAXATION,
+            'average-residential-tax',
+            match['year'],
+            f'{match["year"]} average residential tax',
+        )
+
+    if match := re.fullmatch(r'nj_taxation/general_tax_rates/(?P<year>\d{4})taxrates\.pdf', path):
+        return statewide(
+            'nj-taxation', TAXATION, 'general-tax-rates', match['year'], f'{match["year"]} general tax rates'
+        )
+
+    if match := re.fullmatch(r'dlgs/property_tax/(?P<year>\d\d)(?P<table>abstract|taxes|lirateables)\.xls', path):
+        series, title = DLGS_TABLES[match['table']]
+
+        return statewide('nj-dlgs', DLGS, series, f'20{match["year"]}', f'{title}, 20{match["year"]}')
+
+    if match := re.fullmatch(r'dlgs/property_tax/(?P<year>\d{4})aid\w+\.xls', path):
+        return statewide(
+            'nj-dlgs', DLGS, 'state-aid-calculator', match['year'], f'State aid calculator, {match["year"]}'
+        )
+
+    if name == 'UFB Database - FINAL':
+        # One workbook with a sheet for each year. Its latest one places it.
+        return statewide(
+            'nj-dlgs', DLGS, 'user-friendly-budget-database', '2026', 'User-Friendly Budget database, 2016-2026'
+        )
+
+    if name == 'Muniinfo_sheets_2026':
+        return statewide('nj-dlgs', DLGS, 'municipal-information', '2026', 'Municipal information sheets, 2026')
+
+    if name == '2027 Regional School Reports':
+        return statewide('nj-dlgs', DLGS, 'regional-school-reports', '2027', 'Regional school reports, 2027')
+
+    if match := re.fullmatch(r'njdoe_spr/(?P<year>\d{4}-\d{4})/Database_(?P<part>\w+)\.xlsx', path):
+        scope = slug(re.sub(r'(?<=[a-z])(?=[A-Z])', '-', match['part']))
+        title = f'School Performance Reports database, {match["year"]}, {scope.replace("-", " ")}'
+
+        return statewide('nj-doe', DOE, 'school-performance-reports', match['year'], title, scope)
+
+    if match := re.fullmatch(r'njdoe_tges/(?P<year>\d{4})[_/](?P<part>\w+)\.(?:zip|xlsx)', path):
+        scope = 'all-files' if path.endswith('.zip') else slug(match['part'])
+        title = f"Taxpayers' Guide to Education Spending, {match['year']}, {scope.replace('-', ' ')}"
+
+        return statewide('nj-doe', DOE, 'taxpayers-guide-to-education-spending', match['year'], title, scope)
+
+    if match := re.fullmatch(r'njdoe_stateaid/(?P<first>\d\d)\d\d\.zip', path):
+        year = school_year(match['first'])
+
+        return statewide('nj-doe', DOE, 'school-state-aid', year, f'School state aid summaries, {year}')
+
+    if path == 'njdoe_stateaid/FY27_GBM_District_Details.xlsx':
+        title = 'School state aid district details, 2026-2027 (governor’s budget message)'
+
+        return statewide('nj-doe', DOE, 'school-state-aid', '2026-2027', title, 'district-details')
+
+    if match := re.fullmatch(r'njdoe_ufb/\d{4}_(?P<district>\w+)/UFB_(?P<first>\d{4})-\d\d\.pdf', path):
+        code, town_name = towns[slug(match['district'])]
+        year = school_year(match['first'])
+        title = f'{match["district"].replace("_", " ")} school district user-friendly budget, {year}'
+
+        return Source('nj-doe', 'school-user-friendly-budget', year, slug(match['district']), title, DOE, code)
+
+    if match := re.fullmatch(r'census_acs/(?P<year>\d{4})/acsdt5y\d{4}-(?P<table>\w+)\.dat', path):
+        title = f'American Community Survey 5-year estimates to {match["year"]}, table {match["table"].upper()}'
+
+        return statewide('census', CENSUS, 'acs-5-year', match['year'], title, match['table'])
+
+    if match := re.fullmatch(r'census_acs/(?P<year>\d{4})/ACS\d{4}_Table_Shells\.xlsx', path):
+        title = f'American Community Survey 5-year estimates to {match["year"]}, table shells'
+
+        return statewide('census', CENSUS, 'acs-5-year', match['year'], title, 'table-shells')
+
+    if match := re.fullmatch(r'census_gazetteer/(?P<year>\d{4})_gaz_cousubs_34\.txt', path):
+        title = f'Gazetteer, New Jersey county subdivisions, {match["year"]}'
+
+        return statewide('census', CENSUS, 'gazetteer', match['year'], title, 'nj-county-subdivisions')
+
+    raise ValueError(f'No rule for naming {path}')
+
+
+def make_plan() -> None:
+    """Write which source each file that moves belongs to, and which files stay."""
+    manifest = read_manifest()
+    cited, documents = cited_paths(manifest)
+    towns, counties = read_towns()
+    moving = sorted(cited | RECIPE_INPUTS)
+
+    # The same bytes at two addresses are one source. Different ones that would share an id are told
+    # apart by the start of their hash.
+    sources = {path: describe(path, documents, towns, counties) for path in moving}
+    hashes_by_group: dict[tuple[str, str, str, str], str] = {}
+    first_ids: dict[tuple[str, str, str, str], str] = {}
+    hashes_by_id: dict[str, set[str]] = defaultdict(set)
+    for path, source in sources.items():
+        hashes_by_id[source.id].add(manifest[path]['sha256'])
+
+    os.makedirs(SOURCES, exist_ok=True)
+    with open(PATHS_CSV, 'w', newline='') as file:
+        writer = csv.writer(file, lineterminator='\n')
+        writer.writerow(['staged_path', 'sha256', 'source_id'])
+        for path, source in sources.items():
+            sha256 = manifest[path]['sha256']
+            source_id = source.id if len(hashes_by_id[source.id]) == 1 else f'{source.id}-{sha256[:8]}'
+            group = (source.publisher, source.series, source.year, sha256)
+            hashes_by_group.setdefault(group, path)
+            writer.writerow([path, sha256, first_ids.setdefault(group, source_id)])
+
+    sizes = {item['key'].removeprefix(STAGED): item['size'] for item in r2.list_objects('staging', STAGED)}
+    with open(UNUSED_CSV, 'w', newline='') as file:
+        writer = csv.writer(file, lineterminator='\n')
+        writer.writerow(['staged_path', 'bytes', 'url', 'note'])
+        for path in sorted((manifest.keys() | sizes.keys()) - set(moving)):
+            row = manifest.get(path)
+            note = 'not in the manifest' if row is None else '' if path in sizes else 'in the manifest, but not staged'
+            writer.writerow([path, sizes.get(path, ''), row['url'] if row else '', note])
+
+    print(
+        f'{len(moving)} files move, {sum(sizes[path] for path in moving) / 1e9:.2f} GB, as {len(set(first_ids.values()))} sources'
+    )
+
+
+# --- Moving the files ------------------------------------------------------------------------------
+
+
+def fetch_original(url: str, destination: str) -> tuple[Outcome, str, Fetched | None]:
+    """Download a file from its publisher. 'same' here only means that a file came back."""
+    detail = ''
+    for attempt in range(4):
+        if attempt:
+            time.sleep(15 * 2**attempt)
+        try:
+            with requests.get(url, headers={'User-Agent': USER_AGENT}, stream=True, timeout=120) as response:
+                detail = f'HTTP {response.status_code}'
+                if response.status_code in (404, 410):
+                    return 'gone', detail, None
+
+                # A refusal is an answer, not an error to work around: never retry it.
+                if response.status_code in (401, 403, 406):
+                    return 'refused', detail, None
+
+                if response.status_code != 200:
+                    continue
+
+                digest = hashlib.sha256()
+                size = 0
+                first_bytes = b''
+                with open(destination, 'wb') as file:
+                    for chunk in response.iter_content(1024 * 1024):
+                        first_bytes = first_bytes or chunk[:512]
+                        digest.update(chunk)
+                        size += len(chunk)
+                        file.write(chunk)
+
+                if first_bytes.lstrip().lower().startswith((b'<!doctype html', b'<html')):
+                    return 'web page', f'a web page instead of the file, at {response.url}', None
+
+                modified = response.headers.get('Last-Modified')
+                fetched = Fetched(
+                    sha256=digest.hexdigest(),
+                    bytes=size,
+                    retrieved_at=now(),
+                    etag=response.headers.get('ETag'),
+                    last_modified=email.utils.parsedate_to_datetime(modified) if modified else None,
+                )
+
+                return 'same', detail, fetched
+        except (requests.RequestException, ValueError) as error:
+            detail = type(error).__name__
+
+    return 'failed', detail, None
+
+
+def now() -> datetime.datetime:
+    return datetime.datetime.now(datetime.UTC).replace(microsecond=0)
+
+
+def file_key(sha256: str, path: str) -> str:
+    """Where a file is stored in munibudget-data. The extension is only for people."""
+    return f'files/{sha256}{Path(path).suffix.lower()}'
+
+
+def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
+    """Check one staged file against the manifest, compare it with its original, and store both.
+
+    `has_refused` says that the file's website refused an earlier request, so this one is not made.
+    """
+    media_type = MEDIA_TYPES[Path(path).suffix.lower().removeprefix('.')]
+    with tempfile.TemporaryDirectory() as folder:
+        staged = f'{folder}/staged'
+        sha256 = r2.get('staging', STAGED + path, staged)
+        if sha256 != row['sha256']:
+            raise ValueError(f'{path}: staged file is {sha256}, not the hash in the manifest')
+
+        original = f'{folder}/original'
+        if urlsplit(row['url']).hostname in SAVED_BY_HAND:
+            outcome, detail, fetched = 'saved', 'saved by hand: the site refuses scripts', None
+        elif has_refused:
+            outcome, detail, fetched = 'skipped', 'not requested: the site had refused an earlier file', None
+        else:
+            outcome, detail, fetched = fetch_original(row['url'], original)
+
+        r2.put(staged, file_key(sha256, path), media_type)
+        if fetched and fetched.sha256 != sha256:
+            outcome = 'changed'
+            r2.put(original, file_key(fetched.sha256, path), media_type)
+
+        return Result(
+            path=path,
+            sha256=sha256,
+            bytes=os.path.getsize(staged),
+            outcome=outcome,
+            detail=detail,
+            checked_at=now(),
+            fetched=fetched,
+        )
+
+
+def read_results() -> dict[str, Result]:
+    if not RESULTS.exists():
+        return {}
+
+    results = [Result.model_validate_json(line) for line in RESULTS.read_text().splitlines()]
+
+    return {result.path: result for result in results}
+
+
+def run() -> None:
+    """Move every planned file that has no result yet, one at a time for each website."""
+    manifest = read_manifest()
+    done = read_results()
+    refusing = {urlsplit(manifest[path]['url']).hostname for path in done if done[path].outcome in REFUSALS}
+    by_website: dict[str, list[str]] = defaultdict(list)
+    with open(PATHS_CSV, newline='') as file:
+        for row in csv.DictReader(file):
+            path = row['staged_path']
+            if path not in done:
+                by_website[urlsplit(manifest[path]['url']).hostname or ''].append(path)
+
+    os.makedirs(RESULTS.parent, exist_ok=True)
+    lock = threading.Lock()
+
+    def move_website(website: str) -> None:
+        for path in by_website[website]:
+            try:
+                result = move_file(path, manifest[path], website in refusing)
+            except Exception as error:  # noqa: BLE001
+                # One file's failure must not stop the rest. It has no result, so the next run retries it.
+                print(f'NOT MOVED {path}: {error!r}', flush=True)
+                continue
+
+            with lock, open(RESULTS, 'a') as results:
+                results.write(result.model_dump_json() + '\n')
+            if result.outcome in REFUSALS:
+                refusing.add(website)
+            time.sleep(SLOW_WEBSITES.get(website, SECONDS_BETWEEN_REQUESTS))
+
+    # The websites with the most files start first, as each one is a single queue.
+    websites = sorted(by_website, key=lambda website: -len(by_website[website]))
+    with ThreadPoolExecutor(WEBSITES_AT_ONCE) as pool:
+        list(pool.map(move_website, websites))
+
+    print(f'DONE: {len(read_results())} results')
+
+
+# --- Writing the records ---------------------------------------------------------------------------
+
+
+def write_records() -> None:
+    """Write a source record for every planned file. Fails if any of them has no result."""
+    manifest = read_manifest()
+    results = read_results()
+    documents = cited_paths(manifest)[1]
+    towns, counties = read_towns()
+    paths_by_id: dict[str, list[str]] = defaultdict(list)
+    with open(PATHS_CSV, newline='') as file:
+        for row in csv.DictReader(file):
+            paths_by_id[row['source_id']].append(row['staged_path'])
+
+    unmoved = [path for paths in paths_by_id.values() for path in paths if path not in results]
+    if unmoved:
+        sys.exit(f'{len(unmoved)} files have no result yet, such as {unmoved[0]}. Run "run" first.')
+
+    for source_id, paths in paths_by_id.items():
+        # Where one address of several still gives the file, it is the one to link to.
+        preference = ['same', 'changed', 'saved', 'failed', 'skipped', 'refused', 'web page', 'gone']
+        paths.sort(key=lambda path: preference.index(results[path].outcome))
+        path = paths[0]
+        row = manifest[path]
+        result = results[path]
+        source = describe(path, documents, towns, counties)
+        urls = list(dict.fromkeys(manifest[each]['url'] for each in paths))
+
+        media_type = MEDIA_TYPES[Path(path).suffix.lower().removeprefix('.')]
+        staged = Version(
+            sha256=result.sha256,
+            bytes=result.bytes,
+            media_type=media_type,
+            retrieved_at=datetime.date.fromisoformat(row['retrieved_at']),
+            origin='saved' if result.outcome == 'saved' else 'staged',
+        )
+        versions = [staged]
+        if result.fetched:
+            fetched = Version(**result.fetched.model_dump(), media_type=media_type, origin='fetched')
+            versions = [fetched] if result.outcome == 'same' else [staged, fetched]
+
+        write_record(
+            SourceRecord(
+                id=source_id,
+                title=source.title,
+                publisher=source.publisher_name,
+                covers=Covers(year=source.year, towns=source.towns),
+                original_url=urls[0],
+                also_at=urls[1:],
+                found_at=row['found_on'] or None,
+                original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
+                recipe=f'towns/{source.publisher}'
+                if path.startswith('town_')
+                else f'{source.publisher}/{source.series}',
+                versions=versions,
+            )
+        )
+
+    print(f'{len(paths_by_id)} records;', dict(Counter(result.outcome for result in results.values())))
+
+
+COMMANDS = {'plan': make_plan, 'run': run, 'records': write_records}
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
+        sys.exit(__doc__)
+
+    COMMANDS[sys.argv[1]]()

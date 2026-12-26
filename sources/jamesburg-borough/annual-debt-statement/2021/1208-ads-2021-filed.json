@@ -1,0 +1,23 @@
+{
+  "id": "jamesburg-borough/annual-debt-statement/2021/1208-ads-2021-filed",
+  "title": "Jamesburg Borough annual debt statement, 2021 (1208 ads 2021 filed)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2021",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/1208_ads_2021_filed.pdf?t=202402061357230",
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "1a9c879a1a3ac6b344fd3b7cf9aeb22e8f8106f68b086c95e7634e382d93c420",
+      "bytes": 122877,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:52Z",
+      "etag": "\"5e3f9af1a50dd1:0\"",
+      "lastModified": "2026-09-29T13:59:04Z",
+      "origin": "fetched"
+    }
+  ]
+}

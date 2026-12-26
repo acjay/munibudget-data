@@ -1,0 +1,23 @@
+{
+  "id": "edison-township/municipal-budget/2024/1205-certifiedadoptbudget-2024",
+  "title": "Edison Township municipal budget, 2024 (1205 certifiedadoptbudget 2024)",
+  "publisher": "Edison Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1205"
+  },
+  "originalUrl": "https://www.edisonnj.org/Departments/Finance/Budget%20Documents/1205_certifiedadoptbudget_2024.pdf?t=202409300823390",
+  "foundAt": "https://www.edisonnj.org/departments/finance/budget_documents.php",
+  "recipe": "towns/edison-township",
+  "versions": [
+    {
+      "sha256": "543cb714297f3cb1f356bf2086ee524ba797db12d7e2c2e4bed3e18213b82c5e",
+      "bytes": 1331747,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:34Z",
+      "etag": "\"708d76903313db1:0\"",
+      "lastModified": "2024-09-30T12:23:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

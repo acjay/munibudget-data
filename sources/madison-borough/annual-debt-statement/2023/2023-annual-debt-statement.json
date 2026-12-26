@@ -1,0 +1,21 @@
+{
+  "id": "madison-borough/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "Madison Borough annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "Madison Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1417"
+  },
+  "originalUrl": "https://www.rosenet.org/Archive.aspx?ADID=2489",
+  "foundAt": "https://www.rosenet.org/Archive.aspx?AMID=59",
+  "recipe": "towns/madison-borough",
+  "versions": [
+    {
+      "sha256": "693ee9f0c7c79d9ccc54fbda1eaf78908ea3216bb637a29e6f0a299dde6beba0",
+      "bytes": 124465,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

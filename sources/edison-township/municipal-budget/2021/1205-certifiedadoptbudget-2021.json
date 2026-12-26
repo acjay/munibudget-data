@@ -1,0 +1,23 @@
+{
+  "id": "edison-township/municipal-budget/2021/1205-certifiedadoptbudget-2021",
+  "title": "Edison Township municipal budget, 2021 (1205 certifiedadoptbudget 2021)",
+  "publisher": "Edison Township",
+  "covers": {
+    "year": "2021",
+    "towns": "1205"
+  },
+  "originalUrl": "https://www.edisonnj.org/Departments/Finance/Budget%20Documents/1205_certifiedadoptbudget_2021.pdf?t=202409111411010",
+  "foundAt": "https://www.edisonnj.org/departments/finance/budget_documents.php",
+  "recipe": "towns/edison-township",
+  "versions": [
+    {
+      "sha256": "8d29983540ef612a3623cb4115068f35e98160a28506d373f3044cb9dcb57f9c",
+      "bytes": 1243789,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:31Z",
+      "etag": "\"0e66d5b91a9d71:0\"",
+      "lastModified": "2021-09-14T17:53:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

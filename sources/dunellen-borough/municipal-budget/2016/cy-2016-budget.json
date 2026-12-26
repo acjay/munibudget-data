@@ -1,0 +1,23 @@
+{
+  "id": "dunellen-borough/municipal-budget/2016/cy-2016-budget",
+  "title": "Dunellen Borough municipal budget, 2016 (CY 2016 Budget)",
+  "publisher": "Dunellen Borough",
+  "covers": {
+    "year": "2016",
+    "towns": "1203"
+  },
+  "originalUrl": "https://dunellen-nj.gov/Documents/Departments/Finance/Budget%20Documents/CY%202016%20Budget.pdf?t=202605260943400",
+  "foundAt": "https://dunellen-nj.gov/departments/finance/documents.php",
+  "recipe": "towns/dunellen-borough",
+  "versions": [
+    {
+      "sha256": "c4de88e373e45b1efc6cd4fa022243e5635d07a66eddd13b8c079d9e410d88a2",
+      "bytes": 3102612,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:07Z",
+      "etag": "\"9013355713eddc1:0\"",
+      "lastModified": "2026-05-26T13:27:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

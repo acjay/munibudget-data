@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/hudson",
+  "title": "2025 Abstract of Ratables, Hudson County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:09"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Hudson2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "f890d2ad3a2f96f50b73e4f341791f4be1d50ef7335c51fcd8af22dc55c79d5d",
+      "bytes": 38200,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:08:54Z",
+      "etag": "\"9538-68ffd0a7\"",
+      "lastModified": "2025-10-27T20:05:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

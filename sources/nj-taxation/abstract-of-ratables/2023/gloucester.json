@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2023/gloucester",
+  "title": "2023 Abstract of Ratables, Gloucester County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2023",
+    "towns": "county:08"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Gloucester2023.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "506754c066bff8b5fe978ce87e5b989631029c9b716c92d7253ee2a2894eda45",
+      "bytes": 43979,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:08:25Z",
+      "etag": "\"abcb-652012b7\"",
+      "lastModified": "2023-10-06T13:59:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/taxpayers-guide-to-education-spending/2024/vital-statistics",
+  "title": "Taxpayers' Guide to Education Spending, 2024, vital statistics",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2024",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/guide/docs/2024/Vital_Statistics.xlsx",
+  "recipe": "nj-doe/taxpayers-guide-to-education-spending",
+  "versions": [
+    {
+      "sha256": "ed7131a0fab785660a1e8d8bb5335d3959418ee7fec37cf9722343977baaa871",
+      "bytes": 84056,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:26:07Z",
+      "etag": "\"14858-67ca0475\"",
+      "lastModified": "2025-03-06T20:24:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

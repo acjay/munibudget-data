@@ -1,0 +1,21 @@
+{
+  "id": "census/acs-5-year/2024/b19013",
+  "title": "American Community Survey 5-year estimates to 2024, table B19013",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "2024",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+  "recipe": "census/acs-5-year",
+  "versions": [
+    {
+      "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+      "bytes": 17917916,
+      "mediaType": "text/plain",
+      "retrievedAt": "2026-12-26T03:09:45Z",
+      "lastModified": "2026-01-29T12:57:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

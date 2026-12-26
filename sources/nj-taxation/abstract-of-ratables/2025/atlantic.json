@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/atlantic",
+  "title": "2025 Abstract of Ratables, Atlantic County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:01"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Atlantic2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "89476601cacd9183591388a75e40d41b12f518acf33e276d8032fb98e9bd02c8",
+      "bytes": 43082,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:07:35Z",
+      "etag": "\"a84a-68f7807e\"",
+      "lastModified": "2025-10-21T12:45:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

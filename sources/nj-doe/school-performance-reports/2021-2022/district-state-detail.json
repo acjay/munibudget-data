@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-performance-reports/2021-2022/district-state-detail",
+  "title": "School Performance Reports database, 2021-2022, district state detail",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2021-2022",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/sprreports/download/DataFiles/2021-2022/Database_DistrictStateDetail.xlsx",
+  "recipe": "nj-doe/school-performance-reports",
+  "versions": [
+    {
+      "sha256": "402cb2d2169065c8892e98c6c987a5dce98e7cbc07b3001f50c5aaac28a64bd1",
+      "bytes": 23794959,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:23:48Z",
+      "etag": "\"16b150f-689222fa\"",
+      "lastModified": "2025-08-05T15:27:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

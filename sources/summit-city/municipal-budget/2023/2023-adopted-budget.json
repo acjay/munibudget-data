@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/municipal-budget/2023/2023-adopted-budget",
+  "title": "Summit City municipal budget, 2023 (2023 Adopted Budget)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2023",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/Archive.aspx?ADID=681",
+  "foundAt": "https://www.cityofsummit.org/Archive.aspx?AMID=39",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "295eea189d5c4243bf46f6c1972ae86845aacec1300c2441f56c3a56c9a7a64b",
+      "bytes": 1023929,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/state-aid-calculator/2020/statewide",
+  "title": "State aid calculator, 2020",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2020",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/divisions/dlgs/resources/property_docs/20_data/2020aidcalculator.xls",
+  "recipe": "nj-dlgs/state-aid-calculator",
+  "versions": [
+    {
+      "sha256": "dbde1a5ceec5f99de22cb413e40f462c9e1e420431d92b7174f36d0b25b785e3",
+      "bytes": 333312,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:06:58Z",
+      "etag": "\"51600-5fab0e53\"",
+      "lastModified": "2020-11-10T22:04:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

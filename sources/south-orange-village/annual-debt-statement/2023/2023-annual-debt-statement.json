@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "South Orange Village annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2023",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/9328/2023-Annual-Debt-Statement-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "9266ee93696e401fa73825464acf851f7ea5e241d7ba3f292f2b4c21290607f9",
+      "bytes": 127239,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

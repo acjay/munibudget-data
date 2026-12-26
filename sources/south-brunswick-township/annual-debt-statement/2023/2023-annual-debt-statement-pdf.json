@@ -1,0 +1,23 @@
+{
+  "id": "south-brunswick-township/annual-debt-statement/2023/2023-annual-debt-statement-pdf",
+  "title": "South Brunswick Township annual debt statement, 2023 (2023-Annual-Debt-Statement-PDF)",
+  "publisher": "South Brunswick Township",
+  "covers": {
+    "year": "2023",
+    "towns": "1221"
+  },
+  "originalUrl": "https://southbrunswicknj.gov/wp-content/uploads/2024/09/2023-Annual-Debt-Statement-PDF.pdf",
+  "foundAt": "https://southbrunswicknj.gov/finance/budgets-and-other-financial-documents/",
+  "recipe": "towns/south-brunswick-township",
+  "versions": [
+    {
+      "sha256": "1c4bc627cb7c89f3e1160fdf943d6d7457365b4446c59ea8bdf66be8d9fdca75",
+      "bytes": 123692,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:07Z",
+      "etag": "\"1e32c-62bcd104c7480\"",
+      "lastModified": "2025-01-16T06:40:02Z",
+      "origin": "fetched"
+    }
+  ]
+}

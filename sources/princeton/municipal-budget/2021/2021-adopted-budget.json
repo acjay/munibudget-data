@@ -1,0 +1,21 @@
+{
+  "id": "princeton/municipal-budget/2021/2021-adopted-budget",
+  "title": "Princeton municipal budget, 2021 (2021 Adopted Budget)",
+  "publisher": "Princeton",
+  "covers": {
+    "year": "2021",
+    "towns": "1114"
+  },
+  "originalUrl": "https://www.princetonnj.gov/DocumentCenter/View/9776/2021-Adopted-Budget-PDF",
+  "foundAt": "https://www.princetonnj.gov/265",
+  "recipe": "towns/princeton",
+  "versions": [
+    {
+      "sha256": "a18c051366340fd0d69b2f3f8b3dfe75d9aeb6e7a9bd200805eb9db1214e46ca",
+      "bytes": 689603,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

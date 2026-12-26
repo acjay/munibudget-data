@@ -1,0 +1,23 @@
+{
+  "id": "edison-township/municipal-budget/2023/adopted-2023-budget-municipal",
+  "title": "Edison Township municipal budget, 2023 (Adopted 2023 Budget - Municipal)",
+  "publisher": "Edison Township",
+  "covers": {
+    "year": "2023",
+    "towns": "1205"
+  },
+  "originalUrl": "https://www.edisonnj.org/Departments/Finance/Budget%20Documents/Adopted%202023%20Budget%20-%20Municipal.pdf?t=202409111411060",
+  "foundAt": "https://www.edisonnj.org/departments/finance/budget_documents.php",
+  "recipe": "towns/edison-township",
+  "versions": [
+    {
+      "sha256": "7853d9705442879d21f789a48508aa077694db2c62c4c3986c960a15eb095368",
+      "bytes": 1058532,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:49Z",
+      "etag": "\"907baf2ade1d91:0\"",
+      "lastModified": "2023-09-07T17:08:40Z",
+      "origin": "fetched"
+    }
+  ]
+}

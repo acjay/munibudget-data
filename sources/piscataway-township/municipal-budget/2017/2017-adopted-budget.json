@@ -1,0 +1,23 @@
+{
+  "id": "piscataway-township/municipal-budget/2017/2017-adopted-budget",
+  "title": "Piscataway Township municipal budget, 2017 (2017 Adopted Budget)",
+  "publisher": "Piscataway Township",
+  "covers": {
+    "year": "2017",
+    "towns": "1217"
+  },
+  "originalUrl": "https://www.piscatawaynj.org/Document_Center/Department/Finance/Financial%20Documents/Budgets/2017%20Adopted%20Budget.pdf?t=202412111207380",
+  "foundAt": "https://www.piscatawaynj.org/departments/finance_department/financial_documents.php",
+  "recipe": "towns/piscataway-township",
+  "versions": [
+    {
+      "sha256": "924e58801dde2791a040ef2453ba593e3cc383b407455371ab8e9f01d5eb0c9b",
+      "bytes": 2476771,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:27Z",
+      "etag": "\"6bcb6c58da4dd1:0\"",
+      "lastModified": "2026-06-25T19:39:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

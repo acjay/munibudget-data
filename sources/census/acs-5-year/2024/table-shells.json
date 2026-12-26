@@ -1,0 +1,21 @@
+{
+  "id": "census/acs-5-year/2024/table-shells",
+  "title": "American Community Survey 5-year estimates to 2024, table shells",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "2024",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS2024_Table_Shells.xlsx",
+  "recipe": "census/acs-5-year",
+  "versions": [
+    {
+      "sha256": "32a33a97cb54d736f93e6af07944d48b4be5a8f33f8f659994a8831b87cb0771",
+      "bytes": 2252868,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:08:30Z",
+      "lastModified": "2025-09-04T11:45:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

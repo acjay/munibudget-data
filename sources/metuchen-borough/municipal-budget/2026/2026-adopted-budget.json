@@ -1,0 +1,22 @@
+{
+  "id": "metuchen-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Metuchen Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Metuchen Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "1210"
+  },
+  "originalUrl": "https://www.metuchennj.org/government/budgets/2026-finance/1786-2026-adopted-budget/file",
+  "foundAt": "https://www.metuchennj.org/government/budgets/2026-finance",
+  "recipe": "towns/metuchen-borough",
+  "versions": [
+    {
+      "sha256": "bca64c3f2cc63befd191ab591f38c592d927835c197391e9359505cbfeaf0e93",
+      "bytes": 1261675,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:11Z",
+      "lastModified": "2026-10-01T15:43:30Z",
+      "origin": "fetched"
+    }
+  ]
+}

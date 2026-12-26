@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/taxpayers-guide-to-education-spending/2025/total-spending",
+  "title": "Taxpayers' Guide to Education Spending, 2025, total spending",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/education/guide/docs/2025/Total_Spending.xlsx",
+  "recipe": "nj-doe/taxpayers-guide-to-education-spending",
+  "versions": [
+    {
+      "sha256": "b9a15063bec1c5b3b3898ff7d7625f9948c79911a78153109f9ca288450a3c25",
+      "bytes": 66650,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:26:11Z",
+      "etag": "\"1045a-6911f309\"",
+      "lastModified": "2025-11-10T14:13:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

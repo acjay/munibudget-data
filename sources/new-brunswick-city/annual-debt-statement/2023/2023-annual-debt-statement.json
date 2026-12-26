@@ -1,0 +1,23 @@
+{
+  "id": "new-brunswick-city/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "New Brunswick City annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "New Brunswick City",
+  "covers": {
+    "year": "2023",
+    "towns": "1214"
+  },
+  "originalUrl": "https://www.cityofnewbrunswick.org/2023%20Annual%20Debt%20Statement.pdf?t=202407081216030",
+  "foundAt": "https://www.cityofnewbrunswick.org/residents/departments/finance/transparency.php",
+  "recipe": "towns/new-brunswick-city",
+  "versions": [
+    {
+      "sha256": "9e3f9df58ea16e2ee8d2c64f0860fc6437e3d0d18c6168bcb8cc70465cd94429",
+      "bytes": 130802,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:14Z",
+      "etag": "\"2030d04ca27cdb1:0\"",
+      "lastModified": "2025-02-11T16:30:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

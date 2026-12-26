@@ -1,0 +1,21 @@
+{
+  "id": "plainsboro-township/municipal-budget/2021/2021-adopted-budget",
+  "title": "Plainsboro Township municipal budget, 2021 (2021 Adopted Budget)",
+  "publisher": "Plainsboro Township",
+  "covers": {
+    "year": "2021",
+    "towns": "1218"
+  },
+  "originalUrl": "https://www.plainsboronj.com/Archive.aspx?ADID=398",
+  "foundAt": "https://www.plainsboronj.com/Archive.aspx?AMID=36",
+  "recipe": "towns/plainsboro-township",
+  "versions": [
+    {
+      "sha256": "37e1c95b1730239cfd039e14a2ec623687e88dcbdf0cb5f4c6d16b040573dd03",
+      "bytes": 9421853,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:09:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

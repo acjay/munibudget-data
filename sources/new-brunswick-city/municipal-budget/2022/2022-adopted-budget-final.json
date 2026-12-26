@@ -1,0 +1,23 @@
+{
+  "id": "new-brunswick-city/municipal-budget/2022/2022-adopted-budget-final",
+  "title": "New Brunswick City municipal budget, 2022 (2022 Adopted Budget - FINAL)",
+  "publisher": "New Brunswick City",
+  "covers": {
+    "year": "2022",
+    "towns": "1214"
+  },
+  "originalUrl": "https://www.cityofnewbrunswick.org/2022%20Adopted%20Budget%20-%20FINAL.pdf?t=202306230856360",
+  "foundAt": "https://www.cityofnewbrunswick.org/residents/departments/finance/transparency.php",
+  "recipe": "towns/new-brunswick-city",
+  "versions": [
+    {
+      "sha256": "c6dc319d17d4ac427ebfd3a63f3344d7bd2968fa7b95f2dd901175fe6797811c",
+      "bytes": 7538008,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:08Z",
+      "etag": "\"5071264ea27cdb1:0\"",
+      "lastModified": "2025-02-11T16:30:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

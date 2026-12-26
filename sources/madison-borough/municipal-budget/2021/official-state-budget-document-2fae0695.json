@@ -1,0 +1,21 @@
+{
+  "id": "madison-borough/municipal-budget/2021/official-state-budget-document-2fae0695",
+  "title": "Madison Borough municipal budget, 2021 (Official State Budget Document)",
+  "publisher": "Madison Borough",
+  "covers": {
+    "year": "2021",
+    "towns": "1417"
+  },
+  "originalUrl": "https://www.rosenet.org/Archive.aspx?ADID=2304",
+  "foundAt": "https://www.rosenet.org/725/Annual-Budget-Process",
+  "recipe": "towns/madison-borough",
+  "versions": [
+    {
+      "sha256": "2fae0695c2eb0d8783d5642b909ab97dda04f3a96438e34e7336c2708af9a703",
+      "bytes": 990061,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

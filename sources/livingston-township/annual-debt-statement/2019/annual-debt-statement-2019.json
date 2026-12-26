@@ -1,0 +1,21 @@
+{
+  "id": "livingston-township/annual-debt-statement/2019/annual-debt-statement-2019",
+  "title": "Livingston Township annual debt statement, 2019 (Annual Debt Statement 2019)",
+  "publisher": "Livingston Township",
+  "covers": {
+    "year": "2019",
+    "towns": "0710"
+  },
+  "originalUrl": "https://www.livingstonnj.org/Archive.aspx?ADID=638",
+  "foundAt": "https://www.livingstonnj.org/Archive.aspx?AMID=41",
+  "recipe": "towns/livingston-township",
+  "versions": [
+    {
+      "sha256": "5ef9881ad34861d6073932d026c6afa25854c626ce2b5fd07d60d0eae2aeef0d",
+      "bytes": 133513,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:18Z",
+      "origin": "fetched"
+    }
+  ]
+}

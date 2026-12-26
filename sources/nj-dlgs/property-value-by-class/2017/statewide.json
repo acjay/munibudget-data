@@ -1,0 +1,22 @@
+{
+  "id": "nj-dlgs/property-value-by-class/2017/statewide",
+  "title": "Parcels and property value by class, 2017",
+  "publisher": "New Jersey Division of Local Government Services",
+  "covers": {
+    "year": "2017",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www.nj.gov/dca/divisions/dlgs/resources/property_docs/17_data/17lirateables.xls",
+  "recipe": "nj-dlgs/property-value-by-class",
+  "versions": [
+    {
+      "sha256": "c66dd5113719ff51539131e195ebb410c378bdfac2fa7b43eb1a0723481505d2",
+      "bytes": 377856,
+      "mediaType": "application/vnd.ms-excel",
+      "retrievedAt": "2026-12-26T03:06:27Z",
+      "etag": "\"5c400-5b03133f\"",
+      "lastModified": "2018-05-21T18:43:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

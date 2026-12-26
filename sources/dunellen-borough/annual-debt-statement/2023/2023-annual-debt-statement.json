@@ -1,0 +1,23 @@
+{
+  "id": "dunellen-borough/annual-debt-statement/2023/2023-annual-debt-statement",
+  "title": "Dunellen Borough annual debt statement, 2023 (2023 Annual Debt Statement)",
+  "publisher": "Dunellen Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1203"
+  },
+  "originalUrl": "https://dunellen-nj.gov/Documents/Departments/Finance/Debt%20Statements/2023%20Annual%20Debt%20Statement.pdf?t=202605261037500",
+  "foundAt": "https://dunellen-nj.gov/departments/finance/documents.php",
+  "recipe": "towns/dunellen-borough",
+  "versions": [
+    {
+      "sha256": "e4f5ec1ea5493214f912cbfa6ee72df3e5fded1702521ede231aa762c8004868",
+      "bytes": 128611,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:48Z",
+      "etag": "\"c0f63f391deddc1:0\"",
+      "lastModified": "2026-05-26T14:37:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

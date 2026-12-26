@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/municipal-budget/2024/2024-certified-adopted-budget",
+  "title": "South Orange Village municipal budget, 2024 (2024 Certified Adopted Budget)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2024",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/10498/2024-Certified-Adopted-Budget-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "3cd55a33821d40732620e49b4f5b3ef92768d995786aebdaf8ed783b81daf91e",
+      "bytes": 1255141,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

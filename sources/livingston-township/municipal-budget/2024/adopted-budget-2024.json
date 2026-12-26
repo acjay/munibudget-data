@@ -1,0 +1,21 @@
+{
+  "id": "livingston-township/municipal-budget/2024/adopted-budget-2024",
+  "title": "Livingston Township municipal budget, 2024 (Adopted Budget 2024)",
+  "publisher": "Livingston Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0710"
+  },
+  "originalUrl": "https://www.livingstonnj.org/Archive.aspx?ADID=680",
+  "foundAt": "https://www.livingstonnj.org/Archive.aspx?AMID=36",
+  "recipe": "towns/livingston-township",
+  "versions": [
+    {
+      "sha256": "029cb5d8e8ff89de2ee68d7b427a1879aec2d0bbc7386f6fb0341db781436967",
+      "bytes": 1434654,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

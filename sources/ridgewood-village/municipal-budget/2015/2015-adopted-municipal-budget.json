@@ -1,0 +1,21 @@
+{
+  "id": "ridgewood-village/municipal-budget/2015/2015-adopted-municipal-budget",
+  "title": "Ridgewood Village municipal budget, 2015 (2015 Adopted Municipal Budget)",
+  "publisher": "Ridgewood Village",
+  "covers": {
+    "year": "2015",
+    "towns": "0251"
+  },
+  "originalUrl": "https://www.ridgewoodnj.net/Archive.aspx?ADID=72",
+  "foundAt": "https://www.ridgewoodnj.net/Archive.aspx?AMID=39",
+  "recipe": "towns/ridgewood-village",
+  "versions": [
+    {
+      "sha256": "e4bbb47d9e58f847e6b7b484e2ca4e71bcd7a23df6cc3b15dc34a5b986114fcf",
+      "bytes": 231348,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:08:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

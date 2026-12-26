@@ -1,0 +1,21 @@
+{
+  "id": "madison-borough/annual-debt-statement/2018/annual-debt-statement",
+  "title": "Madison Borough annual debt statement, 2018 (Annual Debt Statement)",
+  "publisher": "Madison Borough",
+  "covers": {
+    "year": "2018",
+    "towns": "1417"
+  },
+  "originalUrl": "https://www.rosenet.org/Archive.aspx?ADID=2164",
+  "foundAt": "https://www.rosenet.org/725/Annual-Budget-Process",
+  "recipe": "towns/madison-borough",
+  "versions": [
+    {
+      "sha256": "ae218c3af3a1ce85e73fd35b37469c97ccd1aa49dc86d31405b52c298ab5f587",
+      "bytes": 123423,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

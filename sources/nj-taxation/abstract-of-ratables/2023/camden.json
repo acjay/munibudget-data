@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2023/camden",
+  "title": "2023 Abstract of Ratables, Camden County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2023",
+    "towns": "county:04"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Camden2023.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "2985e23e99ba07ab89552e8b1e31bfb7049e305d9d1fdb19aec6a14911a84050",
+      "bytes": 54351,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:07:55Z",
+      "etag": "\"d44f-652d73c2\"",
+      "lastModified": "2023-10-16T17:32:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

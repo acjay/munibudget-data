@@ -1,0 +1,21 @@
+{
+  "id": "new-providence-borough/municipal-budget/2023/2023-municipal-budget-adopted",
+  "title": "New Providence Borough municipal budget, 2023 (2023 Municipal Budget Adopted)",
+  "publisher": "New Providence Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "2011"
+  },
+  "originalUrl": "https://www.newprov.us/DocumentCenter/View/6897/2023-Municipal-Budget-Adopted-PDF",
+  "foundAt": "https://www.newprov.us/537/Municipal-Budgets",
+  "recipe": "towns/new-providence-borough",
+  "versions": [
+    {
+      "sha256": "89021fc01bf174eee51d827ab3457c20f3f72f2ef274d3ccfb1fb26b746c4f38",
+      "bytes": 690026,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:06:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

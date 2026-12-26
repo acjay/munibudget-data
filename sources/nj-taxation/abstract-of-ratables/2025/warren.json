@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/warren",
+  "title": "2025 Abstract of Ratables, Warren County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:21"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Warren2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "8ef2a0c0d50b10028c85b2f8812d0ea5545e679cfeb80261ab752d528a8495fe",
+      "bytes": 44104,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:10:27Z",
+      "etag": "\"ac48-69540b7c\"",
+      "lastModified": "2025-12-30T17:27:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

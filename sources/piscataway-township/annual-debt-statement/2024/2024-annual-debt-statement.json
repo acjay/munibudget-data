@@ -1,0 +1,23 @@
+{
+  "id": "piscataway-township/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Piscataway Township annual debt statement, 2024 (2024 Annual Debt Statement)",
+  "publisher": "Piscataway Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1217"
+  },
+  "originalUrl": "https://www.piscatawaynj.org/Document_Center/Department/Finance/Financial%20Documents/Debt%20Statements/2024%20Annual%20Debt%20Statement.pdf?t=202502200903170",
+  "foundAt": "https://www.piscatawaynj.org/departments/finance_department/financial_documents.php",
+  "recipe": "towns/piscataway-township",
+  "versions": [
+    {
+      "sha256": "6d96338d796f94c9c865b196281ff49cea68bcd8b5042d14b197374577e856e9",
+      "bytes": 131494,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:43Z",
+      "etag": "\"7aa0da41da4dd1:0\"",
+      "lastModified": "2026-06-25T19:38:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

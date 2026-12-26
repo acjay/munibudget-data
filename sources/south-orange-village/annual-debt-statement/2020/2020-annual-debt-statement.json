@@ -1,0 +1,21 @@
+{
+  "id": "south-orange-village/annual-debt-statement/2020/2020-annual-debt-statement",
+  "title": "South Orange Village annual debt statement, 2020 (2020 Annual Debt Statement)",
+  "publisher": "South Orange Village",
+  "covers": {
+    "year": "2020",
+    "towns": "0719"
+  },
+  "originalUrl": "https://www.southorange.org/DocumentCenter/View/4986/2020-Annual-Debt-Statement-PDF",
+  "foundAt": "https://www.southorange.org/156/Budget-Financial-Documents",
+  "recipe": "towns/south-orange-village",
+  "versions": [
+    {
+      "sha256": "8ccfa776f1ea49bd7cbb54a4b0de413b436d7aebfdf7b4d3681c704917e36d4a",
+      "bytes": 126655,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

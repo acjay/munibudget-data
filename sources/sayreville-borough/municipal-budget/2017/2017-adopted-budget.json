@@ -1,0 +1,23 @@
+{
+  "id": "sayreville-borough/municipal-budget/2017/2017-adopted-budget",
+  "title": "Sayreville Borough municipal budget, 2017 (2017 Adopted Budget)",
+  "publisher": "Sayreville Borough",
+  "covers": {
+    "year": "2017",
+    "towns": "1219"
+  },
+  "originalUrl": "http://www.sayreville.com/documents/Finance/2017%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.sayreville.com/cn/webpage.cfm?tpid=9428",
+  "recipe": "towns/sayreville-borough",
+  "versions": [
+    {
+      "sha256": "5790872d50dcb6bb220138692273129a812006aea9ec4a145a385a7d3912580b",
+      "bytes": 5051956,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:05:46Z",
+      "etag": "\"0a0f53ff8b7d21:0\"",
+      "lastModified": "2017-04-18T04:00:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

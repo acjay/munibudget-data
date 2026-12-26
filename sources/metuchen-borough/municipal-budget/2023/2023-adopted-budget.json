@@ -1,0 +1,21 @@
+{
+  "id": "metuchen-borough/municipal-budget/2023/2023-adopted-budget",
+  "title": "Metuchen Borough municipal budget, 2023 (2023 Adopted Budget)",
+  "publisher": "Metuchen Borough",
+  "covers": {
+    "year": "2023",
+    "towns": "1210"
+  },
+  "originalUrl": "https://www.metuchennj.org/government/budgets/2023/293-2023-adopted-budget/file",
+  "foundAt": "https://www.metuchennj.org/government/budgets/2023",
+  "recipe": "towns/metuchen-borough",
+  "versions": [
+    {
+      "sha256": "88289428ced95b31fc32d0a525ed05fae885337c9cbc3a362fa818f3ff8d096e",
+      "bytes": 998884,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-22",
+      "origin": "staged"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2025/monmouth",
+  "title": "2025 Abstract of Ratables, Monmouth County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2025",
+    "towns": "county:13"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Monmouth2025.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "c2cb08b933632118b3516d95a85f6bee15363004a184e9abad2c30e5ab6dfd7d",
+      "bytes": 67747,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:09:24Z",
+      "etag": "\"108a3-6904c243\"",
+      "lastModified": "2025-10-31T14:05:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "jamesburg-borough/annual-debt-statement/2024/annual-debt-statement-january-2025",
+  "title": "Jamesburg Borough annual debt statement, 2024 (Annual Debt Statement January 2025)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/Annual%20Debt%20Statement%20January%202025.pdf?t=202503181140180",
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "34af32bb583a39cbcd8c8a2169b31d3f1cae2f80c85d3a79e75456a147bc1387",
+      "bytes": 128215,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:16Z",
+      "etag": "\"6af33fde1a50dd1:0\"",
+      "lastModified": "2026-09-29T14:00:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

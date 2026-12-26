@@ -1,0 +1,22 @@
+{
+  "id": "nj-taxation/abstract-of-ratables/2024/union",
+  "title": "2024 Abstract of Ratables, Union County",
+  "publisher": "New Jersey Division of Taxation",
+  "covers": {
+    "year": "2024",
+    "towns": "county:20"
+  },
+  "originalUrl": "https://www.nj.gov/treasury/taxation/lpt/absractratables/Union2024.xlsx",
+  "recipe": "nj-taxation/abstract-of-ratables",
+  "versions": [
+    {
+      "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52",
+      "bytes": 42222,
+      "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "retrievedAt": "2026-12-26T03:10:17Z",
+      "etag": "\"a4ee-67851cc9\"",
+      "lastModified": "2025-01-13T14:01:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

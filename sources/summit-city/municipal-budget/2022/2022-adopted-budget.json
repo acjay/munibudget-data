@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/municipal-budget/2022/2022-adopted-budget",
+  "title": "Summit City municipal budget, 2022 (2022 Adopted Budget)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2022",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/Archive.aspx?ADID=678",
+  "foundAt": "https://www.cityofsummit.org/Archive.aspx?AMID=39",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "ecc72722c98667affa9e0380224a63ee620ef40f7ed370389620e4d4da717ebd",
+      "bytes": 861964,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

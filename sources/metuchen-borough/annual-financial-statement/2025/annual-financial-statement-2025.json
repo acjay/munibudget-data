@@ -1,0 +1,22 @@
+{
+  "id": "metuchen-borough/annual-financial-statement/2025/annual-financial-statement-2025",
+  "title": "Metuchen Borough annual financial statement, 2025 (Annual Financial Statement 2025)",
+  "publisher": "Metuchen Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1210"
+  },
+  "originalUrl": "https://www.metuchennj.org/government/budgets/2025/1625-annual-financial-statement-2025/file",
+  "foundAt": "https://www.metuchennj.org/government/budgets/2025",
+  "recipe": "towns/metuchen-borough",
+  "versions": [
+    {
+      "sha256": "3ed6fab1adb37abe5076a2a9341ab0290c3e6f3baf2e7e7b753ad5bc33c9ee7e",
+      "bytes": 586195,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:08Z",
+      "lastModified": "2026-05-12T13:47:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "summit-city/annual-debt-statement/2022/2022-annual-debt-statement",
+  "title": "Summit City annual debt statement, 2022 (2022 Annual Debt Statement)",
+  "publisher": "Summit City",
+  "covers": {
+    "year": "2022",
+    "towns": "2018"
+  },
+  "originalUrl": "https://www.cityofsummit.org/DocumentCenter/View/9993/2022-Annual-Debt-Statement",
+  "foundAt": "https://www.cityofsummit.org/235/Finance-Reports",
+  "recipe": "towns/summit-city",
+  "versions": [
+    {
+      "sha256": "bbeb0c5e8c295219a90dd2df42973d25d30c690dc68685d1105e91a9fcf42d3e",
+      "bytes": 123765,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T03:07:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "south-brunswick-township/annual-financial-statement/2025/2025-afs-pdf",
+  "title": "South Brunswick Township annual financial statement, 2025 (2025-AFS-PDF)",
+  "publisher": "South Brunswick Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1221"
+  },
+  "originalUrl": "https://southbrunswicknj.gov/wp-content/uploads/2026/04/2025-AFS-PDF.pdf",
+  "foundAt": "https://southbrunswicknj.gov/finance/budgets-and-other-financial-documents/",
+  "recipe": "towns/south-brunswick-township",
+  "versions": [
+    {
+      "sha256": "ee1af32e3e99183b46ec1bcfe5e2fe3ec095a9b23f70a1b13b6bc31172e8d9a3",
+      "bytes": 1912432,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:23Z",
+      "etag": "\"1d2e70-64ff9891d986f\"",
+      "lastModified": "2026-04-21T14:50:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

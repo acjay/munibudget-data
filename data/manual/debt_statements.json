@@ -1,0 +1,17 @@
+{
+ "milltown_2025": {
+  "source_file": "town_milltown/2025/Annual-Debt-Statement---2025__Annual_Debt_Statement_-_2025.pdf",
+  "found": true,
+  "source_page": 1,
+  "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+  "rows": {
+   "utility: Bonds and Notes for the Electric Utility": {"gross_debt": 9642687.75, "deduction": 3530918.95, "net_debt": 6111768.80},
+   "utility: Bonds and Notes for the Water & Sewer Utility": {"gross_debt": 5633209.02, "deduction": 5633209.02, "net_debt": 0.0},
+   "municipal_county_general_obligations": {"gross_debt": 13077745.84, "deduction": 0.0, "net_debt": 13077745.84},
+   "total": {"gross_debt": 28353642.61, "deduction": 9164127.97, "net_debt": 19189514.64}
+  },
+  "net_debt_pct_of_basis": 1.524,
+  "equalized_valuations_3yr": {"2023": 1192310382.0, "2024": 1232694652.0, "2025": 1353005153.0},
+  "statement_date": "December 31, 2025"
+ }
+}

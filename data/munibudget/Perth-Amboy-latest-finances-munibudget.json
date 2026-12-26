@@ -1,0 +1,3195 @@
+{
+ "_about": "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.",
+ "prepared": "2026-12-26",
+ "town": {
+  "name": "Perth Amboy City",
+  "county": "Middlesex",
+  "dlgs_code": "1216",
+  "taxation_code": "1216",
+  "population": {
+   "value": 55855,
+   "year": "ACS 5-year 2020-2024",
+   "source": "Census ACS B01003",
+   "sources": [
+    {
+     "id": "census/acs-5-year/2024/b01003",
+     "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    }
+   ]
+  }
+ },
+ "property_base": {
+  "equalized_value": {
+   "value": 4537312649,
+   "year": 2024,
+   "unit": "USD",
+   "source": "Taxation Abstract, Net Valuation for County",
+   "sources": [
+    {
+     "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+     "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+    }
+   ]
+  },
+  "equalized_value_per_resident": [
+   {
+    "year": 2024,
+    "value": 81234
+   },
+   {
+    "year": 2025,
+    "value": 86851
+   }
+  ],
+  "equalized_value_per_resident_note": "equalized value of the year / population, ACS 5-year 2020-2024",
+  "equalization_ratio_pct": [
+   {
+    "year": 2024,
+    "value": 78.29
+   },
+   {
+    "year": 2025,
+    "value": 73.32
+   }
+  ],
+  "share_of_taxable_value_pct": {
+   "year": 2024,
+   "source": "MOD-IV 2024 tax list",
+   "sources": [
+    {
+     "id": "nj-taxation/mod-iv/2024/statewide",
+     "sha256": "79ab602b7a97871db3185382d55a8d7e6125855ce6bd4fb3757cc6904bfe79ae"
+    }
+   ],
+   "residential_class_2": 54.8,
+   "commercial_industrial_4A_4B": 30.6,
+   "apartments_4C": 10.7,
+   "vacant_class_1": 3.9,
+   "farm_3A_3B": 0.0
+  }
+ },
+ "taxes_for_a_typical_home": {
+  "year": 2024,
+  "average_residential_tax_bill": {
+   "value": 7482,
+   "unit": "USD",
+   "source": "Taxation AvgTax2024.pdf",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-tax/2024/statewide",
+     "sha256": "80f523fcc92551536ce00ccd69783e26ffc9db1a5664ded65dc6ad1bf169b644"
+    }
+   ]
+  },
+  "average_assessment": {
+   "value": 248007,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
+  "average_sales_price": {
+   "value": 412155,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
+  "general_tax_rate_nominal_per_100": {
+   "value": 3.017,
+   "source": "Taxation general tax rates 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/general-tax-rates/2024/statewide",
+     "sha256": "25cadb821940a8818ec3f3db563c1f4c5cb549fcb0369afe51a304a641304970"
+    }
+   ]
+  },
+  "effective_rate_pct_of_true_value": {
+   "value": 2.327,
+   "source": "Taxation rate report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/general-tax-rates/2024/statewide",
+     "sha256": "25cadb821940a8818ec3f3db563c1f4c5cb549fcb0369afe51a304a641304970"
+    }
+   ]
+  }
+ },
+ "site_opening": {
+  "year": 2025,
+  "town": "Perth Amboy City",
+  "county": "Middlesex",
+  "population": {
+   "value": 55855,
+   "margin_of_error": 61,
+   "table": "B01003",
+   "row": "Total",
+   "year": "ACS 5-year 2020-2024",
+   "source": "census_acs/2024/acsdt5y2024-<table>.dat",
+   "sources": [
+    {
+     "id": "census/acs-5-year/2024/b01003",
+     "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    }
+   ]
+  },
+  "budget_total_revenues": null
+ },
+ "levy_split": {
+  "year": 2025,
+  "source": "NJ Division of Taxation, Abstract of Ratables, Middlesex County files (nj_taxation/abstract_of_ratables/Middlesex<year>.xlsx); special districts from tidy tax_levies.csv built from the same file",
+  "sources": [
+   {
+    "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+    "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+   }
+  ],
+  "figures": {
+   "net_taxable_value": {
+    "value": 3504864500.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 8",
+    "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+   },
+   "general_tax_rate_per_100": {
+    "value": 3.178,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 9",
+    "column_header": "7 / General Tax Rate per $100"
+   },
+   "county_equalization_ratio": {
+    "value": 73.32,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 10",
+    "column_header": "8 / County Equalization Ratio"
+   },
+   "equalized_value_net_valuation_for_county": {
+    "value": 4851035586.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 15",
+    "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+   },
+   "county_general": {
+    "value": 15312356.26,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 21",
+    "column_header": "(iii) / Net County Taxes Apportioned"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 24",
+    "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 25",
+    "column_header": "(B) Net County Health Service Taxes Apportioned"
+   },
+   "county_open_space": {
+    "value": 1450049.24,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 26",
+    "column_header": "(C) Net County Open Space Taxes Apportioned"
+   },
+   "school_district": {
+    "value": 28089473.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 27",
+    "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+   },
+   "school_regional_consolidated_joint": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 28",
+    "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+   },
+   "school_local": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 29",
+    "column_header": "(C) Local School (adjusted for BPP)"
+   },
+   "municipal_purpose": {
+    "value": 64928192.65,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 30",
+    "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+   },
+   "municipal_open_space": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 31",
+    "column_header": "(B) Municipal Open Space Budget"
+   },
+   "municipal_library": {
+    "value": 1590871.61,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 32",
+    "column_header": "(C) Municipal Library"
+   },
+   "total_levy": {
+    "value": 111370942.76,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 33",
+    "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+   }
+  },
+  "special_and_fire_districts": [
+   {
+    "name": "Special Improvement S01",
+    "kind": "special_district",
+    "levy": 517462.66,
+    "rate_per_100_of_district_ratables": 0.11,
+    "district_ratables": 470420600.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx|row 22|cols 88-92 (rate=col 92, levy=Budget col 91)"
+   },
+   {
+    "name": "Special Improvement S02",
+    "kind": "special_district",
+    "levy": 635166.95,
+    "rate_per_100_of_district_ratables": 0.11,
+    "district_ratables": 577424500.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx|row 23|cols 88-92 (rate=col 92, levy=Budget col 91)"
+   },
+   {
+    "name": "Special Improvement S03",
+    "kind": "special_district",
+    "levy": 223317.82,
+    "rate_per_100_of_district_ratables": 0.055,
+    "district_ratables": 406032400.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx|row 24|cols 88-92 (rate=col 92, levy=Budget col 91)"
+   }
+  ],
+  "checks": [
+   {
+    "name": "components sum to published total levy",
+    "result": "passed",
+    "detail": "components 111370942.76 vs total 111370942.76"
+   },
+   {
+    "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+    "result": "passed",
+    "detail": "3504864500 x 3.178 / 100 = 111384593.81 vs 111370942.76; difference 13651.05; allowed +/- 35049.64"
+   }
+  ],
+  "other_years": {
+   "2024": {
+    "year": 2024,
+    "figures": {
+     "net_taxable_value": {
+      "value": 3499282500.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 8",
+      "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+     },
+     "general_tax_rate_per_100": {
+      "value": 3.017,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 9",
+      "column_header": "7 / General Tax Rate per $100"
+     },
+     "county_equalization_ratio": {
+      "value": 78.29,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 10",
+      "column_header": "8 / County Equalization Ratio"
+     },
+     "equalized_value_net_valuation_for_county": {
+      "value": 4537312649.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 15",
+      "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+     },
+     "county_general": {
+      "value": 15127348.889999999,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 21",
+      "column_header": "(iii) / Net County Taxes Apportioned"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 24",
+      "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 25",
+      "column_header": "(B) Net County Health Service Taxes Apportioned"
+     },
+     "county_open_space": {
+      "value": 1373416.84,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 26",
+      "column_header": "(C) Net County Open Space Taxes Apportioned"
+     },
+     "school_district": {
+      "value": 26129743.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 27",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+     },
+     "school_regional_consolidated_joint": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 28",
+      "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+     },
+     "school_local": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 29",
+      "column_header": "(C) Local School (adjusted for BPP)"
+     },
+     "municipal_purpose": {
+      "value": 61459691.06,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 30",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+     },
+     "municipal_open_space": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 31",
+      "column_header": "(B) Municipal Open Space Budget"
+     },
+     "municipal_library": {
+      "value": 1474470.18,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 32",
+      "column_header": "(C) Municipal Library"
+     },
+     "total_levy": {
+      "value": 105564669.97,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 33",
+      "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+     }
+    },
+    "special_and_fire_districts": [
+     {
+      "name": "S01 SPECIAL IMPROVEMNT DIST",
+      "kind": "special_district",
+      "levy": 533148.44,
+      "rate_per_100_of_district_ratables": 0.11,
+      "district_ratables": 484680400.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx|row 22|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     },
+     {
+      "name": "S02",
+      "kind": "special_district",
+      "levy": 900954.33,
+      "rate_per_100_of_district_ratables": 0.11,
+      "district_ratables": 819050300.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx|row 23|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     },
+     {
+      "name": "S03",
+      "kind": "special_district",
+      "levy": 209258.01,
+      "rate_per_100_of_district_ratables": 0.055,
+      "district_ratables": 380469100.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx|row 24|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     }
+    ],
+    "checks": [
+     {
+      "name": "components sum to published total levy",
+      "result": "passed",
+      "detail": "components 105564669.97 vs total 105564669.97"
+     },
+     {
+      "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+      "result": "passed",
+      "detail": "3499282500 x 3.017 / 100 = 105573353.03 vs 105564669.97; difference 8683.06; allowed +/- 34993.82"
+     }
+    ]
+   },
+   "2026": {
+    "year": 2026,
+    "figures": {
+     "net_taxable_value": {
+      "value": 3509603300.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 8",
+      "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+     },
+     "general_tax_rate_per_100": {
+      "value": 3.408,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 9",
+      "column_header": "7 / General Tax Rate per $100"
+     },
+     "county_equalization_ratio": {
+      "value": 61.56,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 10",
+      "column_header": "8 / County Equalization Ratio"
+     },
+     "equalized_value_net_valuation_for_county": {
+      "value": 5772885091.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 15",
+      "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+     },
+     "county_general": {
+      "value": 17308396.3,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 21",
+      "column_header": "(iii) / Net County Taxes Apportioned"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 24",
+      "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 25",
+      "column_header": "(B) Net County Health Service Taxes Apportioned"
+     },
+     "county_open_space": {
+      "value": 1731742.53,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 26",
+      "column_header": "(C) Net County Open Space Taxes Apportioned"
+     },
+     "school_district": {
+      "value": 30650188.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 27",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+     },
+     "school_regional_consolidated_joint": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 28",
+      "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+     },
+     "school_local": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 29",
+      "column_header": "(C) Local School (adjusted for BPP)"
+     },
+     "municipal_purpose": {
+      "value": 68006174.58,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 30",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+     },
+     "municipal_open_space": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 31",
+      "column_header": "(B) Municipal Open Space Budget"
+     },
+     "municipal_library": {
+      "value": 1897802.14,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 32",
+      "column_header": "(C) Municipal Library"
+     },
+     "total_levy": {
+      "value": 119594303.55,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 33",
+      "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+     }
+    },
+    "special_and_fire_districts": [
+     {
+      "name": "S04",
+      "kind": "special_district",
+      "levy": 95021.71,
+      "rate_per_100_of_district_ratables": 0.07,
+      "district_ratables": 135745300.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx|row 25|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     },
+     {
+      "name": "Special Improvement S01",
+      "kind": "special_district",
+      "levy": 517718.41,
+      "rate_per_100_of_district_ratables": 0.11,
+      "district_ratables": 470922400.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx|row 22|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     },
+     {
+      "name": "Special Improvement S02",
+      "kind": "special_district",
+      "levy": 752657.49,
+      "rate_per_100_of_district_ratables": 0.13,
+      "district_ratables": 578967300.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx|row 23|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     },
+     {
+      "name": "Special Improvement S03",
+      "kind": "special_district",
+      "levy": 228262.65,
+      "rate_per_100_of_district_ratables": 0.055,
+      "district_ratables": 415023000.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx|row 24|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     }
+    ],
+    "checks": [
+     {
+      "name": "components sum to published total levy",
+      "result": "passed",
+      "detail": "components 119594303.55 vs total 119594303.55"
+     },
+     {
+      "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+      "result": "passed",
+      "detail": "3509603300 x 3.408 / 100 = 119607280.46 vs 119594303.55; difference 12976.91; allowed +/- 35097.03"
+     }
+    ]
+   }
+  }
+ },
+ "budget_revenues": {
+  "year": 2025,
+  "lines": null,
+  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for Perth Amboy.",
+  "other_years": {}
+ },
+ "budget_appropriations": {
+  "year": 2025,
+  "lines": null,
+  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for Perth Amboy.",
+  "other_years": {}
+ },
+ "school_district": {
+  "year": "2025-26 school year",
+  "source": "njdoe_ufb/4090_Perth_Amboy_Public_School_District/UFB_2025-26.pdf (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)",
+  "sources": [
+   {
+    "id": "nj-doe/school-user-friendly-budget/2025-2026/perth-amboy",
+    "sha256": "9cfffe3d56015ca74d64a194a9cee1a96a4261aeb0a3ffff1be6d68d5d6d7a29"
+   }
+  ],
+  "district": "Perth Amboy Public School District",
+  "district_code": "234090",
+  "grades": "PK-12",
+  "revenues_general_fund": {
+   "local_tax_levy_base_budget_10-1210": 30049204.0,
+   "local_tax_levy_debt_service_40-1210": 0,
+   "local_levy_total": 30049204.0,
+   "state_aid": 228444666.0,
+   "federal": 102029.0,
+   "tuition": 0,
+   "other_local": 1253000.0,
+   "fund_balance_and_other_sources": 3000000.0,
+   "general_fund_total_printed": 262848899.0,
+   "note": "general-fund revenues (10-xxx); the local levy total adds the debt service fund levy (40-1210)"
+  },
+  "revenue_lines": [
+   {
+    "description": "Local Tax Levy-Base Budget",
+    "account": "10-1210",
+    "amount_2025_26": 30049204.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "local_tax_levy"
+   },
+   {
+    "description": "Total Tax Levy",
+    "account": "10-121x",
+    "amount_2025_26": 30049204.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Unrestricted Miscellaneous Revenues",
+    "account": "10-1XXX",
+    "amount_2025_26": 1250000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Interest Earned On Current Expense Emergency Reserve",
+    "account": "10-1XXX",
+    "amount_2025_26": 3000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Interest Earned on Capital Reserve Funds",
+    "account": "10-1XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Other Restricted Miscellaneous Revenues",
+    "account": "10-1XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Total Revenues from Local Sources",
+    "account": null,
+    "amount_2025_26": 31302204.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Categorical Transportation Aid",
+    "account": "10-3121",
+    "amount_2025_26": 1977163.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Extraordinary Aid",
+    "account": "10-3131",
+    "amount_2025_26": 2250000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Categorical Special Education Aid",
+    "account": "10-3132",
+    "amount_2025_26": 11026293.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Educational Adequacy Aid",
+    "account": "10-3175",
+    "amount_2025_26": 11689337.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Equalization Aid",
+    "account": "10-3176",
+    "amount_2025_26": 196972469.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Categorical Security Aid",
+    "account": "10-3177",
+    "amount_2025_26": 4529404.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Other State Aids",
+    "account": "10-3XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Total Revenues from State Sources",
+    "account": null,
+    "amount_2025_26": 228444666.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Medicaid Reimbursement",
+    "account": "10-4200",
+    "amount_2025_26": 102029.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "federal"
+   },
+   {
+    "description": "Total Revenues from Federal Sources",
+    "account": null,
+    "amount_2025_26": 102029.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Budgeted Fund Balance-Operating Budget",
+    "account": "10-303",
+    "amount_2025_26": 3000000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Actual Revenues (Over)/Under Expenditures",
+    "account": null,
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Total Operating Budget",
+    "account": null,
+    "amount_2025_26": 262848899.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Student Activity Fund Revenue",
+    "account": "20-1760",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Scholarship Fund Revenue",
+    "account": "20-1770",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Other Revenue from Local Sources",
+    "account": "20-1XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from Local Sources",
+    "account": "20-1XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Preschool Education Aid",
+    "account": "20-3218",
+    "amount_2025_26": 17819794.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "SDA Emergent Needs and Capital Maintenance In School Districts",
+    "account": "20-3257",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Other Restricted Entitlements",
+    "account": "20-32XX",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from State Sources",
+    "account": null,
+    "amount_2025_26": 17819794.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Title I",
+    "account": "20-4411",
+    "amount_2025_26": 2204670.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Title II",
+    "account": "20-4451",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Title III",
+    "account": "20-4491",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "IDEA Part B (Handicapped)",
+    "account": "20-4420",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "ARP-ESSER Subgrant-Accelerated Learning Coaching and Educator Support Grant",
+    "account": "20-4541",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "ARP-ESSER Subgrant-Evidence-Based Summer Learning and Enrichment Activities Grant",
+    "account": "20-4542",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "ARP-ESSER Subgrant-Evidence-Based Comprehensive Beyond the School Day Activities Grant",
+    "account": "20-4543",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "ARP-ESSER Subgrant-New Jersey Tiered System of Supports (NJTSS) Mental Health Support Staffing",
+    "account": "20-4544",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "ARP-ESSER",
+    "account": "20-4540",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Other",
+    "account": "20-4XXX",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from Federal Sources",
+    "account": null,
+    "amount_2025_26": 2204670.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Transfers from Operating Budget-Pre-Kindergarten",
+    "account": "20-5200",
+    "amount_2025_26": 4970066.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Transfers from Operating Budget-Pre-Kindergarten (Special Education)",
+    "account": "20-5200",
+    "amount_2025_26": 3163875.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Grants and Entitlements",
+    "account": null,
+    "amount_2025_26": 28158405.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Total Revenues/Sources",
+    "account": null,
+    "amount_2025_26": 291007304.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Deduct Transfer-Transfers from Operating Budget-Pre-Kindergarten",
+    "account": "20-5200",
+    "amount_2025_26": 4970066.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Deduct Transfer-Transfers from Operating Budget-Pre-Kindergarten (Special Education)",
+    "account": "20-5200",
+    "amount_2025_26": 3163875.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues/Sources Net of Transfers",
+    "account": null,
+    "amount_2025_26": 282873363.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   }
+  ],
+  "spending_lines": [
+   {
+    "description": "Regular Programs-Instruction",
+    "account": "11-1XX-100-XXX",
+    "amount_2025_26": 11893941.0,
+    "page": 4
+   },
+   {
+    "description": "Special Education-Instruction",
+    "account": "11-2XX-100-XXX",
+    "amount_2025_26": 2809671.0,
+    "page": 4
+   },
+   {
+    "description": "Bilingual Education-Instruction",
+    "account": "11-240-100-XXX",
+    "amount_2025_26": 0.0,
+    "page": 4
+   },
+   {
+    "description": "School-Sponsored Athletics-Instruction",
+    "account": "11-402-100-XXX",
+    "amount_2025_26": 123900.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Instruction (Tuition)",
+    "account": "11-000-100-XXX",
+    "amount_2025_26": 10869228.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Attendance and Social Work",
+    "account": "11-000-211-XXX",
+    "amount_2025_26": 427887.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Health Services",
+    "account": "11-000-213-XXX",
+    "amount_2025_26": 2464800.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Speech, OT, PT and Related Services",
+    "account": "11-000-216-XXX",
+    "amount_2025_26": 24000.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures–Other Support Services, Students–Extraordinary Services",
+    "account": "11-000-217-XXX",
+    "amount_2025_26": 1693596.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Guidance",
+    "account": "11-000-218-XXX",
+    "amount_2025_26": 782206.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Child Study Teams",
+    "account": "11-000-219-XXX",
+    "amount_2025_26": 5139641.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Improvement of Instruction Services",
+    "account": "11-000-221-XXX",
+    "amount_2025_26": 3706193.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Instructional Staff Training Services",
+    "account": "11-000-223-XXX",
+    "amount_2025_26": 255655.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Support Services-General Administration",
+    "account": "11-000-230-XXX",
+    "amount_2025_26": 3742681.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Support Services-School Administration",
+    "account": "11-000-240-XXX",
+    "amount_2025_26": 3000.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Central Services",
+    "account": "11-000-251-XXX",
+    "amount_2025_26": 1714146.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Administrative InformationTechnology",
+    "account": "11-000-252-XXX",
+    "amount_2025_26": 3968528.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Operation and Maintenance of Plant Services",
+    "account": "11-000-26X-XXX",
+    "amount_2025_26": 15777546.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Student Transportation Services",
+    "account": "11-000-270-XXX",
+    "amount_2025_26": 10124829.0,
+    "page": 4
+   },
+   {
+    "description": "Personal Services-Employee Benefits",
+    "account": "11-XXX-XXX-2XX",
+    "amount_2025_26": 24387344.0,
+    "page": 4
+   },
+   {
+    "description": "Total Undistributed Expenditures",
+    "account": null,
+    "amount_2025_26": 85081280.0,
+    "page": 4
+   },
+   {
+    "description": "Interest Earned on Current Expense Emergency Res",
+    "account": "10-607",
+    "amount_2025_26": 3000.0,
+    "page": 4
+   },
+   {
+    "description": "Total General Current Expense",
+    "account": null,
+    "amount_2025_26": 99911792.0,
+    "page": 4
+   },
+   {
+    "description": "Equipment",
+    "account": "12-XXX-XXX-730",
+    "amount_2025_26": 166000.0,
+    "page": 4
+   },
+   {
+    "description": "Facilities Acquisition and Construction Services",
+    "account": "12-000-400-XXX",
+    "amount_2025_26": 0.0,
+    "page": 4
+   },
+   {
+    "description": "Total Capital Outlay",
+    "account": null,
+    "amount_2025_26": 166000.0,
+    "page": 4
+   },
+   {
+    "description": "Accredited Evening/Adult High School/Post-Graduate-Instruction",
+    "account": "13-601-100-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Accredited Evening/Adult High School/Post-Graduate-Support Services",
+    "account": "13-601-200-XXX",
+    "amount_2025_26": 34261.0,
+    "page": 5
+   },
+   {
+    "description": "Total Accredited Evening/Adult High School/Post-Graduate",
+    "account": "13-601-X00-XXX",
+    "amount_2025_26": 34261.0,
+    "page": 5
+   },
+   {
+    "description": "Adult Education-Local-Support Services",
+    "account": "13-602-200-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Total Adult Education-Local",
+    "account": "13-602-X00-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Total Special Schools",
+    "account": "13-XXX-XXX-XXX",
+    "amount_2025_26": 34261.0,
+    "page": 5
+   },
+   {
+    "description": "Transfer of Funds to Charter Schools",
+    "account": "10-000-100-56X",
+    "amount_2025_26": 16927647.0,
+    "page": 5
+   },
+   {
+    "description": "General Fund Contribution to School Based Budgeting",
+    "account": "10-000-520-930",
+    "amount_2025_26": 145809199.0,
+    "page": 5
+   },
+   {
+    "description": "General Fund Grand Total",
+    "account": null,
+    "amount_2025_26": 262848899.0,
+    "page": 5
+   },
+   {
+    "description": "Local Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Preschool Education Aid Instruction",
+    "account": "20-218-100-XXX",
+    "amount_2025_26": 10680644.0,
+    "page": 5
+   },
+   {
+    "description": "Support Services",
+    "account": "20-218-200-XXX",
+    "amount_2025_26": 15273091.0,
+    "page": 5
+   },
+   {
+    "description": "Total Preschool Education Aid",
+    "account": "20-218-XXX-XXX",
+    "amount_2025_26": 25953735.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Textbooks",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Auxiliary Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Handicapped Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Nursing Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Technology Initiative",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Security Aid",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "SDA Emergent Needs and Capital Maintenance In School Districts",
+    "account": "20-492-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Total State Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 25953735.0,
+    "page": 5
+   },
+   {
+    "description": "Title I",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Title II",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Title III",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "IDEA Part B (Handicapped)",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Other",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "ARP-ESSER Grant Program",
+    "account": "20-487-xxx-xxx",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "ARP-ESSER Subgrant Accelerated Learning Coaching and Educator Support Grant",
+    "account": "20-488-xxx-xxx",
+    "amount_2025_26": 0.0,
+    "page": 6
+   },
+   {
+    "description": "ARP-ESSER Subgrant Evidence-Based Summer Learning and Enrichment Activities Grant",
+    "account": "20-489-xxx-xxx",
+    "amount_2025_26": 0.0,
+    "page": 6
+   },
+   {
+    "description": "ARP-ESSER Subgrant Evidence-Based Comprehensive Beyond the School Day Activities Grant",
+    "account": "20-490-xxx-xxx",
+    "amount_2025_26": 0.0,
+    "page": 6
+   },
+   {
+    "description": "ARP-ESSER Subgrant New Jersey Tiered System of Supports (NJTSS) Mental Health Support",
+    "account": "20-491-xxx-xxx",
+    "amount_2025_26": 0.0,
+    "page": 6
+   },
+   {
+    "description": "Contribution to School Based Budgeting-Other Federal Projects",
+    "account": "20-XXX-520-930",
+    "amount_2025_26": 2204670.0,
+    "page": 6
+   },
+   {
+    "description": "Total Federal Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 2204670.0,
+    "page": 6
+   },
+   {
+    "description": "Total Special Revenue Funds",
+    "account": null,
+    "amount_2025_26": 28158405.0,
+    "page": 6
+   },
+   {
+    "description": "Total Expenditures/Appropriations",
+    "account": null,
+    "amount_2025_26": 291007304.0,
+    "page": 6
+   },
+   {
+    "description": "Deduct Transfer-Local Contribution-Transfer To Special Revenues-Regular",
+    "account": "11-105-100-935",
+    "amount_2025_26": 4970066.0,
+    "page": 6
+   },
+   {
+    "description": "Deduct Transfer-Local Contribution-Transfer To Special Revenues-Inclusion",
+    "account": "11-105-100-936",
+    "amount_2025_26": 3163875.0,
+    "page": 6
+   },
+   {
+    "description": "Total Expenditures Net of Transfers",
+    "account": null,
+    "amount_2025_26": 282873363.0,
+    "page": 6
+   }
+  ],
+  "enrollment": {
+   "On Roll Regular Full-Time": {
+    "2023-24": 9522.0,
+    "2024-25": 9393.0,
+    "2025-26_estimate": 9729.0,
+    "page": 1
+   },
+   "On Roll Special Ed Full-Time": {
+    "2023-24": 1264.0,
+    "2024-25": 1309.0,
+    "2025-26_estimate": 1251.0,
+    "page": 1
+   },
+   "On Roll Subtotal": {
+    "2023-24": 10811.0,
+    "2024-25": 10703.0,
+    "2025-26_estimate": 10980.0,
+    "page": 1
+   },
+   "In Private School Placements": {
+    "2023-24": 66.0,
+    "2024-25": 79.0,
+    "2025-26_estimate": 0.0,
+    "page": 1
+   },
+   "Sent to Other Districts Special Ed": {
+    "2023-24": 42.0,
+    "2024-25": 43.0,
+    "2025-26_estimate": 43.0,
+    "page": 1
+   }
+  },
+  "enrollment_note": "UFB enrollment table: 2023-24 and 2024-25 actual, 2025-26 estimate as printed",
+  "cost_per_pupil_tges": {
+   "budgetary_cost_per_pupil": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG1.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg1",
+      "sha256": "0c4fc6c7744e3b5567a1073da26a08dc498fe5e8bf8fa7528bb5fbda47810936"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 23658
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 23160
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 24070
+     }
+    }
+   },
+   "total_classroom_instruction": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG2.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg2",
+      "sha256": "fc586cd838066b7ea63c3b76f68af482fac13ade494f66bc3be0ff384787f085"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 14135
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 13966
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 14535
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.597,
+     "2024–25": 0.603,
+     "2025–26": 0.604
+    }
+   },
+   "total_support_services": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG6.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg6",
+      "sha256": "4d57f98077e029fe5fa0e21b9da95a913d07e4f05316cac8b41e99ce6609efe1"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 3880
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 3758
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 3578
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.164,
+     "2024–25": 0.162,
+     "2025–26": 0.149
+    }
+   },
+   "total_administration": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG8.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg8",
+      "sha256": "4af27e639ec8a7a97379435aaa9ecca1bdf5c227d4623941f57f72c93752145f"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 2078
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 2678
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 2172
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.088,
+     "2024–25": 0.116,
+     "2025–26": 0.09
+    }
+   },
+   "total_operations_and_maintenance_of_plant": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG10.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg10",
+      "sha256": "dd1dd5366bc6c89782a3d1da92cd90965967f3125a4052c4d81634caffecd732"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 3271
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 2517
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 3640
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.138,
+     "2024–25": 0.109,
+     "2025–26": 0.151
+    }
+   },
+   "extracurricular_costs": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG13.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg13",
+      "sha256": "071c13a0bd02038bc064f6baf86e0ac35ac6876e3a92698d9c368163a5cfd533"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 182
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 133
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 31
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.008,
+     "2024–25": 0.006,
+     "2025–26": 0.001
+    }
+   },
+   "total_equipment_cost": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG15.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg15",
+      "sha256": "d86a9110e743aba3d712742768c9cdbdf5fcb7410af1674da0aa860b8a8cb7de"
+     }
+    ],
+    "row": 487,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 294
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 58
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 17
+     }
+    }
+   }
+  },
+  "tges_note": "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil, compared within the group each entry names; 2023-24 and 2024-25 actual, 2025-26 budgeted",
+  "local_levy_by_school_year": {
+   "2023-24": 26133019,
+   "2024-25": 26129743,
+   "2025-26": 30049204
+  },
+  "abstract_school_levy_by_tax_year": {
+   "2024": 26129743.0,
+   "2025": 28089473.0,
+   "2026": 30650188.0
+  }
+ },
+ "county_share": {
+  "year": 2025,
+  "source": "Abstract of Ratables, Middlesex County files (county columns and printed county total row)",
+  "sources": [
+   {
+    "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+    "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+   }
+  ],
+  "county": "Middlesex",
+  "town_county_levies": {
+   "equalized_value": {
+    "value": 4851035586.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 15"
+   },
+   "total_county_taxes_apportioned": {
+    "value": 15371816.03,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 16"
+   },
+   "net_county_taxes_apportioned_general": {
+    "value": 15312356.26,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 21"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 24"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 25"
+   },
+   "county_open_space": {
+    "value": 1450049.24,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 21, column index 26"
+   }
+  },
+  "county_totals_all_municipalities": {
+   "equalized_value": {
+    "value": 159049978587.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 15"
+   },
+   "total_county_taxes_apportioned": {
+    "value": 503992794.44,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 16"
+   },
+   "net_county_taxes_apportioned_general": {
+    "value": 503437638.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 21"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 24"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 25"
+   },
+   "county_open_space": {
+    "value": 47666054.41,
+    "source_file": "nj_taxation/abstract_of_ratables/Middlesex2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/middlesex",
+      "sha256": "b3c56438c94460bfb80a60ccc1e4b87708e7017f8b882d3e0997f31622d190ab"
+     }
+    ],
+    "source_locator": "row 31 (printed county total row), column index 26"
+   }
+  },
+  "town_share_of_county": {
+   "of_equalized_value": 0.0305,
+   "of_total_county_taxes_apportioned": 0.0305,
+   "of_county_open_space_levy": 0.030421
+  },
+  "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+  "checks": {
+   "sum_of_municipality_rows_equals_printed_county_total": {
+    "equalized_value": {
+     "sum_of_municipality_rows": 159049978587.0,
+     "printed_total": 159049978587.0,
+     "passed": true
+    },
+    "total_county_taxes_apportioned": {
+     "sum_of_municipality_rows": 503992794.44,
+     "printed_total": 503992794.44,
+     "passed": true
+    },
+    "net_county_taxes_apportioned_general": {
+     "sum_of_municipality_rows": 503437638.0,
+     "printed_total": 503437638.0,
+     "passed": true
+    },
+    "county_library": {
+     "sum_of_municipality_rows": 0.0,
+     "printed_total": 0.0,
+     "passed": true
+    },
+    "county_health_service": {
+     "sum_of_municipality_rows": 0.0,
+     "printed_total": 0.0,
+     "passed": true
+    },
+    "county_open_space": {
+     "sum_of_municipality_rows": 47666054.41,
+     "printed_total": 47666054.41,
+     "passed": true
+    }
+   }
+  },
+  "other_years": {
+   "2024": {
+    "year": 2024,
+    "town_county_levies": {
+     "equalized_value": {
+      "value": 4537312649.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 14986623.44,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 15127348.889999999,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 25"
+     },
+     "county_open_space": {
+      "value": 1373416.84,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 21, column index 26"
+     }
+    },
+    "county_totals_all_municipalities": {
+     "equalized_value": {
+      "value": 145526677143.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 480670759.31,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 480549197.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 25"
+     },
+     "county_open_space": {
+      "value": 43647460.23,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/middlesex",
+        "sha256": "4919cd4a69d0c5ec2c233e84aaddccf9a8a5401bfc6ba3b347e9623dc1517e73"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 26"
+     }
+    },
+    "town_share_of_county": {
+     "of_equalized_value": 0.031179,
+     "of_total_county_taxes_apportioned": 0.031179,
+     "of_county_open_space_levy": 0.031466
+    },
+    "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+    "checks": {
+     "sum_of_municipality_rows_equals_printed_county_total": {
+      "equalized_value": {
+       "sum_of_municipality_rows": 145526677143.0,
+       "printed_total": 145526677143.0,
+       "passed": true
+      },
+      "total_county_taxes_apportioned": {
+       "sum_of_municipality_rows": 480670759.31,
+       "printed_total": 480670759.31,
+       "passed": true
+      },
+      "net_county_taxes_apportioned_general": {
+       "sum_of_municipality_rows": 480549197.0,
+       "printed_total": 480549197.0,
+       "passed": true
+      },
+      "county_library": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_health_service": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_open_space": {
+       "sum_of_municipality_rows": 43647460.23,
+       "printed_total": 43647460.23,
+       "passed": true
+      }
+     }
+    }
+   },
+   "2026": {
+    "year": 2026,
+    "town_county_levies": {
+     "equalized_value": {
+      "value": 5772885091.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 17309707.3,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 17308396.3,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 25"
+     },
+     "county_open_space": {
+      "value": 1731742.53,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 21, column index 26"
+     }
+    },
+    "county_totals_all_municipalities": {
+     "equalized_value": {
+      "value": 175794948773.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 527112365.53000003,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 527257307.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 25"
+     },
+     "county_open_space": {
+      "value": 52748867.20000001,
+      "source_file": "nj_taxation/abstract_of_ratables/Middlesex2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/middlesex",
+        "sha256": "8173fa7c35804523c74b4dd912245e9ea16347ade04acf8a0b84f9af9752e36e"
+       }
+      ],
+      "source_locator": "row 31 (printed county total row), column index 26"
+     }
+    },
+    "town_share_of_county": {
+     "of_equalized_value": 0.032839,
+     "of_total_county_taxes_apportioned": 0.032839,
+     "of_county_open_space_levy": 0.03283
+    },
+    "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+    "checks": {
+     "sum_of_municipality_rows_equals_printed_county_total": {
+      "equalized_value": {
+       "sum_of_municipality_rows": 175794948773.0,
+       "printed_total": 175794948773.0,
+       "passed": true
+      },
+      "total_county_taxes_apportioned": {
+       "sum_of_municipality_rows": 527112365.53,
+       "printed_total": 527112365.53000003,
+       "passed": true
+      },
+      "net_county_taxes_apportioned_general": {
+       "sum_of_municipality_rows": 527257307.0,
+       "printed_total": 527257307.0,
+       "passed": true
+      },
+      "county_library": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_health_service": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_open_space": {
+       "sum_of_municipality_rows": 52748867.2,
+       "printed_total": 52748867.20000001,
+       "passed": true
+      }
+     }
+    }
+   }
+  },
+  "not_collected": "the county's own adopted budget (total budget, county tax levy before apportionment) and a separately printed apportionment ratio; see missing_from_this_draft"
+ },
+ "census_acs": {
+  "year": "ACS 5-year 2020-2024",
+  "source": "census_acs/2024/acsdt5y2024-<table>.dat (ACS 2024 5-year table-based summary file; row labels from ACS2024_Table_Shells.xlsx)",
+  "sources": [
+   {
+    "id": "census/acs-5-year/2024/b25033",
+    "sha256": "8a984923f7858ec8c791afb200d15433fb7ee5afffa45e70e0b31c6cc10dbabc"
+   },
+   {
+    "id": "census/acs-5-year/2024/b25032",
+    "sha256": "b2fc3d65dc9ef405cf16f26d16bfc3bad14a5cc72b9dafbd7607850f54a4dd13"
+   },
+   {
+    "id": "census/acs-5-year/2024/b26001",
+    "sha256": "7c2991c91ec5de57bbe79c589e27f7f5f1cd753dbb540adb8662fb8d97aec726"
+   },
+   {
+    "id": "census/acs-5-year/2024/b01003",
+    "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+   },
+   {
+    "id": "census/acs-5-year/2024/table-shells",
+    "sha256": "32a33a97cb54d736f93e6af07944d48b4be5a8f33f8f659994a8831b87cb0771"
+   }
+  ],
+  "geo_id": "0600000US3402358200",
+  "name": "Perth Amboy City",
+  "tables": {
+   "B25033": {
+    "title": "Total Population in Occupied Housing Units by Tenure by Units in Structure",
+    "universe": "Universe:  Total population in occupied housing units",
+    "rows": [
+     {
+      "table": "B25033",
+      "row": "Total",
+      "estimate": 55373,
+      "margin_of_error": 58
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied",
+      "estimate": 21133,
+      "margin_of_error": 1887
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 1, detached or attached",
+      "estimate": 15512,
+      "margin_of_error": 1688
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 2 to 4",
+      "estimate": 5406,
+      "margin_of_error": 1300
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 5 or more",
+      "estimate": 215,
+      "margin_of_error": 115
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: Mobile home",
+      "estimate": 0,
+      "margin_of_error": 33
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 33
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied",
+      "estimate": 34240,
+      "margin_of_error": 1871
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 1, detached or attached",
+      "estimate": 7247,
+      "margin_of_error": 1589
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 2 to 4",
+      "estimate": 15880,
+      "margin_of_error": 2021
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 5 or more",
+      "estimate": 10709,
+      "margin_of_error": 1431
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: Mobile home",
+      "estimate": 404,
+      "margin_of_error": 337
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 33
+     }
+    ]
+   },
+   "B25032": {
+    "title": "Tenure by Units in Structure",
+    "universe": "Universe:  Occupied housing units",
+    "rows": [
+     {
+      "table": "B25032",
+      "row": "Total",
+      "estimate": 19045,
+      "margin_of_error": 706
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units",
+      "estimate": 6749,
+      "margin_of_error": 612
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 1, detached",
+      "estimate": 4330,
+      "margin_of_error": 522
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 1, attached",
+      "estimate": 660,
+      "margin_of_error": 231
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 2",
+      "estimate": 1163,
+      "margin_of_error": 301
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 3 or 4",
+      "estimate": 402,
+      "margin_of_error": 172
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 5 to 9",
+      "estimate": 58,
+      "margin_of_error": 91
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 10 to 19",
+      "estimate": 18,
+      "margin_of_error": 24
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 20 to 49",
+      "estimate": 34,
+      "margin_of_error": 36
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 50 or more",
+      "estimate": 84,
+      "margin_of_error": 60
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: Mobile home",
+      "estimate": 0,
+      "margin_of_error": 33
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 33
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units",
+      "estimate": 12296,
+      "margin_of_error": 778
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 1, detached",
+      "estimate": 1241,
+      "margin_of_error": 334
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 1, attached",
+      "estimate": 729,
+      "margin_of_error": 226
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 2",
+      "estimate": 3131,
+      "margin_of_error": 601
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 3 or 4",
+      "estimate": 2075,
+      "margin_of_error": 456
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 5 to 9",
+      "estimate": 1283,
+      "margin_of_error": 346
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 10 to 19",
+      "estimate": 1338,
+      "margin_of_error": 299
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 20 to 49",
+      "estimate": 789,
+      "margin_of_error": 224
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 50 or more",
+      "estimate": 1622,
+      "margin_of_error": 419
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: Mobile home",
+      "estimate": 88,
+      "margin_of_error": 76
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 33
+     }
+    ]
+   },
+   "B26001": {
+    "title": "Group Quarters Population",
+    "universe": "Universe:  Population in group quarters",
+    "rows": [
+     {
+      "table": "B26001",
+      "row": "Total:",
+      "estimate": 482,
+      "margin_of_error": 22
+     }
+    ]
+   },
+   "B01003": {
+    "title": "Total Population",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B01003",
+      "row": "Total",
+      "estimate": 55855,
+      "margin_of_error": 61
+     }
+    ]
+   }
+  },
+  "site_grouping": {
+   "definition": "1-4 units in structure = homes; 5 or more units = apartments; mobile home, boat, RV, van = other (margin of error: square root of the sum of squared margins)",
+   "B25033_population_by_tenure": {
+    "owner": {
+     "homes_1_to_4_units": {
+      "estimate": 20918,
+      "margin_of_error": 2130.6
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 215,
+      "margin_of_error": 115.0
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 0,
+      "margin_of_error": 46.7
+     }
+    },
+    "renter": {
+     "homes_1_to_4_units": {
+      "estimate": 23127,
+      "margin_of_error": 2570.9
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 10709,
+      "margin_of_error": 1431.0
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 404,
+      "margin_of_error": 338.6
+     }
+    },
+    "all_tenures": {
+     "homes_1_to_4_units": {
+      "estimate": 44045,
+      "margin_of_error": 3339.0
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 10924,
+      "margin_of_error": 1435.6
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 404,
+      "margin_of_error": 341.8
+     }
+    }
+   },
+   "B25032_housing_units_by_tenure": {
+    "owner": {
+     "homes_1_to_4_units": {
+      "estimate": 6555,
+      "margin_of_error": 667.9
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 194,
+      "margin_of_error": 117.3
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 0,
+      "margin_of_error": 46.7
+     }
+    },
+    "renter": {
+     "homes_1_to_4_units": {
+      "estimate": 7176,
+      "margin_of_error": 855.4
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 5032,
+      "margin_of_error": 659.4
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 88,
+      "margin_of_error": 82.9
+     }
+    },
+    "all_tenures": {
+     "homes_1_to_4_units": {
+      "estimate": 13731,
+      "margin_of_error": 1085.3
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 5226,
+      "margin_of_error": 669.8
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 88,
+      "margin_of_error": 95.1
+     }
+    }
+   }
+  }
+ },
+ "debt_detail": {
+  "year": 2025,
+  "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
+  "sources": [
+   {
+    "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+    "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+   }
+  ],
+  "annual_debt_statements": {},
+  "debt_service_in_budget_appropriations": {
+   "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
+   "by_year": {}
+  },
+  "ufb_basis_rows": [
+   {
+    "year": "2024",
+    "gross_debt": "169126280.09999996",
+    "net_debt": "91109500.2",
+    "annual_debt_service": "21960451.87",
+    "total_principal_outstanding_service": "10428447.68",
+    "total_interest_service": "11532004.19",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2024 Summary|row 316|col LK; UFB Database - FINAL.xlsm|2024 Summary|row 316|col LU; UFB Database - FINAL.xlsm|2024 Summary|row 316|col LX; UFB Database - FINAL.xlsm|2024 Summary|row 316|col MI"
+   },
+   {
+    "year": "2025",
+    "gross_debt": "404357939.42",
+    "net_debt": "88719032.46",
+    "annual_debt_service": "22827528.0",
+    "total_principal_outstanding_service": "11180298.68",
+    "total_interest_service": "11647229.32",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2025 Summary|row 316|col LK; UFB Database - FINAL.xlsm|2025 Summary|row 316|col LU; UFB Database - FINAL.xlsm|2025 Summary|row 316|col LX; UFB Database - FINAL.xlsm|2025 Summary|row 316|col MI"
+   },
+   {
+    "year": "2026",
+    "gross_debt": "408853693.13",
+    "net_debt": "85353642.02",
+    "annual_debt_service": "24336066.83",
+    "total_principal_outstanding_service": "11958325.61",
+    "total_interest_service": "12377741.22",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2026 Summary|row 316|col LK; UFB Database - FINAL.xlsm|2026 Summary|row 316|col LU; UFB Database - FINAL.xlsm|2026 Summary|row 316|col LX; UFB Database - FINAL.xlsm|2026 Summary|row 316|col MI"
+   }
+  ],
+  "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
+ },
+ "debt": null,
+ "surplus_detail": {
+  "year": 2025,
+  "source": "Annual Financial Statement (current fund surplus sheet) or audit",
+  "sources": [],
+  "statements": []
+ },
+ "pilots_by_agreement": {
+  "year": 2025,
+  "by_agreement": null,
+  "not_available": "No per-agreement PILOT list (project, parcel, amount) was collected. Given instead: PILOT revenue lines in the adopted budget and the aggregate long-term exemption/PILOT total from the UFB database.",
+  "budget_pilot_revenue_lines": {},
+  "ufb_aggregate_long_term_exemptions_and_pilots": [
+   {
+    "year": "2024",
+    "amount": "0.0",
+    "assessed_value": "0.0",
+    "taxes_if_billed_at_full_rate": "3602515.18",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2025 Summary|row 316|col MX"
+   },
+   {
+    "year": "2025",
+    "amount": "5565028.17",
+    "assessed_value": "432355600.0",
+    "taxes_if_billed_at_full_rate": "13740260.96",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2026 Summary|row 316|col MX"
+   }
+  ],
+  "ufb_aggregate_note": "year = calendar year of the UFB prior-year block (UFB year minus 1); aggregate by category, not per project"
+ },
+ "condominiums": {
+  "year": 2025,
+  "source": "data/raw/nj_taxation/modiv/modiv-2025.zip",
+  "sources": [
+   {
+    "id": "nj-taxation/mod-iv/2025/statewide",
+    "sha256": "58033b95be198abe99d0ab3ecf14636192c3eb5c3a57c4393d0fadb6acd2a42b"
+   }
+  ],
+  "fields_used": "COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-CLASS 56-58, PROPERTY-LOCATION 59-83, BUILDING-DESCRIPTION 84-98, NET-VALUE 439-447",
+  "condo_class2_parcels": 717,
+  "condo_class2_net_value": 148595900,
+  "class2_parcels_all": 7664,
+  "class2_net_value_all": 1913896500,
+  "condo_share_of_class2_parcels": 0.0936,
+  "condo_share_of_class2_value": 0.0776,
+  "master_lots_with_condos": 20,
+  "units_in_master_lots_with_5plus_condo_units": 705,
+  "value_in_master_lots_with_5plus_condo_units": 143452300,
+  "units_sharing_a_street_address_with_5plus_units": 300,
+  "value_sharing_a_street_address_with_5plus_units": 56976800,
+  "method": "Condo unit = class-2 parcel whose qualifier is C followed by a unit number (e.g. C0001, C-012 or CA001). Net value = MOD-IV net (land + improvement) assessed value. MOD-IV has no building identifier, so buildings of 5+ units cannot be counted directly. Two proxies: master lot with at least 5 condo units (an upper bound for building size: a complex of townhouse-style condos is counted although each building may hold fewer than 5 units), and units sharing the same property-location text with at least 5 units (a lower bound where addresses carry unit numbers).",
+  "value_basis": "MOD-IV net value (land + improvement) of each condo parcel; the same basis as the class totals in ratables.csv"
+ },
+ "checks": [
+  {
+   "name": "levy split 2024: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 105564669.97 vs total 105564669.97"
+  },
+  {
+   "name": "levy split 2024: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "3499282500 x 3.017 / 100 = 105573353.03 vs 105564669.97; difference 8683.06; allowed +/- 34993.82"
+  },
+  {
+   "name": "levy 2024: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2024 for Perth Amboy"
+  },
+  {
+   "name": "levy split 2025: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 111370942.76 vs total 111370942.76"
+  },
+  {
+   "name": "levy split 2025: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "3504864500 x 3.178 / 100 = 111384593.81 vs 111370942.76; difference 13651.05; allowed +/- 35049.64"
+  },
+  {
+   "name": "levy 2025: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2025 for Perth Amboy"
+  },
+  {
+   "name": "levy split 2026: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 119594303.55 vs total 119594303.55"
+  },
+  {
+   "name": "levy split 2026: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "3509603300 x 3.408 / 100 = 119607280.46 vs 119594303.55; difference 12976.91; allowed +/- 35097.03"
+  },
+  {
+   "name": "levy 2026: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2026 for Perth Amboy"
+  },
+  {
+   "name": "school: the town's levy printed in the school budget equals the Abstract school levy (item 1)",
+   "result": "passed",
+   "detail": "school budget 28,089,473.00 vs Abstract tax-year 2025 28,089,473.00"
+  },
+  {
+   "name": "school: general-fund revenue lines sum to the printed Total Operating Budget",
+   "result": "passed",
+   "detail": "lines 262,848,899.00 vs printed 262,848,899.00"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 145,526,677,143.00 vs printed 145,526,677,143.00"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 480,670,759.31 vs printed 480,670,759.31"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 480,549,197.00 vs printed 480,549,197.00"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2024: sum of the 25 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 43,647,460.23 vs printed 43,647,460.23"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 159,049,978,587.00 vs printed 159,049,978,587.00"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 503,992,794.44 vs printed 503,992,794.44"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 503,437,638.00 vs printed 503,437,638.00"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2025: sum of the 25 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 47,666,054.41 vs printed 47,666,054.41"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 175,794,948,773.00 vs printed 175,794,948,773.00"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 527,112,365.53 vs printed 527,112,365.53"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 527,257,307.00 vs printed 527,257,307.00"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2026: sum of the 25 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 52,748,867.20 vs printed 52,748,867.20"
+  },
+  {
+   "name": "ACS: B25033 total + B26001 group quarters = B01003 total population (within combined margin of error)",
+   "result": "passed",
+   "detail": "55373 + 482 - 55855 = 0; combined MOE 87.0"
+  },
+  {
+   "name": "ACS: B25033 owner + renter population equals its total; B25032 owner + renter units equals its total",
+   "result": "passed"
+  },
+  {
+   "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",
+   "result": "passed",
+   "detail": "extract 7664 parcels / 1,913,896,500.00 vs tidy 7664.0 / 1,913,896,500.00"
+  }
+ ],
+ "missing_from_this_draft": [
+  {
+   "item": "2025 municipal budget by line",
+   "tried": "the town's website could not be read by a script (docs/gaps.md, G-22 to G-24)",
+   "next": "see docs/gaps.md"
+  },
+  {
+   "item": "Middlesex County adopted budget (total budget, county tax levy before apportionment) and a printed apportionment ratio",
+   "tried": "county site hosts are not reachable from the workspace (gaps G-17); the county levy apportioned to this town and the county totals are from the Abstract of Ratables",
+   "next": "download the county adopted budget in a browser or approve a fetch route"
+  },
+  {
+   "item": "condominium parcels in buildings of 5 or more units",
+   "tried": "MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are given (units in master lots with 5+ units: upper bound; units sharing the same street address text with 5+ units: lower bound)",
+   "next": "a building count needs the municipal tax map or the condominium association filings"
+  },
+  {
+   "item": "PILOTs by agreement",
+   "tried": "tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected",
+   "next": "DLGS PILOT filings or the town's PILOT list"
+  },
+  {
+   "item": "Annual Debt Statement for December 31, 2025",
+   "tried": "no 2025 statement collected; no statement was collected; UFB-basis debt rows for 2024-2026 are given separately",
+   "next": "download the 2025 ADS from the municipality or DLGS"
+  },
+  {
+   "item": "opening and closing surplus (AFS/audit)",
+   "tried": "no Annual Financial Statement with readable text was collected",
+   "next": "download from the town site"
+  },
+  {
+   "item": "2026 MOD-IV condominium counts and ACS vintages other than 2020-2024",
+   "tried": "only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file",
+   "next": "run script 66 on modiv-2026.zip if the site wants 2026"
+  }
+ ]
+}

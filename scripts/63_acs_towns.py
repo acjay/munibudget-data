@@ -4,12 +4,15 @@ Every estimate carries its margin of error. Row labels come from ACS2024_Table_S
 Site grouping: 1-4 units = 'homes' (class 2 housing), 5 or more = 'apartments' (class 4C housing); mobile homes and boats/RVs are shown apart.
 Derived sums use the standard ACS MOE formula for sums, sqrt(sum of squared MOEs); the check on the population total uses the same formula.
 usage: 63_acs_towns.py   (run from repo root or anywhere)"""
-import os, json, math, csv
+import os, json, math, csv, sys
 import openpyxl
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from county_towns import read_county_towns
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 D = os.path.join(ROOT, 'data', 'raw', 'census_acs', '2024')
-TOWNS = {'1210': 'Metuchen Borough', '1205': 'Edison Township', '1225': 'Woodbridge Township', '1207': 'Highland Park Borough', '1222': 'South Plainfield Borough', '1217': 'Piscataway Township'}
+TOWNS = {code: town.full_name for code, town in read_county_towns(ROOT).items()}
 geo = {}
 for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'tidy', 'municipalities.csv'), newline=''), delimiter=','):
     if r['muni_code'] in TOWNS:

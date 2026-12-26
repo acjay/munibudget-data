@@ -1,0 +1,160 @@
+"""The summary sections of a town's file, worked out from the statewide tables: who the town is, its property
+base, the taxes on a typical home, and its debt.
+
+The first six towns' files have these sections written by hand (70_munibudget_assemble.py). `summary_from_tables`
+gives any other town the same ones. For those six it gives the same figures.
+"""
+
+import csv
+import subprocess
+from pathlib import Path
+
+from county_towns import COUNTY, CountyTown
+
+# The year of the property base and of the average tax bill, the same as in the first six towns' files.
+SUMMARY_YEAR = 2024
+
+TAX_RATES = f'nj_taxation/general_tax_rates/{SUMMARY_YEAR}taxrates.pdf'
+
+# The property classes that pay tax, by their names in the file. Class 5 (railroads) and 15 (exempt) do not count.
+TAXED_CLASSES = {
+    'residential_class_2': ('2',),
+    'commercial_industrial_4A_4B': ('4A', '4B'),
+    'apartments_4C': ('4C',),
+    'vacant_class_1': ('1',),
+    'farm_3A_3B': ('3A', '3B'),
+}
+
+# How the tax rate report shortens the kinds of municipality.
+KIND_ABBREVIATIONS = {'Borough': 'BORO', 'Township': 'TWP', 'City': 'CITY'}
+
+
+def rows_of(root: Path, table: str, code: str, year: int) -> list[dict[str, str]]:
+    """A town's rows of one of the tables in data/tidy/, for a year."""
+    with open(root / f'data/tidy/{table}.csv', newline='') as file:
+        return [row for row in csv.DictReader(file) if row['muni_code'] == code and row['year'] == str(year)]
+
+
+def tax_rates(root: Path, town: CountyTown) -> tuple[float, float]:
+    """A town's general and effective tax rates, as the Division of Taxation's yearly report prints them.
+
+    The report gives one line to each town, under its county's heading, e.g. "METUCHEN BORO 6.955 2.462". Raises
+    ValueError unless exactly one line is the town's. (Gloucester County has a Monroe Township too.)
+    """
+    kind = KIND_ABBREVIATIONS[town.full_name.rsplit(' ', 1)[1]]
+    line_start = f'{town.place.upper()} {kind}'.split()
+    report = subprocess.run(
+        ['pdftotext', '-layout', str(root / 'data/raw' / TAX_RATES), '-'], capture_output=True, text=True, check=True
+    ).stdout
+
+    found = []
+    county = None
+    for line in report.splitlines():
+        words = line.split()
+        if words and words[-1] == 'County':
+            county = ' '.join(words[:-1])
+        elif county == COUNTY and words[:-2] == line_start:
+            found.append((float(words[-2]), float(words[-1])))
+
+    if len(found) != 1:
+        raise ValueError(f'{town.full_name}: {len(found)} lines in {TAX_RATES}')
+
+    return found[0]
+
+
+def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: int) -> dict:
+    """The `town`, `property_base` and `taxes_for_a_typical_home` sections of a town's file.
+
+    `levy` is the town's levy by year (64_abstract_levy.py), and `population` is the Census's latest estimate, by
+    which every year's equalized value is divided.
+    """
+    values = {
+        row['property_class']: float(row['assessed_value'] or 0)
+        for row in rows_of(root, 'ratables', town.code, SUMMARY_YEAR)
+    }
+    taxed = sum(values.get(property_class, 0) for classes in TAXED_CLASSES.values() for property_class in classes)
+    figures = {year: levy[str(year)]['figures'] for year in (SUMMARY_YEAR, SUMMARY_YEAR + 1)}
+    [bill] = rows_of(root, 'avg_residential_bill', town.code, SUMMARY_YEAR)
+    general_rate, effective_rate = tax_rates(root, town)
+
+    def equalized_value(year: int) -> float:
+        return figures[year]['equalized_value_net_valuation_for_county']['value']
+
+    return {
+        'town': {
+            'name': town.full_name,
+            'county': COUNTY,
+            'dlgs_code': town.code,
+            'taxation_code': town.tax_code,
+            'population': {'value': population, 'year': 'ACS 5-year 2020-2024', 'source': 'Census ACS B01003'},
+        },
+        'property_base': {
+            'equalized_value': {
+                'value': round(equalized_value(SUMMARY_YEAR)),
+                'year': SUMMARY_YEAR,
+                'unit': 'USD',
+                'source': 'Taxation Abstract, Net Valuation for County',
+            },
+            'equalized_value_per_resident': [
+                {'year': year, 'value': round(equalized_value(year) / population)} for year in figures
+            ],
+            'equalized_value_per_resident_note': 'equalized value of the year / population, ACS 5-year 2020-2024',
+            'equalization_ratio_pct': [
+                {'year': year, 'value': round(figures[year]['county_equalization_ratio']['value'], 2)}
+                for year in figures
+            ],
+            'share_of_taxable_value_pct': {
+                'year': SUMMARY_YEAR,
+                'source': f'MOD-IV {SUMMARY_YEAR} tax list',
+                **{
+                    name: round(100 * sum(values.get(property_class, 0) for property_class in classes) / taxed, 1)
+                    for name, classes in TAXED_CLASSES.items()
+                },
+            },
+        },
+        'taxes_for_a_typical_home': {
+            'year': SUMMARY_YEAR,
+            'average_residential_tax_bill': {
+                'value': round(float(bill['avg_tax_bill'])),
+                'unit': 'USD',
+                'source': f'Taxation AvgTax{SUMMARY_YEAR}.pdf',
+            },
+            'average_assessment': {
+                'value': round(float(bill['avg_assessed_value'])),
+                'unit': 'USD',
+                'source': f'Taxation average residential report {SUMMARY_YEAR}',
+            },
+            'average_sales_price': {
+                'value': round(float(bill['avg_sales_price'])),
+                'unit': 'USD',
+                'source': f'Taxation average residential report {SUMMARY_YEAR}',
+            },
+            'general_tax_rate_nominal_per_100': {
+                'value': general_rate,
+                'source': f'Taxation general tax rates {SUMMARY_YEAR}',
+            },
+            'effective_rate_pct_of_true_value': {
+                'value': effective_rate,
+                'source': f'Taxation rate report {SUMMARY_YEAR}',
+            },
+        },
+    }
+
+
+def debt_from_statement(year: int, statement: dict) -> dict:
+    """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read."""
+    valuations = statement.get('equalized_valuations_3yr')
+    basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
+    total = statement['rows']['total']
+
+    return {
+        'year': year,
+        'source': 'Annual Debt Statement',
+        'net_debt': {'value': total['net_debt'], 'unit': 'USD'},
+        'equalized_valuation_basis_3yr_avg': {'value': round(basis, 2), 'unit': 'USD'},
+        'net_debt_pct_of_basis': {
+            'value': statement['net_debt_pct_of_basis'],
+            'note': 'the percent printed on the form',
+        },
+        'gross_debt': {'value': total['gross_debt'], 'unit': 'USD'},
+    }

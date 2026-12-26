@@ -1,0 +1,23 @@
+{
+  "id": "jamesburg-borough/annual-financial-statement/2025/1208-afs-2025",
+  "title": "Jamesburg Borough annual financial statement, 2025 (1208 afs 2025)",
+  "publisher": "Jamesburg Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1208"
+  },
+  "originalUrl": "https://jamesburgborough.org/1208_afs_2025.pdf?t=202602271216200",
+  "foundAt": "https://jamesburgborough.org/government/borough_council/financial_transparency.php",
+  "recipe": "towns/jamesburg-borough",
+  "versions": [
+    {
+      "sha256": "5e4dfea2b7601ea449d9b1d8373a4a2d8f1c111de2ebedaca173018eabcba811",
+      "bytes": 1950874,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:22Z",
+      "etag": "\"288d35d81a50dd1:0\"",
+      "lastModified": "2026-09-29T14:00:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

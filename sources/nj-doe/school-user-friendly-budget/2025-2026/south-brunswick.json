@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/south-brunswick",
+  "title": "South Brunswick school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1221"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_4860.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "0a04496c16c116c3e842aeac1eafc0cd486d3a4f7f64c23bec4e9e3dcfbf4015",
+      "bytes": 336893,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:51Z",
+      "etag": "\"523fd-68e80fa8\"",
+      "lastModified": "2025-10-09T19:40:24Z",
+      "origin": "fetched"
+    }
+  ]
+}

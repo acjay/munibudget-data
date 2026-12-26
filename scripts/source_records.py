@@ -19,8 +19,8 @@ SOURCES = Path(__file__).resolve().parent.parent / 'sources'
 Sha256 = Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
 SourceId = Annotated[str, StringConstraints(pattern=r'^[a-z0-9-]+/[a-z0-9-]+/\d{4}(?:-\d{4})?/[a-z0-9-]+$')]
 
-# "statewide", a county by its two-digit code, or a town by its four-digit DLGS code.
-Towns = Annotated[str, StringConstraints(pattern=r'^(?:statewide|county:\d{2}|\d{4})$')]
+# "statewide", a county by its two-digit code, or towns by their four-digit DLGS codes, separated by commas.
+Towns = Annotated[str, StringConstraints(pattern=r'^(?:statewide|county:\d{2}|\d{4}(?:,\d{4})*)$')]
 
 # How a version was obtained. The plan explains each one.
 Origin = Literal['fetched', 'staged', 'saved', 'request']

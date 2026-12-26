@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/cranbury-township",
+  "title": "Cranbury Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1202"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/23/UFB26_0970.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8db8c1c014808126c19b8c33a8f3d6d244a678faa23e38f4bf95c7af51637ecf",
+      "bytes": 303633,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T06:00:22Z",
+      "etag": "\"4a211-68e80fa5\"",
+      "lastModified": "2025-10-09T19:40:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

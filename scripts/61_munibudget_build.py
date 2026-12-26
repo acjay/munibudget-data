@@ -32,6 +32,9 @@ def clean_label(parent, label):
 REV_TOTAL_CODES = {'08-001', '09-001', '08-002', '11-001', '08-003', '10-001', '08-004', '13-099', '13-199', '13-299', '07-199'}
 REV_SUMMARY_KEEP = {'07-190', '07-191', '07-192', '15-499'}
 revs, rev_totals = [], {}
+
+# A payment in lieu of taxes, which some budgets write as "P.I.L.O.T."
+PILOT = re.compile(r'p\.?i\.?l\.?o\.?t|in[\s-]*lieu', re.I)
 for r in R:
     code = r['fcoa']
     if r['summary_page']:
@@ -55,7 +58,7 @@ for r in R:
         cat, rule = 'propertyTax', 'FCOA 07-192 minimum library tax (counted in propertyTax; library part shown separately)'
     elif code == '15-499':
         cat, rule = 'otherRevenue', 'receipts from delinquent taxes (no site category of its own)'
-    elif sec in ('A', 'G', 'D', 'E') and re.search(r'pilot|in[\s-]*lieu', lab, re.I):
+    elif sec in ('A', 'G', 'D', 'E') and PILOT.search(lab):
         cat, rule = 'pilots', 'label names a payment in lieu of taxes'
     elif sec == 'A' or sec == 'C':
         cat, rule = 'localRevenues', 'budget Section %s (%s)' % (sec, 'local revenues' if sec == 'A' else 'dedicated Uniform Construction Code fees, mapped to local revenues as in the UFB mapping')
@@ -66,7 +69,7 @@ for r in R:
     elif sec in ('D', 'E'):
         cat, rule = 'otherRevenue', 'budget Section %s special item of revenue' % sec
     elif sec == 'G':
-        if re.search(r'pilot|in lieu', lab, re.I):
+        if PILOT.search(lab):
             cat, rule = 'pilots', 'label names a payment in lieu of taxes'
         else:
             cat, rule = 'otherRevenue', 'budget Section G other special item'
@@ -92,12 +95,12 @@ apps, app_totals = [], {}
 
 
 def classify_app(r, lab):
-    code = r['fcoa'] or ''
+    code = r['fcoa'] or r.get('parent_fcoa') or ''
     par = (r['parent'] or '').upper()
     L = lab.upper()
     blk = r['block']
     pre = code[:2]
-    if blk == 'grants' or code.startswith('41-') or (r['section'] or '').startswith('(A) Operations - Excluded') and re.search(r'GRANT|BODY ARMOR|BULLETPROOF|OPIOID|TONNAGE|DRIVE SOBER|DRUNK DRIVING|COPS IN SHOPS|CLICK IT|FIREFIGHTER|STORMWATER|PEDESTRIAN|ENHANCEMENT|CLEAN COMMUNITIES', L) and not code.startswith('42'):
+    if blk == 'grants' or code.startswith('41-') or (r['section'] or '').startswith('(A) Operations - Excluded') and re.search(r'GRANT|BODY ARMOR|BULLETPROOF|OPIOID|TONNAGE|DRIVE SOBER|DRUNK DRIVING|COPS IN SHOPS|CLICK IT|FIREFIGHTER|PEDESTRIAN|ENHANCEMENT|CLEAN COMMUNITIES', L) and not code.startswith('42'):
         return 'grantFundedPrograms', 'public and private programs offset by revenues (FCOA 40-999 block)'
     secu = (r['section'] or '').upper()
     if secu.startswith('(C)') and not code.startswith('45-'):
@@ -118,6 +121,8 @@ def classify_app(r, lab):
         return 'insurance', 'FCOA 23 or insurance heading/label'
     if re.search(r'POLICE', par + ' ' + L) and not re.search(r'COURT|DEFENDER|PROSECUTOR', par + ' ' + L):
         return 'police', 'heading names the police department (court and public defender share FCOA 25-240 but are general government)'
+    if pre == '25' and re.match(r'(?:.*\| )?(?:PATROL SECTION|INVESTIGATION SECTION|TRAFFIC DIVISION|ADMINISTRATIVE SECTION)', L):
+        return 'police', 'a section of the police department, budgeted under its own name (East Brunswick)'
     if re.search(r'COURT|PUBLIC DEFENDER|PROSECUTOR', par + ' ' + L):
         return 'generalGovernment', 'municipal court, public defender and prosecutor are general government (as in the UFB mapping)'
     if re.search(r'FIRE|FIRST AID|EMERGENCY MANAGEMENT|AMBULANCE|RESCUE|EMS\b|LOSAP|LENGTH OF SERVICE', par + ' ' + L) or code in ('25-265', '25-252', '25-260'):
@@ -146,9 +151,14 @@ def classify_app(r, lab):
         return 'other', 'FCOA 30 unclassified'
     if code == '31-450':
         return 'other', 'senior citizen center (printed with FCOA 31-450)'
+    if re.search(r'^PUBLIC WORKS|STORMWATER|WASTEWATER|^RECYCLING|^SEWER MAINTENANCE|^MCUA (?:OPERATING|SOLID WASTE)', L):
+        return 'publicWorks', 'label names public works, stormwater, sewers, trash or recycling, which no code says'
+    if L.startswith('UTILITIES'):
+        return 'utilities', 'label names utilities, with no code'
     return 'other', 'no rule matched; named line kept'
 
 
+previous_app = None
 for r in A:
     code = r['fcoa']
     if code in APP_TOTAL_CODES or re.match(r'\(?[A-Z]\)?\s*(Total|Subtotal|Reserve|\()', r['label']) and code not in ('50-899',) or re.match(r'Total\b', r['label']):
@@ -160,6 +170,11 @@ for r in A:
         continue
     if code == '50-899' and any(a['fcoa'] == '50-899' for a in apps):
         continue            # the closing summary page prints the reserve a second time
+    # Cranbury prints a department's name only on its salaries line ("POLICE S&W"), with a bare "OE" line below it.
+    salaries = re.fullmatch(r'(?P<department>.+?) S\s?&\s?W', previous_app['label'].strip()) if previous_app else None
+    if r['label'].strip() == 'OE' and not r['parent'] and salaries and r['fcoa'] and r['fcoa'] == previous_app['fcoa']:
+        r = {**r, 'label': f'{salaries["department"]} OE'}
+    previous_app = r
     lab = clean_label(r['parent'], r['label'])
     lab = re.sub(r'^\([A-Z]\)\s*', '', lab)
     cat, rule = classify_app(r, r['label'] if not r['parent'] else (r['label'] + ' | ' + r['parent']))

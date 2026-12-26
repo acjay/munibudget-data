@@ -279,6 +279,8 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
             # Cited only by a town's JSON file. All of these name their year.
             if re.search(r'debt.statement|(?<![a-z])ads(?![a-z])', name, re.IGNORECASE):
                 series = 'annual-debt-statement'
+            elif 'budget' in name.lower():
+                series = 'municipal-budget'
             else:
                 series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'
             year = re.findall(r'(?<!\d)20\d\d(?!\d)', name)[-1]

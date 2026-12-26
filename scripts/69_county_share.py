@@ -1,39 +1,141 @@
-#!/usr/bin/env python3
-"""Item 5 (county share): the town's county levies and its county's totals from the printed total row of the Abstract of Ratables,
-plus the town's share of the county apportionment base. Output: data/interim/munibudget/county_<dlgs code>.json (years 2024-2026).
-County budget totals (the county's own adopted budget) are NOT in the Abstract and were not collected: listed as missing by the assembler."""
-import itertools, os, sys, json, openpyxl
+"""Reads each covered town's part of its county's levies and property value.
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  python3 -I scripts/69_county_share.py
+
+Run it in a folder made by rebuild.py. It writes data/interim/munibudget/county_<town code>.json, with the town's figures
+and the county's printed totals for each year, from the state's Abstract of Ratables (abstract_of_ratables.py). It
+checks that the towns' figures add up to each total. The county's own budget is not in the Abstract.
+"""
+
+import itertools
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from abstract_of_ratables import (
+    COUNTY_HEALTH,
+    COUNTY_LEVY,
+    COUNTY_LIBRARY,
+    COUNTY_OPEN_SPACE,
+    EQUALIZED_VALUE,
+    NET_TAXABLE_VALUE,
+    TOWN_CODE_COLUMN,
+    TOWN_NAME_COLUMN,
+    YEARS,
+    abstract_path,
+    find_town_rows,
+    read_abstract,
+)
 from covered_towns import towns_by_county
 
-ROOT = os.getcwd()
-COUNTIES = towns_by_county(ROOT)
-C = {'equalized_value': 15, 'total_county_taxes_apportioned': 16, 'net_county_taxes_apportioned_general': 21, 'county_library': 24, 'county_health_service': 25, 'county_open_space': 26}
-res = {town.code: {} for towns in COUNTIES.values() for town in towns}
-for county_name, y in itertools.product(COUNTIES, (2024, 2025, 2026)):
-    rel = f'nj_taxation/abstract_of_ratables/{county_name}{y}.xlsx'
-    if not os.path.exists(os.path.join(ROOT, 'data', 'raw', rel)):
-        print(f'{rel} is not collected')        # Essex County's for 2026 was not published (docs/gaps.md, G-7)
-        continue
-    wb = openpyxl.load_workbook(os.path.join(ROOT, 'data', 'raw', rel), read_only=True, data_only=True)
-    rows = list(wb[wb.sheetnames[0]].iter_rows(values_only=True))
-    town_rows = {str(r[0]): (i + 1, r) for i, r in enumerate(rows) if r[0] and str(r[0]).isdigit()}
-    tot = next((i + 1, r) for i, r in enumerate(rows) if not r[0] and not r[1] and isinstance(r[8], (int, float)) and r[8] > 1e6 and isinstance(r[15], (int, float)))
-    tr, trow = tot
-    county = {k: {'value': float(trow[c] or 0), 'source_file': rel, 'source_locator': f'row {tr} (printed county total row), column index {c}'} for k, c in C.items()}
-    sums = {k: round(sum(float(r[c] or 0) for _, r in town_rows.values()), 2) for k, c in C.items()}
-    chk = {k: {'sum_of_municipality_rows': sums[k], 'printed_total': county[k]['value'], 'passed': abs(sums[k] - county[k]['value']) < 1.0} for k in C}
-    for covered in COUNTIES[county_name]:
-        mc, tc = covered.code, covered.tax_code
-        ri, r = town_rows[tc]
-        town = {k: {'value': float(r[c] or 0), 'source_file': rel, 'source_locator': f'row {ri}, column index {c}'} for k, c in C.items()}
-        sh = lambda k: round(town[k]['value'] / county[k]['value'], 6) if county[k]['value'] else None
-        res[mc][str(y)] = {'year': y, 'town_county_levies': town, 'county_totals_all_municipalities': county,
-                           'town_share_of_county': {'of_equalized_value': sh('equalized_value'), 'of_total_county_taxes_apportioned': sh('total_county_taxes_apportioned'),
-                                                    'of_county_open_space_levy': sh('county_open_space')},
-                           'share_note': 'Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.',
-                           'checks': {'sum_of_municipality_rows_equals_printed_county_total': chk}}
-for mc in res:
-    json.dump(res[mc], open(os.path.join(ROOT, 'data', 'interim', 'munibudget', f'county_{mc}.json'), 'w'), indent=1)
-    print(mc, {y: (v['town_share_of_county']['of_equalized_value'], v['town_share_of_county']['of_total_county_taxes_apportioned'], all(c['passed'] for c in v['checks']['sum_of_municipality_rows_equals_printed_county_total'].values())) for y, v in res[mc].items()})
+COLUMNS = {
+    'equalized_value': EQUALIZED_VALUE,
+    'total_county_taxes_apportioned': 16,
+    'net_county_taxes_apportioned_general': COUNTY_LEVY,
+    'county_library': COUNTY_LIBRARY,
+    'county_health_service': COUNTY_HEALTH,
+    'county_open_space': COUNTY_OPEN_SPACE,
+}
+
+# The figures that the town's share is given of, by the name of the share.
+SHARES = {
+    'of_equalized_value': 'equalized_value',
+    'of_total_county_taxes_apportioned': 'total_county_taxes_apportioned',
+    'of_county_open_space_levy': 'county_open_space',
+}
+
+SHARE_NOTE = (
+    'Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county '
+    'equalized-valuation share the county uses) is not printed as a separate figure.'
+)
+
+# The county's taxable value is more than this, which tells its totals from a row of notes or subtotals.
+LEAST_COUNTY_VALUE = 1_000_000
+
+# How far the sum of the towns' figures may be from the printed total.
+TOLERANCE = 1
+
+
+def find_total_row(rows: list[tuple]) -> tuple[int, tuple]:
+    """The row with the county's totals, and its number: the first with values but no town."""
+
+    def is_total(row: tuple) -> bool:
+        has_town = row[TOWN_CODE_COLUMN] or row[TOWN_NAME_COLUMN]
+        values = row[NET_TAXABLE_VALUE], row[EQUALIZED_VALUE]
+        has_values = all(isinstance(value, (int, float)) for value in values)
+
+        return not has_town and has_values and row[NET_TAXABLE_VALUE] > LEAST_COUNTY_VALUE
+
+    return next((number, row) for number, row in enumerate(rows, start=1) if is_total(row))
+
+
+def describe_row(row: tuple, source: str, row_name: str) -> dict[str, dict]:
+    """The figures of COLUMNS in a row, with where each is from."""
+    return {
+        name: {
+            'value': float(row[column] or 0),
+            'source_file': source,
+            'source_locator': f'{row_name}, column index {column}',
+        }
+        for name, column in COLUMNS.items()
+    }
+
+
+def check_totals(rows: list[tuple], totals: dict[str, dict]) -> dict[str, dict]:
+    """Whether the figures of the county's towns add up to each of its printed totals."""
+    results = {}
+    for name, column in COLUMNS.items():
+        town_sum = round(sum(float(row[column] or 0) for row in rows), 2)
+        printed = totals[name]['value']
+        results[name] = {
+            'sum_of_municipality_rows': town_sum,
+            'printed_total': printed,
+            'passed': abs(town_sum - printed) < TOLERANCE,
+        }
+
+    return results
+
+
+def share_of(town: dict, county: dict) -> float | None:
+    """The town's part of the county's figure. None if the county has none, such as no tax for open space."""
+    return round(town['value'] / county['value'], 6) if county['value'] else None
+
+
+def main() -> None:
+    root = Path.cwd()
+    counties = towns_by_county(root)
+    shares = {town.code: {} for towns in counties.values() for town in towns}
+    for (county, towns), year in itertools.product(counties.items(), YEARS):
+        rows = read_abstract(root, county, year)
+        if rows is None:
+            continue
+
+        source = abstract_path(county, year)
+        total_number, total_row = find_total_row(rows)
+        totals = describe_row(total_row, source, f'row {total_number} (printed county total row)')
+        town_rows = find_town_rows(rows)
+        checks = check_totals([row for _, row in town_rows.values()], totals)
+        for town in towns:
+            number, row = town_rows[town.tax_code]
+            figures = describe_row(row, source, f'row {number}')
+            shares[town.code][year] = {
+                'year': year,
+                'town_county_levies': figures,
+                'county_totals_all_municipalities': totals,
+                'town_share_of_county': {
+                    share: share_of(figures[name], totals[name]) for share, name in SHARES.items()
+                },
+                'share_note': SHARE_NOTE,
+                'checks': {'sum_of_municipality_rows_equals_printed_county_total': checks},
+            }
+
+        results = 'pass' if all(result['passed'] for result in checks.values()) else 'FAIL'
+        print(f'{county} County {year}: {len(town_rows)} towns; checks {results}')
+
+    for code, by_year in shares.items():
+        (root / f'data/interim/munibudget/county_{code}.json').write_text(json.dumps(by_year, indent=1))
+
+
+if __name__ == '__main__':
+    main()

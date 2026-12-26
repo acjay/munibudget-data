@@ -1,0 +1,80 @@
+"""Tests of how staged files become sources. Run with: python3 -m pytest tests"""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from reorganize_staging import describe, read_towns, town_scope
+
+DOCUMENTS = {
+    'town_metuchen/2020/301-2020-adopted-budget__pdf_2020_Adopted_Budget__pdf_37.12_MB.pdf': (
+        'budget_pdf_key_figures',
+        '2020',
+    ),
+    'town_sayreville/2021/2021-ADS.pdf': ('debt', '2022'),
+}
+
+
+@pytest.mark.parametrize(
+    ('path', 'source_id', 'towns'),
+    [
+        (
+            'nj_taxation/abstract_of_ratables/CapeMay2024.xlsx',
+            'nj-taxation/abstract-of-ratables/2024/cape-may',
+            'county:05',
+        ),
+        (
+            'nj_taxation/abstract_of_ratables/Middlesex2024.xlsx',
+            'nj-taxation/abstract-of-ratables/2024/middlesex',
+            'county:12',
+        ),
+        ('dlgs/property_tax/2016aidcaluclator.xls', 'nj-dlgs/state-aid-calculator/2016/statewide', 'statewide'),
+        (
+            'dlgs/budgets/UFB%20Database%20-%20FINAL.xlsm',
+            'nj-dlgs/user-friendly-budget-database/2026/statewide',
+            'statewide',
+        ),
+        ('njdoe_stateaid/2122.zip', 'nj-doe/school-state-aid/2021-2022/statewide', 'statewide'),
+        (
+            'njdoe_ufb/3120_Metuchen/UFB_2025-26.pdf',
+            'nj-doe/school-user-friendly-budget/2025-2026/metuchen',
+            '1210',
+        ),
+        (
+            next(iter(DOCUMENTS)),
+            'metuchen-borough/municipal-budget/2020/2020-adopted-budget',
+            '1210',
+        ),
+        # The year is the one the table read in the document, not the one in its name.
+        ('town_sayreville/2021/2021-ADS.pdf', 'sayreville-borough/annual-debt-statement/2022/2021-ads', '1219'),
+    ],
+)
+def test_describe(path: str, source_id: str, towns: str) -> None:
+    source = describe(path, DOCUMENTS, *read_towns())
+    assert (source.id, source.towns) == (source_id, towns)
+
+
+def test_describe_refuses_an_unknown_file() -> None:
+    with pytest.raises(ValueError, match='No rule'):
+        describe('somewhere/else.pdf', {}, *read_towns())
+
+
+def test_towns_that_share_a_name_need_their_form() -> None:
+    towns, _ = read_towns()
+    assert towns['chatham-borough'][0] == '1404'
+    assert towns['chatham-township'][0] == '1405'
+    assert 'chatham' not in towns
+
+
+@pytest.mark.parametrize(
+    ('path', 'scope'),
+    [
+        ('town_x/Archive.aspx__Annual_Debt_Statement__2c03e7f4.pdf', 'annual-debt-statement'),
+        ('town_x/file__pdf_2020_Adopted_Municipal_Budget__pdf_1.14_MB.pdf', '2020-adopted-municipal-budget'),
+        ('town_x/2026-Adopted-Budget__file.pdf', '2026-adopted-budget'),
+    ],
+)
+def test_town_scope(path: str, scope: str) -> None:
+    assert town_scope(path)[0] == scope

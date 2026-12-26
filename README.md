@@ -24,3 +24,12 @@ Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `-
 ## R2 access (2026-12-26)
 
 `r2-gateway/` is the Cloudflare Worker through which the fetch session reads `munibudget-staging` and adds to `munibudget-data`; `scripts/r2.py` is its client. Rules, requests and deployment: `r2-gateway/README.md`.
+
+## Source records (2026-12-26)
+
+Every original file that a table or a town's JSON file cites is stored in R2 (`munibudget-data`, `files/<sha256>.<ext>`), and has a record in `sources/<publisher>/<series>/<year>/<scope>.json`: what it is, where it came from, and each version held. `scripts/source_records.py` is the schema.
+
+- `sources/staging-paths.csv` gives the source of each `source_file` path the tables cite.
+- `sources/staging-unused.csv` lists the staged files that nothing cites. They are still only in staging.
+- `scripts/reorganize_staging.py` did the move. It needs `requests` and `pydantic`.
+- `python3 -I scripts/check_sources.py` checks that every recorded version is stored, and `python3 -m pytest tests` tests how files are matched to sources.

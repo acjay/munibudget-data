@@ -80,9 +80,9 @@
     },
     {
       "path": "data/munibudget/Evesham-latest-finances-munibudget.json",
-      "sha256": "99ac0ee2e35560c78e103e052eb2dedf413ad218dcfd0a3ca54092ccd78268ff",
-      "bytes": 38412,
-      "jsonSha256": "f270ec6fbf146dc8f9e9acaed09947fb02d218a0956d32755b6dafcc3f156680"
+      "sha256": "9b1b4e3b34cb8abe3e39985114ff47e2f2603039d12f371dd04d7d20f9ade470",
+      "bytes": 38406,
+      "jsonSha256": "cc6051708c393c066aa6fbe024421ba8401ddaf7050598a644b9a0c79bc2f5d1"
     },
     {
       "path": "data/munibudget/Glen-Ridge-latest-finances-munibudget.json",
@@ -188,15 +188,15 @@
     },
     {
       "path": "data/munibudget/Moorestown-latest-finances-munibudget.json",
-      "sha256": "375f93e0533694846ddf9763d597a450367b06aa8019cb2ed2bd401f06ff5946",
+      "sha256": "347cffed947299947574d06fd31915ab3176126607bb204007dae74f8cacf0da",
       "bytes": 30540,
-      "jsonSha256": "b81a55c96f03b70b3cf21c5255ebd657693dea1610dff9ae7f221914add69b23"
+      "jsonSha256": "d947129fc5b9f43e9eb477c2479c14eb8d560b1d2d04bcbfdc9db636aad72817"
     },
     {
       "path": "data/munibudget/Mount-Laurel-latest-finances-munibudget.json",
-      "sha256": "313c3d4324f8085779e34126c872309bb6d7431bae62dc7b90778249f9db02ee",
-      "bytes": 35310,
-      "jsonSha256": "5a8f725a1b32043f9c58f03ec1a731c42f65f73273b6a8d6f7127f9f1d05a0d1"
+      "sha256": "c025d60650c5d02f310d29e39ca3758042b6452a3f9b404a1c0656032405dcdf",
+      "bytes": 35304,
+      "jsonSha256": "69ea92dd29e59b52d942897a67e2b2e7a81ccafdf02c580baef3081e2338e176"
     },
     {
       "path": "data/munibudget/New-Brunswick-latest-finances-munibudget.json",

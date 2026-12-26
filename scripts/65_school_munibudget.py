@@ -1,189 +1,391 @@
-#!/usr/bin/env python3
-"""School district section (munibudget item 4) for each covered town.
- (a) NJDOE school User Friendly Budget Summary PDF for 2025-26 (text layer): every revenue and appropriation line with its account code, 2025-26 'Proposed' (budget-year) amount.
- (b) NJDOE Taxpayers' Guide to Education Spending (TGES 2026 release = 2025-26 budget): per-pupil amounts for the TGES indicators 1, 2, 6, 8, 10, 13, 15 with 2023-24 actual, 2024-25 actual, 2025-26 budgeted.
- (c) UFB advertised enrollment table.
-Check: general-fund + debt-service local tax levy equals the school levy on the Abstract of Ratables (munibudget item 1).
-usage: 65_school_munibudget.py   -> data/interim/munibudget/school_<dlgs>.json"""
-import csv, os, re, sys, json, subprocess, glob
+"""Reads the budget of each covered town's school district into data/interim/munibudget/school_<town code>.json.
+
+  python3 -I scripts/65_school_munibudget.py
+
+Run it in a folder made by rebuild.py. It takes, for the 2025-26 school year:
+
+- from the state's summary of the district's budget (the User Friendly Budget, a PDF): every line of revenue and
+  spending, the enrollment, and the levy of each town that the district taxes;
+- from the state's Taxpayers' Guide to Education Spending (spreadsheets): the cost per student.
+
+Nothing is estimated. An amount is taken only from the column for 2025-26.
+"""
+
+import csv
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
 import openpyxl
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from covered_towns import read_covered_towns
 
-ROOT = os.getcwd()
+SCHOOL_YEAR = '2025-26'
+
+# The release of the Taxpayers' Guide that has SCHOOL_YEAR's budgets.
+GUIDE_RELEASE = '2026'
+
+# The guide's tables, by the number in their file names, and what the site calls each.
+GUIDE_TABLES = {
+    'CSG1': 'budgetary_cost_per_pupil',
+    'CSG2': 'total_classroom_instruction',
+    'CSG6': 'total_support_services',
+    'CSG8': 'total_administration',
+    'CSG10': 'total_operations_and_maintenance_of_plant',
+    'CSG13': 'extracurricular_costs',
+    'CSG15': 'total_equipment_cost',
+}
+
+# In the guide's tables, the row with the headings, from 0, and the column with the district's code.
+GUIDE_HEADING_ROW = 2
+GUIDE_CODE_COLUMN = 2
+
+# Helmetta runs no schools. Its district was merged into Spotswood's on July 1, 2009 (Spotswood's audit for 2025,
+# note 1), whose budget prints the levy of each of the two towns.
+HELMETTA = '1206'
+SPOTSWOOD = '1224'
+
+# The levy of a town that the district taxes, and the line below it that names the town.
+TOWN_LEVY = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
+TOWN_NAME = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Bor|Township|Twp|City|Town|Public Schls))\s*$')
+
+# A whole amount, which can be negative, but not a part of an account code.
+AMOUNT = re.compile(r'(?<![\w\-])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?![\w\-])')
+
+# An account code, e.g. "10-1210", or one that stands for several, e.g. "11-1XX-100-XXX" or "10-121x".
+ACCOUNT = re.compile(r'\b\d{2}-(?:121x|[0-9X]{3,4}(?:-[0-9Xx]{3}){0,2})\b')
+
+SCHOOL_YEAR_HEADING = re.compile(r'20\d\d-\d\d')
+DATE_HEADING = re.compile(r'\d\d-\d\d-20\d\d')
+
+# The rows of the enrollment table that are kept, and a number of students, e.g. "1,081.0".
+ENROLLMENT_ROW = re.compile(
+    r'\s*(?P<category>On Roll Regular Full-Time|On Roll Special Ed Full-Time|On Roll Subtotal'
+    r'|In Private School Placements|Sent to Other Districts Special Ed|Received)\s+(?P<values>.*)$'
+)
+STUDENTS = re.compile(r'\d[\d,]*\.\d')
+
+# The columns of the tables of amounts: the last actual year, the current year, and SCHOOL_YEAR.
+FEWEST_COLUMNS = 3
+
+# An amount this far past the end of the heading before it is not in that heading's column.
+CHARACTERS_PAST_HEADING = 3
+
+LOCAL_LEVY = '10-1210'
+DEBT_SERVICE_LEVY = '40-1210'
+TUITION = '10-1300'
+
+# The last line of the general fund's revenues.
+GENERAL_FUND_TOTAL = 'Total Operating Budget'
+
+# Revenues of the general fund that are not new money: savings, transfers and adjustments.
+BALANCE_CODES = ('10-303', '10-307', '10-309', '10-310', '10-312', '10-317', '10-320')
+BALANCE_DESCRIPTIONS = (
+    'Budgeted Fund Balance',
+    'Withdrawal',
+    'Adjustment for Prior',
+    'Actual Revenues',
+    'Transfers',
+)
+
+# The longest that pdftotext may take, in seconds.
+TIME_LIMIT = 120
 
 
-def read_districts():
-    """The school district that serves each town: its budget's folder, its code and its name.
+@dataclass(frozen=True)
+class District:
+    """A school district, and the folder in data/raw/njdoe_ufb/ that has its budget."""
 
-    Left out: a town that no district lists as a member (Helmetta), and one whose district's budget is not collected.
+    folder: str
+
+    # The state's code for the district, without the county's two digits.
+    code: str
+
+    name: str
+
+
+def read_districts(root: Path) -> dict[str, District]:
+    """The school district that serves each covered town, by the town's code.
+
+    Left out: a town that no district lists as a member, and one whose district's budget is not collected.
     """
-    with open(os.path.join(ROOT, 'data', 'tidy', 'school_districts.csv'), newline='') as file:
-        districts = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
+    with open(root / 'data/tidy/school_districts.csv', newline='') as file:
+        rows = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
 
+    towns = read_covered_towns(root)
     found = {}
-    for code in read_covered_towns(ROOT):
-        for district in districts:
-            members = {member.split('(')[0] for member in district['member_munis'].split(';')}
-            state_code = district['district_code'][2:]
-            folders = glob.glob(os.path.join(ROOT, 'data', 'raw', 'njdoe_ufb', f'{state_code}_*'))
-            if code in members and folders:
-                found[code] = (os.path.basename(folders[0]), state_code, district['name'])
+    for row in rows:
+        code = row['district_code'][2:]
+        folder = next((root / 'data/raw/njdoe_ufb').glob(f'{code}_*'), None)
+        if folder is None:
+            continue
+
+        members = {member.split('(')[0] for member in row['member_munis'].split(';')}
+        for town in members & towns.keys():
+            # Which of two districts to show would be a decision, so it is not made here.
+            if town in found:
+                raise ValueError(f'{town} is in two districts: {found[town].name} and {row["name"]}')
+
+            found[town] = District(folder.name, code, row['name'])
+
+    if SPOTSWOOD in found:
+        found[HELMETTA] = found[SPOTSWOOD]
 
     return found
 
 
-TOWNS = read_districts()
-
-# Helmetta runs no schools. Its district was merged into Spotswood's on July 1, 2009 (Spotswood's audit for 2025,
-# note 1), whose budget prints the levy of each of the two towns.
-if '1224' in TOWNS:
-    TOWNS['1206'] = TOWNS['1224']
-
-TAX_RATE_AMOUNT = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
-TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Bor|Township|Twp|City|Town|Public Schls))\s*$')
+def parse_number(text: str) -> float:
+    return float(text.replace(',', ''))
 
 
-def levies_by_town(path):
+def read_levies_by_town(text: str) -> dict[str, float]:
     """The school levy of each town that a district taxes, as its budget prints them under "Estimated Tax Rates".
 
     Each town's name is on a line of its own, below its levy and above its rates.
     """
-    text = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True, timeout=120).stdout
     levies, levy = {}, None
     for line in text.splitlines():
-        if amount := TAX_RATE_AMOUNT.search(line):
-            levy = float(amount['levy'].replace(',', ''))
-        elif levy is not None and (town := TAX_RATE_TOWN.match(line)):
-            levies[town['town'].strip()] = levy
+        if amount := TOWN_LEVY.search(line):
+            levy = parse_number(amount['levy'])
+        elif levy is not None and (name := TOWN_NAME.match(line)):
+            levies[name['town'].strip()] = levy
             levy = None
 
     return levies
 
-NUM = re.compile(r'(?<![\w\-])-?\d{1,3}(?:,\d{3})+(?![\w\-])|(?<![\w\-])-?\d+(?![\w\-])')
-ACCT = re.compile(r'\b(\d{2}-(?:\d{3,4}|[0-9X]{3,4})(?:-[0-9Xx]{3})?(?:-[0-9Xx]{3})?|\d{2}-\d{3}|\d{2}-1XXX|\d{2}-32XX|\d{2}-121x)\b')
+
+def find_heading_ends(lines: list[str], heading: re.Pattern) -> list[int]:
+    """Where each column's heading ends, on the first line with headings for several years."""
+    for line in lines:
+        ends = [match.end() for match in heading.finditer(line)]
+        if len(ends) >= FEWEST_COLUMNS:
+            return ends
+
+    return []
 
 
-def parse_ufb(path):
-    txt = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True, timeout=120).stdout
-    pages = txt.split('\f')
-    rev, app, enroll, bal = [], [], [], []
-    for pn, pg in enumerate(pages, 1):
-        lines = pg.split('\n')
-        kind = 'revenues' if 'Advertised Revenues' in pg else 'appropriations' if 'Advertised Appropriations' in pg else 'enrollment' if 'Advertised Enrollments' in pg else 'balances' if 'Recapitulation of Balances' in pg else None
-        if kind is None:
+def read_amounts(lines: list[str], page: int) -> Iterator[dict]:
+    """The lines of a table of revenues or spending that have an amount for SCHOOL_YEAR."""
+    ends = find_heading_ends(lines, SCHOOL_YEAR_HEADING)
+    if not ends:
+        return
+
+    _, previous_end, column_end = ends[:FEWEST_COLUMNS]
+    for line in lines:
+        amounts = list(AMOUNT.finditer(line))
+        in_column = [match for match in amounts if match.end() >= previous_end + CHARACTERS_PAST_HEADING]
+        if not in_column:
             continue
-        hdr = None
-        for ln in lines:
-            if '2023-24' in ln and '2025-26' in ln:
-                hdr = [m.end() for m in re.finditer(r'20\d\d-\d\d', ln)]
-                break
-            if kind == 'enrollment' and re.search(r'\d\d-\d\d-20\d\d', ln):
-                hdr = [m.end() for m in re.finditer(r'\d\d-\d\d-20\d\d', ln)]
-                break
-        if kind == 'enrollment':
-            for ln in lines:
-                m = re.match(r'\s*(On Roll Regular Full-Time|On Roll Special Ed Full-Time|On Roll Subtotal|In Private School Placements|Sent to Other Districts Special Ed|Received)\s+(.*)$', ln)
-                if m:
-                    vals = [float(x.replace(',', '')) for x in re.findall(r'\d[\d,]*\.\d', m.group(2))]
-                    if len(vals) < len(hdr):
-                        # A cell is blank, so each value goes in the column whose heading it is nearest to.
-                        found = {min(range(len(hdr)), key=lambda column: abs(hdr[column] - n.end())): float(n.group().replace(',', '')) for n in re.finditer(r'\d[\d,]*\.\d', ln)}
-                        vals = [found.get(column) for column in range(len(hdr))]
-                    enroll.append({'category': m.group(1), 'values': vals, 'page': pn})
+
+        account = ACCOUNT.search(line)
+        before = line[: account.start() if account else amounts[0].start()]
+
+        # Text further left, after a gap, is the heading of a group of lines.
+        description = re.split(r'\s{2,}', before.strip())[-1]
+        if description.startswith('Generated'):
             continue
-        if kind == 'balances' or not hdr or len(hdr) < 3:
-            continue
-        c2 = hdr[2]
-        for ln in lines:
-            nums = [(m.end(), m.group(0)) for m in NUM.finditer(ln)]
-            ac = ACCT.search(ln)
-            if not nums:
-                continue
-            # budget-year amount: the number whose right edge is nearest the 2025-26 header edge
-            cand = [(abs(e - c2), t) for e, t in nums if e >= hdr[1] + 3]
-            if not cand:
-                continue
-            cur = min(cand)[1]
-            left = ln[:ac.start()] if ac else ln[:min(e for e, _ in nums) - len(nums[0][1])]
-            desc = re.sub(r'\s{2,}', '|', left.strip()).split('|')[-1].strip()
-            if desc.startswith('Generated'):
-                continue
-            rec = {'description': desc, 'account': ac.group(1) if ac else None, 'amount_2025_26': float(cur.replace(',', '')), 'page': pn}
-            (rev if kind == 'revenues' else app).append(rec)
-    return rev, app, enroll
+
+        nearest = min(in_column, key=lambda match: abs(match.end() - column_end))
+        yield {
+            'description': description,
+            'account': account[0] if account else None,
+            'amount_2025_26': parse_number(nearest[0]),
+            'page': page,
+        }
 
 
-def rev_category(r, fund):
-    a = r['account'] or ''
-    d = r['description']
-    if d.startswith('Total') and d != 'Total Tuition':
+def read_enrollment(lines: list[str], page: int) -> Iterator[dict]:
+    """The rows of the enrollment table, with a value or a blank for each of its dates."""
+    ends = find_heading_ends(lines, DATE_HEADING)
+    for line in lines:
+        row = ENROLLMENT_ROW.match(line)
+        if not row:
+            continue
+
+        if not ends:
+            raise ValueError(f'page {page}: the enrollment table has no dates')
+
+        values = [parse_number(value) for value in STUDENTS.findall(row['values'])]
+        if len(values) < len(ends):
+            # A cell is blank, so each value goes in the column whose heading it is nearest to.
+            by_column = {
+                min(range(len(ends)), key=lambda column: abs(ends[column] - match.end())): parse_number(match[0])
+                for match in STUDENTS.finditer(line)
+            }
+            values = [by_column.get(column) for column in range(len(ends))]
+
+        yield {'category': row['category'], 'values': values, 'page': page}
+
+
+def categorize_revenue(line: dict, fund: str) -> str | None:
+    """What the site groups a revenue with. None for a total, whose parts are counted instead."""
+    account, description = line['account'] or '', line['description']
+
+    # "Total Tuition" is a line of its own: the budget does not print its parts.
+    if description.startswith('Total') and description != 'Total Tuition':
         return None
-    if fund == 'general':
-        if a == '10-1210':
-            return 'local_tax_levy'
-        if a == '10-1300':
-            return 'tuition'
-        if a in ('10-303', '10-307', '10-309', '10-310', '10-312', '10-317', '10-320') or d.startswith(('Budgeted Fund Balance', 'Withdrawal', 'Adjustment for Prior', 'Actual Revenues', 'Transfers')):
-            return 'fund_balance_and_other_sources'
-        if a.startswith('10-1'):
-            return 'other_local'
-        if a.startswith('10-3'):
-            return 'state_aid'
-        if a.startswith('10-4'):
-            return 'federal'
-        return 'other'
-    return 'special_revenue_fund' if fund == 'special' else 'debt_service_fund_local_tax_levy' if a == '40-1210' else 'debt_service_fund'
+
+    if fund == 'special':
+        return 'special_revenue_fund'
+
+    if fund == 'debt':
+        return 'debt_service_fund_local_tax_levy' if account == DEBT_SERVICE_LEVY else 'debt_service_fund'
+
+    if account == LOCAL_LEVY:
+        return 'local_tax_levy'
+
+    if account == TUITION:
+        return 'tuition'
+
+    if account in BALANCE_CODES or description.startswith(BALANCE_DESCRIPTIONS):
+        return 'fund_balance_and_other_sources'
+
+    groups = {'10-1': 'other_local', '10-3': 'state_aid', '10-4': 'federal'}
+
+    return groups.get(account[:4], 'other')
 
 
-def tges(year_dir, code, district_label):
-    out = {}
-    names = {'CSG1': 'budgetary_cost_per_pupil', 'CSG2': 'total_classroom_instruction', 'CSG6': 'total_support_services', 'CSG8': 'total_administration',
-             'CSG10': 'total_operations_and_maintenance_of_plant', 'CSG13': 'extracurricular_costs', 'CSG15': 'total_equipment_cost'}
-    for csg, nm in names.items():
-        f = os.path.join(ROOT, 'data', 'raw', 'njdoe_tges', year_dir, csg + '.xlsx')
-        wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
-        rows = list(wb[wb.sheetnames[0]].iter_rows(values_only=True))
-        hdr = [re.sub(r'\s+', ' ', str(c)).strip() if c is not None else None for c in rows[2]]
-        for i, r in enumerate(rows):
-            if r and r[2] is not None and str(r[2]).strip().zfill(4) == code:
-                rec = {'tges_group': r[0], 'file': f'njdoe_tges/{year_dir}/{csg}.xlsx', 'row': i + 1, 'per_pupil': {}}
-                for j, h in enumerate(hdr):
-                    if h and 'Per Pupil Amount' in h:
-                        rec['per_pupil'][h.split(' ')[0]] = {'label': h, 'value': r[j]}
-                    if h and '% of Budgetary Cost' in h and r[j] not in (None, 'N.A.'):
-                        rec.setdefault('share_of_budgetary_cost', {})[h.split(' ')[0]] = r[j]
-                out[nm] = rec
-                break
-    return out
+def add_funds(lines: list[dict]) -> list[dict]:
+    """The revenues with the fund that each is in, and its group on the site.
 
-
-res = {}
-for mc, (folder, tcode, tname) in TOWNS.items():
-    pdf = os.path.join(ROOT, 'data', 'raw', 'njdoe_ufb', folder, 'UFB_2025-26.pdf')
-    rev, app, enroll = parse_ufb(pdf)
+    The budget lists the general fund first, and then the special revenue and debt service funds. Lines without a code
+    are in the same fund as the line above.
+    """
     fund = 'general'
-    for r in rev:
-        acc = r['account'] or ''
-        if acc.startswith('20-'):
+    revenues = []
+    for line in lines:
+        account = line['account'] or ''
+        if account.startswith('20-'):
             fund = 'special'
-        elif acc.startswith('40-'):
+        elif account.startswith('40-'):
             fund = 'debt'
-        r['fund'] = fund
-        r['site_group'] = rev_category(r, fund)
-        if r['description'] == 'Total Operating Budget':
+
+        revenues.append({**line, 'fund': fund, 'site_group': categorize_revenue(line, fund)})
+        if line['description'] == GENERAL_FUND_TOTAL:
             fund = 'special'
-    gf = {}
-    for r in rev:
-        if r['fund'] == 'general' and r['site_group']:
-            gf[r['site_group']] = gf.get(r['site_group'], 0) + r['amount_2025_26']
-    printed_gf = [r['amount_2025_26'] for r in rev if r['description'] == 'Total Operating Budget']
-    dl = [r['amount_2025_26'] for r in rev if r['account'] == '40-1210']
-    lv = gf.get('local_tax_levy', 0) + (dl[0] if dl else 0)
-    res[mc] = {'levies_by_town': levies_by_town(pdf), 'muni_code': mc, 'district': tname, 'school_year': '2025-26',
-               'source_file': f'njdoe_ufb/{folder}/UFB_2025-26.pdf (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
-               'revenue_lines': rev, 'appropriation_lines': app, 'advertised_enrollment_rows': enroll,
-               'local_levy_in_ufb': lv, 'local_levy_general_fund': gf.get('local_tax_levy'), 'local_levy_debt_service': dl[0] if dl else 0, 'general_fund_summary': {k: round(v, 2) for k, v in gf.items()}, 'general_fund_total_printed': printed_gf[0] if printed_gf else None, 'general_fund_lines_sum': round(sum(gf.values()), 2), 'tges_2025_26': tges('2026', tcode, tname)}
-    print(mc, tname, 'rev lines', len(rev), 'app lines', len(app), 'local levy (10-1210 + 40-1210)', lv, '| enroll rows', len(enroll), '| tges', list(res[mc]['tges_2025_26'])[:3])
-    json.dump(res[mc], open(os.path.join(ROOT, 'data', 'interim', 'munibudget', f'school_{mc}.json'), 'w'), indent=1)
+
+    return revenues
+
+
+@cache
+def read_guide_table(root: Path, table: str) -> list[tuple]:
+    """Every row of one of the guide's tables."""
+    path = root / 'data/raw/njdoe_tges' / GUIDE_RELEASE / f'{table}.xlsx'
+    workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
+
+    return list(workbook[workbook.sheetnames[0]].iter_rows(values_only=True))
+
+
+def describe_costs(rows: list[tuple], table: str, code: str) -> dict | None:
+    """A district's row in one of the guide's tables: its cost per student, and part of all costs, in each year."""
+
+    def is_district(row: tuple) -> bool:
+        return bool(row) and str(row[GUIDE_CODE_COLUMN]).strip().zfill(4) == code
+
+    number, row = next(((number, row) for number, row in enumerate(rows, start=1) if is_district(row)), (None, None))
+    if row is None:
+        return None
+
+    headings = [re.sub(r'\s+', ' ', str(cell or '')).strip() for cell in rows[GUIDE_HEADING_ROW]]
+    amounts, shares = {}, {}
+    for heading, value in zip(headings, row, strict=False):
+        # Each heading starts with its school year, e.g. "2023-24 Actual Per Pupil Amount".
+        year = heading.split(' ')[0]
+        if 'Per Pupil Amount' in heading:
+            amounts[year] = {'label': heading, 'value': value}
+
+        if '% of Budgetary Cost' in heading and value not in (None, 'N.A.'):
+            shares[year] = value
+
+    return {
+        'tges_group': row[0],
+        'file': f'njdoe_tges/{GUIDE_RELEASE}/{table}.xlsx',
+        'row': number,
+        'per_pupil': amounts,
+        **({'share_of_budgetary_cost': shares} if shares else {}),
+    }
+
+
+def read_costs_per_student(root: Path, code: str) -> dict[str, dict]:
+    """A district's costs per student, by the site's name for each. Those that the guide does not give are left out."""
+    costs = {name: describe_costs(read_guide_table(root, table), table, code) for table, name in GUIDE_TABLES.items()}
+
+    return {name: cost for name, cost in costs.items() if cost}
+
+
+def find_amount(revenues: list[dict], field: str, value: str) -> float | None:
+    """The amount of the first revenue whose field has a value."""
+    return next((line['amount_2025_26'] for line in revenues if line[field] == value), None)
+
+
+def read_budget(text: str) -> dict:
+    """What the site needs from the text of a district's budget."""
+    revenues, spending, enrollment = [], [], []
+    for number, page in enumerate(text.split('\f'), start=1):
+        lines = page.split('\n')
+        if 'Advertised Revenues' in page:
+            revenues += read_amounts(lines, number)
+        elif 'Advertised Appropriations' in page:
+            spending += read_amounts(lines, number)
+        elif 'Advertised Enrollments' in page:
+            enrollment += read_enrollment(lines, number)
+
+    revenues = add_funds(revenues)
+    general_fund = Counter()
+    for line in revenues:
+        if line['fund'] == 'general' and line['site_group']:
+            general_fund[line['site_group']] += line['amount_2025_26']
+
+    debt_service_levy = find_amount(revenues, 'account', DEBT_SERVICE_LEVY) or 0
+
+    return {
+        'revenue_lines': revenues,
+        'appropriation_lines': spending,
+        'advertised_enrollment_rows': enrollment,
+        'local_levy_in_ufb': general_fund['local_tax_levy'] + debt_service_levy,
+        'local_levy_general_fund': general_fund.get('local_tax_levy'),
+        'local_levy_debt_service': debt_service_levy,
+        'general_fund_summary': {group: round(amount, 2) for group, amount in general_fund.items()},
+        'general_fund_total_printed': find_amount(revenues, 'description', GENERAL_FUND_TOTAL),
+        'general_fund_lines_sum': round(sum(general_fund.values()), 2),
+    }
+
+
+def main() -> None:
+    root = Path.cwd()
+    results = root / 'data/interim/munibudget'
+    results.mkdir(parents=True, exist_ok=True)
+    for town, district in read_districts(root).items():
+        source = f'njdoe_ufb/{district.folder}/UFB_{SCHOOL_YEAR}.pdf'
+        text = subprocess.run(
+            ['pdftotext', '-layout', root / 'data/raw' / source, '-'],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=TIME_LIMIT,
+        ).stdout
+        budget = {
+            'levies_by_town': read_levies_by_town(text),
+            'muni_code': town,
+            'district': district.name,
+            'school_year': SCHOOL_YEAR,
+            'source_file': f'{source} (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
+            **read_budget(text),
+            'tges_2025_26': read_costs_per_student(root, district.code),
+        }
+        (results / f'school_{town}.json').write_text(json.dumps(budget, indent=1))
+        print(
+            f'{town} {district.name}: {len(budget["revenue_lines"])} revenues, '
+            f'{len(budget["appropriation_lines"])} spending lines, levy {budget["local_levy_in_ufb"]:,.0f}'
+        )
+
+
+if __name__ == '__main__':
+    main()

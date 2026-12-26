@@ -51,9 +51,9 @@ for r in R.itertuples():
     if r.section == 'Revenues':
         rev_rows.append((r.muni_code, yr, b, r.column, revcat(r.column), r.num, src, r.source_locator))
     else:
-        app_rows.append((r.muni_code, yr, b, r.column, appcat(r.column), '', '', '', r.num, src, r.source_locator))
+        app_rows.append((r.muni_code, yr, b, r.column, appcat(r.column), '', '', r.num, src, r.source_locator))
 rev = pd.DataFrame(rev_rows, columns=['muni_code', 'year', 'basis', 'line_label', 'category', 'amount', 'source_file', 'source_locator'])
-app = pd.DataFrame(app_rows, columns=['muni_code', 'year', 'basis', 'line_label', 'function', 'object', 'caps', 'is_grant_offset', 'amount', 'source_file', 'source_locator'])
+app = pd.DataFrame(app_rows, columns=['muni_code', 'year', 'basis', 'line_label', 'function', 'object', 'caps', 'amount', 'source_file', 'source_locator'])
 rev.sort_values(['muni_code', 'year', 'basis']).to_csv(f'{OUT}/muni_revenues.csv', index=False); app.sort_values(['muni_code', 'year', 'basis']).to_csv(f'{OUT}/muni_appropriations.csv', index=False)
 print('revenues', len(rev), 'appropriations', len(app), rev.groupby(['basis']).year.agg(['min', 'max']).to_dict('index'))
 # ---------- debt ----------

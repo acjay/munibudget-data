@@ -57,10 +57,10 @@ Component rates sum to published general rate within 0.005: 98.5% of 6129; beyon
 
 Tier 1 town-years unequal: 1205/2019: 88,741.78, 1205/2022: 4,396,768.93, 1205/2023: 5,735,120.37, 1205/2024: -43,468,805.64, 1205/2025: 2,256,604.26, 1205/2026: 2,194,920.84, 1210/2016: -64,144.65, 1210/2018: 32,937.28, 1210/2022: -784,888.46, 1217/2018: 1.00, 1217/2020: -1,463,985.00, 1217/2021: 97,787,946.87, 1217/2022: -50,000.00, 1217/2025: -970,000.00, 1222/2019: -10,754.07, 1222/2025: 293,533.49
 
-## 5. Grant-funded appropriations vs grant revenues
-Grant-funded appropriations = by-service appropriations minus general-budget appropriations (scripts/35). Grant revenues = UFB "Public and Private Revenue" + "Additional Revenue Offset by Appropriations" (anticipated).
-5285 town-years with both; equal within $1: 423 (8.0%); appropriations exceed revenue by more than $1: 4605; revenue exceeds appropriations by more than $1: 257.
-Cause verified in documents for Metuchen 2024 and Edison 2026: appropriations (FCOA 40-999) exceed revenues (FCOA 10-001) by exactly the "match" lines the town funds itself ($38,800 = three firefighter/opioid grant matches; $89,569 = $9,569 + $80,000). The difference is therefore expected to be mostly local match and is NOT an error; it has not been verified for the other town-years.
+## 5. Spending outside the general budget vs the revenue that pays for it
+Spending outside the general budget = by-service appropriations minus general-budget appropriations (scripts/35): grants, open space, trust funds and utilities together. The revenue is the other funds' anticipated revenue plus the grants, which the form counts inside general-budget revenue.
+5284 town-years. All together: $25.32 billion of spending, $22.50 billion of other funds' revenue and $3.41 billion of grants. Within 5% in 3567 town-years (68%).
+Towns do not all fill in the form the same way: in the 2024 budget of Piscataway (1217), for example, the grants column is empty and the grants are in the general budget. So this spending cannot be split into grants and other funds, and must not be shown as grants.
 
 ## 6. Join orphans
 - ratables: 0 muni_codes not in municipalities.csv []

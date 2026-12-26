@@ -11,7 +11,7 @@ Source: DLGS **User-Friendly Budget (UFB) Database** (`data/raw/dlgs/budgets/UFB
 | `ufb_general_budget` | revenues / appropriations | "Total General Budget Revenues" / "General Budget Appropriations" | the general (current-fund) budget as on the state budget form; the appropriations side EXCLUDES Public & Private Programs Offset by Revenues (FCOA 40-999) — verified in `docs/spot-checks.md` |
 | `ufb_budget_by_service` | appropriations | "Total Appropriations by Service Type (Current Year)" | budget by service type; includes grant-funded programs and dedicated utility budgets, so its total equals `ufb_anticipated_budget` revenues in about 73% of town-years (see docs/checks.md, check 4) |
 | `ufb_modified_prior_year` | appropriations | "Total Modified Appropriations by Service Type (Prior Year)" | prior-year appropriations as modified by transfers |
-| `ufb_derived_grant_funded` | appropriations | derived | `ufb_budget_by_service` minus `ufb_general_budget` per function = grant-funded programs (`is_grant_offset = True`) |
+| `ufb_outside_general_budget` | appropriations | derived | `ufb_budget_by_service` minus `ufb_general_budget` per function = everything outside the general budget: grants, open space, trust funds and utilities, which the database does not separate. Not a figure for grants |
 
 ## Revenue categories (`muni_revenues.category`)
 

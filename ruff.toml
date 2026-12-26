@@ -29,7 +29,6 @@ extend-exclude = [
   "scripts/32_ads_debt.py",
   "scripts/33_service_providers.py",
   "scripts/34_spot_checks.py",
-  "scripts/35_grant_funded_derived.py",
   "scripts/36_tier1_summary.py",
   "scripts/37_coverage.py",
   "scripts/40_tier2_town_docs.py",

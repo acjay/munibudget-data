@@ -89,13 +89,14 @@ for k, (tc, geo, why) in OVR.items():
     if geo: m.at[i, 'GEOID'] = geo; m.at[i, 'ALAND_SQMI'] = g[g.GEOID == geo].ALAND_SQMI.iloc[0]
     print('OVERRIDE', k, m.at[i, 'name'], '->', tc, '|', why)
 # Slips in the DLGS list's names: a doubled "City", a misspelling, or the wrong type of municipality. Each correction agrees with both the
-# Census Gazetteer and the Division of Taxation. Applied after the joins above, which match on the names as listed.
+# Census Gazetteer and the Division of Taxation, except Essex Fells: Taxation lists it as a township too, but the Census and the borough's own
+# website call it a borough. Applied after the joins above, which match on the names as listed.
 NAME_FIXES = {  # muni_code: (as listed, corrected)
  '0113': ('Hammonton Township', 'Hammonton Town'), '0115': ('Longport City', 'Longport Borough'), '0117': ('Mullica City', 'Mullica Township'),
  '0319': ('Maple Shade Borough', 'Maple Shade Township'), '0414': ('Gloucester City City', 'Gloucester City'), '0419': ('Hi-nella Borough', 'Hi-Nella Borough'),
  '0425': ('Mount Ephrain Borough', 'Mount Ephraim Borough'), '0508': ('Ocean City City', 'Ocean City'), '0605': ('Fairfield Borough', 'Fairfield Township'),
  '0707': ('Fairfield Borough', 'Fairfield Township'), '0711': ('Maplewood Township.', 'Maplewood Township'), '0906': ('Jersey City City', 'Jersey City'),
- '0910': ('Union City City', 'Union City')}
+ '0910': ('Union City City', 'Union City'), '0706': ('Essex Fells Township', 'Essex Fells Borough')}
 for k, (listed, corrected) in NAME_FIXES.items():
     i = m.index[m.muni_code == k][0]
     if m.at[i, 'name'] != listed: sys.exit(f'{k} is no longer listed as {listed!r}: remove its correction from NAME_FIXES')

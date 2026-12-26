@@ -8,7 +8,7 @@ It follows "Reorganizing staging" in the plan (docs/data-pipeline.md in acjay/mu
 
 `run` appends each result to data/interim/reorganize/results.jsonl and skips files already there, so it
 can be stopped and started again. It holds at most one file per website on disk at a time.
-Set TIDY_DIR to a folder with every tidy table, including those too large for git.
+It reads the tables in data/tidy/, so run `scripts/tables.py fetch` first.
 
 ## Which files move
 
@@ -42,6 +42,7 @@ import r2
 from source_records import SOURCES, Covers, SourceRecord, Version, write_record
 
 ROOT = Path(__file__).resolve().parent.parent
+TIDY = ROOT / 'data/tidy'
 STAGED = '2026-12/raw/'
 RESULTS = ROOT / 'data/interim/reorganize/results.jsonl'
 PATHS_CSV = SOURCES / 'staging-paths.csv'
@@ -143,10 +144,10 @@ def cited_paths(manifest: dict[str, dict[str, str]]) -> tuple[set[str], dict[str
     citations: set[str] = set()
     documents: dict[str, tuple[str, str]] = {}
 
-    tables = sorted(Path(os.environ.get('TIDY_DIR', ROOT / 'data/tidy')).glob('*.csv'))
+    tables = sorted(TIDY.glob('*.csv'))
     missing = {'muni_appropriations', 'muni_revenues', 'school_outcomes_2024'} - {table.stem for table in tables}
     if missing:
-        sys.exit(f'Set TIDY_DIR to a folder with every tidy table: {", ".join(sorted(missing))} not found.')
+        sys.exit(f'Run scripts/tables.py fetch first: {", ".join(sorted(missing))} not found.')
 
     for table in tables:
         with open(table, newline='') as file:
@@ -207,7 +208,7 @@ def read_towns() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
     """Each town's (code, name) by its slug, with and without its form, and county codes by name."""
     towns: dict[str, tuple[str, str]] = {}
     counties: dict[str, str] = {}
-    with open(ROOT / 'data/tidy/municipalities.csv', newline='') as file:
+    with open(TIDY / 'municipalities.csv', newline='') as file:
         rows = list(csv.DictReader(file))
 
     for row in rows:

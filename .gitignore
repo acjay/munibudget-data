@@ -6,16 +6,9 @@ data/interim/
 # raw files live in R2 (munibudget-staging/2026-12/raw); only the manifest is in git
 data/raw/*
 !data/raw/manifest.csv
-# tables over 25 MB live in R2 (munibudget-staging/2026-12/tidy)
-data/tidy/muni_appropriations.csv
-data/tidy/muni_revenues.csv
-data/tidy/school_outcomes_2017.csv
-data/tidy/school_outcomes_2018.csv
-data/tidy/school_outcomes_2019.csv
-data/tidy/school_outcomes_2022.csv
-data/tidy/school_outcomes_2023.csv
-data/tidy/school_outcomes_2024.csv
-data/tidy/school_outcomes_2025.csv
+# derived tables live in R2 (tables/index.json); only the ones filled in by hand are in git
+data/tidy/*
+!data/tidy/park_restrooms.csv
 .venv/
 node_modules/
 .ruff_cache/

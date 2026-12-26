@@ -3,7 +3,7 @@
 Open data collection for explaining New Jersey town finances to residents and comparing towns fairly. Scope of this delivery: statewide data (all 564 municipalities) + Tier 1 (Metuchen, Edison, Woodbridge, Highland Park, South Plainfield, Piscataway). Start with `docs/report.md`.
 
 - `data/raw/<source>/` raw downloads, unchanged; `data/raw/manifest.csv` (path, source, url, retrieved_at, sha256, notes, found_on). Only the manifest is in git (see `.gitignore`); the files are copied to the R2 bucket `munibudget-staging` under `2026-12/raw/`, or can be downloaded again from the manifest URL and checked against the sha256.
-- `data/tidy/*.csv` tidy tables (whole nominal dollars, long format, every row has `source_file` and `source_locator`). Tables over 25 MB (`muni_appropriations`, `muni_revenues`, most `school_outcomes_<year>`) are not in git; they are in staging under `2026-12/tidy/`. `data/interim/` is scratch/derived (not in git); also in staging).
+- `data/tidy/*.csv` tidy tables (whole nominal dollars, long format, every row has `source_file` and `source_locator`). They are stored in R2, not in git: see "Derived tables" below. `data/interim/` is scratch/derived (not in git); also in staging).
 - `docs/` `report.md`, `sources.md`, `gaps.md`, `tiers.md`, `category-mapping.md`, `checks.md` (automated checks), `spot-checks.md` (hand-verifiable comparisons with the original documents).
 - `scripts/` re-runnable; the town list lives in the scripts' `TOWN` / tier definitions (`scripts/10_build_municipalities.py` sets tiers; `31`, `32`, `33`, `34`, `36` take the Tier 1 list from their `TOWN`/`TOWNS` dicts).
 
@@ -42,7 +42,7 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 - **Store a new version:** `python3 -I scripts/tables.py publish --commit <sha>`, after a script changes a table. Then commit the index.
 - **See what changed:** `python3 -I scripts/tables.py diff origin/main` lists the rows and cells that differ, as Markdown. Put its output in the pull request, so that changes to figures can be reviewed.
 
-The smaller tables are also still in git, in `data/tidy/`, until the scripts that read them from there fetch them instead. `park_restrooms.csv` is filled in by hand, so it stays.
+None of these tables is in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. The one exception is `park_restrooms.csv`, which is filled in by hand and stays in git.
 
 ## Rebuilding the tables (2026-12-26)
 

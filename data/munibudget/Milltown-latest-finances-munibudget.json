@@ -5412,7 +5412,8 @@
     }
    }
   },
-  "not_collected": "the county's own adopted budget (total budget, county tax levy before apportionment) and a separately printed apportionment ratio; see missing_from_this_draft"
+  "county_budget": "data/counties/middlesex.json",
+  "not_collected": "a separately printed apportionment ratio; see missing_from_this_draft"
  },
  "census_acs": {
   "year": "ACS 5-year 2020-2024",
@@ -6288,9 +6289,9 @@
  ],
  "missing_from_this_draft": [
   {
-   "item": "Middlesex County adopted budget (total budget, county tax levy before apportionment) and a printed apportionment ratio",
-   "tried": "county site hosts are not reachable from the workspace (gaps G-17); the county levy apportioned to this town and the county totals are from the Abstract of Ratables",
-   "next": "download the county adopted budget in a browser or approve a fetch route"
+   "item": "a printed apportionment ratio for the county levy",
+   "tried": "the Abstract of Ratables gives each town's levy but not the ratio; the share here is computed from it",
+   "next": "the county board of taxation's equalization table may print it"
   },
   {
    "item": "condominium parcels in buildings of 5 or more units",

@@ -1,0 +1,23 @@
+{
+  "id": "chatham-township/annual-debt-statement/2025/1405-ads-filed-2025",
+  "title": "Chatham Township annual debt statement, 2025 (1405 ads filed 2025)",
+  "publisher": "Chatham Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1405"
+  },
+  "originalUrl": "https://chathamtownship.org/wp-content/uploads/1405_ads_filed_2025.pdf",
+  "foundAt": "https://chathamtownship.org/departments/finance/documents-files/",
+  "recipe": "towns/chatham-township",
+  "versions": [
+    {
+      "sha256": "ff2bc37c5c3a346ff6335befe5cbbcf3690b79a622fcb55812e0908ddf9dda21",
+      "bytes": 615822,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:24:03Z",
+      "etag": "\"697a5204-9658e\"",
+      "lastModified": "2026-01-28T18:14:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

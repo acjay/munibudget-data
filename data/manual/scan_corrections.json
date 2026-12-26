@@ -530,7 +530,7 @@
       {
         "page": 42,
         "line": "4,043,450.00",
-        "read": "CAPS\u201d                                         4,043,450.00",
+        "read": "CAPS”                                         4,043,450.00",
         "printed": "Total Other Operations - Excluded from \"CAPS\"  34-300  4,043,450.00"
       },
       {
@@ -620,6 +620,14 @@
         "line": "41-501",
         "read": "2,979.15",
         "printed": "2,579.15"
+      }
+    ],
+    "town_chatham_township/2026/1405_certifiedadoptbudget_2026.pdf": [
+      {
+        "page": 14,
+        "line": "08-103",
+        "read": "7,900.00",
+        "printed": "7,500.00"
       }
     ]
   }

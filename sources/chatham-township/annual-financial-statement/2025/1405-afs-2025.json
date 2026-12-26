@@ -1,0 +1,23 @@
+{
+  "id": "chatham-township/annual-financial-statement/2025/1405-afs-2025",
+  "title": "Chatham Township annual financial statement, 2025 (1405 afs 2025)",
+  "publisher": "Chatham Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1405"
+  },
+  "originalUrl": "https://chathamtownship.org/wp-content/uploads/1405_afs_2025.pdf",
+  "foundAt": "https://chathamtownship.org/departments/finance/documents-files/",
+  "recipe": "towns/chatham-township",
+  "versions": [
+    {
+      "sha256": "155576b54cf3d18693328fa826fed54ef0976bf2b11839668852cffe26b9a395",
+      "bytes": 1082596,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T08:24:05Z",
+      "etag": "\"6984c8d4-1084e4\"",
+      "lastModified": "2026-02-05T16:44:04Z",
+      "origin": "fetched"
+    }
+  ]
+}

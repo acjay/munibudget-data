@@ -42,11 +42,12 @@ P('\n## 4. UFB anticipated revenues total = appropriations by service total (tol
 P(pd.DataFrame({'town_years': j.groupby('year').size(), 'unequal': j.groupby('year').off.sum()}).to_markdown())
 tt = j.reset_index(); tt = tt[tt.muni_code.isin(mun[mun.tier == '1'].muni_code)]
 P('\nTier 1 town-years unequal: ' + (', '.join(f'{a}/{b}: {d:,.2f}' for a, b, d in tt[tt.off][['muni_code', 'year', 'diff']].values) or 'none'))
-# 5 grants (derived grant-funded appropriations vs grant revenues; run scripts/35 first)
-gg = pd.read_csv(f'{I}/check_grants.csv', dtype={'muni_code': str}); gg['ge'] = gg['diff'] <= 1
-P('\n## 5. Grant-funded appropriations vs grant revenues\nGrant-funded appropriations = by-service appropriations minus general-budget appropriations (scripts/35). Grant revenues = UFB "Public and Private Revenue" + "Additional Revenue Offset by Appropriations" (anticipated).')
-P(f'{len(gg)} town-years with both; equal within $1: {(gg["diff"].abs() <= 1).sum()} ({(gg["diff"].abs() <= 1).mean()*100:.1f}%); appropriations exceed revenue by more than $1: {(gg["diff"] < -1).sum()}; revenue exceeds appropriations by more than $1: {(gg["diff"] > 1).sum()}.')
-P('Cause verified in documents for Metuchen 2024 and Edison 2026: appropriations (FCOA 40-999) exceed revenues (FCOA 10-001) by exactly the "match" lines the town funds itself ($38,800 = three firefighter/opioid grant matches; $89,569 = $9,569 + $80,000). The difference is therefore expected to be mostly local match and is NOT an error; it has not been verified for the other town-years.')
+# 5 spending outside the general budget (run scripts/35 first)
+og = pd.read_csv(f'{I}/check_outside_general_budget.csv', dtype={'muni_code': str}); og['paid'] = og.other_fund_revenue + og.grant_revenue
+near = (og.outside_general_budget - og.paid).abs() <= 0.05 * og.outside_general_budget.abs().clip(lower=1000)
+P('\n## 5. Spending outside the general budget vs the revenue that pays for it\nSpending outside the general budget = by-service appropriations minus general-budget appropriations (scripts/35): grants, open space, trust funds and utilities together. The revenue is the other funds\' anticipated revenue plus the grants, which the form counts inside general-budget revenue.')
+P(f'{len(og)} town-years. All together: ${og.outside_general_budget.sum()/1e9:.2f} billion of spending, ${og.other_fund_revenue.sum()/1e9:.2f} billion of other funds\' revenue and ${og.grant_revenue.sum()/1e9:.2f} billion of grants. Within 5% in {near.sum()} town-years ({near.mean()*100:.0f}%).')
+P('Towns do not all fill in the form the same way: in the 2024 budget of Piscataway (1217), for example, the grants column is empty and the grants are in the general budget. So this spending cannot be split into grants and other funds, and must not be shown as grants.')
 # 6 orphans
 sd = pd.read_csv(f'{T}/school_districts.csv', dtype=str); dem = pd.read_csv(f'{T}/demographics.csv', dtype={'muni_code': str}, usecols=['muni_code'])
 P('\n## 6. Join orphans')

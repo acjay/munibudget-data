@@ -67,6 +67,17 @@ Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesserac
 6. **Verify** (not optional): compare OCR totals with the independent figures (UFB general-budget revenue, Taxation levy) and look at page images for a sample (`pdftoppm -r 100 -png`). Tier 2 result: 19 of 19 OCR revenue totals equal the UFB figure to the cent and 29 of 29 sampled values equal the printed page (`docs/ocr-results.md`).
 7. **Limits found.** OCR misreads the FCOA code on many pages (`13.299`, `34499`), so the strict rule rejects those lines and 34-499 is rarely read; low-quality scans (Jamesburg 2018: 52 of 56 pages unreadable) give nothing; raising the resolution to 300 dpi did not help in one trial. Check 7 of `30_checks.py` compares 07-199 with the municipal + library levy only, so it differs for towns with a school levy in the budget (07-191, New Brunswick) or a State fiscal-year budget (North Brunswick); read such differences before calling them data errors.
 
+### 2.6 Scanned budgets, line by line (script 59, 2026-12-26)
+
+Section 2.5 reads only totals. To read every line of a scanned budget:
+
+1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
+2. Scripts 60 and 61 then read `<out.txt>` as they read any other budget.
+3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
+4. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work.
+
+A balanced total does not rule out two misread lines that cancel out, or a misread label.
+
 ## 3. Checks and spot-checks (run after any pull)
 `30_checks.py` writes `docs/checks.md` (class sums, rate x value vs levy, levy components, budget PDFs vs tidy tables, orphans); `34_spot_checks.py` writes `docs/spot-checks.md` (at least five figures per Tier 1 town re-read from the original with a separate parser). A re-run should reproduce the same exact matches; any new DIFF is listed, not hidden.
 

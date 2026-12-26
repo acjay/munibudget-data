@@ -1,0 +1,112 @@
+{
+  "about": "Text that Tesseract misread in scanned budgets, each corrected by looking at the scan. The page counts from 1 in the PDF. 'line' is text that picks out the line, 'read' is what Tesseract read, and 'printed' is what the page shows.",
+  "scans": {
+    "town_plainsboro/2025/Archive.aspx__2025_Adopted_Budget.pdf": [
+      {
+        "page": 28,
+        "line": "26-310",
+        "read": "ees",
+        "printed": "532,250.00"
+      },
+      {
+        "page": 30,
+        "line": "25-260",
+        "read": "9,800.00",
+        "printed": "5,800.00"
+      },
+      {
+        "page": 31,
+        "line": "Street Lighting",
+        "read": "31435",
+        "printed": "31-435"
+      }
+    ],
+    "town_new_brunswick/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "08-101",
+        "read": "       08-101",
+        "printed": "Surplus Anticipated  08-101"
+      },
+      {
+        "page": 11,
+        "line": "08-236",
+        "read": "4,500.00",
+        "printed": "1,500.00"
+      },
+      {
+        "page": 13,
+        "line": "09-202",
+        "read": "Receipts Tax",
+        "printed": "Energy Receipts Tax"
+      },
+      {
+        "page": 27,
+        "line": "20-155",
+        "read": "432,300.00",
+        "printed": "132,300.00"
+      },
+      {
+        "page": 27,
+        "line": "377,649.55",
+        "read": "(20-1551.",
+        "printed": "20-155 1"
+      },
+      {
+        "page": 28,
+        "line": "496,374.94",
+        "read": "Exspenses",
+        "printed": "Expenses"
+      },
+      {
+        "page": 29,
+        "line": "34,326",
+        "read": "34,326.60",
+        "printed": "34,326.50"
+      },
+      {
+        "page": 31,
+        "line": "17.185,949.40",
+        "read": "18,818,218.18o",
+        "printed": "Salaries and Wages  25-240 1  18,818,218.18"
+      },
+      {
+        "page": 32,
+        "line": "25-265",
+        "read": "42,891,220.50",
+        "printed": "12,891,220.50"
+      },
+      {
+        "page": 44,
+        "line": "Congregate",
+        "read": "Title Il ",
+        "printed": "Title III "
+      },
+      {
+        "page": 44,
+        "line": "2024 Info",
+        "read": "Title Ill ",
+        "printed": "Title III "
+      },
+      {
+        "page": 45,
+        "line": "41-651",
+        "read": "Sis bob El",
+        "printed": "215,000.00"
+      },
+      {
+        "page": 51,
+        "line": "45-930",
+        "read": "4,070,000.00",
+        "printed": "1,070,000.00"
+      },
+      {
+        "page": 54,
+        "line": "Subtotal General Appropriations",
+        "read": "34.400",
+        "printed": "34-400"
+      }
+    ],
+    "town_milltown/2025/2025-Adopted-Budget---Milltown__2025_Adopted_Budget_-_Milltown.pdf": []
+  }
+}

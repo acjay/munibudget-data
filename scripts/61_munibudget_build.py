@@ -90,7 +90,7 @@ for r in R:
     revs.append(rec)
 
 # ---------------- appropriations ----------------
-APP_TOTAL_CODES = {'34-199', '34-201', '34-209', '34-299', '34-300', '34-303', '34-305', '34-309', '34-399', '34-400', '34-499', '40-999', '42-999', '44-999', '45-999', '46-999', '22-999', '36-999'}
+APP_TOTAL_CODES = {'34-199', '34-201', '34-209', '34-299', '34-300', '34-303', '34-305', '34-309', '34-399', '34-400', '34-499', '40-999', '42-999', '44-999', '45-999', '46-999', '22-999', '36-999', '48-999', '29-409', '29-410'}
 apps, app_totals = [], {}
 
 
@@ -115,6 +115,8 @@ def classify_app(r, lab):
         return 'capital', 'FCOA 44 capital improvements'
     if code == '50-899':
         return 'uncollectedTaxReserve', 'FCOA 50-899 reserve for uncollected taxes'
+    if pre == '23':
+        return 'insurance', 'FCOA 23 or insurance heading/label'
     if code.startswith('36-') or re.search(r'RETIREMENT|PENSION|SOCIAL SECURITY|PFRS|PERS\b', L):
         return 'pensions', 'FCOA 36 statutory pension and social-security contributions'
     if pre == '23' or re.search(r'INSURANCE', par + ' ' + L):
@@ -145,6 +147,8 @@ def classify_app(r, lab):
         return 'other', 'health and human services'
     if pre == '37':
         return 'other', 'judgments'
+    if pre == '48':
+        return 'debtService', 'FCOA 48 debt of a Type I school district, which the town itself pays'
     if pre == '46':
         return 'other', 'deferred charges'
     if pre == '30':
@@ -168,8 +172,8 @@ for r in A:
         app_totals['34-499'] = (r['amount'], r['page']); continue
     if code in ('34-201',) or (not code and re.match(r'^\([A-Z]-?\d?\)', r['label'])):
         continue
-    if code == '50-899' and any(a['fcoa'] == '50-899' for a in apps):
-        continue            # the closing summary page prints the reserve a second time
+    if code in ('50-899', '29-405') and any(a['fcoa'] == code for a in apps):
+        continue            # the closing summary page prints the reserve, and any transfer to the school board, a second time
     # Cranbury prints a department's name only on its salaries line ("POLICE S&W"), with a bare "OE" line below it.
     salaries = re.fullmatch(r'(?P<department>.+?) S\s?&\s?W', previous_app['label'].strip()) if previous_app else None
     if r['label'].strip() == 'OE' and not r['parent'] and salaries and r['fcoa'] and r['fcoa'] == previous_app['fcoa']:
@@ -180,6 +184,8 @@ for r in A:
     cat, rule = classify_app(r, r['label'] if not r['parent'] else (r['label'] + ' | ' + r['parent']))
     sec = r['section'] or ''
     inside = True if ('within' in sec.lower() or 'statutory' in sec.lower()) else False if 'excluded' in sec.lower() else None
+    if code and re.match(r'48-9|29-40[5-9]', code):
+        inside = False      # school lines of a town whose school district is part of the town government (Type I)
     rec = {'category': cat, 'label_in_source': lab, 'fcoa': code, 'amount': r2(r['amount']), 'inside_cap': inside, 'budget_section': sec[:60],
            'category_rule': rule, 'source_page': r['page'], 'source_sheet': r['sheet']}
     if r['suffix']:

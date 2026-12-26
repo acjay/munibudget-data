@@ -22,7 +22,7 @@ One JSON file for each covered town, which the site is built from. The aim is to
 3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`).
 4. `71_cite_sources.py` adds the source records.
 
-To change or add a town, edit those two lists, rebuild, and copy `data/munibudget/` back from the rebuilt folder.
+To change or add a town, edit those two lists, rebuild, and publish the rebuilt folder's files (below).
 
 `docs/gaps.md`, G-47 and G-53, say what each town lacks.
 
@@ -69,9 +69,19 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 
 These tables are not in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. Two are in git as well: `park_restrooms.csv`, which is filled in by hand, and `municipalities.csv`, which the site copies from here (`npm run data:pull` in `acjay/munibudget`). When `municipalities.csv` changes, publish it and commit it together: a test checks that the two copies match.
 
+## The site's files in R2 (2026-12-26)
+
+The towns' and the county's files are built from the tables and documents, so they are stored in R2 too, gzipped, at `tables/site_files/<name>/<sha256>.json.gz`. `site-files/index.json` lists the current version of each: where the file belongs, and the hashes of the stored file and of the JSON inside it. `scripts/site_files.py` works with them:
+
+- **Store new versions:** `python3 -I scripts/site_files.py publish <rebuilt folder>` stores the files that changed, copies them to `data/`, and updates the index. A file with only a new date is left as it was.
+- **Get them:** `python3 -I scripts/site_files.py fetch` downloads the current files to `data/`.
+- **See what changed:** `python3 -I scripts/site_files.py diff origin/main` lists each changed figure, and groups other changes by field, as Markdown. Put its output in the pull request.
+
+For now the files are in git as well, because the site still copies them from there. A test checks that the two agree. Once the site reads them from R2, they leave git.
+
 ## Rebuilding the tables and the towns' files (2026-12-26)
 
-`python3 -I scripts/rebuild.py <folder>` builds every table, every town's file and the county's file from the originals stored in R2, in a separate folder. It compares each table with the index, and each file with the one in the repository. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only what was meant to change should differ. Its `STEPS` list is the run order for the scripts.
+`python3 -I scripts/rebuild.py <folder>` builds every table, every town's file and the county's file from the originals stored in R2, in a separate folder. It compares each table with the index, and each town's or county's file with `site-files/index.json`. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only what was meant to change should differ. Its `STEPS` list is the run order for the scripts.
 
 The rebuilt folder also has everything the checks read. Run them from inside it, by their full path (`python3 -I <repository>/scripts/30_checks.py`, then `34_spot_checks.py`), and copy `docs/checks.md` and `docs/spot-checks.md` back if they change. `30_checks.py` needs `tabulate`.
 

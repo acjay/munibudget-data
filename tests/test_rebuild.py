@@ -51,13 +51,3 @@ def test_a_failure_stops_the_steps_that_need_it(tmp_path: Path, monkeypatch: pyt
 
     assert rebuild.STEPS['debt statements'].script not in ran
     assert rebuild.STEPS['demographics'].script in ran
-
-
-def test_differing_fields_names_each_place() -> None:
-    old = {'prepared': '2026-12-01', 'debt': {'net': 1, 'gross': 2}, 'lines': [{'amount': 5}, {'amount': 6}]}
-    new = {'prepared': '2026-12-26', 'debt': {'net': 1}, 'lines': [{'amount': 5}, {'amount': 7}], 'taxes': 3}
-    assert rebuild.differing_fields(old, new) == ['.debt.gross', '.lines[1].amount', '.taxes']
-
-
-def test_only_the_files_own_date_is_ignored() -> None:
-    assert rebuild.differing_fields({'debt': {'prepared': 1}}, {'debt': {'prepared': 2}}) == ['.debt.prepared']

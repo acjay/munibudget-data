@@ -1,60 +1,186 @@
-#!/usr/bin/env python3
-"""Assemble data/tidy/ratables.csv (base rows + property-class rows) and data/tidy/avg_residential_bill.csv.
- class rows: DLGS NNlirateables.xls (2016-2022, 'Property Value Classification') and MOD-IV tax lists (2021-2026, data/interim/modiv_class_YYYY.csv from 12_modiv_aggregate.py).
- avg residential: DLGS NNtaxes.xls (2016-2022) + Taxation 'Average Residential Statistics' PDFs (2022-2026)."""
-import pandas as pd, numpy as np, xlrd, re, os, pdfplumber, warnings
-warnings.filterwarnings('ignore')
-RAW = 'data/raw'; OUT = 'data/tidy'; INT = 'data/interim'
-muni = pd.read_csv(f'{OUT}/municipalities.csv', dtype=str)
-by_dlgs = set(muni.muni_code); tax2dlgs = muni.set_index('tax_cd_code').muni_code.to_dict()
-rows = []
-# ---- DLGS lirateables ----
-CLS = [('1', 'Vacant Land Parcels', 'Vacant Land Value'), ('2', 'Residential Parcels', 'Residential Value'), ('3A', 'Farm Homestead Parcels', 'Farm Homestead Value'),
-       ('3B', 'Farm Land Parcels', 'Farm Land Value'), ('4A', 'Commercial Parcels', 'Commercial Value'), ('4B', 'Industrial Parcels', 'Industrial Value'),
-       ('4C', 'Apartment Parcels', 'Apartment Value')]
-for yy in range(16, 23):
-    f = f'dlgs/property_tax/{yy}lirateables.xls'; sh = xlrd.open_workbook(f'{RAW}/{f}').sheet_by_index(0)
-    hd = [str(v).strip() for v in sh.row_values(1)]
-    ix = {h: i for i, h in enumerate(hd)}
-    for r in range(2, sh.nrows):
-        row = sh.row_values(r); code = str(row[0]).strip()
-        if code not in by_dlgs: continue
-        for cl, pc, vc in CLS:
-            p, v = row[ix[pc]], row[ix[vc]]
-            rows.append((code, 2000 + yy, cl, p if p != '' else np.nan, v if v != '' else np.nan, f, f'{sh.name}|row {r+1}|{pc} / {vc}'))
-# ---- MOD-IV ----
-for y in range(2021, 2027):
-    d = pd.read_csv(f'{INT}/modiv_class_{y}.csv', dtype={'muni_tax_code': str, 'property_class': str})
-    d['muni_code'] = d.muni_tax_code.map(tax2dlgs)
-    miss = d[d.muni_code.isna()].muni_tax_code.unique()
-    if len(miss): print(y, 'MOD-IV codes without municipality:', list(miss)[:10])
-    d = d.dropna(subset=['muni_code'])
-    for _, r in d.iterrows():
-        rows.append((r.muni_code, y, r.property_class, r.parcels, r.net_value, f'nj_taxation/modiv/modiv-{y}.zip', f'sum of NET-VALUE (cols 439-447) over records with PROPERTY-CLASS={r.property_class}; COUNTY-DISTRICT={r.muni_tax_code}; via data/interim/modiv_class_{y}.csv'))
-cls = pd.DataFrame(rows, columns=['muni_code', 'year', 'property_class', 'parcel_count', 'assessed_value', 'source_file', 'source_locator'])
-base = pd.read_csv(f'{INT}/ratables_base.csv', dtype={'muni_code': str})
-rat = pd.concat([base, cls], ignore_index=True)[['muni_code', 'year', 'property_class', 'parcel_count', 'assessed_value', 'source_file', 'source_locator']]
-rat.sort_values(['muni_code', 'year', 'property_class', 'source_file']).to_csv(f'{OUT}/ratables.csv', index=False)
-print('ratables', len(rat), rat.property_class.value_counts().to_dict())
-# ---- average residential ----
-av = pd.read_csv(f'{INT}/avg_residential_dlgs.csv', dtype={'muni_code': str})
-av['avg_res_line_items'] = np.nan; av['n_sales'] = np.nan; av['avg_sales_price'] = np.nan
-pdf_rows = []
-pat6 = re.compile(r'^(\d{4})\s+(.+?)\s+([\d,]+)\s+\$([\d,]+)\s+\$([\d,]+)\s+([\d,]+)\s+\$([\d,\.]+)$')
-pat5 = re.compile(r'^(\d{4})\s+(.+?)\s+([\d,]+)\s+\$([\d,]+)\s+([\d,]+)\s+\$([\d,\.]+)$')
-fx = lambda s: float(s.replace(',', ''))
-for y in range(2022, 2027):
-    f = f'nj_taxation/avg_residential/{y}AvgResStat.pdf'
-    with pdfplumber.open(f'{RAW}/{f}') as pdf:
-        for pn, pg in enumerate(pdf.pages, 1):
-            for ln in (pg.extract_text() or '').split('\n'):
-                m = pat6.match(ln.strip())
-                if m: pdf_rows.append((tax2dlgs.get(m[1]), y, fx(m[4]), fx(m[5]), fx(m[3]), fx(m[6]), fx(m[7]), f, f'p.{pn}|{ln.strip()[:60]}')); continue
-                m = pat5.match(ln.strip())
-                if m: pdf_rows.append((tax2dlgs.get(m[1]), y, fx(m[4]), np.nan, fx(m[3]), fx(m[5]), fx(m[6]), f, f'p.{pn}|{ln.strip()[:60]}'))
-pr = pd.DataFrame(pdf_rows, columns=['muni_code', 'year', 'avg_assessed_value', 'avg_tax_bill', 'avg_res_line_items', 'n_sales', 'avg_sales_price', 'source_file', 'source_locator'])
-print('avg PDF rows by year', pr.groupby('year').size().to_dict(), 'unmapped', pr.muni_code.isna().sum())
-pr = pr.dropna(subset=['muni_code'])
-allav = pd.concat([av, pr], ignore_index=True)[['muni_code', 'year', 'avg_assessed_value', 'avg_tax_bill', 'avg_res_line_items', 'n_sales', 'avg_sales_price', 'source_file', 'source_locator']]
-allav.sort_values(['muni_code', 'year', 'source_file']).to_csv(f'{OUT}/avg_residential_bill.csv', index=False)
-print('avg_residential_bill', len(allav))
+"""Makes the tables of property values, data/tidy/ratables.csv, and of average tax bills, avg_residential_bill.csv.
+
+  python3 -I scripts/14_class_ratables_avgres.py
+
+Run it in a folder made by rebuild.py, after scripts 12 and 13, whose results in data/interim/ it adds to:
+
+- For property values, it adds the number and value of properties in each class, such as homes or farms. For 2016 to 2022
+  they are from the Division of Local Government Services' workbooks, and from 2021 from the tax lists that script 12
+  added up, so 2021 and 2022 have both.
+- For average tax bills, it adds the Division of Taxation's reports, from 2022.
+"""
+
+import math
+import re
+from collections.abc import Iterator
+from pathlib import Path
+from typing import NamedTuple
+
+import pandas as pd
+import pdfplumber
+import xlrd
+
+RAW = Path('data/raw')
+TABLES = Path('data/tidy')
+INTERIM = Path('data/interim')
+
+CLASS_WORKBOOK_YEARS = range(2016, 2023)
+TAX_LIST_YEARS = range(2021, 2027)
+AVERAGE_REPORT_YEARS = range(2022, 2027)
+
+# The codes of the classes of property, by what DLGS's workbooks call them. The columns are "Vacant Land Parcels" and
+# "Vacant Land Value", and so on.
+CLASS_NAMES = {
+    '1': 'Vacant Land',
+    '2': 'Residential',
+    '3A': 'Farm Homestead',
+    '3B': 'Farm Land',
+    '4A': 'Commercial',
+    '4B': 'Industrial',
+    '4C': 'Apartment',
+}
+
+# A town's line in the reports of averages. Some years have no average tax.
+AVERAGE_LINE = re.compile(
+    r"""
+    (?P<tax_code>\d{4})\s+(?P<name>.+?)\s+
+    (?P<homes>[\d,]+)\s+
+    \$(?P<value>[\d,]+)\s+
+    (?:\$(?P<tax>[\d,]+)\s+)?
+    (?P<sales>[\d,]+)\s+
+    \$(?P<price>[\d,.]+)
+    """,
+    re.VERBOSE,
+)
+
+# How much of a line a locator quotes.
+QUOTED_LENGTH = 60
+
+
+class ClassRow(NamedTuple):
+    """A row of ratables.csv."""
+
+    muni_code: str
+    year: int
+    property_class: str
+    parcel_count: float
+    assessed_value: float
+    source_file: str
+    source_locator: str
+
+
+class AverageRow(NamedTuple):
+    """A row of avg_residential_bill.csv."""
+
+    muni_code: str
+    year: int
+    avg_assessed_value: float
+    avg_tax_bill: float
+    avg_res_line_items: float
+    n_sales: float
+    avg_sales_price: float
+    source_file: str
+    source_locator: str
+
+
+def read_class_workbook(year: int, codes: set[str]) -> Iterator[ClassRow]:
+    """The classes of every town in one of DLGS's workbooks."""
+    source_file = f'dlgs/property_tax/{year % 100}lirateables.xls'
+    sheet = xlrd.open_workbook(RAW / source_file).sheet_by_index(0)
+    columns = {str(heading).strip(): number for number, heading in enumerate(sheet.row_values(1))}
+    for number in range(2, sheet.nrows):
+        cells = sheet.row_values(number)
+        code = str(cells[0]).strip()
+        if code not in codes:
+            continue
+
+        for property_class, name in CLASS_NAMES.items():
+            headings = (f'{name} Parcels', f'{name} Value')
+            count, value = (cells[columns[heading]] for heading in headings)
+            yield ClassRow(
+                muni_code=code,
+                year=year,
+                property_class=property_class,
+                parcel_count=math.nan if count == '' else count,
+                assessed_value=math.nan if value == '' else value,
+                source_file=source_file,
+                source_locator=f'{sheet.name}|row {number + 1}|{" / ".join(headings)}',
+            )
+
+
+def read_tax_list(year: int, codes_by_tax_code: dict[str, str]) -> Iterator[ClassRow]:
+    """The classes of every town in a year's tax list, as 12_modiv_aggregate.py added them up."""
+    path = INTERIM / f'modiv_class_{year}.csv'
+    totals = pd.read_csv(path, dtype={'muni_tax_code': str, 'property_class': str})
+    unknown = sorted(set(totals.muni_tax_code) - codes_by_tax_code.keys())
+    if unknown:
+        print(f'{year}: no town has the tax code {", ".join(unknown)}')
+
+    for total in totals.itertuples():
+        if total.muni_tax_code in codes_by_tax_code:
+            yield ClassRow(
+                muni_code=codes_by_tax_code[total.muni_tax_code],
+                year=year,
+                property_class=total.property_class,
+                parcel_count=total.parcels,
+                assessed_value=total.net_value,
+                source_file=f'nj_taxation/modiv/modiv-{year}.zip',
+                source_locator=f'sum of NET-VALUE (cols 439-447) over records with PROPERTY-CLASS='
+                f'{total.property_class}; COUNTY-DISTRICT={total.muni_tax_code}; via {path}',
+            )
+
+
+def parse_number(text: str | None) -> float:
+    return math.nan if text is None else float(text.replace(',', ''))
+
+
+def read_average_report(year: int, codes_by_tax_code: dict[str, str]) -> Iterator[AverageRow]:
+    """Every town in one of the Division of Taxation's reports. Raises KeyError for a code that is no town's."""
+    source_file = f'nj_taxation/avg_residential/{year}AvgResStat.pdf'
+    with pdfplumber.open(RAW / source_file) as document:
+        for number, page in enumerate(document.pages, start=1):
+            for line in map(str.strip, page.extract_text().split('\n')):
+                match = AVERAGE_LINE.fullmatch(line)
+                if match:
+                    yield AverageRow(
+                        muni_code=codes_by_tax_code[match['tax_code']],
+                        year=year,
+                        avg_assessed_value=parse_number(match['value']),
+                        avg_tax_bill=parse_number(match['tax']),
+                        avg_res_line_items=parse_number(match['homes']),
+                        n_sales=parse_number(match['sales']),
+                        avg_sales_price=parse_number(match['price']),
+                        source_file=source_file,
+                        source_locator=f'p.{number}|{line[:QUOTED_LENGTH]}',
+                    )
+
+
+def write_table(name: str, first_rows: str, rows: list[NamedTuple], sort_columns: list[str]) -> None:
+    """Write a table from the rows that script 13 made, in data/interim/, and more rows."""
+    table = pd.concat(
+        [pd.read_csv(INTERIM / first_rows, dtype={'muni_code': str}), pd.DataFrame(rows)], ignore_index=True
+    )
+    table = table[list(rows[0]._fields)].sort_values(sort_columns)
+    table.to_csv(TABLES / f'{name}.csv', index=False)
+    print(f'{name}: {len(table):,} rows')
+
+
+def main() -> None:
+    towns = pd.read_csv(TABLES / 'municipalities.csv', dtype=str)
+    codes_by_tax_code = dict(zip(towns.tax_cd_code, towns.muni_code, strict=True))
+
+    classes: list[ClassRow] = []
+    for year in CLASS_WORKBOOK_YEARS:
+        classes += read_class_workbook(year, set(towns.muni_code))
+
+    for year in TAX_LIST_YEARS:
+        classes += read_tax_list(year, codes_by_tax_code)
+
+    averages = [row for year in AVERAGE_REPORT_YEARS for row in read_average_report(year, codes_by_tax_code)]
+
+    write_table('ratables', 'ratables_base.csv', classes, ['muni_code', 'year', 'property_class', 'source_file'])
+    write_table('avg_residential_bill', 'avg_residential_dlgs.csv', averages, ['muni_code', 'year', 'source_file'])
+
+
+if __name__ == '__main__':
+    main()

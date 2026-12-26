@@ -86,7 +86,7 @@ WORDED_CITATIONS: list[tuple[str, Callable[[Town, dict], list[str]]]] = [
     ),
     (r'.*adopted[- ]budget PDF, state-format budget', lambda town, section: budget_of_year(town, section['year'])),
     (
-        r"Annual Debt Statement(?: \d{4} .*|, as summarized in the audit)?|the town's debt summary, in its appendix .*",
+        r'Annual Debt Statement(?: \d{4} .*|, as summarized in the audit)?',
         lambda town, section: debt_statements(town, section['year']),
     ),
     (

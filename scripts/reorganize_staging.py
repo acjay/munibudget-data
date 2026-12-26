@@ -76,13 +76,15 @@ RECIPE_INPUTS = {
     'nj_taxation/avg_residential/AvgTax2024.pdf',
     'nj_taxation/general_tax_rates/2024taxrates.pdf',
     'town_piscataway/2024_municipal_budget_adopted.pdf',
+    # Read before the city's debt statement was found, and kept because it confirms it.
+    'town_perth_amboy/2025/Appendix_A_2026.pdf',
 }
 
 # Documents whose names do not say what they are, by series and year. Piscataway's is the town's User-Friendly
 # Budget, despite its name (34_spot_checks.py).
 RECIPE_DOCUMENTS = {
     'town_piscataway/2024_municipal_budget_adopted.pdf': ('user-friendly-budget', '2024'),
-    # Financial information for lenders, with the debt at the end of 2025.
+    # Financial information for lenders. Its debt at the end of 2025 is the same as in the city's debt statement.
     'town_perth_amboy/2025/Appendix_A_2026.pdf': ('financial-appendix', '2025'),
 }
 
@@ -301,6 +303,17 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
 
         return Source(slug(town_name), series, year, scope, title, town_name, code)
+
+    if match := re.fullmatch(r'saved/12/(?P<town>[A-Z][a-z]+(?: [A-Z][a-z]+)?)(?: -)? (?P<document>.+)\.pdf', path):
+        # Documents of Middlesex County towns, with the town's name in front of the document's own.
+        code, town_name = towns[slug(match['town'])]
+        is_budget = 'budget' in match['document'].lower()
+        series = 'municipal-budget' if is_budget else 'annual-debt-statement'
+        year = re.search(r'20\d\d', match['document'])[0]
+        label = match['document'].replace('_', ' ')
+        title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
+
+        return Source(slug(town_name), series, year, slug(match['document']), title, town_name, code)
 
     if match := re.fullmatch(r'saved/13/(?P<year>\d{4}) (?P<series>Adopted Budget|Annual Debt Statement)\.pdf', path):
         # Middlesex County's own documents.
@@ -571,8 +584,9 @@ def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
             raise ValueError(f'{path}: staged file is {sha256}, not the hash in the manifest')
 
         original = f'{folder}/original'
-        if urlsplit(row['url']).hostname in SAVED_BY_HAND:
-            outcome, detail, fetched = 'saved', 'saved by hand: the site refuses scripts', None
+        if path.startswith(UPLOADED) or urlsplit(row['url']).hostname in SAVED_BY_HAND:
+            # The address of an uploaded file can be that of the page it was found on, so it is not compared.
+            outcome, detail, fetched = 'saved', 'saved by a person', None
         elif has_refused:
             outcome, detail, fetched = 'skipped', 'not requested: the site had refused an earlier file', None
         else:
@@ -693,7 +707,7 @@ def write_records() -> None:
                 found_at=row['found_on'] or None,
                 original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
                 recipe=f'towns/{source.publisher}'
-                if path.startswith('town_')
+                if path.startswith(('town_', 'saved/12/'))
                 else f'{source.publisher}/{source.series}',
                 versions=versions,
             )

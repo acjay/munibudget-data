@@ -408,6 +408,12 @@ for mc, T in TOWNS.items():
     missing.append({'item': '2026 MOD-IV condominium counts and ACS vintages other than 2020-2024', 'tried': 'only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file', 'next': 'run script 66 on modiv-2026.zip if the site wants 2026'})
 
     doc['checks'] = checks
+    if not is_tier_1:
+        # The numbers are those of the request that the Tier 1 files answered, and mean nothing to a reader of these.
+        if condo_problem:
+            missing = [entry for entry in missing if 'condominium parcels in buildings' not in entry['item']]
+        for entry in missing:
+            entry['item'] = re.sub(r'^items? \d+(?: and \d+)?: ', '', entry['item'])
     doc['missing_from_this_draft'] = missing
     fn = os.path.join(OUT, f'{T["file"]}-latest-finances-munibudget.json')
     json.dump(doc, open(fn, 'w'), indent=1, ensure_ascii=False)

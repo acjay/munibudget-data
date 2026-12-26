@@ -151,13 +151,14 @@ def classify_app(r, lab):
         return 'other', 'FCOA 30 unclassified'
     if code == '31-450':
         return 'other', 'senior citizen center (printed with FCOA 31-450)'
-    if re.search(r'^PUBLIC WORKS|STORMWATER|WASTEWATER|^RECYCLING', L):
-        return 'publicWorks', 'label names public works, stormwater, wastewater or recycling, with no code'
+    if re.search(r'^PUBLIC WORKS|STORMWATER|WASTEWATER|^RECYCLING|^SEWER MAINTENANCE|^MCUA (?:OPERATING|SOLID WASTE)', L):
+        return 'publicWorks', 'label names public works, stormwater, sewers, trash or recycling, which no code says'
     if L.startswith('UTILITIES'):
         return 'utilities', 'label names utilities, with no code'
     return 'other', 'no rule matched; named line kept'
 
 
+previous_app = None
 for r in A:
     code = r['fcoa']
     if code in APP_TOTAL_CODES or re.match(r'\(?[A-Z]\)?\s*(Total|Subtotal|Reserve|\()', r['label']) and code not in ('50-899',) or re.match(r'Total\b', r['label']):
@@ -169,6 +170,11 @@ for r in A:
         continue
     if code == '50-899' and any(a['fcoa'] == '50-899' for a in apps):
         continue            # the closing summary page prints the reserve a second time
+    # Cranbury prints a department's name only on its salaries line ("POLICE S&W"), with a bare "OE" line below it.
+    salaries = re.fullmatch(r'(?P<department>.+?) S\s?&\s?W', previous_app['label'].strip()) if previous_app else None
+    if r['label'].strip() == 'OE' and not r['parent'] and salaries and r['fcoa'] and r['fcoa'] == previous_app['fcoa']:
+        r = {**r, 'label': f'{salaries["department"]} OE'}
+    previous_app = r
     lab = clean_label(r['parent'], r['label'])
     lab = re.sub(r'^\([A-Z]\)\s*', '', lab)
     cat, rule = classify_app(r, r['label'] if not r['parent'] else (r['label'] + ' | ' + r['parent']))

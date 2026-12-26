@@ -13,6 +13,17 @@ Run order (Python 3.10, pandas, openpyxl, xlrd, pdfplumber, requests, msoffcrypt
 
 Run after the Tier 1 steps: `python3 -I scripts/40_tier2_town_docs.py --list <town>` (discover; review `data/raw/town_<slug>/_links.tsv`), then `python3 -I scripts/40_tier2_town_docs.py --reuse <town>` (download; repeat until complete, each call must stay under 3 minutes), `41_tier2_known_urls.py` (search-found URLs), `43_tier2_school_docs.py`, then `31_budget_pdf_key_figures.py <codes>`, `32_ads_debt.py`, `30_checks.py`, `37_coverage.py tier2`, `36_tier1_summary.py tier2`. Methodology for every source: `docs/methodology.md`.
 
+## The towns' files (`data/munibudget/`)
+
+One JSON file for each of the 25 Middlesex County towns, which the site is built from. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
+
+1. `60` and `61` read each adopted budget, `67` the year-end surplus and `68` the debt statements.
+2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.
+3. `70_munibudget_assemble.py` puts the files together. The 19 Tier 2 towns' summaries come from the statewide tables (`town_summary.py`), and the documents each has are listed in `TIER_2_DOCUMENTS`.
+4. `71_cite_sources.py` adds the source records.
+
+`docs/gaps.md`, G-47, says what each town lacks.
+
 ## Tier 3 additions (2026-12-23)
 
 Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `--reuse <slug>` (slugs: westfield cranford summit bridgewater scotch_plains new_providence livingston south_orange glen_ridge chatham_borough chatham_township madison ridgewood princeton west_windsor; for a site that answers 429 add `--workers=1 --delay=1 --burst=12 --pause=60`). Search-found URLs: `scripts/51_tier3_known_urls.py`. Schools: `python3 -I scripts/43_tier2_school_docs.py tier3`. Tables: `python3 -I scripts/36_tier1_summary.py tier3`, `python3 -I scripts/37_coverage.py tier3`; parsers `31` and `32` include the Tier 3 codes. Details: `docs/methodology.md` 2.4, `docs/gaps.md` section F, `docs/report.md` section 11.

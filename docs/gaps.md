@@ -150,3 +150,16 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-45 Fixed 2026-12-26: spending outside the general budget was labelled as grants.** 30,555 rows of `muni_appropriations`, calculated as the total by service minus the general budget, had the `basis` `ufb_derived_grant_funded` and `is_grant_offset` true. The state's form (sheet UFB-3) shows that the total also holds open space, trust funds and every utility. Statewide the rows come to $25.3 billion, of which about $3.4 billion is grants. They now have the `basis` `ufb_outside_general_budget`, with the same amounts, and the column `is_grant_offset` is gone: it was false on the by-service totals too, which include grants.
 
 **G-46 Fixed 2026-12-26: town names.** The state's list had 14 slips, such as "Jersey City City", now corrected in `NAME_FIXES` in `scripts/10_build_municipalities.py`. The Census and the Division of Taxation agree with 13 of them. The other is Essex Fells (0706): the state and the Division of Taxation list it as a township, but the Census and [the borough's own website](https://www.essexfellsboro.com/) call it a borough.
+
+**G-47 The other 19 Middlesex County towns' files (Tier 2, 2026-12-26): what each lacks.** Their files in `data/munibudget/` have the same sections as Tier 1's, with `null` where nothing could be read.
+
+- _2025 budget by line_: missing for Carteret, Helmetta, Middlesex, Monroe, New Brunswick, Old Bridge, Perth Amboy, Plainsboro, South Amboy, South River and Spotswood (G-22 to G-25), and for Milltown, which has only 2026.
+- _Debt statement_: missing for Carteret, Cranbury, Helmetta, Middlesex, Monroe, Old Bridge, Perth Amboy, Plainsboro, South Amboy, South River and Spotswood. Dunellen's and Jamesburg's are for 2024, the others' for 2025. Milltown's is a scan, read by eye into `data/manual/debt_statements.json`.
+- _Condominiums_: `null` for Cranbury, North Brunswick, Plainsboro and South Brunswick. Their tax lists do not mark the units, or give each a lot of its own, so a count of none would be wrong.
+- _Levy check_: North Brunswick's budget year runs from July to June, so its budget cannot be compared with the calendar-year levy.
+
+**G-48 New Brunswick (1214): two school levies for 2025.** The district's 2025-26 budget prints $38,182,400, and the Abstract of Ratables $38,632,385. The cause was not found. The file has both, and the levy section uses the Abstract's.
+
+**G-49 Spotswood and Helmetta share a school district, but `school_districts.member_munis` lists only Spotswood.** The town files split the levy as the district's budget prints it. The table is still to be corrected.
+
+**G-50 School costs per student in Perth Amboy (1216) and Jamesburg (1208).** The budget's comparable costs divided by its students come to 11.6% and 10.9% less than the state's own cost per student. For the other districts the difference is under 8%. The lines add up to the printed totals. The state may count fewer students, for example without preschool, but this was not checked.

@@ -141,22 +141,30 @@ def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: in
     }
 
 
+# Where a statement's figures were printed, if not on the state's form: the source to name, and where the percent is.
+DEBT_PRINTED_IN = {
+    None: ('Annual Debt Statement', 'on the form'),
+    'audit': ('Annual Debt Statement, as summarized in the audit', 'in the audit'),
+    'financial appendix': ("the town's debt summary, in its appendix of financial information", 'in the summary'),
+}
+
+
 def debt_from_statement(year: int, statement: dict) -> dict:
-    """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read, or its summary in an audit
-    (data/manual/debt_statements.json)."""
-    is_in_audit = statement.get('printed_in') == 'audit'
+    """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read, or a summary printed
+    elsewhere (data/manual/debt_statements.json)."""
+    source, percent_place = DEBT_PRINTED_IN[statement.get('printed_in')]
     valuations = statement.get('equalized_valuations_3yr')
     basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
     total = statement['rows']['total']
 
     return {
         'year': year,
-        'source': 'Annual Debt Statement' + (', as summarized in the audit' if is_in_audit else ''),
+        'source': source,
         'net_debt': {'value': total['net_debt'], 'unit': 'USD'},
         'equalized_valuation_basis_3yr_avg': {'value': round(basis, 2), 'unit': 'USD'},
         'net_debt_pct_of_basis': {
             'value': statement['net_debt_pct_of_basis'],
-            'note': f'the percent printed {"in the audit" if is_in_audit else "on the form"}',
+            'note': f'the percent printed {percent_place}',
         },
         'gross_debt': {'value': total['gross_debt'], 'unit': 'USD'},
     }

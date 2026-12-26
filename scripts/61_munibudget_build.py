@@ -22,7 +22,7 @@ def r2(x):
 
 
 def clean_label(parent, label):
-    generic = re.fullmatch(r'(Salaries\s*(&|and)\s*Wages|Other Expenses|Other Expenses \(Including Contingent\)|Salaries|Wages)', label, re.I)
+    generic = re.fullmatch(r'(Salaries\s*(&|and)\s*Wages|Other Expenses|Other Expenses \(Including Contingent\)|Salaries|Wages|Grant|Match)', label, re.I)
     if generic and parent:
         return f'{parent} - {label}'
     return label
@@ -127,7 +127,7 @@ def classify_app(r, lab):
         return 'police', 'a section of the police department, budgeted under its own name (East Brunswick)'
     if re.search(r'COURT|PUBLIC DEFENDER|PROSECUTOR', par + ' ' + L):
         return 'generalGovernment', 'municipal court, public defender and prosecutor are general government (as in the UFB mapping)'
-    if re.search(r'FIRE|FIRST AID|EMERGENCY MANAGEMENT|EMERGENCY MEDICAL|AMBULANCE|RESCUE|EMS\b|LOSAP|LENGTH OF SERVICE', par + ' ' + L) or code in ('25-265', '25-252', '25-260'):
+    if re.search(r'FIRE(?!WORKS)|FIRST AID|EMERGENCY MANAGEMENT|EMERGENCY MEDICAL|AMBULANCE|RESCUE|EMS\b|E\.M\.S|LOSAP|LENGTH OF SERVICE', par + ' ' + L) or code in ('25-265', '25-252', '25-260'):
         return 'fireAndEms', 'fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)'
     if pre in ('20', '21', '22'):
         return 'generalGovernment', 'FCOA %s0s general government, land use or construction code' % pre[:1]

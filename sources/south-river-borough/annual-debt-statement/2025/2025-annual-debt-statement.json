@@ -1,0 +1,20 @@
+{
+  "id": "south-river-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "South River Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "South River Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1223"
+  },
+  "originalUrl": "https://www.southrivernj.org/Archive.aspx?ADID=184",
+  "recipe": "towns/south-river-borough",
+  "versions": [
+    {
+      "sha256": "a1f7567e94436c7fc9708375711a29d3e563c83ec6085febde45a1d8642f4bcc",
+      "bytes": 7038720,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

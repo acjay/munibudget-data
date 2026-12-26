@@ -66,8 +66,8 @@ CANDIDATES_INTRODUCTION = [
 
 CANDIDATES_FINDINGS = [
     (
-        '- **Usable:** Carteret, Highland Park, Middlesex, Perth Amboy, Piscataway, South Amboy, South River and '
-        'Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.'
+        '- **Usable:** Carteret, Highland Park, Piscataway and Woodbridge. Woodbridge’s levy differs because its budget '
+        'year runs from July to June.'
     ),
     (
         '- **Usable with a note:** Old Bridge, whose gap is about $400,000 more than its grants. The cause was not found.'

@@ -78,9 +78,13 @@ RECIPE_INPUTS = {
     'town_piscataway/2024_municipal_budget_adopted.pdf',
 }
 
-# Documents in RECIPE_INPUTS that no table gives a series and year for. Despite its name, this one is the
-# town's User-Friendly Budget (34_spot_checks.py).
-RECIPE_DOCUMENTS = {'town_piscataway/2024_municipal_budget_adopted.pdf': ('user-friendly-budget', '2024')}
+# Documents whose names do not say what they are, by series and year. Piscataway's is the town's User-Friendly
+# Budget, despite its name (34_spot_checks.py).
+RECIPE_DOCUMENTS = {
+    'town_piscataway/2024_municipal_budget_adopted.pdf': ('user-friendly-budget', '2024'),
+    # Financial information for lenders, with the debt at the end of 2025.
+    'town_perth_amboy/2025/Appendix_A_2026.pdf': ('financial-appendix', '2025'),
+}
 
 MEDIA_TYPES = {
     'pdf': 'application/pdf',
@@ -199,6 +203,7 @@ SERIES_TITLES = {
     'annual-debt-statement': 'annual debt statement',
     'annual-financial-statement': 'annual financial statement',
     'audit': 'audit report',
+    'financial-appendix': 'appendix of financial information',
     'user-friendly-budget': 'User-Friendly Budget',
 }
 

@@ -1,0 +1,21 @@
+{
+  "id": "spotswood-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Spotswood Borough annual debt statement, 2024 (2024 Annual Debt Statement)",
+  "publisher": "Spotswood Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1224"
+  },
+  "originalUrl": "https://drive.google.com/uc?export=download&id=1krdKELwsqlGFbp3Wo_F0ESUu8hU-D7P7",
+  "recipe": "towns/spotswood-borough",
+  "versions": [
+    {
+      "sha256": "349c3b73b93d278641c0665c59c25d441d4b35f2ce4997e37f7bc85b06bfb986",
+      "bytes": 1572141,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:40Z",
+      "lastModified": "2025-08-29T15:26:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

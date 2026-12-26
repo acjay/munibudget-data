@@ -1,0 +1,22 @@
+{
+  "id": "helmetta-borough/annual-debt-statement/2024/1206-ads-2024-filed",
+  "title": "Helmetta Borough annual debt statement, 2024 (1206 ads 2024 filed)",
+  "publisher": "Helmetta Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1206"
+  },
+  "originalUrl": "https://www.helmettaboro.com/documents/1206_ads_2024_filed(2).pdf",
+  "recipe": "towns/helmetta-borough",
+  "versions": [
+    {
+      "sha256": "52d09a857fa43b8c655eba806d7cdc92129cbc9711cfe2cd3cc535019255007d",
+      "bytes": 129687,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:39Z",
+      "etag": "\"c0c2f9b02dddc1:0\"",
+      "lastModified": "2025-08-14T15:11:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

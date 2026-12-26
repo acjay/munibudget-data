@@ -43,8 +43,16 @@ EXPENSE_KIND = re.compile(r'(?:Salaries\s*(?:&|and)\s*Wages|Other Expenses?)', r
 LABEL_MARKS = re.compile(r'(?:\s+(?:[a-z]{1,2}|S|[^\w\s)&]+))+$')
 
 
+# The number before a scan's first line, whose full stop is not always read, as in "1 Surplus Anticipated".
+SURPLUS_NUMBER = re.compile(r'^\d\.?\s+(?=Surplus Anticipated)')
+
+# Where a scan ran two words together, as in "TotalSection" or "ofHealth". A name such as "McGinnis" is left whole.
+JOINED_WORDS = re.compile(r'(?<=[a-z])(?<!\bMc)(?=[A-Z])')
+
+
 def tidy_label(text):
-    """A scanned label without the marks around it."""
+    """A scanned label without the marks around it, and with joined words separated."""
+    text = JOINED_WORDS.sub(' ', SURPLUS_NUMBER.sub('', text))
     return re.sub(r'^[-“”"\s]+', '', LABEL_MARKS.sub('', text)).rstrip(' .“”"')
 
 
@@ -130,6 +138,9 @@ for pn, pg in enumerate(pages, 1):
             label = s[:first.start()].strip()
         else:
             label = s.strip()
+        if is_scan and not am and not cm:
+            # Marks far to the right of a heading are not part of it.
+            label = re.split(r'\s{4,}', label)[0]
         label = re.sub(r'\s{2,}', ' ', label)
         suf = cm.group(2) if cm and cm.group(2) else None
         m2 = re.search(r'\s([12])$', label)

@@ -1,0 +1,22 @@
+{
+  "id": "south-amboy-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "South Amboy City municipal budget, 2025 (2025-Adopted-Budget)",
+  "publisher": "South Amboy City",
+  "covers": {
+    "year": "2025",
+    "towns": "1220"
+  },
+  "originalUrl": "https://www.southamboynj.gov/_Content/pdf/budgets/2025-Adopted-Budget.pdf",
+  "recipe": "towns/south-amboy-city",
+  "versions": [
+    {
+      "sha256": "3db9415d9eb0436eabbbf690a8f720b886be8bc9995b2293829a9c36cfaed3b5",
+      "bytes": 38629474,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:17:44Z",
+      "etag": "\"f072f427a4a8db1:0\"",
+      "lastModified": "2025-04-08T16:34:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

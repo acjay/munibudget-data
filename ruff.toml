@@ -11,8 +11,6 @@ extend-exclude = [
   "scripts/04_download_spr_acs.py",
   "scripts/05_tier1_municipal_docs.py",
   "scripts/06_tier1_school_docs.py",
-  "scripts/10_build_municipalities.py",
-  "scripts/12_modiv_aggregate.py",
   "scripts/13_tax_tables.py",
   "scripts/14_class_ratables_avgres.py",
   "scripts/15_ufb_extract.py",

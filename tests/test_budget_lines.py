@@ -1,0 +1,175 @@
+"""Tests of reading a budget's lines (60_munibudget_lines.py) and sorting them (61_munibudget_build.py)."""
+
+import importlib
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from budget_categories import categorize_appropriation, categorize_revenue
+from budget_lines import BudgetLine
+
+reader = importlib.import_module('60_munibudget_lines')
+builder = importlib.import_module('61_munibudget_build')
+
+
+def make_line(**changes: object) -> BudgetLine:
+    empty = dict.fromkeys(('sheet', 'fcoa', 'suffix', 'parent', 'parent_fcoa', 'section', 'block'))
+
+    return BudgetLine(**{**empty, 'page': 1, 'label': 'A line', 'amount': 100.0, **changes})
+
+
+@pytest.mark.parametrize(
+    ('text', 'amounts'),
+    [
+        ('Fees  1,234.56   $ 7.00', [1234.56, 7.0]),
+        ('Reduction (1,234.56)', [-1234.56]),
+        ('08-101  12.5  1234  40A:4-45.33', []),
+    ],
+)
+def test_amounts(text: str, amounts: list[float]) -> None:
+    assert [reader.parse_amount(match[0]) for match in reader.AMOUNT.finditer(text)] == amounts
+
+
+@pytest.mark.parametrize(
+    ('text', 'code', 'suffix'),
+    [
+        ('Salaries and Wages  25-240 1  5.00', '25-240', '1'),
+        ('Judgments  37-480  5.00', '37-480', None),
+        ('Phone 732-555-0100', None, None),
+    ],
+)
+def test_account(text: str, code: str | None, suffix: str | None) -> None:
+    match = reader.ACCOUNT.search(text)
+    assert (match['code'], match['suffix']) == (code, suffix) if match else code is None
+
+
+def test_repairs_cranfords_codes_and_split_amounts() -> None:
+    assert reader.repair_line('Clerk 20.100- 2  1 ,234.56') == 'Clerk 20-100  2  1,234.56'
+
+
+def budget_page(*rows: tuple[str, str, str, str]) -> str:
+    """A page of appropriations. Each row has a label, a code, and amounts for the budget year and the prior year."""
+    title = 'CURRENT FUND - APPROPRIATIONS'
+    heads = f'{"":50}{"for 2025":>20}{"for 2024":>20}'
+    table = [f'{label:40}{code:10}{amount:>20}{prior:>20}' for label, code, amount, prior in rows]
+
+    return '\n'.join([title, heads, *table, 'Sheet 12'])
+
+
+def test_reads_only_the_budget_years_column() -> None:
+    text = budget_page(
+        ('(A) Operations - within "CAPS"', '', '', ''),
+        ('Police Department', '', '', ''),
+        ('Salaries and Wages', '25-240 1', '1,000.00', '900.00'),
+        ('Other Expenses', '25-240 2', '', '50.00'),
+    )
+    [line] = reader.read_budget(text, 'budget.pdf', 2025, is_scan=False).appropriations_raw
+    assert (line.amount, line.fcoa, line.suffix, line.sheet) == (1000.0, '25-240', '1', '12')
+    assert line.parent == 'Police Department'
+    assert line.section == '(A) Operations - within "CAPS"'
+
+
+def test_a_code_on_a_heading_is_kept_for_the_lines_below() -> None:
+    text = budget_page(('Municipal Clerk', '20-120', '', ''), ('Other Expenses', '', '75.00', '70.00'))
+    [line] = reader.read_budget(text, 'budget.pdf', 2025, is_scan=False).appropriations_raw
+    assert (line.parent, line.parent_fcoa, line.fcoa) == ('Municipal Clerk', '20-120', None)
+
+
+@pytest.mark.parametrize(
+    ('changes', 'category'),
+    [
+        ({'fcoa': '25-240', 'label': 'Other Expenses', 'parent': 'Police'}, 'police'),
+        ({'fcoa': '25-240', 'label': 'Other Expenses', 'parent': 'Municipal Court'}, 'generalGovernment'),
+        ({'fcoa': '25-241', 'label': 'Patrol Section'}, 'police'),
+        ({'label': 'Patrol Section'}, 'other'),
+        ({'label': 'Fireworks', 'fcoa': '30-420'}, 'other'),
+        ({'label': 'Fire Hydrants'}, 'fireAndEms'),
+        ({'label': 'Other Expenses', 'parent': 'Clerk', 'parent_fcoa': '20-120'}, 'generalGovernment'),
+        ({'label': 'Police Grant', 'block': 'grants'}, 'grantFundedPrograms'),
+        ({'label': 'Clean Communities', 'section': '(A) Operations - Excluded from "CAPS"'}, 'grantFundedPrograms'),
+        (
+            {'label': 'Grant Writer', 'fcoa': '42-100', 'section': '(A) Operations - Excluded from "CAPS"'},
+            'other',
+        ),
+        ({'label': 'Police Cars', 'section': '(C) Capital Improvements'}, 'capital'),
+        ({'label': 'Borough of Metuchen Contract', 'section': 'Excluded from "CAPS"'}, 'other'),
+        ({'label': 'Something Else'}, 'other'),
+    ],
+)
+def test_appropriation_categories(changes: dict, category: str) -> None:
+    assert categorize_appropriation(make_line(**changes)).category == category
+
+
+@pytest.mark.parametrize(
+    ('code', 'section', 'label', 'category'),
+    [
+        ('08-101', 'surplus', 'Surplus Anticipated', 'surplus'),
+        ('07-192', None, 'Minimum Library Tax', 'propertyTax'),
+        (None, 'G', 'P.I.L.O.T. - Senior Housing', 'pilots'),
+        (None, 'A', 'Payment in Lieu of Taxes', 'pilots'),
+        (None, 'A', 'Licenses', 'localRevenues'),
+        (None, 'F', 'Payment in Lieu of Taxes', 'grants'),
+        (None, None, 'Licenses', 'otherRevenue'),
+    ],
+)
+def test_revenue_categories(code: str | None, section: str | None, label: str, category: str) -> None:
+    assert categorize_revenue(code, section, label).category == category
+
+
+def test_totals_and_repeated_lines_are_not_appropriations() -> None:
+    reserve = {'fcoa': '50-899', 'label': '(M) Reserve for Uncollected Taxes'}
+    appropriations, totals = builder.sort_appropriations(
+        [
+            make_line(label='Total Operations', fcoa='34-199', amount=900.0),
+            make_line(**reserve),
+            make_line(**reserve, page=2),
+            make_line(label='Judgments', fcoa='37-480', amount=5.0),
+            make_line(label='(F) Judgments (Sheet 28)', fcoa='37-480', amount=5.0, page=2),
+            make_line(label='9. Total General Appropriations', amount=1000.0),
+        ]
+    )
+    assert [line['label_in_source'] for line in appropriations] == ['Reserve for Uncollected Taxes', 'Judgments']
+    assert totals == {'34-199': 900.0, '34-499': 1000.0}
+
+
+def test_names_cranburys_other_expenses() -> None:
+    appropriations, _ = builder.sort_appropriations(
+        [make_line(label='POLICE S&W', fcoa='25-240'), make_line(label='OE', fcoa='25-240', amount=7.0)]
+    )
+    assert appropriations[1]['label_in_source'] == 'POLICE OE'
+
+
+@pytest.mark.parametrize(
+    ('changes', 'expected'),
+    [
+        ({'section': '(A) Operations - within "CAPS"'}, True),
+        ({'section': '(A) Operations - Excluded from "CAPS"'}, False),
+        ({'section': '(A) Operations - within "CAPS"', 'fcoa': '29-405'}, False),
+        ({'fcoa': '37-480', 'label': 'Judgments (N.J.S.A. 40A:4-45.3cc)'}, False),
+        ({'fcoa': '37-480', 'label': 'Judgments'}, True),
+        ({}, None),
+    ],
+)
+def test_inside_cap(changes: dict, expected: bool | None) -> None:
+    assert builder.is_inside_cap(make_line(**changes)) is expected
+
+
+def test_grants_check_explains_matching_funds() -> None:
+    budget = builder.build_budget(
+        reader.BudgetLines(
+            pdf='budget.pdf',
+            year=2025,
+            revenues_raw=[make_line(section='F', label='State Grant')],
+            appropriations_raw=[
+                make_line(block='grants', label='State Grant'),
+                make_line(block='grants', label='Matching Funds', fcoa='41-899', amount=20.0),
+            ],
+            utilities_raw=[],
+        ),
+        'budget.pdf',
+    )
+    [result] = [result for result in budget['checks'] if result['name'] == 'grantFundedPrograms equals grants']
+    assert result['result'] == 'failed'
+    assert result['detail'].startswith('difference 20.00 is the local matching-funds line(s)')

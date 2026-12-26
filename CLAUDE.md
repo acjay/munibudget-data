@@ -11,7 +11,7 @@ The shared workflow (below) refers to these.
 - **Preview URL:** none. There is no app here, so pull requests start with what changed and have no Preview line.
 - **Screenshots repository:** none, for the same reason. If a pull request ever needs an image, ask the user where to put it.
 - **Default branch:** `main`
-- **Hosting:** only the R2 gateway, `r2-gateway/`, a Cloudflare Worker with access to the project's storage. It has no preview builds, and the user deploys it by hand after merging (`r2-gateway/README.md`).
+- **Hosting:** only the R2 gateway, `r2-gateway/`, a Cloudflare Worker with access to the project's storage. Cloudflare deploys it when a change to that folder is merged to `main`. Preview builds are off on purpose, so that only reviewed code reaches the storage: do not turn them on (`r2-gateway/README.md`).
 - **Format:** `npm run format` (Prettier) and `ruff format` (Python), from the repository's root. **Check it:** `npm run format:check` and `ruff format --check`.
   - The scripts and documents imported from the download session are not formatted yet, and are listed in `ruff.toml` and `.prettierignore`. When you rework one, take it off the list and format it.
 - **Type-check and test the gateway:** `npm run typecheck` and `npm test`, in `r2-gateway/`.

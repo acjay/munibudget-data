@@ -47,33 +47,30 @@ python3 -I scripts/r2.py check
 
 ## Deploying
 
-On a computer with Node.js 22 or later and a checkout of this repository:
+Cloudflare deploys the Worker whenever a change to this folder is merged to `main`. Other branches are never built: this code is all that limits what the fetch session can do to the buckets, so only reviewed code runs.
 
-1. In `r2-gateway/`, install and deploy. The first command that needs Cloudflare opens a browser to sign in. The last one prints the Worker's address, `https://munibudget-r2-gateway.<your subdomain>.workers.dev`.
+### Setting it up, once
 
-   ```bash
-   npm ci
-   ```
+1. **Protect `main` on GitHub,** so that a change reaches it only through a pull request. In the repository's **Settings** → **Rules** → **Rulesets**, create a branch ruleset that is **Active**, targets the default branch, and has **Require a pull request before merging** on, with 0 approvals required. Without it, anything that can push to `main` can deploy.
+2. **Connect the repository in Cloudflare:** **Workers & Pages** → **Create** → **Import a repository**, and choose this one. If it is not listed, give Cloudflare's GitHub app access to it, on GitHub under **Settings** → **Applications**.
 
-   ```bash
-   npx wrangler deploy
-   ```
+   | Setting               | Value                                                   |
+   | --------------------- | ------------------------------------------------------- |
+   | Project name          | `munibudget-r2-gateway`, exactly as in `wrangler.jsonc` |
+   | Production branch     | `main`                                                  |
+   | Root directory        | `r2-gateway`                                            |
+   | Build command         | none                                                    |
+   | Deploy command        | `npx wrangler deploy`                                   |
+   | Enable Preview builds | **off**                                                 |
 
-2. Make a random token, and give it to the Worker when the second command asks. Until this is done the Worker refuses every request.
+   Then deploy. Its address is `https://munibudget-r2-gateway.<your subdomain>.workers.dev`.
 
-   ```bash
-   openssl rand -hex 32
-   ```
+3. **Build only for this folder:** in the Worker's **Settings** → **Build** → **Build watch paths**, set the include path to `r2-gateway/*`. Check under **Branch control** that preview builds are off.
+4. **Give the Worker its token.** Make a random one, of letters and digits and at least 32 characters, with a password manager or `openssl rand -hex 32`. In the Worker's **Settings** → **Variables and Secrets**, add it as a **Secret** named `ACCESS_TOKEN`. Until then the Worker refuses every request. Later deployments keep it.
+5. **Give the fetch session the same token,** in its cloud environment, as a **network secret**: type Bearer, host `munibudget-r2-gateway.<your subdomain>.workers.dev`. Do not paste it into a chat.
+6. **Add the address** to the same environment, as an ordinary environment variable `R2_GATEWAY_URL`.
 
-   ```bash
-   npx wrangler secret put ACCESS_TOKEN
-   ```
-
-3. In the fetch session's cloud environment, add a **network secret**: type Bearer, host `munibudget-r2-gateway.<your subdomain>.workers.dev`, and the same token as the value. Don't paste the token into a chat.
-
-4. In the same environment, add an ordinary **environment variable** `R2_GATEWAY_URL` with the Worker's address.
-
-To replace the token, repeat steps 2 and 3. To change the Worker, merge the change and run `npx wrangler deploy` again.
+To replace the token, repeat steps 4 and 5.
 
 ## Developing
 

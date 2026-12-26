@@ -1,9 +1,11 @@
 {
  "_about": "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.",
- "prepared": "2026-12-23",
+ "prepared": "2026-12-26",
  "town": {
   "name": "Edison Township",
+  "county": "Middlesex",
   "dlgs_code": "1205",
+  "taxation_code": "1205",
   "population": {
    "value": 108164,
    "year": "ACS 5-year 2020-2024",
@@ -14,8 +16,7 @@
      "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
     }
    ]
-  },
-  "county": "Middlesex"
+  }
  },
  "property_base": {
   "equalized_value": {
@@ -44,6 +45,7 @@
     "value": 197576
    }
   ],
+  "equalized_value_per_resident_note": "equalized value of the year / population, ACS 5-year 2020-2024",
   "equalization_ratio_pct": [
    {
     "year": 2022,
@@ -87,6 +89,28 @@
     }
    ]
   },
+  "average_assessment": {
+   "value": 183400,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
+  "average_sales_price": {
+   "value": 554927,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
   "general_tax_rate_nominal_per_100": {
    "value": 5.732,
    "source": "Taxation general tax rates 2024",
@@ -107,89 +131,6 @@
     }
    ]
   }
- },
- "municipal_budget": {
-  "year": 2026,
-  "source": "adopted-budget PDF, state-format budget",
-  "sources": [
-   {
-    "id": "edison-township/municipal-budget/2026/1205-certifiedadoptbudget-2026",
-    "sha256": "45df5b45b7925928a44d1167278d60dc902eda2b1e2a427c0e198344f2c263dc"
-   }
-  ],
-  "total_revenues": {
-   "value": 181851486.98,
-   "unit": "USD",
-   "fcoa": "13-299"
-  },
-  "total_appropriations": {
-   "value": 181851486.98,
-   "unit": "USD",
-   "fcoa": "34-499"
-  },
-  "amount_to_be_raised_by_taxes": {
-   "value": 126057828.31,
-   "unit": "USD",
-   "fcoa": "07-199",
-   "check": "equals Taxation municipal + library levy to the cent"
-  },
-  "share_of_budget_raised_by_taxes_pct": {
-   "value": 69.32,
-   "derived": "raised by taxes / total revenues"
-  },
-  "note": "PDF total; the UFB database shows 181,849,486.98 ($2,000 lower, unresolved)"
- },
- "debt": {
-  "year": 2025,
-  "source": "Annual Debt Statement",
-  "sources": [
-   {
-    "id": "edison-township/annual-debt-statement/2025/1205-ads-2025-filed",
-    "sha256": "22dc45bb878f0ef33ce3e3fe1df80e1ab5dc04dce2057a447fdb401cd186be26"
-   }
-  ],
-  "net_debt": {
-   "value": 198585707,
-   "unit": "USD"
-  },
-  "equalized_valuation_basis_3yr_avg": {
-   "value": 22178071337,
-   "unit": "USD"
-  },
-  "net_debt_pct_of_basis": {
-   "value": 0.895,
-   "note": "equals the percent printed on the form"
-  },
-  "gross_debt": {
-   "value": 307700000,
-   "approximate": true,
-   "note": "reported as $307.7 million; $109.1 million of water, sewer and sanitation utility debt is deducted"
-  }
- },
- "other_items": {
-  "special_district_levy_2025": "Garbage district G01, about $10.6 million (2.5% of a $428.6 million general levy)",
-  "shared_services_2025": "none reported",
-  "pilot": "about $3.0 million (year not stated in the report)"
- },
- "documents": {
-  "collected": "Budgets 2010-2026, debt statements 2010-2025, financial statements 2010-2025, audits 2010-2023",
-  "figures_read_from_pdfs": "Budget totals 2026; debt statements 2018-2021, 2023-2025"
- },
- "missing": [
-  "Revenue by category, levy split, gross debt (except Edison)"
- ],
- "munibudget_data_request": {
-  "request_file": "2134dce0-munibudget-data-request.md (attached to the chat)",
-  "prepared_on": "2026-12-26",
-  "chosen_year": 2025,
-  "why_this_year": "2025 is the one year in which all of these exist: the Division of Taxation Abstract of Ratables levy split (tax year 2025), ACS 2020-2024 (latest 5-year file), the MOD-IV 2025 tax list, the school district User Friendly Budget 2025-26 and the 2025 Annual Financial Statement or audit; adopted line-level municipal budgets for 2024, 2025 and 2026 exist for Metuchen, Edison and South Plainfield. Where a figure exists for 2026 or 2024 it is given in the section's other_years block.",
-  "year_conventions": {
-   "budget_year": "municipal budgets are calendar-year budgets (Woodbridge reports on a June 30 fiscal year; its budgets were not readable)",
-   "school_year": "school figures are the 2025-26 school year budget; the tax-year 2025 Abstract school levy mixes the 2024-25 and 2025-26 school-year levies, see school_district checks",
-   "acs": "ACS 5-year 2020-2024",
-   "debt": "Annual Debt Statement for budget year N is as of December 31 of year N"
-  },
-  "towns_complete_for_this_stage": true
  },
  "site_opening": {
   "year": 2025,
@@ -7542,10 +7483,6 @@
   "district": "Edison Township School District",
   "district_code": "231290",
   "grades": "PK-12",
-  "regional_district": {
-   "sends_students_to_regional_district": false,
-   "note": "Edison Township School District (district code 231290) serves grades PK-12 and its member municipality is only 1205 (NJDOE school performance report district file); it does not send students to a regional district for any regular grades. Students placed out of district for special education are in the enrollment rows (Sent to Other Districts Special Ed, In Private School Placements)."
-  },
   "revenues_general_fund": {
    "local_tax_levy_base_budget_10-1210": 235013168.0,
    "local_tax_levy_debt_service_40-1210": 0,
@@ -8693,7 +8630,7 @@
     }
    }
   },
-  "tges_note": "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil for the K-12 group; 2023-24 and 2024-25 actual, 2025-26 budgeted",
+  "tges_note": "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil, compared within the group each entry names; 2023-24 and 2024-25 actual, 2025-26 budgeted",
   "local_levy_by_school_year": {
    "2023-24": 235013168,
    "2024-25": 235013168,
@@ -11287,30 +11224,6 @@
    ]
   }
  ],
- "condominiums": {
-  "year": 2025,
-  "source": "data/raw/nj_taxation/modiv/modiv-2025.zip",
-  "sources": [
-   {
-    "id": "nj-taxation/mod-iv/2025/statewide",
-    "sha256": "58033b95be198abe99d0ab3ecf14636192c3eb5c3a57c4393d0fadb6acd2a42b"
-   }
-  ],
-  "fields_used": "COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-CLASS 56-58, PROPERTY-LOCATION 59-83, BUILDING-DESCRIPTION 84-98, NET-VALUE 439-447",
-  "condo_class2_parcels": 4958,
-  "condo_class2_net_value": 592898400,
-  "class2_parcels_all": 25455,
-  "class2_net_value_all": 4706468500,
-  "condo_share_of_class2_parcels": 0.1948,
-  "condo_share_of_class2_value": 0.126,
-  "master_lots_with_condos": 39,
-  "units_in_master_lots_with_5plus_condo_units": 4942,
-  "value_in_master_lots_with_5plus_condo_units": 590226900,
-  "units_sharing_a_street_address_with_5plus_units": 8,
-  "value_sharing_a_street_address_with_5plus_units": 1414200,
-  "method": "Condo unit = class-2 parcel whose qualifier is C followed by 3-4 digits. Net value = MOD-IV net (land + improvement) assessed value. MOD-IV has no building identifier, so buildings of 5+ units cannot be counted directly. Two proxies: master lot with at least 5 condo units (an upper bound for building size: a complex of townhouse-style condos is counted although each building may hold fewer than 5 units), and units sharing the same property-location text with at least 5 units (a lower bound where addresses carry unit numbers).",
-  "value_basis": "MOD-IV net value (land + improvement) of each condo parcel; the same basis as the class totals in ratables.csv"
- },
  "debt_detail": {
   "year": 2025,
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
@@ -11498,6 +11411,32 @@
   ],
   "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
  },
+ "debt": {
+  "year": 2025,
+  "source": "Annual Debt Statement",
+  "sources": [
+   {
+    "id": "edison-township/annual-debt-statement/2025/1205-ads-2025-filed",
+    "sha256": "22dc45bb878f0ef33ce3e3fe1df80e1ab5dc04dce2057a447fdb401cd186be26"
+   }
+  ],
+  "net_debt": {
+   "value": 198585707.13,
+   "unit": "USD"
+  },
+  "equalized_valuation_basis_3yr_avg": {
+   "value": 22178071337.33,
+   "unit": "USD"
+  },
+  "net_debt_pct_of_basis": {
+   "value": 0.895,
+   "note": "the percent printed on the form"
+  },
+  "gross_debt": {
+   "value": 307694440.03,
+   "unit": "USD"
+  }
+ },
  "surplus_detail": {
   "year": 2025,
   "source": "Annual Financial Statement (current fund surplus sheet) or audit",
@@ -11606,6 +11545,30 @@
    }
   ],
   "ufb_aggregate_note": "year = calendar year of the UFB prior-year block (UFB year minus 1); aggregate by category, not per project"
+ },
+ "condominiums": {
+  "year": 2025,
+  "source": "data/raw/nj_taxation/modiv/modiv-2025.zip",
+  "sources": [
+   {
+    "id": "nj-taxation/mod-iv/2025/statewide",
+    "sha256": "58033b95be198abe99d0ab3ecf14636192c3eb5c3a57c4393d0fadb6acd2a42b"
+   }
+  ],
+  "fields_used": "COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-CLASS 56-58, PROPERTY-LOCATION 59-83, BUILDING-DESCRIPTION 84-98, NET-VALUE 439-447",
+  "condo_class2_parcels": 4958,
+  "condo_class2_net_value": 592898400,
+  "class2_parcels_all": 25455,
+  "class2_net_value_all": 4706468500,
+  "condo_share_of_class2_parcels": 0.1948,
+  "condo_share_of_class2_value": 0.126,
+  "master_lots_with_condos": 39,
+  "units_in_master_lots_with_5plus_condo_units": 4942,
+  "value_in_master_lots_with_5plus_condo_units": 590226900,
+  "units_sharing_a_street_address_with_5plus_units": 8,
+  "value_sharing_a_street_address_with_5plus_units": 1414200,
+  "method": "Condo unit = class-2 parcel whose qualifier is C followed by a unit number (e.g. C0001, C-012 or CA001). Net value = MOD-IV net (land + improvement) assessed value. MOD-IV has no building identifier, so buildings of 5+ units cannot be counted directly. Two proxies: master lot with at least 5 condo units (an upper bound for building size: a complex of townhouse-style condos is counted although each building may hold fewer than 5 units), and units sharing the same property-location text with at least 5 units (a lower bound where addresses carry unit numbers).",
+  "value_basis": "MOD-IV net value (land + improvement) of each condo parcel; the same basis as the class totals in ratables.csv"
  },
  "checks": [
   {
@@ -11849,9 +11812,9 @@
    "detail": "26218911.17 vs 26218911.17"
   },
   {
-   "name": "school: local levy in the school budget equals the Abstract school levy (item 1)",
+   "name": "school: the town's levy printed in the school budget equals the Abstract school levy (item 1)",
    "result": "passed",
-   "detail": "Abstract tax-year 2025 school levy 235,013,168.00; school-year levies 2024-25 235,013,168.00, 2025-26 235,013,168.00; average 235,013,168.00; Abstract is equal to the average of the 2024-25 and 2025-26 school-year levies"
+   "detail": "school budget 235,013,168.00 vs Abstract tax-year 2025 235,013,168.00"
   },
   {
    "name": "school: general-fund revenue lines sum to the printed Total Operating Budget",
@@ -11988,6 +11951,11 @@
    "detail": "{'gross_debt': 307694440.03, 'deduction': 109108732.9, 'net_debt': 198585707.13}"
   },
   {
+   "name": "ADS edison_2025: net debt / valuation basis equals the printed percent",
+   "result": "passed",
+   "detail": "0.8954 vs 0.895"
+  },
+  {
    "name": "surplus edison_2025: opening + excess - appropriated = closing",
    "result": "passed",
    "detail": "{\"opening+excess-appropriated\": 15257532.85, \"closing_printed\": 15257532.85, \"difference\": 0.0, \"other_rows_total\": 0, \"passes_after_other_rows\": true}"
@@ -12000,17 +11968,17 @@
  ],
  "missing_from_this_draft": [
   {
-   "item": "item 5: a printed apportionment ratio for the county levy",
+   "item": "a printed apportionment ratio for the county levy",
    "tried": "the Abstract of Ratables gives each town's levy but not the ratio; the share here is computed from it",
    "next": "the county board of taxation's equalization table may print it"
   },
   {
-   "item": "item 7: condominium parcels in buildings of 5 or more units",
+   "item": "condominium parcels in buildings of 5 or more units",
    "tried": "MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are given (units in master lots with 5+ units: upper bound; units sharing the same street address text with 5+ units: lower bound)",
    "next": "a building count needs the municipal tax map or the condominium association filings"
   },
   {
-   "item": "item 8: PILOTs by agreement",
+   "item": "PILOTs by agreement",
    "tried": "tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected",
    "next": "DLGS PILOT filings or the town's PILOT list"
   },

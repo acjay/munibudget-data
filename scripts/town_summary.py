@@ -1,18 +1,26 @@
 """The summary sections of a town's file, worked out from the statewide tables: who the town is, its property
 base, the taxes on a typical home, and its debt.
 
-The first six towns' files have these sections written by hand (70_munibudget_assemble.py). `summary_from_tables`
-gives any other town the same ones. For those six it gives the same figures.
+70_munibudget_assemble.py puts them in every town's file.
 """
 
 import csv
 import subprocess
+from functools import cache
 from pathlib import Path
+from typing import NamedTuple
 
+import pandas
 from covered_towns import CoveredTown
 
-# The year of the property base and of the average tax bill, the same as in the first six towns' files.
+# The year of the property base and of the average tax bill.
 SUMMARY_YEAR = 2024
+
+# An earlier year of the property base, to show how it has changed. The county files that 64_abstract_levy.py reads start
+# in 2023, so it comes from the Division of Local Government Services' statewide copy of the same abstract.
+EARLIER_YEAR = 2022
+
+EARLIER_ABSTRACT = 'dlgs/property_tax/22abstract.xls'
 
 TAX_RATES = f'nj_taxation/general_tax_rates/{SUMMARY_YEAR}taxrates.pdf'
 
@@ -69,6 +77,36 @@ def tax_rates(root: Path, town: CoveredTown) -> tuple[float, float]:
     return found[0]
 
 
+class PropertyBase(NamedTuple):
+    """A town's equalized value and equalization ratio (percent) in one year."""
+
+    equalized_value: float
+    equalization_ratio: float
+
+
+@cache
+def earlier_property_bases(root: Path) -> dict[str, PropertyBase]:
+    """Every town's property base in EARLIER_YEAR, by code. The file names its columns on its third row."""
+    table = pandas.read_excel(
+        root / 'data/raw' / EARLIER_ABSTRACT, sheet_name='Abstracts', header=2, dtype={'Mcode': str}
+    )
+    [value_column] = [
+        name for name in table.columns if str(name).startswith('Net Valuation For County Tax Apportionment')
+    ]
+    [ratio_column] = [name for name in table.columns if str(name).strip() == 'County Equalization Ratio']
+
+    return {
+        code: PropertyBase(float(value), float(ratio))
+        for code, value, ratio in zip(
+            table['Mcode'],
+            table[value_column],
+            table[ratio_column],
+            strict=True,
+        )
+        if isinstance(code, str) and code.isdigit()
+    }
+
+
 def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: int) -> dict:
     """The `town`, `property_base` and `taxes_for_a_typical_home` sections of a town's file.
 
@@ -84,8 +122,13 @@ def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: i
     [bill] = rows_of(root, 'avg_residential_bill', town.code, SUMMARY_YEAR)
     general_rate, effective_rate = tax_rates(root, town)
 
-    def equalized_value(year: int) -> float:
-        return figures[year]['equalized_value_net_valuation_for_county']['value']
+    bases = {EARLIER_YEAR: earlier_property_bases(root)[town.code]} | {
+        year: PropertyBase(
+            figures[year]['equalized_value_net_valuation_for_county']['value'],
+            figures[year]['county_equalization_ratio']['value'],
+        )
+        for year in figures
+    }
 
     return {
         'town': {
@@ -97,18 +140,17 @@ def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: i
         },
         'property_base': {
             'equalized_value': {
-                'value': round(equalized_value(SUMMARY_YEAR)),
+                'value': round(bases[SUMMARY_YEAR].equalized_value),
                 'year': SUMMARY_YEAR,
                 'unit': 'USD',
                 'source': 'Taxation Abstract, Net Valuation for County',
             },
             'equalized_value_per_resident': [
-                {'year': year, 'value': round(equalized_value(year) / population)} for year in figures
+                {'year': year, 'value': round(base.equalized_value / population)} for year, base in bases.items()
             ],
             'equalized_value_per_resident_note': 'equalized value of the year / population, ACS 5-year 2020-2024',
             'equalization_ratio_pct': [
-                {'year': year, 'value': round(figures[year]['county_equalization_ratio']['value'], 2)}
-                for year in figures
+                {'year': year, 'value': round(base.equalization_ratio, 2)} for year, base in bases.items()
             ],
             'share_of_taxable_value_pct': {
                 'year': SUMMARY_YEAR,

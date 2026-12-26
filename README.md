@@ -19,7 +19,7 @@ One JSON file for each covered town, which the site is built from. The aim is to
 
 1. `60` and `61` read each adopted budget, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
 2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.
-3. `70_munibudget_assemble.py` puts the files together. The summaries of all but the first six towns come from the statewide tables (`town_summary.py`), and the documents each has are listed in `OTHER_TOWN_DOCUMENTS`.
+3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`), and the documents each has are listed in `TOWN_DOCUMENTS`.
 4. `71_cite_sources.py` adds the source records.
 
 `docs/gaps.md`, G-47 and G-53, say what each town lacks.

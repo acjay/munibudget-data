@@ -42,7 +42,7 @@ if '1224' in TOWNS:
     TOWNS['1206'] = TOWNS['1224']
 
 TAX_RATE_AMOUNT = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
-TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Township|Twp|City|Town|Public Schls))\s*$')
+TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Bor|Township|Twp|City|Town|Public Schls))\s*$')
 
 
 def levies_by_town(path):

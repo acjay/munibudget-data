@@ -17,12 +17,7 @@ from typing import NamedTuple
 # The counties whose towns are all covered. To add a whole county, add its name here.
 COMPLETE_COUNTIES = ('Middlesex',)
 
-# The towns whose files start from a draft that was written by hand, before the scripts could write one from the
-# statewide tables. 70_munibudget_assemble.py treats them differently so that their files keep those sections. In the
-# order the drafts were made.
-HAND_DRAFTED_CODES = ('1210', '1205', '1225', '1207', '1222', '1217')
-
-# Every other covered town, by code. The first are nearby towns that people compare with Middlesex County's.
+# The covered towns in other counties, by code: nearby towns that people compare with Middlesex County's.
 OTHER_TOWN_CODES = (
     '0251',  # Ridgewood
     '0708',  # Glen Ridge
@@ -65,7 +60,7 @@ class CoveredTown(NamedTuple):
 
 
 def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
-    """Every covered town by its code, the hand-drafted ones first. `root` is the folder that holds data/."""
+    """Every covered town by its code, the complete counties' first. `root` is the folder that holds data/."""
     with open(Path(root) / 'data/tidy/municipalities.csv', newline='') as file:
         rows = {
             row['muni_code']: row
@@ -76,11 +71,7 @@ def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
     # A name of one word, such as "Princeton", has no kind.
     places = {code: row['name'].rsplit(' ', 1)[0] for code, row in rows.items()}
     times_used = Counter(places.values())
-    codes = [
-        *HAND_DRAFTED_CODES,
-        *sorted(set(rows) - {*HAND_DRAFTED_CODES, *OTHER_TOWN_CODES}),
-        *sorted(OTHER_TOWN_CODES),
-    ]
+    codes = [*sorted(set(rows) - set(OTHER_TOWN_CODES)), *sorted(OTHER_TOWN_CODES)]
 
     return {
         code: CoveredTown(

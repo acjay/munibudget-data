@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ACS 2020-2024 5-year (table-based summary file, release 2024) tables B25033, B25032, B26001 and B01003 for the Tier 1 towns -> data/interim/munibudget/acs_<dlgs>.json
+"""ACS 2020-2024 5-year (table-based summary file, release 2024) for each covered town -> data/interim/munibudget/acs_<dlgs>.json
 Every estimate carries its margin of error. Row labels come from ACS2024_Table_Shells.xlsx. Special MOE codes (-555555555 etc.) are kept as null with the code.
 Site grouping: 1-4 units = 'homes' (class 2 housing), 5 or more = 'apartments' (class 4C housing); mobile homes and boats/RVs are shown apart.
 Derived sums use the standard ACS MOE formula for sums, sqrt(sum of squared MOEs); the check on the population total uses the same formula.
@@ -13,77 +13,128 @@ from covered_towns import read_covered_towns
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 D = os.path.join(ROOT, 'data', 'raw', 'census_acs', '2024')
 TOWNS = {code: town.full_name for code, town in read_covered_towns(ROOT).items()}
+# The tables, in the order that the town files list them.
+TABLES = (
+    'B25033',  # people by the kind of building they live in
+    'B25032',  # homes by the kind of building
+    'B26001',  # people in group quarters
+    'B01003',  # population
+    'B01001',  # sex by age
+    'B01002',  # median age
+    'B03002',  # Hispanic or Latino origin by race
+    'B11001',  # kinds of household
+    'B11005',  # households with children
+    'B11007',  # households with people 65 and over
+    'B25010',  # average household size
+    'B25003',  # homes owned and rented
+    'B25002',  # occupied and vacant homes
+    'B19013',  # median household income
+    'B19113',  # median family income
+    'B19301',  # per capita income
+    'B17001',  # people in poverty, by age
+    'B17010',  # families in poverty
+)
+
+# The others hold whole numbers.
+TABLES_WITH_DECIMALS = ('B01002', 'B25010')
+
+# The Census does not publish a median income above $250,000, and prints this number instead, "250,000+".
+MEDIAN_INCOME_TABLES = ('B19013', 'B19113')
+CAPPED_MEDIAN_INCOME = 250_001
 geo = {}
 for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'tidy', 'municipalities.csv'), newline=''), delimiter=','):
     if r['muni_code'] in TOWNS:
         geo[r['muni_code']] = '0600000US' + r['census_geoid']
-# row labels
-wb = openpyxl.load_workbook(os.path.join(D, 'ACS2024_Table_Shells.xlsx'), read_only=True)
-ws = wb[wb.sheetnames[0]]
-labels = {}
-titles = {}
-for r in ws.iter_rows(values_only=True):
-    if r and r[0] in ('B25033', 'B25032', 'B26001', 'B01003'):
-        if r[1] is None:
-            if r[3] and not str(r[3]).startswith('Universe'):
-                titles[r[0]] = r[3]
-            elif r[3]:
-                titles[r[0] + '_universe'] = r[3]
-        else:
-            labels[(r[0], int(r[1]))] = r[3]
 
 
-def rows_for(table, g):
-    fn = os.path.join(D, f'acsdt5y2024-{table.lower()}.dat')
-    with open(fn) as f:
-        hdr = f.readline().rstrip('\n').split('|')
-        for ln in f:
-            if ln.startswith(g + '|'):
-                v = ln.rstrip('\n').split('|')
-                return hdr, v
-    return None, None
+def read_labels(path):
+    """Each table's title, its universe (what it counts), and the full label of each of its rows, by the row's number.
+
+    The file indents a row under the one it is part of, so a full label names those too: "Not Hispanic or Latino:
+    White alone". "Total" is only named on the row that holds it. A heading with no figure of its own, such as "Median
+    age --", has a fraction for a number.
+    """
+    titles, universes, labels = {}, {}, {}
+    sheet = openpyxl.load_workbook(path, read_only=True).worksheets[0]
+    for table_cell, line_cell, _, label_cell, *_ in sheet.iter_rows():
+        table, line, label = table_cell.value, line_cell.value, label_cell.value
+        if table not in TABLES or not label:
+            continue
+
+        if line is None:
+            if label.startswith('Universe'):
+                universes[table] = label
+            else:
+                titles[table] = label
+
+            parents = []
+            continue
+
+        depth = int(label_cell.alignment.indent or 0)
+        name = label.removesuffix(':').removesuffix(' --')
+        parents = [*parents[:depth], name]
+        if float(line).is_integer():
+            above = [parent for parent in parents[:-1] if parent != 'Total']
+            labels[table, int(line)] = ': '.join([*above, name])
+
+    return titles, universes, labels
 
 
-def special(m):
+def rows_of_towns(table):
+    """The table's column names, and the row of each covered town by its Census code. The file has every place in the
+    country, so it is read once."""
+    wanted = set(geo.values())
+    with open(os.path.join(D, f'acsdt5y2024-{table.lower()}.dat')) as file:
+        header = file.readline().rstrip('\n').split('|')
+        rows = (line.rstrip('\n').split('|') for line in file if line.split('|', 1)[0] in wanted)
+
+        return header, {row[0]: row for row in rows}
+
+
+titles, universes, labels = read_labels(os.path.join(D, 'ACS2024_Table_Shells.xlsx'))
+figures = {table: rows_of_towns(table) for table in TABLES}
+
+
+def number_or_code(text, has_decimals=False):
+    """A number from the file, or the code that the Census writes instead of one it could not work out.
+
+    None of these tables can hold a negative number: they are codes, such as -666666666 for too few answers and
+    -333333333 for the margin of a capped median. https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html
+    """
     try:
-        x = int(float(m))
-    except Exception:
+        number = float(text)
+    except ValueError:
         return None, 'blank'
-    if x <= -555555555 + 100 and x < 0:
-        return None, str(x)
-    return x, None
+
+    if number < 0:
+        return None, str(int(number))
+
+    return number if has_decimals else int(number), None
 
 
 out_all = {}
 for mc, g in geo.items():
     res = {'muni_code': mc, 'name': TOWNS[mc], 'geo_id': g, 'acs_period': '2020-2024', 'source_file_pattern': 'census_acs/2024/acsdt5y2024-<table>.dat (ACS 2024 5-year table-based summary file; row labels from ACS2024_Table_Shells.xlsx)',
            'tables': {}}
-    for t in ('B25033', 'B25032', 'B26001', 'B01003'):
-        hdr, v = rows_for(t, g)
-        if not hdr:
-            res['tables'][t] = None
-            continue
+    for t in TABLES:
+        hdr, rows_by_town = figures[t]
+        v = rows_by_town[g]
         rows = []
         n = (len(hdr) - 1) // 2
-        cur_par = None
         for i in range(1, n + 1):
             e = v[1 + (i - 1) * 2]; m = v[2 + (i - 1) * 2]
-            lab = labels.get((t, i), '')
-            est = int(float(e)) if e not in ('', None) else None
-            moe, code = special(m)
-            full = lab
-            if t in ('B25033', 'B25032'):
-                if i == 1:
-                    full, cur_par = 'Total', None
-                elif lab.endswith(':'):
-                    cur_par = lab.rstrip(':'); full = cur_par
-                else:
-                    full = f'{cur_par}: {lab}'
-            rec = {'table': t, 'column': f'{t}_E{i:03d}', 'row': full, 'estimate': est, 'margin_of_error': moe}
+            est, estimate_code = number_or_code(e, t in TABLES_WITH_DECIMALS)
+            moe, code = number_or_code(m, t in TABLES_WITH_DECIMALS)
+            rec = {'table': t, 'column': f'{t}_E{i:03d}', 'row': labels[t, i], 'estimate': est, 'margin_of_error': moe}
             if code:
                 rec['margin_of_error_code'] = code
+            if estimate_code:
+                rec['estimate_code'] = estimate_code
+            if t in MEDIAN_INCOME_TABLES and est == CAPPED_MEDIAN_INCOME:
+                rec['is_capped'] = True
+                rec['capped_note'] = 'The Census does not publish a median above $250,000. It prints 250,001 instead, with no margin of error.'
             rows.append(rec)
-        res['tables'][t] = {'title': titles.get(t), 'universe': titles.get(t + '_universe'), 'rows': rows}
+        res['tables'][t] = {'title': titles[t], 'universe': universes[t], 'rows': rows}
 
     def get(t, col):
         for r in res['tables'][t]['rows']:
@@ -129,6 +180,11 @@ for mc, g in geo.items():
     res['check_tenure_totals'] = {'name': 'B25033 owner + renter population equals its total; B25032 owner + renter units equals its total',
                                   'result': 'passed' if (get('B25033', 'B25033_E002')['estimate'] + get('B25033', 'B25033_E008')['estimate'] == t33['estimate']
                                                          and get('B25032', 'B25032_E002')['estimate'] + get('B25032', 'B25032_E013')['estimate'] == tot_b32['estimate']) else 'failed'}
+    totals = {t: res['tables'][t]['rows'][0]['estimate'] for t in ('B01001', 'B03002', 'B01003', 'B11001', 'B11005', 'B11007', 'B25003')}
+    occupied = get('B25002', 'B25002_E002')['estimate']
+    same = len({totals[t] for t in ('B01001', 'B03002', 'B01003')}) == 1 and {totals[t] for t in ('B11001', 'B11005', 'B11007', 'B25003')} == {occupied}
+    res['check_table_totals'] = {'name': 'the tables of people (B01001, B03002, B01003) have one total, and so do those of households (B11001, B11005, B11007, B25003, occupied homes in B25002)',
+                                 'result': 'passed' if same else 'failed', 'detail': ', '.join(f'{t} {total}' for t, total in totals.items()) + f', B25002 occupied {occupied}'}
     out_all[mc] = res
     json.dump(res, open(os.path.join(ROOT, 'data', 'interim', 'munibudget', f'acs_{mc}.json'), 'w'), indent=1)
     print(mc, TOWNS[mc], 'pop', pop['estimate'], res['check_population']['result'], res['check_population']['detail'], '| homes pop', grp['all_tenures']['homes_1_to_4_units'], 'apts pop', grp['all_tenures']['apartments_5_or_more_units'])

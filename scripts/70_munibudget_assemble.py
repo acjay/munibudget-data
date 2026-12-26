@@ -367,13 +367,14 @@ for mc, T in TOWNS.items():
             checks.append(chk(f'county {y}: sum of the {MUNICIPALITY_COUNTS[county_name]} municipalities equals the printed county total ({k})', v['passed'], f'sum {fmt(v["sum_of_municipality_rows"])} vs printed {fmt(v["printed_total"])}'))
 
     # ---------------- item 6: ACS ----------------
-    def rows_of(t): return [{'table': r['table'], 'row': r['row'], 'estimate': r['estimate'], 'margin_of_error': r['margin_of_error'], **({'margin_of_error_code': r['margin_of_error_code']} if r.get('margin_of_error_code') else {})} for r in acs['tables'][t]['rows']]
+    def rows_of(t): return [{'table': r['table'], 'row': r['row'], 'estimate': r['estimate'], 'margin_of_error': r['margin_of_error'], **{k: r[k] for k in ('margin_of_error_code', 'estimate_code', 'is_capped', 'capped_note') if k in r}} for r in acs['tables'][t]['rows']]
     doc['census_acs'] = {'year': 'ACS 5-year 2020-2024', 'source': acs['source_file_pattern'], 'geo_id': acs['geo_id'], 'name': acs['name'],
                          'tables': {t: {'title': acs['tables'][t]['title'], 'universe': acs['tables'][t]['universe'], 'rows': rows_of(t)} for t in acs['tables']},
                          'site_grouping': {'definition': '1-4 units in structure = homes; 5 or more units = apartments; mobile home, boat, RV, van = other (margin of error: square root of the sum of squared margins)',
                                            'B25033_population_by_tenure': acs['site_grouping_B25033_population'], 'B25032_housing_units_by_tenure': acs['site_grouping_B25032_housing_units']}}
     checks.append({**acs['check_population'], 'name': 'ACS: ' + acs['check_population']['name']})
     checks.append({**acs['check_tenure_totals'], 'name': 'ACS: ' + acs['check_tenure_totals']['name']})
+    checks.append({**acs['check_table_totals'], 'name': 'ACS: ' + acs['check_table_totals']['name']})
 
     # ---------------- item 7: condos ----------------
     ra = tidy_rows('ratables.csv', lambda r: r['muni_code'] == mc and r['year'] == str(CHOSEN) and r['property_class'] == '2')

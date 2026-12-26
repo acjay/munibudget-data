@@ -8,14 +8,15 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
+from covered_towns import read_covered_towns
 from town_summary import debt_from_statement
 
 TOWNS = {path.name.split('-latest-')[0]: json.loads(path.read_text()) for path in ROOT.glob('data/munibudget/*.json')}
 
 
-def test_every_middlesex_county_town_has_a_file() -> None:
+def test_every_covered_town_has_a_file() -> None:
     codes = {town['town']['dlgs_code'] for town in TOWNS.values()}
-    assert codes == {f'12{number:02}' for number in range(1, 26)}
+    assert codes == set(read_covered_towns(ROOT))
 
 
 @pytest.mark.parametrize('name', TOWNS)
@@ -30,10 +31,21 @@ def test_a_budget_adds_up_to_its_printed_total(name: str) -> None:
 
 def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
     shares = {name: town['school_district'].get('town_share') for name, town in TOWNS.items()}
-    assert {name for name, share in shares.items() if share} == {'Helmetta', 'Plainsboro', 'Spotswood'}
+    assert {name for name, share in shares.items() if share} == {
+        *('Helmetta', 'Plainsboro', 'Spotswood', 'West-Windsor', 'Bridgewater', 'Scotch-Plains'),
+        *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange'),
+    }
 
     # Helmetta and Spotswood are the whole of theirs.
     assert shares['Helmetta']['value'] + shares['Spotswood']['value'] == pytest.approx(1)
+
+    # So are these pairs.
+    for pair in [
+        ('Plainsboro', 'West-Windsor'),
+        ('Chatham-Borough', 'Chatham-Township'),
+        ('Maplewood', 'South-Orange'),
+    ]:
+        assert sum(shares[name]['value'] for name in pair) == pytest.approx(1, abs=1e-5)
 
 
 @pytest.mark.parametrize('name', TOWNS)

@@ -1,9 +1,8 @@
 {
- "_about": "DRAFT, partial. Extends the Metuchen draft to the 44 municipalities collected so far (Tiers 1-3), using only figures already written in the project docs (report.md, ocr-results.md, gaps.md). The tidy tables (revenue and appropriation categories, levy components, per-year budget totals and debt rows for Tiers 2 and 3) could not be read because the desktop connection was offline, so they are not here. A key is omitted where its figure is not in the docs; nothing is estimated and nothing is null-filled. Years differ by measure; each item carries its own year and source. Each municipality lists what is missing under `missing`.",
+ "_about": "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.",
  "prepared": "2026-12-23",
  "town": {
   "name": "Woodbridge Township",
-  "tier": 1,
   "dlgs_code": "1225",
   "population": {
    "value": 104355,
@@ -3726,8 +3725,8 @@
  "missing_from_this_draft": [
   {
    "item": "items 2 and 3: municipal budget by line (2024, 2025, 2026)",
-   "tried": "FY2025 and FY2026 adopted budgets downloaded from the township site are scanned images (about 100 characters of text per file); no OCR has been run on Tier 1",
-   "next": "OCR the Woodbridge budgets (needs your decision, see earlier question about OCR of scanned Tier 1 files)"
+   "tried": "FY2025 and FY2026 adopted budgets downloaded from the township site are scanned images (about 100 characters of text per file); they have not been read with OCR",
+   "next": "OCR the Woodbridge budgets (needs your decision, see earlier question about OCR of scanned files)"
   },
   {
    "item": "item 5: a printed apportionment ratio for the county levy",

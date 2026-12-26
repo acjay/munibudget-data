@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/madison",
+  "title": "Madison school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1417"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/27/UFB26_2870.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8b81a473dc5388b2964c0a465e20112688c92d5c1bc884cfc83b0db4c71412be",
+      "bytes": 371135,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:53:57Z",
+      "etag": "\"5a9bf-68e8103a\"",
+      "lastModified": "2025-10-09T19:42:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

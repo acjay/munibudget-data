@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Levy split (munibudget item 1) for each Middlesex County town from the NJ Division of Taxation Abstract of Ratables (county file, one row per municipality)
+"""Levy split (munibudget item 1) for each covered town from the NJ Division of Taxation Abstract of Ratables (county file, one row per municipality)
 -> data/interim/munibudget/levy_<dlgs code>.json for tax years 2024, 2025, 2026.
 
 Columns used (0-based index in the sheet; header text read from the file and stored with every figure):
@@ -9,14 +9,14 @@ Columns used (0-based index in the sheet; header text read from the file and sto
  30 municipal budget, 31 municipal open space, 32 municipal library, 33 total levy on which the tax rate is computed.
 Fire districts and other special districts come from data/tidy/tax_levies.csv (script 13/14), which reads the district block of the same file.
 """
-import os, json, csv, math, re, sys
+import os, json, csv, itertools, math, re, sys
 import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from county_towns import read_county_towns
+from covered_towns import towns_by_county
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-TOWNS = {code: (town.tax_code, town.place) for code, town in read_county_towns(ROOT).items()}
+COUNTIES = towns_by_county(ROOT)
 YEARS = [2024, 2025, 2026]
 COLS = {'net_taxable_value': 8, 'general_tax_rate_per_100': 9, 'county_equalization_ratio': 10, 'equalized_value_net_valuation_for_county': 15,
         'county_general': 21, 'county_library': 24, 'county_health_service': 25, 'county_open_space': 26,
@@ -28,8 +28,12 @@ for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'tidy', 'tax_levies.csv'
 
 wbs = {}
 out = {}
-for y in YEARS:
-    f = os.path.join(ROOT, 'data', 'raw', 'nj_taxation', 'abstract_of_ratables', f'Middlesex{y}.xlsx')
+for county, y in itertools.product(COUNTIES, YEARS):
+    rel = f'nj_taxation/abstract_of_ratables/{county}{y}.xlsx'
+    f = os.path.join(ROOT, 'data', 'raw', rel)
+    if not os.path.exists(f):
+        print(f'{rel} is not collected')        # Essex County's for 2026 was not published (docs/gaps.md, G-7)
+        continue
     wb = openpyxl.load_workbook(f, read_only=True, data_only=True)
     rows = list(wb[wb.sheetnames[0]].iter_rows(values_only=True))
     hdr = {}
@@ -40,14 +44,14 @@ for y in YEARS:
             if c not in (None, ''):
                 parts.append(re.sub(r'\s+', ' ', str(c)).strip())
         hdr[ci] = ' / '.join(parts)
-    for mc, (tc, nm) in TOWNS.items():
+    for town in COUNTIES[county]:
+        mc, tc, nm = town.code, town.tax_code, town.place
         row = None; rn = None
         for i, r in enumerate(rows):
             if r and str(r[0]).strip() == tc:
                 row = r; rn = i + 1; break
         if row is None:
             continue
-        rel = f'nj_taxation/abstract_of_ratables/Middlesex{y}.xlsx'
         figs = {}
         for k, ci in COLS.items():
             v = row[ci] if ci < len(row) else None

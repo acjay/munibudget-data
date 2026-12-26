@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/montclair",
+  "title": "Montclair school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0713"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/13/UFB26_3310.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "974bfcba80d985660ca58cdf91d475bb91eebb778a94bc3402f58ad0a4badcd4",
+      "bytes": 528688,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:54:01Z",
+      "etag": "\"81130-68e80ea3\"",
+      "lastModified": "2025-10-09T19:36:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -211,6 +211,10 @@ SERIES_TITLES = {
 
 # The towns of each collected school district that serves more than one, by the state's district code.
 SHARED_DISTRICTS = {
+    '0555': '1806,1816',  # Bridgewater-Raritan: Bridgewater and Raritan Borough
+    '0785': '1404,1405',  # The Chathams: Chatham Borough and Chatham Township
+    '4670': '2005,2016',  # Scotch Plains-Fanwood: Fanwood and Scotch Plains
+    '4900': '0711,0719',  # South Orange-Maplewood: Maplewood and South Orange
     '4970': '1206,1224',  # Spotswood: Helmetta and Spotswood
     '5715': '1113,1218',  # West Windsor-Plainsboro: West Windsor and Plainsboro
 }
@@ -409,7 +413,7 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
 
     if match := re.fullmatch(r'njdoe_ufb/(?P<code>\d{4})_(?P<district>[\w-]+)/UFB_(?P<first>\d{4})-\d\d\.pdf', path):
         # The folders of the first six towns' districts have only the town's name.
-        district = re.sub(r'(?:_Public|_Regional)?_School_District$', '', match['district'])
+        district = re.sub(r'(?:_Public|_Regional|_Board_of_Education)?_School_District$', '', match['district'])
         code = SHARED_DISTRICTS.get(match['code']) or towns[slug(district)][0]
         year = school_year(match['first'])
         title = f'{district.replace("_", " ")} school district user-friendly budget, {year}'

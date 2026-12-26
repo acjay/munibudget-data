@@ -9,7 +9,7 @@ import csv
 import subprocess
 from pathlib import Path
 
-from county_towns import COUNTY, CountyTown
+from covered_towns import CoveredTown
 
 # The year of the property base and of the average tax bill, the same as in the first six towns' files.
 SUMMARY_YEAR = 2024
@@ -26,7 +26,10 @@ TAXED_CLASSES = {
 }
 
 # How the tax rate report shortens the kinds of municipality.
-KIND_ABBREVIATIONS = {'Borough': 'BORO', 'Township': 'TWP', 'City': 'CITY'}
+KIND_ABBREVIATIONS = {'Borough': 'BORO', 'Township': 'TWP', 'City': 'CITY', 'Town': 'TOWN', 'Village': 'VILLAGE'}
+
+# Towns that the report names in another way, by code. It calls Glen Ridge, a borough, a township.
+TAX_RATE_NAMES = {'0708': 'GLEN RIDGE TWP', '0719': 'SOUTH ORANGE VILLAGE TWP', '1114': 'PRINCETON'}
 
 
 def rows_of(root: Path, table: str, code: str, year: int) -> list[dict[str, str]]:
@@ -35,14 +38,18 @@ def rows_of(root: Path, table: str, code: str, year: int) -> list[dict[str, str]
         return [row for row in csv.DictReader(file) if row['muni_code'] == code and row['year'] == str(year)]
 
 
-def tax_rates(root: Path, town: CountyTown) -> tuple[float, float]:
+def tax_rates(root: Path, town: CoveredTown) -> tuple[float, float]:
     """A town's general and effective tax rates, as the Division of Taxation's yearly report prints them.
 
     The report gives one line to each town, under its county's heading, e.g. "METUCHEN BORO 6.955 2.462". Raises
     ValueError unless exactly one line is the town's. (Gloucester County has a Monroe Township too.)
     """
-    kind = KIND_ABBREVIATIONS[town.full_name.rsplit(' ', 1)[1]]
-    line_start = f'{town.place.upper()} {kind}'.split()
+    if town.code in TAX_RATE_NAMES:
+        line_start = TAX_RATE_NAMES[town.code].split()
+    else:
+        place, kind = town.full_name.rsplit(' ', 1)
+        line_start = f'{place.upper()} {KIND_ABBREVIATIONS[kind]}'.split()
+
     report = subprocess.run(
         ['pdftotext', '-layout', str(root / 'data/raw' / TAX_RATES), '-'], capture_output=True, text=True, check=True
     ).stdout
@@ -53,7 +60,7 @@ def tax_rates(root: Path, town: CountyTown) -> tuple[float, float]:
         words = line.split()
         if words and words[-1] == 'County':
             county = ' '.join(words[:-1])
-        elif county == COUNTY and words[:-2] == line_start:
+        elif county == town.county and words[:-2] == line_start:
             found.append((float(words[-2]), float(words[-1])))
 
     if len(found) != 1:
@@ -62,7 +69,7 @@ def tax_rates(root: Path, town: CountyTown) -> tuple[float, float]:
     return found[0]
 
 
-def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: int) -> dict:
+def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: int) -> dict:
     """The `town`, `property_base` and `taxes_for_a_typical_home` sections of a town's file.
 
     `levy` is the town's levy by year (64_abstract_levy.py), and `population` is the Census's latest estimate, by
@@ -83,7 +90,7 @@ def summary_from_tables(root: Path, town: CountyTown, levy: dict, population: in
     return {
         'town': {
             'name': town.full_name,
-            'county': COUNTY,
+            'county': town.county,
             'dlgs_code': town.code,
             'taxation_code': town.tax_code,
             'population': {'value': population, 'year': 'ACS 5-year 2020-2024', 'source': 'Census ACS B01003'},

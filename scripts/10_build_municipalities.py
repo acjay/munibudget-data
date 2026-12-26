@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/tidy/municipalities.csv: muni_code (DLGS 4-digit), tax_cd_code (Taxation C/D), census_geoid, name, county, form, land_area_sq_mi, tier.
+"""Build data/tidy/municipalities.csv: muni_code (DLGS 4-digit), tax_cd_code (Taxation C/D), census_geoid, name, county, form, land_area_sq_mi, latitude, longitude, tier.
 Sources: DLGS Muniinfo Crosswalk (names/codes), Taxation 2024 Abstract of Ratables (C/D codes), Census 2024 Gazetteer county subdivisions (GEOID, ALAND_SQMI).
 Join keys: county + normalized name. Unmatched rows are printed and written to data/interim/municipalities_unmatched.csv."""
 import pandas as pd, glob, re, os, warnings, sys
@@ -101,10 +101,12 @@ for k, (listed, corrected) in NAME_FIXES.items():
     i = m.index[m.muni_code == k][0]
     if m.at[i, 'name'] != listed: sys.exit(f'{k} is no longer listed as {listed!r}: remove its correction from NAME_FIXES')
     m.at[i, 'name'] = corrected
+# The Gazetteer's internal point for each town, in degrees: a representative point inside its boundary. Looked up by GEOID, as published.
+points = g.set_index('GEOID')[['INTPTLAT', 'INTPTLONG']].apply(lambda column: column.str.strip())
 out = pd.DataFrame({'muni_code': m.muni_code, 'tax_cd_code': m.tax_cd_code, 'census_geoid': m.GEOID, 'name': m.name, 'county': m.county,
-                    'form': '', 'land_area_sq_mi': m.ALAND_SQMI, 'tier': m.muni_code.map(TIER1).fillna('').astype(str).str.replace('.0','',regex=False),
+                    'form': '', 'land_area_sq_mi': m.ALAND_SQMI, 'latitude': m.GEOID.map(points.INTPTLAT), 'longitude': m.GEOID.map(points.INTPTLONG), 'tier': m.muni_code.map(TIER1).fillna('').astype(str).str.replace('.0','',regex=False),
                     'source_file': 'dlgs/budgets/Muniinfo_sheets_2026.xlsx; nj_taxation/abstract_of_ratables/*2024.xlsx; census_gazetteer/2024_gaz_cousubs_34.txt',
-                    'source_locator': 'Crosswalk sheet (code,name,county); Abstract col A/B by county+name; Gazetteer GEOID/ALAND_SQMI by county FIPS+name'})
+                    'source_locator': 'Crosswalk sheet (code,name,county); Abstract col A/B by county+name; Gazetteer GEOID/ALAND_SQMI/INTPTLAT/INTPTLONG by county FIPS+name'})
 out = out.sort_values('muni_code'); os.makedirs('data/tidy', exist_ok=True)
 out.to_csv('data/tidy/municipalities.csv', index=False)
 bad = out[out.tax_cd_code.isna() | out.census_geoid.isna()]

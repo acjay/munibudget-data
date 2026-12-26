@@ -171,9 +171,9 @@
     {
       "table": "municipalities",
       "partition": "all",
-      "sha256": "4f4a72dcb234aabf6084d38fdbe3d668bb3b9b113b1d35af3d1ae1cfb7f406bf",
-      "bytes": 12731,
-      "csvSha256": "7de1f328127c24bb6879d4322b07a04a36d2fa0990af4e0bad095908e7671ccf",
+      "sha256": "d6ebaf8b91c028d4ea7c2ca8d06c0583838f380741b157627850e71b3bba0d13",
+      "bytes": 18932,
+      "csvSha256": "3e6c870059e0c2d7c67230de23918d352e93300efb4281ed59aabdbcc0e912a6",
       "rows": 564,
       "columns": [
         "muni_code",
@@ -183,11 +183,13 @@
         "county",
         "form",
         "land_area_sq_mi",
+        "latitude",
+        "longitude",
         "tier",
         "source_file",
         "source_locator"
       ],
-      "builtByCommit": "e3eb8dba0f0749bad6b1ac4a864a3030451ba672"
+      "builtByCommit": "6debb8a858df2ba9239e09826555a7c53e8164c5"
     },
     {
       "table": "pilots",

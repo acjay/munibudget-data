@@ -23,9 +23,12 @@ def _norm(s):
     return s
 def _stem(s): return re.sub(r'\s+(city|borough|township|town|village)$', '', _norm(s))
 STEM = {(r.county, _stem(r['name'])): r.muni_code for _, r in muni.iterrows()}
+# Several counties have two towns that differ only in their kind, such as Freehold Borough and Freehold Township, so the whole name comes first.
+WHOLE = {(r.county, _norm(r['name'])): r.muni_code for _, r in muni.iterrows()}
 def name_to_code(county, nm):
     nm = re.sub(r'^\d{2,4}\s+', '', str(nm).strip()); nm = re.sub(r'^city of\s+', '', nm, flags=re.I); nm = re.sub(r'\s+-\s+.*$', '', nm)
     if nm.lower() in ('nan', '**', ''): return None
+    if (county, _norm(nm)) in WHOLE: return WHOLE[(county, _norm(nm))]
     k = (county, _stem(nm))
     if k in STEM: return STEM[k]
     cand = [s for (c, s) in STEM if c == county]
@@ -77,7 +80,11 @@ for yy in range(16, 23):
         if not cty: continue
         code = name_to_code(str(cty).strip(), mn)
         if not code: warn(f'{year} taxing district muni not matched: {cty}/{mn}'); continue
-        levy_rows.append((code, year, f'fire_district:{str(d).strip()}' if str(d).strip().upper().startswith('F') else f'special_district:{str(d).strip()}', num(rt), num(bud), num(rat), f_ab, f'Taxing Districts|row {r+1}|rate=col Tax Rate, levy=Budget, ratables in notes'))
+        loc = f'Taxing Districts|row {r+1}|rate=col Tax Rate, levy=Budget, ratables in notes'
+        if (year, str(cty).strip()) == (2022, 'Warren'):
+            # Warren's rows have the number of properties under Ratables, and the ratables under Budget. The budget is missing.
+            rat, bud, loc = bud, None, f'Taxing Districts|row {r+1}|rate=col Tax Rate, ratables=Budget (misplaced in this county), levy not given'
+        levy_rows.append((code, year, f'fire_district:{str(d).strip()}' if str(d).strip().upper().startswith('F') else f'special_district:{str(d).strip()}', num(rt), num(bud), num(rat), f_ab, loc))
     # Municipal Tax Summary: avg residential, published rates
     ts = xlrd.open_workbook(f'{RAW}/{f_tx}').sheet_by_name('Municipal Tax Summary'); th = [str(v).strip() for v in ts.row_values(1)]
     c_av = hdr_col(th, 'Average Residential Property Value'); c_at = hdr_col(th, 'Average Total Property Taxes')
@@ -94,6 +101,7 @@ for year in range(2023, 2027):
         # sanity: the header text in row 1 must still say Net Taxable Value at col 8 and General Tax Rate at col 9
         h1 = ' '.join(str(d.iat[j, i]) for j in range(1, 5) for i in (8, 9)).replace('\n', ' ')
         if 'Net Taxable' not in h1 or 'General Tax Rate' not in h1: warn(f'{rel}: header check failed: {h1[:80]}')
+        district_town = None
         for r in range(5, len(d)):
             try: code = '%04d' % int(float(d.iat[r, 0]))
             except (ValueError, TypeError): code = None
@@ -112,7 +120,11 @@ for year in range(2023, 2027):
             # special districts columns 88-92 (independent list)
             sd = d.iat[r, 89] if d.shape[1] > 92 else None
             if isinstance(sd, str) and sd.strip():
-                m88 = str(d.iat[r, 88]).strip(); mm = re.match(r'(\d{2})\s+(.*)', m88)
+                # Essex's list for 2023 names a town only on the first of its rows.
+                if isinstance(d.iat[r, 88], str) and d.iat[r, 88].strip('* '): district_town = d.iat[r, 88].strip()
+                m88 = str(d.iat[r, 88]).strip()
+                if m88 == 'nan' and district_town: m88 = district_town
+                mm = re.match(r'(\d{2})\s+(.*)', m88)
                 cty_file = os.path.basename(f)[:-9]
                 ctyname = {'CapeMay': 'Cape May'}.get(cty_file, cty_file)
                 mc = None

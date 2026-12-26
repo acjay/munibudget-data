@@ -66,7 +66,7 @@ CANDIDATES_INTRODUCTION = [
 
 CANDIDATES_FINDINGS = [
     (
-        '- **Usable:** Carteret, Highland Park, Middlesex, Monroe, Perth Amboy, Piscataway, South Amboy, South River and '
+        '- **Usable:** Carteret, Highland Park, Middlesex, Perth Amboy, Piscataway, South Amboy, South River and '
         'Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.'
     ),
     (
@@ -74,7 +74,7 @@ CANDIDATES_FINDINGS = [
         'New Brunswick, whose property tax is $1,192,552 more than its levy. The causes were not found.'
     ),
     (
-        '- **Not usable:** Helmetta (Cranbury’s entry), Milltown (its property tax is exactly 2024’s levy, so the entry is '
+        '- **Not usable:** Milltown (its property tax is exactly 2024’s levy, so the entry is '
         'probably the 2024 budget) and Spotswood (none).'
     ),
     '',
@@ -95,6 +95,10 @@ COPIES_INTRODUCTION = [
 # Two totals this close are the same. The database rounds some towns' figures to dollars.
 SAME_TOTAL = 1.0
 
+# Entries that are not the town's budget, or have an error of millions (docs/gaps.md, G-51). They are in the table of
+# totals, but say nothing about how the database sorts a budget into categories.
+WRONG_ENTRIES = {('Helmetta Borough', '2025'), ('Jamesburg Borough', '2024')}
+
 # A category agrees if the two differ by no more than this share of the whole budget.
 CLOSE_SHARE = 0.01
 
@@ -107,7 +111,7 @@ CONCLUSIONS = [
         '- **Use the general budget columns.** They leave out utilities, open space and trust funds, as the documents’ '
         'own totals do. The by-service columns mix those in.'
     ),
-    '- **Revenue agrees.** The total is the same to the dollar in 18 of 21 budgets.',
+    '- **Revenue agrees.** The total is the same to the dollar in 19 of 23 budgets.',
     (
         '- **Spending often leaves out grants.** Where the spending total is short, the gap is almost always exactly the '
         'spending paid for by grants. Other towns include it, spread among the categories. A budget must balance, so '
@@ -279,6 +283,7 @@ def report(budgets: list[Budget], missing: list[str], candidates: list[str]) -> 
                 abs(difference(getattr(budget, ours), getattr(budget, theirs), group))
                 / sum(getattr(budget, ours).values())
                 for budget in budgets
+                if (budget.town, budget.year) not in WRONG_ENTRIES
             )
             close = sum(share <= CLOSE_SHARE for share in shares)
             by_category.append(
@@ -322,7 +327,7 @@ def report(budgets: list[Budget], missing: list[str], candidates: list[str]) -> 
             '',
             (
                 'How many budgets have a category within 1% of the whole budget, and the middle and largest differences as '
-                'a share of the whole budget.'
+                'a share of the whole budget. Helmetta 2025 and Jamesburg 2024 are left out, as their entries are wrong.'
             ),
             '',
             '| Side | Category | Within 1% | Middle | Largest |',

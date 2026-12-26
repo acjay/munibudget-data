@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/bridgewater-raritan",
+  "title": "Bridgewater-Raritan school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1806,1816"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/35/UFB26_0555.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "e876823e23aa4ca7d9d00cb9d89d8c607ed6f3ddbfe21ce19a3f3adb99fab362",
+      "bytes": 523041,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:53:46Z",
+      "etag": "\"7fb21-68e81111\"",
+      "lastModified": "2025-10-09T19:46:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

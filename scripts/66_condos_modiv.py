@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item 7: condominium parcels (class 2) from MOD-IV, per Middlesex County town.
+"""Item 7: condominium parcels (class 2) from MOD-IV, per covered town.
 Usage: python3 -I scripts/66_condos_modiv.py <year> <modiv-year.zip, or a text file taken from it>
 Fixed-width (1-based): COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-LOCATION 59-83,
 BUILDING-DESCRIPTION 84-98, PROPERTY-CLASS 56-58, NET-VALUE 439-447, NO-OF-DWELLINGS 351-352 (layout: MODIV Layout Descrip Re.pdf).
-Method: a condo unit = class-2 record whose QUALIFIER is C and a unit number (the Taxation condo unit qualifier, e.g. C0001, C-012 or CA001).
+Method: a condo unit = class-2 record whose QUALIFIER is C and a unit number (the Taxation condo unit qualifier, e.g. C0001), or a town's own form of it (condominium_codes.py).
 Buildings of 5+ units cannot be identified from MOD-IV alone (no building identifier); two proxies are reported:
  (a) complex proxy: units in a block/lot ("master lot") with >=5 condo units;
  (b) address proxy: units sharing the same street address text once any trailing unit designator is removed, with >=5 units.
@@ -11,25 +11,25 @@ Output: data/interim/munibudget/condos_<mc>.json"""
 import os, sys, re, json, collections, io, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from county_towns import COUNTY, read_county_towns
+from condominium_codes import is_condominium_code
+from covered_towns import read_covered_towns
 
 year, path = sys.argv[1], sys.argv[2]
-TOWNS = {town.tax_code: town for town in read_county_towns('.').values()}
-# Most towns write a condominium unit's qualifier as C0001. Others write C-012, C-12B, C01, CA001 or C01-2.
-Q = re.compile(r'^C[A-Z]?-?\d{1,4}(?:-\d)?[A-Z]?$')
+TOWNS = {town.tax_code: town for town in read_covered_towns('.').values()}
 d = {c: dict(c2=0, c2_val=0, condo=[], other_q=collections.Counter()) for c in TOWNS}
 
 
 def tax_list_lines(path):
-    """The lines of the county's MOD-IV tax list, from the state's zip or a text file taken from it."""
+    """The lines of the MOD-IV tax lists of the towns' counties, from the state's zip or a text file taken from it."""
     if not path.endswith('.zip'):
         with open(path, encoding='latin-1') as file:
             yield from file
         return
 
+    counties = {town.county for town in TOWNS.values()}
     with zipfile.ZipFile(path) as archive:
         for name in archive.namelist():
-            if name == f'{COUNTY}RE.txt':
+            if name.removesuffix('RE.txt') in counties:
                 with archive.open(name) as file:
                     yield from io.TextIOWrapper(file, encoding='latin-1')
 
@@ -43,7 +43,7 @@ for ln in tax_list_lines(path):
     except ValueError: v = 0
     t['c2_val'] += v
     qu = ln[22:33].strip()
-    if Q.match(qu):
+    if is_condominium_code(qu):
         t['condo'].append((ln[4:13].strip(), ln[13:22].strip(), qu, ln[58:83].strip(), ln[83:98].strip(), v))
     elif qu:
         t['other_q'][qu[:1]] += 1

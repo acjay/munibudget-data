@@ -6006,7 +6006,7 @@
  "missing_from_this_draft": [
   {
    "item": "condominiums",
-   "tried": "the tax list marks 26 condominium units, but gives each a lot of its own, so units in the same complex cannot be told",
+   "tried": "the tax list marks 26 condominium units, but gives most of them a lot of their own, so units in the same complex cannot be told",
    "next": "the municipal tax map, or the associations' filings"
   },
   {

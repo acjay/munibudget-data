@@ -1,0 +1,3019 @@
+{
+ "_about": "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.",
+ "prepared": "2026-12-26",
+ "town": {
+  "name": "Westfield Town",
+  "county": "Union",
+  "dlgs_code": "2020",
+  "taxation_code": "2020",
+  "population": {
+   "value": 31111,
+   "year": "ACS 5-year 2020-2024",
+   "source": "Census ACS B01003",
+   "sources": [
+    {
+     "id": "census/acs-5-year/2024/b01003",
+     "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    }
+   ]
+  }
+ },
+ "property_base": {
+  "equalized_value": {
+   "value": 10012478367,
+   "year": 2024,
+   "unit": "USD",
+   "source": "Taxation Abstract, Net Valuation for County",
+   "sources": [
+    {
+     "id": "nj-taxation/abstract-of-ratables/2024/union",
+     "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+    }
+   ]
+  },
+  "equalized_value_per_resident": [
+   {
+    "year": 2024,
+    "value": 321831
+   },
+   {
+    "year": 2025,
+    "value": 350088
+   }
+  ],
+  "equalized_value_per_resident_note": "equalized value of the year / population, ACS 5-year 2020-2024",
+  "equalization_ratio_pct": [
+   {
+    "year": 2024,
+    "value": 85.43
+   },
+   {
+    "year": 2025,
+    "value": 79.12
+   }
+  ],
+  "share_of_taxable_value_pct": {
+   "year": 2024,
+   "source": "MOD-IV 2024 tax list",
+   "sources": [
+    {
+     "id": "nj-taxation/mod-iv/2024/statewide",
+     "sha256": "79ab602b7a97871db3185382d55a8d7e6125855ce6bd4fb3757cc6904bfe79ae"
+    }
+   ],
+   "residential_class_2": 89.4,
+   "commercial_industrial_4A_4B": 8.7,
+   "apartments_4C": 1.7,
+   "vacant_class_1": 0.3,
+   "farm_3A_3B": 0.0
+  }
+ },
+ "taxes_for_a_typical_home": {
+  "year": 2024,
+  "average_residential_tax_bill": {
+   "value": 18487,
+   "unit": "USD",
+   "source": "Taxation AvgTax2024.pdf",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-tax/2024/statewide",
+     "sha256": "80f523fcc92551536ce00ccd69783e26ffc9db1a5664ded65dc6ad1bf169b644"
+    }
+   ]
+  },
+  "average_assessment": {
+   "value": 820897,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
+  "average_sales_price": {
+   "value": 1101981,
+   "unit": "USD",
+   "source": "Taxation average residential report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/average-residential-statistics/2024/statewide",
+     "sha256": "8b3b2e3c921c2a8df573d628667e55baf0afda35ffce3b77602f920a1f8ab8a6"
+    }
+   ]
+  },
+  "general_tax_rate_nominal_per_100": {
+   "value": 2.252,
+   "source": "Taxation general tax rates 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/general-tax-rates/2024/statewide",
+     "sha256": "25cadb821940a8818ec3f3db563c1f4c5cb549fcb0369afe51a304a641304970"
+    }
+   ]
+  },
+  "effective_rate_pct_of_true_value": {
+   "value": 1.92,
+   "source": "Taxation rate report 2024",
+   "sources": [
+    {
+     "id": "nj-taxation/general-tax-rates/2024/statewide",
+     "sha256": "25cadb821940a8818ec3f3db563c1f4c5cb549fcb0369afe51a304a641304970"
+    }
+   ]
+  }
+ },
+ "site_opening": {
+  "year": 2025,
+  "town": "Westfield Town",
+  "county": "Union",
+  "population": {
+   "value": 31111,
+   "margin_of_error": 47,
+   "table": "B01003",
+   "row": "Total",
+   "year": "ACS 5-year 2020-2024",
+   "source": "census_acs/2024/acsdt5y2024-<table>.dat",
+   "sources": [
+    {
+     "id": "census/acs-5-year/2024/b01003",
+     "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    }
+   ]
+  },
+  "budget_total_revenues": null
+ },
+ "levy_split": {
+  "year": 2025,
+  "source": "NJ Division of Taxation, Abstract of Ratables, Union County files (nj_taxation/abstract_of_ratables/Union<year>.xlsx); special districts from tidy tax_levies.csv built from the same file",
+  "sources": [
+   {
+    "id": "nj-taxation/abstract-of-ratables/2025/union",
+    "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+   }
+  ],
+  "figures": {
+   "net_taxable_value": {
+    "value": 8604747634.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 8",
+    "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+   },
+   "general_tax_rate_per_100": {
+    "value": 2.292,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 9",
+    "column_header": "7 / General Tax Rate per $100"
+   },
+   "county_equalization_ratio": {
+    "value": 79.12,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 10",
+    "column_header": "8 / County Equalization Ratio"
+   },
+   "equalized_value_net_valuation_for_county": {
+    "value": 10891591413.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 15",
+    "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+   },
+   "county_general": {
+    "value": 37530499.220000006,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 21",
+    "column_header": "(iii) / Net County Taxes Apportioned"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 24",
+    "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 25",
+    "column_header": "(B) Net County Health Service Taxes Apportioned"
+   },
+   "county_open_space": {
+    "value": 1633738.71,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 26",
+    "column_header": "(C) Net County Open Space Taxes Apportioned"
+   },
+   "school_district": {
+    "value": 122836874.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 27",
+    "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+   },
+   "school_regional_consolidated_joint": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 28",
+    "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+   },
+   "school_local": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 29",
+    "column_header": "(C) Local School (adjusted for BPP)"
+   },
+   "municipal_purpose": {
+    "value": 31537198.8,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 30",
+    "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+   },
+   "municipal_open_space": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 31",
+    "column_header": "(B) Municipal Open Space Budget"
+   },
+   "municipal_library": {
+    "value": 3597468.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 32",
+    "column_header": "(C) Municipal Library"
+   },
+   "total_levy": {
+    "value": 197135778.73000002,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 33",
+    "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+   }
+  },
+  "special_and_fire_districts": [
+   {
+    "name": "WESTFIELD, TOWN",
+    "kind": "special_district",
+    "levy": 416347.0,
+    "rate_per_100_of_district_ratables": 0.105,
+    "district_ratables": 397699580.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "nj_taxation/abstract_of_ratables/Union2025.xlsx|row 19|cols 88-92 (rate=col 92, levy=Budget col 91)"
+   }
+  ],
+  "checks": [
+   {
+    "name": "components sum to published total levy",
+    "result": "passed",
+    "detail": "components 197135778.73 vs total 197135778.73"
+   },
+   {
+    "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+    "result": "passed",
+    "detail": "8604747634 x 2.292 / 100 = 197220815.77 vs 197135778.73; difference 85037.04; allowed +/- 86048.48"
+   }
+  ],
+  "other_years": {
+   "2024": {
+    "year": 2024,
+    "figures": {
+     "net_taxable_value": {
+      "value": 8540285201.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 8",
+      "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+     },
+     "general_tax_rate_per_100": {
+      "value": 2.252,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 9",
+      "column_header": "7 / General Tax Rate per $100"
+     },
+     "county_equalization_ratio": {
+      "value": 85.43,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 10",
+      "column_header": "8 / County Equalization Ratio"
+     },
+     "equalized_value_net_valuation_for_county": {
+      "value": 10012478367.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 15",
+      "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+     },
+     "county_general": {
+      "value": 36774820.81,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 21",
+      "column_header": "(iii) / Net County Taxes Apportioned"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 24",
+      "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 25",
+      "column_header": "(B) Net County Health Service Taxes Apportioned"
+     },
+     "county_open_space": {
+      "value": 1501871.76,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 26",
+      "column_header": "(C) Net County Open Space Taxes Apportioned"
+     },
+     "school_district": {
+      "value": 119378787.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 27",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+     },
+     "school_regional_consolidated_joint": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 28",
+      "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+     },
+     "school_local": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 29",
+      "column_header": "(C) Local School (adjusted for BPP)"
+     },
+     "municipal_purpose": {
+      "value": 31300587.14,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 30",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+     },
+     "municipal_open_space": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 31",
+      "column_header": "(B) Municipal Open Space Budget"
+     },
+     "municipal_library": {
+      "value": 3302909.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 32",
+      "column_header": "(C) Municipal Library"
+     },
+     "total_levy": {
+      "value": 192258975.70999998,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 33",
+      "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+     }
+    },
+    "special_and_fire_districts": [
+     {
+      "name": "S01",
+      "kind": "special_district",
+      "levy": 416347.0,
+      "rate_per_100_of_district_ratables": 0.104,
+      "district_ratables": 402126560.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Union2024.xlsx|row 19|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     }
+    ],
+    "checks": [
+     {
+      "name": "components sum to published total levy",
+      "result": "passed",
+      "detail": "components 192258975.71 vs total 192258975.71"
+     },
+     {
+      "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+      "result": "passed",
+      "detail": "8540285201 x 2.252 / 100 = 192327222.73 vs 192258975.71; difference 68247.02; allowed +/- 85403.85"
+     }
+    ]
+   },
+   "2026": {
+    "year": 2026,
+    "figures": {
+     "net_taxable_value": {
+      "value": 8701343512.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 8",
+      "column_header": "6 / Net Taxable Value (Col. 4 + 5)"
+     },
+     "general_tax_rate_per_100": {
+      "value": 2.371,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 9",
+      "column_header": "7 / General Tax Rate per $100"
+     },
+     "county_equalization_ratio": {
+      "value": 72.48,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 10",
+      "column_header": "8 / County Equalization Ratio"
+     },
+     "equalized_value_net_valuation_for_county": {
+      "value": 12021759697.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 15",
+      "column_header": "11 / Net Valuation For County Tax Apportionment (Col 6 - 9A + 9B -10A + 10B)"
+     },
+     "county_general": {
+      "value": 38099535.89000001,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 21",
+      "column_header": "(iii) / Net County Taxes Apportioned"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 24",
+      "column_header": "SECTION 12-B / (A) Net County Library Taxes Apportioned"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 25",
+      "column_header": "(B) Net County Health Service Taxes Apportioned"
+     },
+     "county_open_space": {
+      "value": 1803263.95,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 26",
+      "column_header": "(C) Net County Open Space Taxes Apportioned"
+     },
+     "school_district": {
+      "value": 129885095.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 27",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (i) DISTRICT SCHOOL PURPOSES / (A) District School (adjusted for BPP)"
+     },
+     "school_regional_consolidated_joint": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 28",
+      "column_header": "(B) Reg. Consol. & Joint School (adjusted for BPP)"
+     },
+     "school_local": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 29",
+      "column_header": "(C) Local School (adjusted for BPP)"
+     },
+     "municipal_purpose": {
+      "value": 32523064.16,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 30",
+      "column_header": "SECTION 12-C / LOCAL TAXES TO BE RAISED FOR: / (ii) LOCAL MUNICIPAL PURPOSES / (A) Municipal Budget (adjusted for BPP)"
+     },
+     "municipal_open_space": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 31",
+      "column_header": "(B) Municipal Open Space Budget"
+     },
+     "municipal_library": {
+      "value": 3956534.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 32",
+      "column_header": "(C) Municipal Library"
+     },
+     "total_levy": {
+      "value": 206267493.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 33",
+      "column_header": "SECTION 12-D / Total Levy on Which Tax Rate Is Computed (Col 12A5 + 12Ba + 12Bb + 12Bc + 12Cia + 12Cib + 12Cic + 12Ciia + 12Ciib + 12Ciic)"
+     }
+    },
+    "special_and_fire_districts": [
+     {
+      "name": "WESTFIELD, TOWN",
+      "kind": "special_district",
+      "levy": 452135.0,
+      "rate_per_100_of_district_ratables": 0.115,
+      "district_ratables": 395666200.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "nj_taxation/abstract_of_ratables/Union2026.xlsx|row 19|cols 88-92 (rate=col 92, levy=Budget col 91)"
+     }
+    ],
+    "checks": [
+     {
+      "name": "components sum to published total levy",
+      "result": "passed",
+      "detail": "components 206267493.00 vs total 206267493.00"
+     },
+     {
+      "name": "total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+      "result": "passed",
+      "detail": "8701343512 x 2.371 / 100 = 206308854.67 vs 206267493.00; difference 41361.67; allowed +/- 87014.44"
+     }
+    ]
+   }
+  }
+ },
+ "budget_revenues": {
+  "year": 2025,
+  "lines": null,
+  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for Westfield.",
+  "other_years": {}
+ },
+ "budget_appropriations": {
+  "year": 2025,
+  "lines": null,
+  "not_available": "No line-level (FCOA) municipal budget for 2025 was readable for Westfield.",
+  "other_years": {}
+ },
+ "school_district": {
+  "year": "2025-26 school year",
+  "source": "njdoe_ufb/5730_Westfield_Public_School_District/UFB_2025-26.pdf (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)",
+  "sources": [
+   {
+    "id": "nj-doe/school-user-friendly-budget/2025-2026/westfield",
+    "sha256": "0614d32234ef586361eaa4f3b22805df3fd6e4d636f88ba216f197e555aeae1b"
+   }
+  ],
+  "district": "Westfield Public School District",
+  "district_code": "395730",
+  "grades": "PK-12",
+  "revenues_general_fund": {
+   "local_tax_levy_base_budget_10-1210": 120902094.0,
+   "local_tax_levy_debt_service_40-1210": 1632046.0,
+   "local_levy_total": 122534140.0,
+   "state_aid": 9875108.0,
+   "federal": 5171.0,
+   "tuition": 80000.0,
+   "other_local": 1100313.0,
+   "fund_balance_and_other_sources": 3674000.0,
+   "general_fund_total_printed": 135636686.0,
+   "note": "general-fund revenues (10-xxx); the local levy total adds the debt service fund levy (40-1210)"
+  },
+  "revenue_lines": [
+   {
+    "description": "Local Tax Levy-Base Budget",
+    "account": "10-1210",
+    "amount_2025_26": 120902094.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "local_tax_levy"
+   },
+   {
+    "description": "Local Tax Levy-Separate Proposal for School Election",
+    "account": "10-1211",
+    "amount_2025_26": 302734.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Total Tax Levy",
+    "account": "10-121x",
+    "amount_2025_26": 121204828.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Total Tuition",
+    "account": "10-1300",
+    "amount_2025_26": 80000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "tuition"
+   },
+   {
+    "description": "Transportation Fees from Individuals",
+    "account": "10-1410",
+    "amount_2025_26": 30000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Unrestricted Miscellaneous Revenues",
+    "account": "10-1XXX",
+    "amount_2025_26": 763579.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Interest Earned on Maintenance Reserve",
+    "account": "10-1XXX",
+    "amount_2025_26": 2000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Interest Earned on Capital Reserve Funds",
+    "account": "10-1XXX",
+    "amount_2025_26": 2000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Other Restricted Miscellaneous Revenues",
+    "account": "10-1XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "other_local"
+   },
+   {
+    "description": "Total Revenues from Local Sources",
+    "account": null,
+    "amount_2025_26": 122082407.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Categorical Transportation Aid",
+    "account": "10-3121",
+    "amount_2025_26": 943180.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Extraordinary Aid",
+    "account": "10-3131",
+    "amount_2025_26": 975000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Categorical Special Education Aid",
+    "account": "10-3132",
+    "amount_2025_26": 7265912.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Categorical Security Aid",
+    "account": "10-3177",
+    "amount_2025_26": 691016.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Other State Aids",
+    "account": "10-3XXX",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "state_aid"
+   },
+   {
+    "description": "Total Revenues from State Sources",
+    "account": null,
+    "amount_2025_26": 9875108.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Medicaid Reimbursement",
+    "account": "10-4200",
+    "amount_2025_26": 5171.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "federal"
+   },
+   {
+    "description": "Total Revenues from Federal Sources",
+    "account": null,
+    "amount_2025_26": 5171.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Budgeted Fund Balance-Operating Budget",
+    "account": "10-303",
+    "amount_2025_26": 1500000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Withdrawal from Capital Reserve for Local Share",
+    "account": "10-307",
+    "amount_2025_26": 2174000.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Transfers from Other Funds",
+    "account": "10-5200",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Adjustment for Prior Year Encumbrances",
+    "account": null,
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Actual Revenues (Over)/Under Expenditures",
+    "account": null,
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": "fund_balance_and_other_sources"
+   },
+   {
+    "description": "Total Operating Budget",
+    "account": null,
+    "amount_2025_26": 135636686.0,
+    "page": 2,
+    "fund": "general",
+    "site_group": null
+   },
+   {
+    "description": "Student Activity Fund Revenue",
+    "account": "20-1760",
+    "amount_2025_26": 0.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Other Revenue from Local Sources",
+    "account": "20-1XXX",
+    "amount_2025_26": 347706.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from Local Sources",
+    "account": "20-1XXX",
+    "amount_2025_26": 347706.0,
+    "page": 2,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "SDA Emergent Needs and Capital Maintenance In School Districts",
+    "account": "20-3257",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Other Restricted Entitlements",
+    "account": "20-32XX",
+    "amount_2025_26": 325286.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from State Sources",
+    "account": null,
+    "amount_2025_26": 325286.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Title II",
+    "account": "20-4451",
+    "amount_2025_26": 46567.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Title III",
+    "account": "20-4491",
+    "amount_2025_26": 11553.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "IDEA Part B (Handicapped)",
+    "account": "20-4420",
+    "amount_2025_26": 1150500.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "CARES Act Education Stabilization Fund",
+    "account": "20-4530",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Additional or Compensatory Special Education and Related Services (ACSERS)",
+    "account": "20-4537",
+    "amount_2025_26": 0.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": "special_revenue_fund"
+   },
+   {
+    "description": "Total Revenues from Federal Sources",
+    "account": null,
+    "amount_2025_26": 1208620.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Total Grants and Entitlements",
+    "account": null,
+    "amount_2025_26": 1881612.0,
+    "page": 3,
+    "fund": "special",
+    "site_group": null
+   },
+   {
+    "description": "Local Tax Levy",
+    "account": "40-1210",
+    "amount_2025_26": 1632046.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": "debt_service_fund_local_tax_levy"
+   },
+   {
+    "description": "Total Revenues from Local Sources",
+    "account": null,
+    "amount_2025_26": 1632046.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": null
+   },
+   {
+    "description": "Debt Service Aid Type II",
+    "account": "40-3160",
+    "amount_2025_26": 641524.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": "debt_service_fund"
+   },
+   {
+    "description": "Total Local Repayment of Debt",
+    "account": null,
+    "amount_2025_26": 2273570.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": null
+   },
+   {
+    "description": "Total Repayment of Debt",
+    "account": null,
+    "amount_2025_26": 2273570.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": null
+   },
+   {
+    "description": "Total Revenues/Sources",
+    "account": null,
+    "amount_2025_26": 139791868.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": null
+   },
+   {
+    "description": "Total Revenues/Sources Net of Transfers",
+    "account": null,
+    "amount_2025_26": 139791868.0,
+    "page": 3,
+    "fund": "debt",
+    "site_group": null
+   }
+  ],
+  "spending_lines": [
+   {
+    "description": "Regular Programs-Instruction",
+    "account": "11-1XX-100-XXX",
+    "amount_2025_26": 40631783.0,
+    "page": 4
+   },
+   {
+    "description": "Special Education-Instruction",
+    "account": "11-2XX-100-XXX",
+    "amount_2025_26": 10114069.0,
+    "page": 4
+   },
+   {
+    "description": "Basic Skills/Remedial-Instruction",
+    "account": "11-230-100-XXX",
+    "amount_2025_26": 2055648.0,
+    "page": 4
+   },
+   {
+    "description": "Bilingual Education-Instruction",
+    "account": "11-240-100-XXX",
+    "amount_2025_26": 522970.0,
+    "page": 4
+   },
+   {
+    "description": "School-Sponsored Cocurricular or Extracurricular Activities-Instruction",
+    "account": "11-401-100-XXX",
+    "amount_2025_26": 656850.0,
+    "page": 4
+   },
+   {
+    "description": "School-Sponsored Athletics-Instruction",
+    "account": "11-402-100-XXX",
+    "amount_2025_26": 1715428.0,
+    "page": 4
+   },
+   {
+    "description": "Summer School",
+    "account": "11-422-XXX-XXX",
+    "amount_2025_26": 9550.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Instruction (Tuition)",
+    "account": "11-000-100-XXX",
+    "amount_2025_26": 7735909.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Health Services",
+    "account": "11-000-213-XXX",
+    "amount_2025_26": 1572035.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Speech, OT, PT and Related Services",
+    "account": "11-000-216-XXX",
+    "amount_2025_26": 3453173.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures–Other Support Services, Students–Extraordinary Services",
+    "account": "11-000-217-XXX",
+    "amount_2025_26": 2983876.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Guidance",
+    "account": "11-000-218-XXX",
+    "amount_2025_26": 3182921.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Child Study Teams",
+    "account": "11-000-219-XXX",
+    "amount_2025_26": 2817845.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Improvement of Instruction Services",
+    "account": "11-000-221-XXX",
+    "amount_2025_26": 1519593.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Education Media Services/Library",
+    "account": "11-000-222-XXX",
+    "amount_2025_26": 1107599.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Instructional Staff Training Services",
+    "account": "11-000-223-XXX",
+    "amount_2025_26": 226523.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Support Services-General Administration",
+    "account": "11-000-230-XXX",
+    "amount_2025_26": 2335526.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Support Services-School Administration",
+    "account": "11-000-240-XXX",
+    "amount_2025_26": 4036755.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Central Services",
+    "account": "11-000-251-XXX",
+    "amount_2025_26": 1334103.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Administrative InformationTechnology",
+    "account": "11-000-252-XXX",
+    "amount_2025_26": 1537901.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Operation and Maintenance of Plant Services",
+    "account": "11-000-26X-XXX",
+    "amount_2025_26": 7759778.0,
+    "page": 4
+   },
+   {
+    "description": "Undistributed Expenditures-Student Transportation Services",
+    "account": "11-000-270-XXX",
+    "amount_2025_26": 6348979.0,
+    "page": 4
+   },
+   {
+    "description": "Personal Services-Employee Benefits",
+    "account": "11-XXX-XXX-2XX",
+    "amount_2025_26": 29500756.0,
+    "page": 4
+   },
+   {
+    "description": "Total Undistributed Expenditures",
+    "account": null,
+    "amount_2025_26": 77453272.0,
+    "page": 4
+   },
+   {
+    "description": "Interest Earned on Maintenance Reserve",
+    "account": "10-606",
+    "amount_2025_26": 2000.0,
+    "page": 4
+   },
+   {
+    "description": "Total General Current Expense",
+    "account": null,
+    "amount_2025_26": 133161570.0,
+    "page": 4
+   },
+   {
+    "description": "Equipment",
+    "account": "12-XXX-XXX-730",
+    "amount_2025_26": 251100.0,
+    "page": 5
+   },
+   {
+    "description": "Facilities Acquisition and Construction Services",
+    "account": "12-000-400-XXX",
+    "amount_2025_26": 48016.0,
+    "page": 5
+   },
+   {
+    "description": "Capital Reserve-Transfer to Capital Projects",
+    "account": "12-000-400-931",
+    "amount_2025_26": 2174000.0,
+    "page": 5
+   },
+   {
+    "description": "Interest Deposit to Capital Reserve",
+    "account": "10-604",
+    "amount_2025_26": 2000.0,
+    "page": 5
+   },
+   {
+    "description": "Total Capital Outlay",
+    "account": null,
+    "amount_2025_26": 2475116.0,
+    "page": 5
+   },
+   {
+    "description": "Transfer of Funds to Charter Schools",
+    "account": "10-000-100-56X",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "General Fund Grand Total",
+    "account": null,
+    "amount_2025_26": 135636686.0,
+    "page": 5
+   },
+   {
+    "description": "Local Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 347706.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Textbooks",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 19259.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Auxiliary Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 63981.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Handicapped Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 98433.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Nursing Services",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 47957.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Technology Initiative",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 18453.0,
+    "page": 5
+   },
+   {
+    "description": "Nonpublic Security Aid",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 77203.0,
+    "page": 5
+   },
+   {
+    "description": "SDA Emergent Needs and Capital Maintenance In School Districts",
+    "account": "20-492-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Total State Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 325286.0,
+    "page": 5
+   },
+   {
+    "description": "Title II",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 46567.0,
+    "page": 5
+   },
+   {
+    "description": "Title III",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 11553.0,
+    "page": 5
+   },
+   {
+    "description": "IDEA Part B (Handicapped)",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 1150500.0,
+    "page": 5
+   },
+   {
+    "description": "CARES Act Education Stabilization Fund",
+    "account": "20-477-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Additional or Compensatory Special Education and Related Services (ACSERS) Program",
+    "account": "20-486-XXX-XXX",
+    "amount_2025_26": 0.0,
+    "page": 5
+   },
+   {
+    "description": "Total Federal Projects",
+    "account": "20-XXX-XXX-XXX",
+    "amount_2025_26": 1208620.0,
+    "page": 5
+   },
+   {
+    "description": "Total Special Revenue Funds",
+    "account": null,
+    "amount_2025_26": 1881612.0,
+    "page": 5
+   },
+   {
+    "description": "Total Regular Debt Service",
+    "account": "40-701-510-XXX",
+    "amount_2025_26": 2273570.0,
+    "page": 5
+   },
+   {
+    "description": "Total Debt Service Funds",
+    "account": null,
+    "amount_2025_26": 2273570.0,
+    "page": 5
+   },
+   {
+    "description": "Total Expenditures/Appropriations",
+    "account": null,
+    "amount_2025_26": 139791868.0,
+    "page": 5
+   },
+   {
+    "description": "Total Expenditures Net of Transfers",
+    "account": null,
+    "amount_2025_26": 139791868.0,
+    "page": 5
+   }
+  ],
+  "enrollment": {
+   "On Roll Regular Full-Time": {
+    "2023-24": 4813.0,
+    "2024-25": 4778.0,
+    "2025-26_estimate": 4816.0,
+    "page": 1
+   },
+   "On Roll Special Ed Full-Time": {
+    "2023-24": 1016.0,
+    "2024-25": 1019.0,
+    "2025-26_estimate": 1023.0,
+    "page": 1
+   },
+   "On Roll Subtotal": {
+    "2023-24": 5863.0,
+    "2024-25": 5827.0,
+    "2025-26_estimate": 5839.0,
+    "page": 1
+   },
+   "In Private School Placements": {
+    "2023-24": 62.0,
+    "2024-25": 54.0,
+    "2025-26_estimate": 84.0,
+    "page": 1
+   },
+   "Sent to Other Districts Special Ed": {
+    "2023-24": 31.0,
+    "2024-25": 21.5,
+    "2025-26_estimate": 24.0,
+    "page": 1
+   },
+   "Received": {
+    "2023-24": 30.0,
+    "2024-25": 35.0,
+    "2025-26_estimate": 15.0,
+    "page": 1
+   }
+  },
+  "enrollment_note": "UFB enrollment table: 2023-24 and 2024-25 actual, 2025-26 estimate as printed",
+  "cost_per_pupil_tges": {
+   "budgetary_cost_per_pupil": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG1.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg1",
+      "sha256": "0c4fc6c7744e3b5567a1073da26a08dc498fe5e8bf8fa7528bb5fbda47810936"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 18094
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 19543
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 20371
+     }
+    }
+   },
+   "total_classroom_instruction": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG2.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg2",
+      "sha256": "fc586cd838066b7ea63c3b76f68af482fac13ade494f66bc3be0ff384787f085"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 10888
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 11727
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 12394
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.602,
+     "2024–25": 0.6,
+     "2025–26": 0.608
+    }
+   },
+   "total_support_services": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG6.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg6",
+      "sha256": "4d57f98077e029fe5fa0e21b9da95a913d07e4f05316cac8b41e99ce6609efe1"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 3526
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 3814
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 3797
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.195,
+     "2024–25": 0.195,
+     "2025–26": 0.186
+    }
+   },
+   "total_administration": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG8.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg8",
+      "sha256": "4af27e639ec8a7a97379435aaa9ecca1bdf5c227d4623941f57f72c93752145f"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 1888
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 1962
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 2009
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.104,
+     "2024–25": 0.1,
+     "2025–26": 0.099
+    }
+   },
+   "total_operations_and_maintenance_of_plant": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG10.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg10",
+      "sha256": "dd1dd5366bc6c89782a3d1da92cd90965967f3125a4052c4d81634caffecd732"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 1359
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 1583
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 1630
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.075,
+     "2024–25": 0.081,
+     "2025–26": 0.08
+    }
+   },
+   "extracurricular_costs": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG13.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg13",
+      "sha256": "071c13a0bd02038bc064f6baf86e0ac35ac6876e3a92698d9c368163a5cfd533"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 432
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 451
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 529
+     }
+    },
+    "share_of_budgetary_cost": {
+     "2023–24": 0.024,
+     "2024–25": 0.023,
+     "2025–26": 0.026
+    }
+   },
+   "total_equipment_cost": {
+    "tges_group": "G. K–12 / 3501 +",
+    "file": "njdoe_tges/2026/CSG15.xlsx",
+    "sources": [
+     {
+      "id": "nj-doe/taxpayers-guide-to-education-spending/2026/csg15",
+      "sha256": "d86a9110e743aba3d712742768c9cdbdf5fcb7410af1674da0aa860b8a8cb7de"
+     }
+    ],
+    "row": 524,
+    "per_pupil": {
+     "2023–24": {
+      "label": "2023–24 Actual Per Pupil Amount",
+      "value": 251
+     },
+     "2024–25": {
+      "label": "2024–25 Actual Per Pupil Amount",
+      "value": 422
+     },
+     "2025–26": {
+      "label": "2025–26 Budgeted Per Pupil Amount",
+      "value": 43
+     }
+    }
+   }
+  },
+  "tges_note": "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil, compared within the group each entry names; 2023-24 and 2024-25 actual, 2025-26 budgeted",
+  "local_levy_by_school_year": {
+   "2023-24": 114770871,
+   "2024-25": 119378787,
+   "2025-26": 122534140
+  },
+  "abstract_school_levy_by_tax_year": {
+   "2024": 119378787.0,
+   "2025": 122836874.0,
+   "2026": 129885095.0
+  }
+ },
+ "county_share": {
+  "year": 2025,
+  "source": "Abstract of Ratables, Union County files (county columns and printed county total row)",
+  "sources": [
+   {
+    "id": "nj-taxation/abstract-of-ratables/2025/union",
+    "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+   }
+  ],
+  "county": "Union",
+  "town_county_levies": {
+   "equalized_value": {
+    "value": 10891591413.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 15"
+   },
+   "total_county_taxes_apportioned": {
+    "value": 37642763.410000004,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 16"
+   },
+   "net_county_taxes_apportioned_general": {
+    "value": 37530499.220000006,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 21"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 24"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 25"
+   },
+   "county_open_space": {
+    "value": 1633738.71,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 25, column index 26"
+   }
+  },
+  "county_totals_all_municipalities": {
+   "equalized_value": {
+    "value": 110206858769.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 15"
+   },
+   "total_county_taxes_apportioned": {
+    "value": 380889307.48,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 16"
+   },
+   "net_county_taxes_apportioned_general": {
+    "value": 380263119.1,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 21"
+   },
+   "county_library": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 24"
+   },
+   "county_health_service": {
+    "value": 0.0,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 25"
+   },
+   "county_open_space": {
+    "value": 16531028.8,
+    "source_file": "nj_taxation/abstract_of_ratables/Union2025.xlsx",
+    "sources": [
+     {
+      "id": "nj-taxation/abstract-of-ratables/2025/union",
+      "sha256": "84a777ba5a1f52724deeaa3f7e5711b49dfa530bcb6b15f60bbca57f7e034063"
+     }
+    ],
+    "source_locator": "row 27 (printed county total row), column index 26"
+   }
+  },
+  "town_share_of_county": {
+   "of_equalized_value": 0.098829,
+   "of_total_county_taxes_apportioned": 0.098829,
+   "of_county_open_space_levy": 0.098829
+  },
+  "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+  "checks": {
+   "sum_of_municipality_rows_equals_printed_county_total": {
+    "equalized_value": {
+     "sum_of_municipality_rows": 110206858769.0,
+     "printed_total": 110206858769.0,
+     "passed": true
+    },
+    "total_county_taxes_apportioned": {
+     "sum_of_municipality_rows": 380889307.48,
+     "printed_total": 380889307.48,
+     "passed": true
+    },
+    "net_county_taxes_apportioned_general": {
+     "sum_of_municipality_rows": 380263119.1,
+     "printed_total": 380263119.1,
+     "passed": true
+    },
+    "county_library": {
+     "sum_of_municipality_rows": 0.0,
+     "printed_total": 0.0,
+     "passed": true
+    },
+    "county_health_service": {
+     "sum_of_municipality_rows": 0.0,
+     "printed_total": 0.0,
+     "passed": true
+    },
+    "county_open_space": {
+     "sum_of_municipality_rows": 16531028.8,
+     "printed_total": 16531028.8,
+     "passed": true
+    }
+   }
+  },
+  "other_years": {
+   "2024": {
+    "year": 2024,
+    "town_county_levies": {
+     "equalized_value": {
+      "value": 10012478367.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 36828645.07,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 36774820.81,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 25"
+     },
+     "county_open_space": {
+      "value": 1501871.76,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 25, column index 26"
+     }
+    },
+    "county_totals_all_municipalities": {
+     "equalized_value": {
+      "value": 101925308241.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 374909274.49,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 373722967.17,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 25"
+     },
+     "county_open_space": {
+      "value": 15288796.229999999,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2024.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2024/union",
+        "sha256": "93edb65a525625ae1afb3304e9f0cf4ac0f2b7062d25afe9e10652b3cb49dd52"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 26"
+     }
+    },
+    "town_share_of_county": {
+     "of_equalized_value": 0.098233,
+     "of_total_county_taxes_apportioned": 0.098233,
+     "of_county_open_space_levy": 0.098233
+    },
+    "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+    "checks": {
+     "sum_of_municipality_rows_equals_printed_county_total": {
+      "equalized_value": {
+       "sum_of_municipality_rows": 101925308241.0,
+       "printed_total": 101925308241.0,
+       "passed": true
+      },
+      "total_county_taxes_apportioned": {
+       "sum_of_municipality_rows": 374909274.49,
+       "printed_total": 374909274.49,
+       "passed": true
+      },
+      "net_county_taxes_apportioned_general": {
+       "sum_of_municipality_rows": 373722967.17,
+       "printed_total": 373722967.17,
+       "passed": true
+      },
+      "county_library": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_health_service": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_open_space": {
+       "sum_of_municipality_rows": 15288796.23,
+       "printed_total": 15288796.229999999,
+       "passed": true
+      }
+     }
+    }
+   },
+   "2026": {
+    "year": 2026,
+    "town_county_levies": {
+     "equalized_value": {
+      "value": 12021759697.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 38193015.870000005,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 38099535.89000001,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 25"
+     },
+     "county_open_space": {
+      "value": 1803263.95,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 25, column index 26"
+     }
+    },
+    "county_totals_all_municipalities": {
+     "equalized_value": {
+      "value": 122556856016.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 15"
+     },
+     "total_county_taxes_apportioned": {
+      "value": 389361962.32,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 16"
+     },
+     "net_county_taxes_apportioned_general": {
+      "value": 387868381.48,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 21"
+     },
+     "county_library": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 24"
+     },
+     "county_health_service": {
+      "value": 0.0,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 25"
+     },
+     "county_open_space": {
+      "value": 18383528.410000004,
+      "source_file": "nj_taxation/abstract_of_ratables/Union2026.xlsx",
+      "sources": [
+       {
+        "id": "nj-taxation/abstract-of-ratables/2026/union",
+        "sha256": "f163d18933f332919e6cb27cfc2efc4059115857802f57695db91008470c6dbe"
+       }
+      ],
+      "source_locator": "row 27 (printed county total row), column index 26"
+     }
+    },
+    "town_share_of_county": {
+     "of_equalized_value": 0.098091,
+     "of_total_county_taxes_apportioned": 0.098091,
+     "of_county_open_space_levy": 0.098091
+    },
+    "share_note": "Computed as town value / printed county total from the Abstract. The apportionment ratio itself (the county equalized-valuation share the county uses) is not printed as a separate figure.",
+    "checks": {
+     "sum_of_municipality_rows_equals_printed_county_total": {
+      "equalized_value": {
+       "sum_of_municipality_rows": 122556856016.0,
+       "printed_total": 122556856016.0,
+       "passed": true
+      },
+      "total_county_taxes_apportioned": {
+       "sum_of_municipality_rows": 389361962.32,
+       "printed_total": 389361962.32,
+       "passed": true
+      },
+      "net_county_taxes_apportioned_general": {
+       "sum_of_municipality_rows": 387868381.48,
+       "printed_total": 387868381.48,
+       "passed": true
+      },
+      "county_library": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_health_service": {
+       "sum_of_municipality_rows": 0.0,
+       "printed_total": 0.0,
+       "passed": true
+      },
+      "county_open_space": {
+       "sum_of_municipality_rows": 18383528.41,
+       "printed_total": 18383528.410000004,
+       "passed": true
+      }
+     }
+    }
+   }
+  },
+  "not_collected": "a separately printed apportionment ratio; see missing_from_this_draft"
+ },
+ "census_acs": {
+  "year": "ACS 5-year 2020-2024",
+  "source": "census_acs/2024/acsdt5y2024-<table>.dat (ACS 2024 5-year table-based summary file; row labels from ACS2024_Table_Shells.xlsx)",
+  "sources": [
+   {
+    "id": "census/acs-5-year/2024/b25033",
+    "sha256": "8a984923f7858ec8c791afb200d15433fb7ee5afffa45e70e0b31c6cc10dbabc"
+   },
+   {
+    "id": "census/acs-5-year/2024/b25032",
+    "sha256": "b2fc3d65dc9ef405cf16f26d16bfc3bad14a5cc72b9dafbd7607850f54a4dd13"
+   },
+   {
+    "id": "census/acs-5-year/2024/b26001",
+    "sha256": "7c2991c91ec5de57bbe79c589e27f7f5f1cd753dbb540adb8662fb8d97aec726"
+   },
+   {
+    "id": "census/acs-5-year/2024/b01003",
+    "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+   },
+   {
+    "id": "census/acs-5-year/2024/table-shells",
+    "sha256": "32a33a97cb54d736f93e6af07944d48b4be5a8f33f8f659994a8831b87cb0771"
+   }
+  ],
+  "geo_id": "0600000US3403979040",
+  "name": "Westfield Town",
+  "tables": {
+   "B25033": {
+    "title": "Total Population in Occupied Housing Units by Tenure by Units in Structure",
+    "universe": "Universe:  Total population in occupied housing units",
+    "rows": [
+     {
+      "table": "B25033",
+      "row": "Total",
+      "estimate": 30987,
+      "margin_of_error": 53
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied",
+      "estimate": 26940,
+      "margin_of_error": 703
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 1, detached or attached",
+      "estimate": 26178,
+      "margin_of_error": 796
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 2 to 4",
+      "estimate": 600,
+      "margin_of_error": 368
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: 5 or more",
+      "estimate": 144,
+      "margin_of_error": 89
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: Mobile home",
+      "estimate": 18,
+      "margin_of_error": 29
+     },
+     {
+      "table": "B25033",
+      "row": "Owner occupied: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied",
+      "estimate": 4047,
+      "margin_of_error": 702
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 1, detached or attached",
+      "estimate": 1361,
+      "margin_of_error": 571
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 2 to 4",
+      "estimate": 1944,
+      "margin_of_error": 561
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: 5 or more",
+      "estimate": 742,
+      "margin_of_error": 205
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: Mobile home",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B25033",
+      "row": "Renter occupied: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 30
+     }
+    ]
+   },
+   "B25032": {
+    "title": "Tenure by Units in Structure",
+    "universe": "Universe:  Occupied housing units",
+    "rows": [
+     {
+      "table": "B25032",
+      "row": "Total",
+      "estimate": 10900,
+      "margin_of_error": 354
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units",
+      "estimate": 8841,
+      "margin_of_error": 291
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 1, detached",
+      "estimate": 8165,
+      "margin_of_error": 341
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 1, attached",
+      "estimate": 190,
+      "margin_of_error": 88
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 2",
+      "estimate": 186,
+      "margin_of_error": 150
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 3 or 4",
+      "estimate": 145,
+      "margin_of_error": 83
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 5 to 9",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 10 to 19",
+      "estimate": 32,
+      "margin_of_error": 39
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 20 to 49",
+      "estimate": 69,
+      "margin_of_error": 64
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: 50 or more",
+      "estimate": 36,
+      "margin_of_error": 59
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: Mobile home",
+      "estimate": 18,
+      "margin_of_error": 29
+     },
+     {
+      "table": "B25032",
+      "row": "Owner-occupied housing units: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units",
+      "estimate": 2059,
+      "margin_of_error": 369
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 1, detached",
+      "estimate": 432,
+      "margin_of_error": 172
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 1, attached",
+      "estimate": 78,
+      "margin_of_error": 63
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 2",
+      "estimate": 709,
+      "margin_of_error": 316
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 3 or 4",
+      "estimate": 256,
+      "margin_of_error": 106
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 5 to 9",
+      "estimate": 68,
+      "margin_of_error": 67
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 10 to 19",
+      "estimate": 47,
+      "margin_of_error": 39
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 20 to 49",
+      "estimate": 218,
+      "margin_of_error": 108
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: 50 or more",
+      "estimate": 251,
+      "margin_of_error": 108
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: Mobile home",
+      "estimate": 0,
+      "margin_of_error": 30
+     },
+     {
+      "table": "B25032",
+      "row": "Renter-occupied housing units: Boat, RV, van, etc.",
+      "estimate": 0,
+      "margin_of_error": 30
+     }
+    ]
+   },
+   "B26001": {
+    "title": "Group Quarters Population",
+    "universe": "Universe:  Population in group quarters",
+    "rows": [
+     {
+      "table": "B26001",
+      "row": "Total:",
+      "estimate": 124,
+      "margin_of_error": 9
+     }
+    ]
+   },
+   "B01003": {
+    "title": "Total Population",
+    "universe": "Universe:  Total population",
+    "rows": [
+     {
+      "table": "B01003",
+      "row": "Total",
+      "estimate": 31111,
+      "margin_of_error": 47
+     }
+    ]
+   }
+  },
+  "site_grouping": {
+   "definition": "1-4 units in structure = homes; 5 or more units = apartments; mobile home, boat, RV, van = other (margin of error: square root of the sum of squared margins)",
+   "B25033_population_by_tenure": {
+    "owner": {
+     "homes_1_to_4_units": {
+      "estimate": 26778,
+      "margin_of_error": 876.9
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 144,
+      "margin_of_error": 89.0
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 18,
+      "margin_of_error": 41.7
+     }
+    },
+    "renter": {
+     "homes_1_to_4_units": {
+      "estimate": 3305,
+      "margin_of_error": 800.5
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 742,
+      "margin_of_error": 205.0
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 0,
+      "margin_of_error": 42.4
+     }
+    },
+    "all_tenures": {
+     "homes_1_to_4_units": {
+      "estimate": 30083,
+      "margin_of_error": 1187.4
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 886,
+      "margin_of_error": 223.5
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 18,
+      "margin_of_error": 59.5
+     }
+    }
+   },
+   "B25032_housing_units_by_tenure": {
+    "owner": {
+     "homes_1_to_4_units": {
+      "estimate": 8686,
+      "margin_of_error": 391.7
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 137,
+      "margin_of_error": 100.0
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 18,
+      "margin_of_error": 41.7
+     }
+    },
+    "renter": {
+     "homes_1_to_4_units": {
+      "estimate": 1475,
+      "margin_of_error": 380.3
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 584,
+      "margin_of_error": 171.3
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 0,
+      "margin_of_error": 42.4
+     }
+    },
+    "all_tenures": {
+     "homes_1_to_4_units": {
+      "estimate": 10161,
+      "margin_of_error": 545.9
+     },
+     "apartments_5_or_more_units": {
+      "estimate": 721,
+      "margin_of_error": 198.4
+     },
+     "mobile_home_boat_rv_other": {
+      "estimate": 18,
+      "margin_of_error": 59.5
+     }
+    }
+   }
+  }
+ },
+ "debt_detail": {
+  "year": 2025,
+  "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
+  "sources": [
+   {
+    "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+    "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+   }
+  ],
+  "annual_debt_statements": {},
+  "debt_service_in_budget_appropriations": {
+   "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
+   "by_year": {}
+  },
+  "ufb_basis_rows": [
+   {
+    "year": "2024",
+    "gross_debt": "95561638.04",
+    "net_debt": "83060450.42",
+    "annual_debt_service": "3251567.71",
+    "total_principal_outstanding_service": "2577000.0",
+    "total_interest_service": "674567.71",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2024 Summary|row 546|col LK; UFB Database - FINAL.xlsm|2024 Summary|row 546|col LU; UFB Database - FINAL.xlsm|2024 Summary|row 546|col LX; UFB Database - FINAL.xlsm|2024 Summary|row 546|col MI"
+   },
+   {
+    "year": "2025",
+    "gross_debt": "52894584.51",
+    "net_debt": "24923584.51",
+    "annual_debt_service": "3451486.5",
+    "total_principal_outstanding_service": "2721211.0",
+    "total_interest_service": "730275.5",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2025 Summary|row 546|col LK; UFB Database - FINAL.xlsm|2025 Summary|row 546|col LU; UFB Database - FINAL.xlsm|2025 Summary|row 546|col LX; UFB Database - FINAL.xlsm|2025 Summary|row 546|col MI"
+   },
+   {
+    "year": "2026",
+    "gross_debt": "314301739.13",
+    "net_debt": "80028309.51",
+    "annual_debt_service": "3772098.0",
+    "total_principal_outstanding_service": "2910405.0",
+    "total_interest_service": "861693.0",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2026 Summary|row 546|col LK; UFB Database - FINAL.xlsm|2026 Summary|row 546|col LU; UFB Database - FINAL.xlsm|2026 Summary|row 546|col LX; UFB Database - FINAL.xlsm|2026 Summary|row 546|col MI"
+   }
+  ],
+  "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
+ },
+ "debt": null,
+ "surplus_detail": {
+  "year": 2025,
+  "source": "Annual Financial Statement (current fund surplus sheet) or audit",
+  "sources": [],
+  "statements": []
+ },
+ "pilots_by_agreement": {
+  "year": 2025,
+  "by_agreement": null,
+  "not_available": "No per-agreement PILOT list (project, parcel, amount) was collected. Given instead: PILOT revenue lines in the adopted budget and the aggregate long-term exemption/PILOT total from the UFB database.",
+  "budget_pilot_revenue_lines": {},
+  "ufb_aggregate_long_term_exemptions_and_pilots": [
+   {
+    "year": "2024",
+    "amount": "0.0",
+    "assessed_value": "0.0",
+    "taxes_if_billed_at_full_rate": "89780.09",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2025 Summary|row 546|col MX"
+   },
+   {
+    "year": "2025",
+    "amount": "483063.39",
+    "assessed_value": "26643900.0",
+    "taxes_if_billed_at_full_rate": "610678.19",
+    "source_file": "dlgs/budgets/UFB Database - FINAL.xlsm",
+    "sources": [
+     {
+      "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
+      "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
+     }
+    ],
+    "source_locator": "UFB Database - FINAL.xlsm|2026 Summary|row 546|col MX"
+   }
+  ],
+  "ufb_aggregate_note": "year = calendar year of the UFB prior-year block (UFB year minus 1); aggregate by category, not per project"
+ },
+ "condominiums": {
+  "year": 2025,
+  "source": "data/raw/nj_taxation/modiv/modiv-2025.zip",
+  "sources": [
+   {
+    "id": "nj-taxation/mod-iv/2025/statewide",
+    "sha256": "58033b95be198abe99d0ab3ecf14636192c3eb5c3a57c4393d0fadb6acd2a42b"
+   }
+  ],
+  "fields_used": "COUNTY-DISTRICT 1-4, BLOCK 5-13, LOT 14-22, QUALIFIER 23-33, PROPERTY-CLASS 56-58, PROPERTY-LOCATION 59-83, BUILDING-DESCRIPTION 84-98, NET-VALUE 439-447",
+  "condo_class2_parcels": 314,
+  "condo_class2_net_value": 171641000,
+  "class2_parcels_all": 9290,
+  "class2_net_value_all": 7679954600,
+  "condo_share_of_class2_parcels": 0.0338,
+  "condo_share_of_class2_value": 0.0223,
+  "master_lots_with_condos": 39,
+  "units_in_master_lots_with_5plus_condo_units": 251,
+  "value_in_master_lots_with_5plus_condo_units": 128104000,
+  "units_sharing_a_street_address_with_5plus_units": 64,
+  "value_sharing_a_street_address_with_5plus_units": 47716700,
+  "method": "Condo unit = class-2 parcel whose qualifier is C followed by a unit number (e.g. C0001, C-012 or CA001). Net value = MOD-IV net (land + improvement) assessed value. MOD-IV has no building identifier, so buildings of 5+ units cannot be counted directly. Two proxies: master lot with at least 5 condo units (an upper bound for building size: a complex of townhouse-style condos is counted although each building may hold fewer than 5 units), and units sharing the same property-location text with at least 5 units (a lower bound where addresses carry unit numbers).",
+  "value_basis": "MOD-IV net value (land + improvement) of each condo parcel; the same basis as the class totals in ratables.csv"
+ },
+ "checks": [
+  {
+   "name": "levy split 2024: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 192258975.71 vs total 192258975.71"
+  },
+  {
+   "name": "levy split 2024: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "8540285201 x 2.252 / 100 = 192327222.73 vs 192258975.71; difference 68247.02; allowed +/- 85403.85"
+  },
+  {
+   "name": "levy 2024: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2024 for Westfield"
+  },
+  {
+   "name": "levy split 2025: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 197135778.73 vs total 197135778.73"
+  },
+  {
+   "name": "levy split 2025: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "8604747634 x 2.292 / 100 = 197220815.77 vs 197135778.73; difference 85037.04; allowed +/- 86048.48"
+  },
+  {
+   "name": "levy 2025: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2025 for Westfield"
+  },
+  {
+   "name": "levy split 2026: components sum to published total levy",
+   "result": "passed",
+   "detail": "components 206267493.00 vs total 206267493.00"
+  },
+  {
+   "name": "levy split 2026: total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; tolerance one thousandth per $100)",
+   "result": "passed",
+   "detail": "8701343512 x 2.371 / 100 = 206308854.67 vs 206267493.00; difference 41361.67; allowed +/- 87014.44"
+  },
+  {
+   "name": "levy 2026: municipal purpose + municipal library = budget 07-199",
+   "result": "not run",
+   "detail": "no line-level adopted budget for 2026 for Westfield"
+  },
+  {
+   "name": "school: the town's levy printed in the school budget equals the Abstract school levy (item 1)",
+   "result": "passed",
+   "detail": "school budget 122,836,874.00 vs Abstract tax-year 2025 122,836,874.00"
+  },
+  {
+   "name": "school: general-fund revenue lines sum to the printed Total Operating Budget",
+   "result": "passed",
+   "detail": "lines 135,636,686.00 vs printed 135,636,686.00"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 101,925,308,241.00 vs printed 101,925,308,241.00"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 374,909,274.49 vs printed 374,909,274.49"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 373,722,967.17 vs printed 373,722,967.17"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2024: sum of the 21 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 15,288,796.23 vs printed 15,288,796.23"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 110,206,858,769.00 vs printed 110,206,858,769.00"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 380,889,307.48 vs printed 380,889,307.48"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 380,263,119.10 vs printed 380,263,119.10"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2025: sum of the 21 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 16,531,028.80 vs printed 16,531,028.80"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (equalized_value)",
+   "result": "passed",
+   "detail": "sum 122,556,856,016.00 vs printed 122,556,856,016.00"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (total_county_taxes_apportioned)",
+   "result": "passed",
+   "detail": "sum 389,361,962.32 vs printed 389,361,962.32"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (net_county_taxes_apportioned_general)",
+   "result": "passed",
+   "detail": "sum 387,868,381.48 vs printed 387,868,381.48"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (county_library)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (county_health_service)",
+   "result": "passed",
+   "detail": "sum 0.00 vs printed 0.00"
+  },
+  {
+   "name": "county 2026: sum of the 21 municipalities equals the printed county total (county_open_space)",
+   "result": "passed",
+   "detail": "sum 18,383,528.41 vs printed 18,383,528.41"
+  },
+  {
+   "name": "ACS: B25033 total + B26001 group quarters = B01003 total population (within combined margin of error)",
+   "result": "passed",
+   "detail": "30987 + 124 - 31111 = 0; combined MOE 71.4"
+  },
+  {
+   "name": "ACS: B25033 owner + renter population equals its total; B25032 owner + renter units equals its total",
+   "result": "passed"
+  },
+  {
+   "name": "condos: class-2 parcel count and net value match the tidy MOD-IV class total",
+   "result": "passed",
+   "detail": "extract 9290 parcels / 7,679,954,600.00 vs tidy 9290.0 / 7,679,954,600.00"
+  }
+ ],
+ "missing_from_this_draft": [
+  {
+   "item": "the county's own budget",
+   "tried": "the budget of Union County was not collected",
+   "next": "the county's website"
+  },
+  {
+   "item": "2025 municipal budget by line",
+   "tried": "the town's own documents have not been read yet",
+   "next": "see docs/gaps.md"
+  },
+  {
+   "item": "a printed apportionment ratio for the county levy",
+   "tried": "the Abstract of Ratables gives each town's levy but not the ratio; the share here is computed from it",
+   "next": "the county board of taxation's equalization table may print it"
+  },
+  {
+   "item": "condominium parcels in buildings of 5 or more units",
+   "tried": "MOD-IV has a qualifier (condo unit) and a master lot but no building identifier; two proxies are given (units in master lots with 5+ units: upper bound; units sharing the same street address text with 5+ units: lower bound)",
+   "next": "a building count needs the municipal tax map or the condominium association filings"
+  },
+  {
+   "item": "PILOTs by agreement",
+   "tried": "tidy pilots.csv holds the UFB aggregate by category only; adopted budget PILOT revenue lines are given; no per-agreement list was found in the files collected",
+   "next": "DLGS PILOT filings or the town's PILOT list"
+  },
+  {
+   "item": "Annual Debt Statement for December 31, 2025",
+   "tried": "no 2025 statement collected; no statement was collected; UFB-basis debt rows for 2024-2026 are given separately",
+   "next": "download the 2025 ADS from the municipality or DLGS"
+  },
+  {
+   "item": "opening and closing surplus (AFS/audit)",
+   "tried": "no 2025 Annual Financial Statement or audit was collected",
+   "next": "download from the town site"
+  },
+  {
+   "item": "2026 MOD-IV condominium counts and ACS vintages other than 2020-2024",
+   "tried": "only the 2025 MOD-IV list was read for condominiums; ACS 2020-2024 is the latest 5-year file",
+   "next": "run script 66 on modiv-2026.zip if the site wants 2026"
+  }
+ ]
+}

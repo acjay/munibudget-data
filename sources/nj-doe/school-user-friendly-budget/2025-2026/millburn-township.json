@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/millburn-township",
+  "title": "Millburn Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0712"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/13/UFB26_3190.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "6d16fc00afa4a0a8bf6f0fa151716ed7d57c05e524ef80e5eb9b8204490562dc",
+      "bytes": 391767,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:53:59Z",
+      "etag": "\"5fa57-68e80e9b\"",
+      "lastModified": "2025-10-09T19:35:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

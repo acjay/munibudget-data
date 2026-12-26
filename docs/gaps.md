@@ -168,3 +168,14 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-51 Wrong entries in the state's User-Friendly Budget database.** In the workbook itself, five towns have another town's entry, line for line: Helmetta (Cranbury's $14.1 million, where its own adopted budget is $2.7 million), Ventnor (Port Republic's), Lodi (Maywood's) and Deal (Loch Arbour's) for 2025, and Chatham Borough (Chester Borough's) for 2020. Milltown's 2025 entry has 2024's property tax. Jamesburg's 2024 spending is $7.7 million more than its budget. `muni_revenues` and `muni_appropriations` keep them as published. Do not use a town's entry without comparing its property tax with `tax_levies`. `docs/budget-database-comparison.md` has the checks.
 
 **G-52 Cranbury's (1202) 2025 audit prints two figures for net debt.** Its debt summary says $19,260,376, and its borrowing power table $19,612,376. The state's User-Friendly Budget database has the second. The town's file uses the first, because the debt's parts add up to it and the printed percent (0.743%) matches it. To settle it: Cranbury's 2025 Annual Debt Statement.
+
+**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** They were first made from the statewide sources only.
+
+- _The town's own documents_: 2025 budget by line, debt statement and surplus are `null` for all 19 until their documents are read. The rows of the state's User-Friendly Budget database are in `debt_detail`.
+- _2026 tax levy_: missing for the Essex County towns (Glen Ridge, Livingston, Maplewood, Millburn, Montclair and South Orange), as in G-7.
+- _County budgets_: only Middlesex County's was collected, so the files have each town's share of its county's levy but not what the county spends it on.
+- _Condominiums_: `null` for Berkeley Heights, Chatham Township, Madison, Princeton, Ridgewood and West Windsor. Their tax lists do not mark the units, or give most of them a lot of their own, so the count of units in large complexes would be far too low.
+
+**G-54 Special districts without a name.** The Abstract of Ratables names the 2025 special districts of Cranford, New Providence, Summit and Westfield only by the town ("SUMMIT, CITY"). It does not say what they are for. They are probably business improvement districts, like the ones it calls "Special Imp District" in Maplewood and Montclair, but this was not checked.
+
+**G-55 School tax that a town raises in its own budget.** Summit ($4,247,030) and Montclair ($7,744,101) have a "local school" levy for 2025 on top of the school district's, which the school district's budget does not include. The levy section has both, and `school_district.town_school_levy_note` gives the amount. Such a levy usually pays for school debt, but these towns' budgets have not been read yet to confirm it.

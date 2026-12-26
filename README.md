@@ -15,14 +15,14 @@ Run after the Tier 1 steps: `python3 -I scripts/40_tier2_town_docs.py --list <to
 
 ## The towns' files (`data/munibudget/`)
 
-One JSON file for each of the 25 Middlesex County towns, which the site is built from. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
+One JSON file for each of the 25 Middlesex County towns and the 19 Tier 3 towns (`docs/tiers.md`), which the site is built from. `scripts/covered_towns.py` lists them. In a folder made by `scripts/rebuild.py`, with the towns' documents in `data/raw/`:
 
 1. `60` and `61` read each adopted budget, `67` the year-end surplus and `68` the debt statements. Statements that they cannot read, mostly scans, are copied by eye into `data/manual/surplus_statements.json` and `debt_statements.json`.
 2. `63`, `64`, `65`, `66` and `69` make every town's Census, levy, school, condominium and county sections.
-3. `70_munibudget_assemble.py` puts the files together. The 19 Tier 2 towns' summaries come from the statewide tables (`town_summary.py`), and the documents each has are listed in `TIER_2_DOCUMENTS`.
+3. `70_munibudget_assemble.py` puts the files together. The summaries of all but the first six towns come from the statewide tables (`town_summary.py`), and the documents each has are listed in `OTHER_TOWN_DOCUMENTS`.
 4. `71_cite_sources.py` adds the source records.
 
-`docs/gaps.md`, G-47, says what each town lacks.
+`docs/gaps.md`, G-47 and G-53, say what each town lacks.
 
 ## The county's file (`data/counties/`)
 

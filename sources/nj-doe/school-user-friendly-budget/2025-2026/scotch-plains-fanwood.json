@@ -1,0 +1,22 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/scotch-plains-fanwood",
+  "title": "Scotch Plains-Fanwood school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "2005,2016"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/39/UFB26_4670.pdf",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "e6925823d1d36873b0e47c513fa317f22fab19b893d89e1330b57b8417753d9a",
+      "bytes": 370585,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T07:54:09Z",
+      "etag": "\"5a799-68e81194\"",
+      "lastModified": "2025-10-09T19:48:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

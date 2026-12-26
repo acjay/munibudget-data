@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""School district section (munibudget item 4) for each Middlesex County town.
+"""School district section (munibudget item 4) for each covered town.
  (a) NJDOE school User Friendly Budget Summary PDF for 2025-26 (text layer): every revenue and appropriation line with its account code, 2025-26 'Proposed' (budget-year) amount.
  (b) NJDOE Taxpayers' Guide to Education Spending (TGES 2026 release = 2025-26 budget): per-pupil amounts for the TGES indicators 1, 2, 6, 8, 10, 13, 15 with 2023-24 actual, 2024-25 actual, 2025-26 budgeted.
  (c) UFB advertised enrollment table.
@@ -9,7 +9,7 @@ import csv, os, re, sys, json, subprocess, glob
 import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from county_towns import read_county_towns
+from covered_towns import read_covered_towns
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
@@ -23,7 +23,7 @@ def read_districts():
         districts = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
 
     found = {}
-    for code in read_county_towns(ROOT):
+    for code in read_covered_towns(ROOT):
         for district in districts:
             members = {member.split('(')[0] for member in district['member_munis'].split(';')}
             state_code = district['district_code'][2:]
@@ -42,7 +42,7 @@ if '1224' in TOWNS:
     TOWNS['1206'] = TOWNS['1224']
 
 TAX_RATE_AMOUNT = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
-TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Township|Twp|City|Town))\s*$')
+TAX_RATE_TOWN = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Township|Twp|City|Town|Public Schls))\s*$')
 
 
 def levies_by_town(path):

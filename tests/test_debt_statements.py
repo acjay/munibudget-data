@@ -1,0 +1,30 @@
+"""Checks on the debt statements that were copied by hand into data/manual/debt_statements.json."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+STATEMENTS = json.loads((ROOT / 'data/manual/debt_statements.json').read_text())
+AMOUNTS = ('gross_debt', 'deduction', 'net_debt')
+
+
+@pytest.mark.parametrize('name', STATEMENTS)
+def test_parts_add_up_to_the_total(name: str) -> None:
+    rows = STATEMENTS[name]['rows']
+    parts = [row for label, row in rows.items() if label != 'total']
+
+    for amount in AMOUNTS:
+        assert sum(part[amount] for part in parts) == pytest.approx(rows['total'][amount], abs=0.01)
+
+
+@pytest.mark.parametrize('name', STATEMENTS)
+def test_printed_percent_is_the_debt_over_the_property_value(name: str) -> None:
+    statement = STATEMENTS[name]
+    valuations = statement.get('equalized_valuations_3yr')
+    basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
+    percent = 100 * statement['rows']['total']['net_debt'] / basis
+
+    # Woodbridge's and Monroe's audits print two decimals.
+    assert percent == pytest.approx(statement['net_debt_pct_of_basis'], abs=0.005)

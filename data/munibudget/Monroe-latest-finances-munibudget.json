@@ -4816,11 +4816,55 @@
   "source": "Annual Debt Statements (NJ DCA form) filed by the municipality; where none was collected, only the UFB-basis rows are given",
   "sources": [
    {
+    "id": "monroe-township/audit/2023/23-monroe-audit-final",
+    "sha256": "168544eaf9fc622fe0b11cbe4e2b969629315a07fb44143ab3e7e0206a729d41"
+   },
+   {
     "id": "nj-dlgs/user-friendly-budget-database/2026/statewide",
     "sha256": "3bc2a36e477897c0879ac9f219f5d49a1bc6a6d97afee106bf80b82dfd98689c"
    }
   ],
-  "annual_debt_statements": {},
+  "annual_debt_statements": {
+   "monroe_2023": {
+    "source_file": "town_monroe/search_found/23_Monroe_Audit_Final.pdf",
+    "sources": [
+     {
+      "id": "monroe-township/audit/2023/23-monroe-audit-final",
+      "sha256": "168544eaf9fc622fe0b11cbe4e2b969629315a07fb44143ab3e7e0206a729d41"
+     }
+    ],
+    "found": true,
+    "source_page": 48,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+     "school_local": {
+      "gross_debt": 89480000.0,
+      "deduction": 89480000.0,
+      "net_debt": 0.0
+     },
+     "utility": {
+      "gross_debt": 61349040.11,
+      "deduction": 61349040.11,
+      "net_debt": 0.0
+     },
+     "general": {
+      "gross_debt": 89009870.03,
+      "deduction": 20565513.3,
+      "net_debt": 68444356.73
+     },
+     "total": {
+      "gross_debt": 239838910.14,
+      "deduction": 171394553.41,
+      "net_debt": 68444356.73
+     }
+    },
+    "net_debt_pct_of_basis": 0.57,
+    "equalized_valuation_basis": 12009366172.67,
+    "statement_date": "December 31, 2023",
+    "statement_as_of": "December 31, 2023"
+   }
+  },
   "debt_service_in_budget_appropriations": {
    "definition": "sum of lines categorised debtService in the adopted budget (item 3)",
    "by_year": {
@@ -4879,7 +4923,32 @@
   ],
   "ufb_basis_note": "Rows from the Division of Local Government Services UFB database (tidy debt.csv, basis ufb). Never added to the ADS rows: the two bases differ for some towns (e.g. Edison)."
  },
- "debt": null,
+ "debt": {
+  "year": 2023,
+  "source": "Annual Debt Statement, as summarized in the audit",
+  "sources": [
+   {
+    "id": "monroe-township/audit/2023/23-monroe-audit-final",
+    "sha256": "168544eaf9fc622fe0b11cbe4e2b969629315a07fb44143ab3e7e0206a729d41"
+   }
+  ],
+  "net_debt": {
+   "value": 68444356.73,
+   "unit": "USD"
+  },
+  "equalized_valuation_basis_3yr_avg": {
+   "value": 12009366172.67,
+   "unit": "USD"
+  },
+  "net_debt_pct_of_basis": {
+   "value": 0.57,
+   "note": "the percent printed in the audit"
+  },
+  "gross_debt": {
+   "value": 239838910.14,
+   "unit": "USD"
+  }
+ },
  "surplus_detail": {
   "year": 2025,
   "source": "Annual Financial Statement (current fund surplus sheet) or audit",
@@ -5198,6 +5267,11 @@
    "detail": "extract 21414 parcels / 7,212,411,700.00 vs tidy 21414.0 / 7,212,411,700.00"
   },
   {
+   "name": "ADS monroe_2023: net debt / valuation basis equals the printed percent",
+   "result": "passed",
+   "detail": "0.5699 vs 0.57"
+  },
+  {
    "name": "surplus monroe_2025: opening + excess - appropriated = closing",
    "result": "passed",
    "detail": "{\"opening+excess-appropriated\": 11056986.0, \"closing_printed\": 11056986.0, \"difference\": 0.0, \"other_rows_total\": 0, \"passes_after_other_rows\": true}"
@@ -5226,7 +5300,7 @@
   },
   {
    "item": "Annual Debt Statement for December 31, 2025",
-   "tried": "no 2025 statement collected; no statement was collected; UFB-basis debt rows for 2024-2026 are given separately",
+   "tried": "no 2025 statement collected; the most recent collected is monroe_2023; UFB-basis debt rows for 2024-2026 are given separately",
    "next": "download the 2025 ADS from the municipality or DLGS"
   },
   {

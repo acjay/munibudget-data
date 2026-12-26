@@ -283,7 +283,9 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
                 series = 'municipal-budget'
             else:
                 series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'
-            year = re.findall(r'(?<!\d)20\d\d(?!\d)', name)[-1]
+            years = re.findall(r'(?<!\d)20\d\d(?!\d)', name)
+            # A few names start with a two-digit year, e.g. 23_Monroe_Audit_Final.pdf.
+            year = years[-1] if years else '20' + re.match(r'(?P<short_year>\d\d)_', name)['short_year']
 
         scope, label = town_scope(path)
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'

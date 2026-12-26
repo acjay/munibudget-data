@@ -42,8 +42,10 @@ def test_the_printed_debt_percent_is_the_debt_over_its_basis(name: str) -> None:
     if not debt:
         return
 
+    # The form prints three decimals; some audits round to two.
+    tolerance = 0.005 if 'audit' in debt['source'] else 0.001
     percent = 100 * debt['net_debt']['value'] / debt['equalized_valuation_basis_3yr_avg']['value']
-    assert percent == pytest.approx(debt['net_debt_pct_of_basis']['value'], abs=0.001)
+    assert percent == pytest.approx(debt['net_debt_pct_of_basis']['value'], abs=tolerance)
 
 
 def test_a_statement_with_three_years_of_values_uses_their_average() -> None:

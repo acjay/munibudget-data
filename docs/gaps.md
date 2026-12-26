@@ -32,7 +32,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-5 Document years not found on the town sites.**
 - Metuchen: nothing before 2019 on the site (budgets 2020-2026, ADS 2019-2024, AFS/audit 2020-2025); the 2021 AFS file is a 22 KB stub (probably a cover sheet). Note: 2016-2018 are covered only by statewide data.
-- Woodbridge: no Annual Financial Statement or Annual Debt Statement posted in the Archive; audits FY2012-FY2025 and budgets FY2008-FY2027 only.
+- Woodbridge: no Annual Financial Statement or Annual Debt Statement posted in the Archive (its debt comes from the summary in the FY2025 audit, as of June 30, 2025); audits FY2012-FY2025 and budgets FY2008-FY2027 only.
 - Edison: audits missing for 2019 and 2024-2025 on the site (AFS 2024/2025 and `FINAL_Twp_of_Edison_FS_12-31-2024/2025.pdf` collected instead).
 - Piscataway: 2016-2025 audits/AFS/ADS collected but several files returned 404 (see failures.log).
 
@@ -154,7 +154,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-47 The other 19 Middlesex County towns' files (Tier 2, 2026-12-26): what each lacks.** Their files in `data/munibudget/` have the same sections as Tier 1's, with `null` where nothing could be read.
 
 - _2025 budget by line_: missing for Carteret, Middlesex, New Brunswick, Old Bridge, Perth Amboy, Plainsboro, South Amboy, South River and Spotswood (G-22 to G-25), and for Milltown, which has only 2026.
-- _Debt statement_: missing for Carteret, Cranbury, Helmetta, Middlesex, Monroe, Old Bridge, Perth Amboy, Plainsboro, South Amboy, South River and Spotswood. Dunellen's and Jamesburg's are for 2024, the others' for 2025. Milltown's is a scan, read by eye into `data/manual/debt_statements.json`.
+- _Debt statement_: missing for Carteret, Helmetta, Middlesex, Old Bridge, Perth Amboy, South River and Spotswood. Cranbury, Monroe, Plainsboro and South Amboy have none either, so their debt comes from the summary in their audits. Monroe's is for 2023, Dunellen's, Jamesburg's and South Amboy's for 2024, and the others' for 2025. Milltown's is a scan, read by eye into `data/manual/debt_statements.json`.
 - _Condominiums_: `null` for Cranbury, North Brunswick, Plainsboro and South Brunswick. Their tax lists do not mark the units, or give each a lot of its own, so a count of none would be wrong.
 - _Levy check_: North Brunswick's budget year runs from July to June, so its budget cannot be compared with the calendar-year levy.
 
@@ -165,3 +165,5 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-50 School costs per student in Perth Amboy (1216) and Jamesburg (1208).** The budget's comparable costs divided by its students come to 11.6% and 10.9% less than the state's own cost per student. For the other districts the difference is under 8%. The lines add up to the printed totals. The state may count fewer students, for example without preschool, but this was not checked.
 
 **G-51 Wrong entries in the state's User-Friendly Budget database.** In the workbook itself, five towns have another town's entry, line for line: Helmetta (Cranbury's $14.1 million, where its own adopted budget is $2.7 million), Ventnor (Port Republic's), Lodi (Maywood's) and Deal (Loch Arbour's) for 2025, and Chatham Borough (Chester Borough's) for 2020. Milltown's 2025 entry has 2024's property tax. Jamesburg's 2024 spending is $7.7 million more than its budget. `muni_revenues` and `muni_appropriations` keep them as published. Do not use a town's entry without comparing its property tax with `tax_levies`. `docs/budget-database-comparison.md` has the checks.
+
+**G-52 Cranbury's (1202) 2025 audit prints two figures for net debt.** Its debt summary says $19,260,376, and its borrowing power table $19,612,376. The state's User-Friendly Budget database has the second. The town's file uses the first, because the debt's parts add up to it and the printed percent (0.743%) matches it. To settle it: Cranbury's 2025 Annual Debt Statement.

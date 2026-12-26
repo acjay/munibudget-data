@@ -64,10 +64,6 @@ def read_shapes(path: Path) -> dict[str, dict]:
             if entry.record['COUSUBFP'] != UNDEFINED_SUBDIVISION
         }
 
-    return {
-        code: {'type': shape['type'], 'coordinates': rounded(shape['coordinates'])} for code, shape in shapes.items()
-    }
-
 
 def main() -> None:
     with open(MUNICIPALITIES, newline='') as file:

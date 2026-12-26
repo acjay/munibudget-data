@@ -2,6 +2,7 @@
 
 import csv
 import json
+from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -23,7 +24,7 @@ def polygons(feature: dict) -> list[list[Ring]]:
 def is_inside(longitude: float, latitude: float, ring: Ring) -> bool:
     """Whether a point is inside a ring: a line east from it crosses the ring an odd number of times."""
     crossings = 0
-    for (start_x, start_y), (end_x, end_y) in zip(ring, ring[1:], strict=False):
+    for (start_x, start_y), (end_x, end_y) in pairwise(ring):
         if (start_y > latitude) != (end_y > latitude):
             crossings += longitude < start_x + (latitude - start_y) * (end_x - start_x) / (end_y - start_y)
 
@@ -32,7 +33,7 @@ def is_inside(longitude: float, latitude: float, ring: Ring) -> bool:
 
 def signed_area(ring: Ring) -> float:
     """Twice a ring's area, above zero if it runs counterclockwise."""
-    return sum(start[0] * end[1] - end[0] * start[1] for start, end in zip(ring, ring[1:], strict=False))
+    return sum(start[0] * end[1] - end[0] * start[1] for start, end in pairwise(ring))
 
 
 def test_every_municipality_appears_once() -> None:

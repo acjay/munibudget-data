@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from covered_towns import HAND_DRAFTED_CODES, OTHER_TOWN_CODES, read_covered_towns, towns_by_county
+from covered_towns import OTHER_TOWN_CODES, read_covered_towns, towns_by_county
 
 ROOT = Path(__file__).parent.parent
 
@@ -10,7 +10,6 @@ ROOT = Path(__file__).parent.parent
 def test_every_middlesex_town_and_the_chosen_ones_elsewhere() -> None:
     towns = read_covered_towns(ROOT)
     assert len(towns) == 25 + len(OTHER_TOWN_CODES)
-    assert tuple(towns)[: len(HAND_DRAFTED_CODES)] == HAND_DRAFTED_CODES
     assert len(towns_by_county(ROOT)['Middlesex']) == 25
 
 

@@ -44,17 +44,6 @@ def abstract(town: Town, year: int) -> str:
     return f'nj_taxation/abstract_of_ratables/{town["town"]["county"]}{year}.xlsx'
 
 
-def budget_of_year(town: Town, year: int | str) -> list[str]:
-    """The adopted budget that a summary's totals were read from."""
-    if year == 'FY2021':
-        return ['town_woodbridge/ADID315__Fiscal_Year_2021_Adopted_Budget_PDF.pdf']
-
-    revenues = town['budget_revenues']
-    block = revenues if revenues['year'] == year else revenues['other_years'][str(year)]
-
-    return [block['source']]
-
-
 def debt_statements(town: Town, year: int | None = None) -> list[str]:
     """The town's Annual Debt Statements: all of them, or the one for a year."""
     statements = town['debt_detail']['annual_debt_statements']
@@ -72,21 +61,18 @@ WORDED_CITATIONS: list[tuple[str, Callable[[Town, dict], list[str]]]] = [
     (r'Taxation Abstract, Net Valuation for County', lambda town, section: [abstract(town, section['year'])]),
     (r'NJ Division of Taxation, Abstract of Ratables, .*', lambda town, section: [abstract(town, section['year'])]),
     (r'Abstract of Ratables, .*', lambda town, section: [abstract(town, section['year'])]),
-    (r'Taxation special-district list, .*', lambda town, section: [abstract(town, section['year'])]),
     (r'MOD-IV \d{4} tax list', lambda town, section: [f'nj_taxation/modiv/modiv-{section["year"]}.zip']),
-    (r'County equalization table \S+\.xlsx;.*', lambda town, section: [equalization_table(section)]),
     (r'Taxation AvgTax2024\.pdf', lambda town, section: ['nj_taxation/avg_residential/AvgTax2024.pdf']),
     (
-        r'Taxation average residential report 2024|same Taxation file',
+        r'Taxation average residential report 2024',
         lambda town, section: ['nj_taxation/avg_residential/2024AvgResStat.pdf'],
     ),
     (
         r'Taxation general tax rates 2024|Taxation rate report 2024',
         lambda town, section: ['nj_taxation/general_tax_rates/2024taxrates.pdf'],
     ),
-    (r'.*adopted[- ]budget PDF, state-format budget', lambda town, section: budget_of_year(town, section['year'])),
     (
-        r'Annual Debt Statement(?: \d{4} .*|, as summarized in the audit)?',
+        r'Annual Debt Statement(?:, as summarized in the audit)?',
         lambda town, section: debt_statements(town, section['year']),
     ),
     (
@@ -97,15 +83,7 @@ WORDED_CITATIONS: list[tuple[str, Callable[[Town, dict], list[str]]]] = [
         r'Annual Financial Statement \(current fund surplus sheet\) or audit',
         lambda town, section: [statement['source_file'] for statement in section['statements']],
     ),
-    (r'UFB, reported as .*', lambda town, section: [BUDGET_DATABASE]),
 ]
-
-
-def equalization_table(section: dict) -> str:
-    """The path of the county equalization table that a citation names."""
-    name = re.search(r'(?P<file>\S+\.xlsx)', section['source'])['file']
-
-    return f'nj_taxation/county_equalization/{name}'
 
 
 def cited_paths(citation: str, town: Town, section: dict, known: set[str]) -> list[str]:

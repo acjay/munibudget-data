@@ -1,0 +1,21 @@
+{
+  "id": "census/cartographic-boundaries/2024/nj-county-subdivisions",
+  "title": "Boundaries of New Jersey county subdivisions, 1:500,000, 2024",
+  "publisher": "U.S. Census Bureau",
+  "covers": {
+    "year": "2024",
+    "towns": "statewide"
+  },
+  "originalUrl": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_34_cousub_500k.zip",
+  "recipe": "census/cartographic-boundaries",
+  "versions": [
+    {
+      "sha256": "7f724b8aafc595605c67b84c830f95ccf8048e48263bb9ee51656cc24b095a58",
+      "bytes": 400316,
+      "mediaType": "application/zip",
+      "retrievedAt": "2026-12-26T08:01:47Z",
+      "lastModified": "2025-04-10T16:25:56Z",
+      "origin": "fetched"
+    }
+  ]
+}

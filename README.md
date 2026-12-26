@@ -24,6 +24,10 @@ One JSON file for each covered town, which the site is built from. The aim is to
 
 `docs/gaps.md`, G-47 and G-53, say what each town lacks.
 
+## The boundaries (`data/boundaries/`)
+
+`74_boundaries.py` writes every municipality's shape to `municipalities.geojson`, from the Census Bureau's boundary file. It needs pyshp (`pip install pyshp`).
+
 ## The county's file (`data/counties/`)
 
 `73_county_budget.py` reads Middlesex County's own budgets and debt statements into `data/counties/middlesex.json`, after `69_county_share.py`, and `71_cite_sources.py` adds the source records. It is kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.

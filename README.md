@@ -42,7 +42,7 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 - **Store a new version:** `python3 -I scripts/tables.py publish --commit <sha>`, after a script changes a table. Then commit the index.
 - **See what changed:** `python3 -I scripts/tables.py diff origin/main` lists the rows and cells that differ, as Markdown. Put its output in the pull request, so that changes to figures can be reviewed.
 
-None of these tables is in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. The one exception is `park_restrooms.csv`, which is filled in by hand and stays in git.
+These tables are not in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. Two are in git as well: `park_restrooms.csv`, which is filled in by hand, and `municipalities.csv`, which the site copies from here (`npm run data:pull` in `acjay/munibudget`). When `municipalities.csv` changes, publish it and commit it together: a test checks that the two copies match.
 
 ## Rebuilding the tables (2026-12-26)
 

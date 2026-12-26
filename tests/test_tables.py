@@ -75,6 +75,12 @@ def test_publish_refuses_repeated_keys_and_unknown_tables(tmp_path: Path, stored
     assert not stored
 
 
+def test_the_table_the_site_copies_from_git_is_the_current_one() -> None:
+    content = (tables.ROOT / 'data/tidy/municipalities.csv').read_bytes()
+    version = tables.read_index().by_file()['municipalities.csv']
+    assert tables.hashlib.sha256(content).hexdigest() == version.csv_sha256
+
+
 def test_partitions() -> None:
     assert tables.table_and_partition('school_outcomes_2024.csv') == ('school_outcomes', '2024')
     assert tables.table_and_partition('tax_levies.csv') == ('tax_levies', 'all')

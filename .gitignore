@@ -6,8 +6,10 @@ data/interim/
 # raw files live in R2 (munibudget-staging/2026-12/raw); only the manifest is in git
 data/raw/*
 !data/raw/manifest.csv
-# derived tables live in R2 (tables/index.json); only the ones filled in by hand are in git
+# derived tables live in R2 (tables/index.json). In git are only the one filled in by hand, and the one
+# that the site copies from here (scripts/pull-snapshot.ts in acjay/munibudget)
 data/tidy/*
+!data/tidy/municipalities.csv
 !data/tidy/park_restrooms.csv
 .venv/
 node_modules/

@@ -6,7 +6,15 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+import reorganize_staging
 from reorganize_staging import describe, read_towns, town_scope
+
+
+@pytest.fixture(autouse=True)
+def sample_towns(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Reads a few towns from tests/data/, as the whole table is not in git."""
+    monkeypatch.setattr(reorganize_staging, 'TIDY', Path(__file__).resolve().parent / 'data')
+
 
 DOCUMENTS = {
     'town_metuchen/2020/301-2020-adopted-budget__pdf_2020_Adopted_Budget__pdf_37.12_MB.pdf': (

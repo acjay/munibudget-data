@@ -3,7 +3,7 @@
 Open data collection for explaining New Jersey town finances to residents and comparing towns fairly. Scope of this delivery: statewide data (all 564 municipalities) + Tier 1 (Metuchen, Edison, Woodbridge, Highland Park, South Plainfield, Piscataway). Start with `docs/report.md`.
 
 - `data/raw/<source>/` raw downloads, unchanged; `data/raw/manifest.csv` (path, source, url, retrieved_at, sha256, notes, found_on). Only the manifest is in git (see `.gitignore`); the files are copied to the R2 bucket `munibudget-staging` under `2026-12/raw/`, or can be downloaded again from the manifest URL and checked against the sha256.
-- `data/tidy/*.csv` tidy tables (whole nominal dollars, long format, every row has `source_file` and `source_locator`). Tables over 25 MB (`muni_appropriations`, `muni_revenues`, most `school_outcomes_<year>`) are not in git; they are in staging under `2026-12/tidy/`. `data/interim/` is scratch/derived (not in git); also in staging).
+- `data/tidy/*.csv` tidy tables (whole nominal dollars, long format, every row has `source_file` and `source_locator`). They are stored in R2, not in git: see "Derived tables" below. `data/interim/` is scratch/derived (not in git); also in staging).
 - `docs/` `report.md`, `sources.md`, `gaps.md`, `tiers.md`, `category-mapping.md`, `checks.md` (automated checks), `spot-checks.md` (hand-verifiable comparisons with the original documents).
 - `scripts/` re-runnable; the town list lives in the scripts' `TOWN` / tier definitions (`scripts/10_build_municipalities.py` sets tiers; `31`, `32`, `33`, `34`, `36` take the Tier 1 list from their `TOWN`/`TOWNS` dicts).
 
@@ -42,10 +42,12 @@ Everything built from the original files is stored in R2, gzipped, under `tables
 - **Store a new version:** `python3 -I scripts/tables.py publish --commit <sha>`, after a script changes a table. Then commit the index.
 - **See what changed:** `python3 -I scripts/tables.py diff origin/main` lists the rows and cells that differ, as Markdown. Put its output in the pull request, so that changes to figures can be reviewed.
 
-The smaller tables are also still in git, in `data/tidy/`, until the scripts that read them from there fetch them instead. `park_restrooms.csv` is filled in by hand, so it stays.
+These tables are not in git, so **run `fetch` first in a new clone**: the scripts and checks read them from `data/tidy/`. `fetch` replaces a table there that differs from the index, so publish a new version before fetching again. Two are in git as well: `park_restrooms.csv`, which is filled in by hand, and `municipalities.csv`, which the site copies from here (`npm run data:pull` in `acjay/munibudget`). When `municipalities.csv` changes, publish it and commit it together: a test checks that the two copies match.
 
 ## Rebuilding the tables (2026-12-26)
 
 `python3 -I scripts/rebuild.py <folder>` builds every table from the originals stored in R2, in a separate folder, and compares each with the index. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only the tables meant to change should differ. Its `STEPS` list is the run order for the scripts from 10 to 35.
+
+The rebuilt folder also has everything the checks read. Run them from inside it, by their full path (`python3 -I <repository>/scripts/30_checks.py`, then `34_spot_checks.py`), and copy `docs/checks.md` and `docs/spot-checks.md` back if they change. `30_checks.py` needs `tabulate`.
 
 It does not read scanned documents again. It uses the text the download session read from them, which is still in `munibudget-staging`, under `2026-12/interim/ocr/`.

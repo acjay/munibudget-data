@@ -149,6 +149,11 @@ Cause verified in documents for Metuchen 2024 and Edison 2026: appropriations (F
 |        1205 |   2024 | True                |       0           |                       0           |                                 0           |             -9353.75        |
 |        1205 |   2025 | True                |       0           |                       0           |                                 0           |            -10478.8         |
 |        1205 |   2026 | True                |    2000           |                       0           |                                 0           |            -89569           |
+|        1207 |   2022 | True                |       0           |                       0           |                                 0           |            458084           |
+|        1207 |   2023 | True                |       0           |                       0           |                                 0           |            -26916           |
+|        1207 |   2024 | False               |     nan           |                     nan           |                               nan           |               nan           |
+|        1207 |   2025 | False               |       0           |                     nan           |                               nan           |               nan           |
+|        1207 |   2026 | False               |       0           |                     nan           |                               nan           |               nan           |
 |        1208 |   2016 | False               |       0           |                     nan           |                                 0           |             -1876           |
 |        1208 |   2017 | False               |       0           |                     nan           |                                 0           |               nan           |
 |        1208 |   2018 | False               |     nan           |                     nan           |                               nan           |               nan           |
@@ -178,7 +183,7 @@ Cause verified in documents for Metuchen 2024 and Edison 2026: appropriations (F
 |        1214 |   2024 | False               |       0           |                     nan           |                               nan           |               nan           |
 |        1215 |   2015 | True                |     nan           |                     nan           |                               nan           |               nan           |
 |        1215 |   2016 | True                |     nan           |                 -510913           |                               nan           |               nan           |
-|        1215 |   2017 | False               |     nan           |                 -286002           |                               nan           |               nan           |
+|        1215 |   2017 | False               |     nan           |                 -286002           |                           -276219           |               nan           |
 |        1215 |   2018 | True                | -738790           |                 -897578           |                           -914309           |            -40370.5         |
 |        1215 |   2019 | True                |     nan           |                 -237584           |                           -261094           |               nan           |
 |        1215 |   2020 | False               |     nan           |                 -431378           |                           -478245           |               nan           |
@@ -211,7 +216,7 @@ Cause verified in documents for Metuchen 2024 and Edison 2026: appropriations (F
 |        1219 |   2022 | False               |       0           |                     nan           |                               nan           |               nan           |
 |        1219 |   2023 | False               |     nan           |                     nan           |                               nan           |               nan           |
 |        1219 |   2025 | True                |       0           |                       0           |                                 0           |            -54545.7         |
-|        1219 |   2026 | False               |     nan           |                     nan           |                               nan           |               nan           |
+|        1219 |   2026 | False               | -474471           |                     nan           |                               nan           |               nan           |
 |        1221 |   2014 | True                |     nan           |                     nan           |                                 3.04304e+07 |                 0           |
 |        1221 |   2016 | True                |       0           |                       0           |                                 0           |                 0           |
 |        1221 |   2017 | True                |       0           |                       0           |                                 0           |            310000           |

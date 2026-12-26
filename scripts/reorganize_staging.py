@@ -8,7 +8,7 @@ It follows "Reorganizing staging" in the plan (docs/data-pipeline.md in acjay/mu
 
 `run` appends each result to data/interim/reorganize/results.jsonl and skips files already there, so it
 can be stopped and started again. It holds at most one file per website on disk at a time.
-Set TIDY_DIR to a folder with every tidy table, including those too large for git.
+It reads the tables in data/tidy/, so run `scripts/tables.py fetch` first.
 
 ## Which files move
 
@@ -42,6 +42,7 @@ import r2
 from source_records import SOURCES, Covers, SourceRecord, Version, write_record
 
 ROOT = Path(__file__).resolve().parent.parent
+TIDY = ROOT / 'data/tidy'
 STAGED = '2026-12/raw/'
 RESULTS = ROOT / 'data/interim/reorganize/results.jsonl'
 PATHS_CSV = SOURCES / 'staging-paths.csv'
@@ -66,7 +67,12 @@ RECIPE_INPUTS = {
     'nj_taxation/county_equalization/2024Middlesex.xlsx',
     'nj_taxation/avg_residential/AvgTax2024.pdf',
     'nj_taxation/general_tax_rates/2024taxrates.pdf',
+    'town_piscataway/2024_municipal_budget_adopted.pdf',
 }
+
+# Documents in RECIPE_INPUTS that no table gives a series and year for. Despite its name, this one is the
+# town's User-Friendly Budget (34_spot_checks.py).
+RECIPE_DOCUMENTS = {'town_piscataway/2024_municipal_budget_adopted.pdf': ('user-friendly-budget', '2024')}
 
 MEDIA_TYPES = {
     'pdf': 'application/pdf',
@@ -143,10 +149,10 @@ def cited_paths(manifest: dict[str, dict[str, str]]) -> tuple[set[str], dict[str
     citations: set[str] = set()
     documents: dict[str, tuple[str, str]] = {}
 
-    tables = sorted(Path(os.environ.get('TIDY_DIR', ROOT / 'data/tidy')).glob('*.csv'))
+    tables = sorted(TIDY.glob('*.csv'))
     missing = {'muni_appropriations', 'muni_revenues', 'school_outcomes_2024'} - {table.stem for table in tables}
     if missing:
-        sys.exit(f'Set TIDY_DIR to a folder with every tidy table: {", ".join(sorted(missing))} not found.')
+        sys.exit(f'Run scripts/tables.py fetch first: {", ".join(sorted(missing))} not found.')
 
     for table in tables:
         with open(table, newline='') as file:
@@ -184,6 +190,7 @@ SERIES_TITLES = {
     'annual-debt-statement': 'annual debt statement',
     'annual-financial-statement': 'annual financial statement',
     'audit': 'audit report',
+    'user-friendly-budget': 'User-Friendly Budget',
 }
 DLGS_TABLES = {
     'abstract': ('property-tax-abstract', 'Property tax abstract'),
@@ -207,7 +214,7 @@ def read_towns() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
     """Each town's (code, name) by its slug, with and without its form, and county codes by name."""
     towns: dict[str, tuple[str, str]] = {}
     counties: dict[str, str] = {}
-    with open(ROOT / 'data/tidy/municipalities.csv', newline='') as file:
+    with open(TIDY / 'municipalities.csv', newline='') as file:
         rows = list(csv.DictReader(file))
 
     for row in rows:
@@ -255,6 +262,8 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         if path in documents:
             table, year = documents[path]
             series = {'budget_pdf_key_figures': 'municipal-budget', 'debt': 'annual-debt-statement'}[table]
+        elif path in RECIPE_DOCUMENTS:
+            series, year = RECIPE_DOCUMENTS[path]
         else:
             # Cited only by a town's JSON file. All of these name their year.
             series = 'audit' if 'audit' in name.lower() else 'annual-financial-statement'

@@ -1,8 +1,12 @@
-"""The towns that have a file in data/munibudget/: the 25 municipalities of Middlesex County, and the towns outside it
-that are compared with them (docs/tiers.md).
+"""The towns that have a file in data/munibudget/.
 
-`read_covered_towns` lists them from data/tidy/municipalities.csv, with the codes and names that each source uses, so
-that the scripts that build data/munibudget/ (60 to 72) do not each keep a list.
+The aim is to cover all 564 of New Jersey's municipalities. Towns are added a group at a time, because each group
+brings documents, names and special cases that the scripts have not met before, and its figures are checked before the
+next group starts. The lists here only say how far that has got: which group a town came in with means nothing to the
+site, and no town's file says it. Once every town is covered, `COMPLETE_COUNTIES` and `OTHER_TOWN_CODES` can go.
+
+`read_covered_towns` lists the towns from data/tidy/municipalities.csv, with the codes and names that each source uses,
+so that the scripts that build data/munibudget/ (60 to 72) do not each keep a list.
 """
 
 import csv
@@ -10,16 +14,16 @@ from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 
-# The county whose towns are all covered.
-HOME_COUNTY = 'Middlesex'
+# The counties whose towns are all covered. To add a whole county, add its name here.
+COMPLETE_COUNTIES = ('Middlesex',)
 
-# Prepared first, with sections written by hand from the towns' documents (70_munibudget_assemble.py), so the
-# scripts must keep giving these the same results. In the order those files were made.
-TIER_1_CODES = ('1210', '1205', '1225', '1207', '1222', '1217')
+# The towns whose files start from a draft that was written by hand, before the scripts could write one from the
+# statewide tables. 70_munibudget_assemble.py treats them differently so that their files keep those sections. In the
+# order the drafts were made.
+HAND_DRAFTED_CODES = ('1210', '1205', '1225', '1207', '1222', '1217')
 
-# Covered towns outside the home county, by code: Tier 3 of docs/tiers.md, nearby towns that people compare with Middlesex
-# County's.
-TIER_3_CODES = (
+# Every other covered town, by code. The first are nearby towns that people compare with Middlesex County's.
+OTHER_TOWN_CODES = (
     '0251',  # Ridgewood
     '0708',  # Glen Ridge
     '0710',  # Livingston
@@ -61,18 +65,22 @@ class CoveredTown(NamedTuple):
 
 
 def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
-    """Every covered town by its code, the Tier 1 towns first. `root` is the folder that holds data/."""
+    """Every covered town by its code, the hand-drafted ones first. `root` is the folder that holds data/."""
     with open(Path(root) / 'data/tidy/municipalities.csv', newline='') as file:
         rows = {
             row['muni_code']: row
             for row in csv.DictReader(file)
-            if row['county'] == HOME_COUNTY or row['muni_code'] in TIER_3_CODES
+            if row['county'] in COMPLETE_COUNTIES or row['muni_code'] in OTHER_TOWN_CODES
         }
 
     # A name of one word, such as "Princeton", has no kind.
     places = {code: row['name'].rsplit(' ', 1)[0] for code, row in rows.items()}
     times_used = Counter(places.values())
-    codes = [*TIER_1_CODES, *sorted(set(rows) - {*TIER_1_CODES, *TIER_3_CODES}), *sorted(TIER_3_CODES)]
+    codes = [
+        *HAND_DRAFTED_CODES,
+        *sorted(set(rows) - {*HAND_DRAFTED_CODES, *OTHER_TOWN_CODES}),
+        *sorted(OTHER_TOWN_CODES),
+    ]
 
     return {
         code: CoveredTown(

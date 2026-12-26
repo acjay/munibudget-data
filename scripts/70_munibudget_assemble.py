@@ -40,11 +40,11 @@ TIER_2_DOCUMENTS = {
     '1204': dict(budgets={y: f'eastbrunswick_{y}' for y in (2024, 2025, 2026)}, surplus=['eastbrunswick_2025'], ads=['eastbrunswick_2025']),
     '1206': dict(budgets={2025: 'helmetta_2025'}, surplus=['helmetta_2025']),
     '1208': dict(budgets={y: f'jamesburg_{y}' for y in (2024, 2025, 2026)}, surplus=['jamesburg_2025'], ads=['jamesburg_2024']),
-    '1212': dict(budgets={2026: 'milltown_2026'}, ads=['milltown_2025']),
+    '1212': dict(budgets={2025: 'milltown_2025', 2026: 'milltown_2026'}, ads=['milltown_2025']),
     '1213': dict(budgets={2025: 'monroe_2025'}, surplus=['monroe_2025'], ads=['monroe_2023']),
-    '1214': dict(ads=['newbrunswick_2024', 'newbrunswick_2025']),
+    '1214': dict(budgets={2025: 'newbrunswick_2025'}, ads=['newbrunswick_2024', 'newbrunswick_2025']),
     '1215': dict(budgets={2025: 'northbrunswick_2025', 2026: 'northbrunswick_2026'}, ads=['northbrunswick_2024', 'northbrunswick_2025']),
-    '1218': dict(ads=['plainsboro_2025']),
+    '1218': dict(budgets={2025: 'plainsboro_2025'}, ads=['plainsboro_2025']),
     '1219': dict(budgets={2025: 'sayreville_2025'}, surplus=['sayreville_2025'], ads=['sayreville_2024', 'sayreville_2025']),
     '1220': dict(ads=['southamboy_2024']),
     '1221': dict(budgets={2025: 'southbrunswick_2025', 2026: 'southbrunswick_2026'}, surplus=['southbrunswick_2025'], ads=['southbrunswick_2024', 'southbrunswick_2025']),
@@ -130,12 +130,10 @@ FISCAL_YEAR_TOWNS = {
 
 # Why each town without a 2025 budget has none.
 SITE_NOT_READ = 'the town\'s website could not be read by a script (docs/gaps.md, G-22 to G-24)'
-SCANNED = 'the adopted budgets are scanned images, and the text read from them does not give every line (docs/gaps.md, G-25)'
 TIER_2_BUDGET_GAPS = {
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
     '1209': SITE_NOT_READ, '1211': SITE_NOT_READ,
-    '1212': SCANNED + '; the 2026 budget has text, and is in other_years', '1214': SCANNED,
-    '1216': SITE_NOT_READ, '1218': SCANNED, '1220': SITE_NOT_READ, '1223': SITE_NOT_READ, '1224': SITE_NOT_READ,
+    '1216': SITE_NOT_READ, '1220': SITE_NOT_READ, '1223': SITE_NOT_READ, '1224': SITE_NOT_READ,
 }
 
 
@@ -243,9 +241,13 @@ for mc, T in TOWNS.items():
             checks.append(chk(f'levy {y}: municipal purpose + municipal library = budget 07-199', None, None, not_run=FISCAL_YEAR_TOWNS[mc]))
         elif yi in budgets:
             t = budgets[yi]['printed_totals']['revenues'].get('07-199')
+            # A town with a Type I school district raises part of the school tax in its own budget, and the levy counts
+            # that part as school tax.
+            school_part = sum(line['amount'] for line in budgets[yi]['revenue_lines'] if line['fcoa'] == '07-191')
+            t = round(t - school_part, 2)
             ok1, ok2 = abs(mp + ml - t) < 0.01, abs(mp + ml + mo - t) < 0.01
             checks.append(chk(f'levy {y}: municipal purpose + municipal library = budget amount to be raised by taxes (07-199)', ok1 or ok2,
-                              f'municipal {fmt(mp)} + library {fmt(ml)}' + (f' + open space {fmt(mo)}' if not ok1 and ok2 else '') + f' = {fmt(mp + ml + (mo if not ok1 and ok2 else 0))} vs 07-199 {fmt(t)}'))
+                              f'municipal {fmt(mp)} + library {fmt(ml)}' + (f' + open space {fmt(mo)}' if not ok1 and ok2 else '') + f' = {fmt(mp + ml + (mo if not ok1 and ok2 else 0))} vs 07-199 {fmt(t)}' + (f', without the {fmt(school_part)} for school purposes (07-191)' if school_part else '')))
         else:
             checks.append(chk(f'levy {y}: municipal purpose + municipal library = budget 07-199', None, None, not_run=f'no line-level adopted budget for {y} for {nm}'))
 

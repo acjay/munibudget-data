@@ -70,13 +70,9 @@ CANDIDATES_FINDINGS = [
         'Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.'
     ),
     (
-        '- **Usable with a note:** Old Bridge and Plainsboro, whose gaps are about $400,000 more than their grants, and '
-        'New Brunswick, whose property tax is $1,192,552 more than its levy. The causes were not found.'
+        '- **Usable with a note:** Old Bridge, whose gap is about $400,000 more than its grants. The cause was not found.'
     ),
-    (
-        '- **Not usable:** Milltown (its property tax is exactly 2024’s levy, so the entry is '
-        'probably the 2024 budget) and Spotswood (none).'
-    ),
+    ('- **Not usable:** Spotswood (none).'),
     '',
 ]
 

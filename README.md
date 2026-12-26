@@ -30,7 +30,7 @@ Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `-
 
 ## OCR (2026-12-23)
 
-`scripts/44_ocr_scanned.py` (plan, run, rotate, assemble); method in `docs/methodology.md` 2.5; results in `docs/ocr-results.md`.
+`scripts/44_ocr_scanned.py` (plan, run, rotate, assemble); method in `docs/methodology.md` 2.5; results in `docs/ocr-results.md`. `scripts/59_read_scanned_budget.py` reads one scanned budget line by line (`docs/methodology.md` 2.6).
 
 ## R2 access (2026-12-26)
 

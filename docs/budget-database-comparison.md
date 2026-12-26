@@ -34,11 +34,14 @@ Differences are the database less the document. Grants are the document’s spen
 | Jamesburg Borough | 2026 | 9,834,607 | +58,921 | +58,921 | 34,297 |
 | Metuchen Borough | 2024 | 27,470,635 | 0 | -3,373,374 | 3,373,374 |
 | Metuchen Borough | 2025 | 26,578,726 | 0 | -441,006 | 528,159 |
+| Milltown Borough | 2025 | 12,527,551 | -86,928 | -86,928 | 267,180 |
 | Milltown Borough | 2026 | 12,977,944 | 0 | 0 | 74,629 |
 | Monroe Township | 2025 | 76,443,090 | 0 | -317,766 | 317,766 |
+| New Brunswick City | 2025 | 112,446,339 | 0 | -1,077,292 | 1,077,292 |
 | North Brunswick Township | 2025 | 65,495,000 | 0 | -2,954,607 | 2,954,607 |
 | North Brunswick Township | 2026 | 67,556,254 | 0 | -2,146,103 | 2,156,103 |
 | Piscataway Township | 2026 | 98,666,034 | 0 | -497,542 | 497,542 |
+| Plainsboro Township | 2025 | 39,581,001 | 0 | -446,392 | 446,392 |
 | Sayreville Borough | 2025 | 80,049,893 | 0 | 0 | 2,088,009 |
 | South Plainfield Borough | 2024 | 41,078,701 | 0 | 0 | 216,145 |
 | South Plainfield Borough | 2025 | 42,832,191 | 0 | 0 | 374,533 |
@@ -55,20 +58,17 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Carteret Borough | 60,499,921 | 1,593,398 | 1,146,786 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
 | Middlesex Borough | 24,865,085 | 125,311 | 122,317 | 0 |
-| Milltown Borough | 12,440,623 | 0 | 340,587 | -183,136 |
-| New Brunswick City | 112,446,339 | 1,077,292 | 1,077,292 | +1,192,552 |
 | Old Bridge Township | 73,382,378 | 1,215,678 | 805,551 | 0 |
 | Perth Amboy City | 99,955,544 | 3,372,905 | 3,372,905 | 0 |
 | Piscataway Township | 86,250,688 | 0 | 10,000 | 0 |
-| Plainsboro Township | 39,581,001 | 446,392 | 41,392 | 0 |
 | South Amboy City | 23,174,709 | 90,307 | 88,735 | 0 |
 | South River Borough | 22,665,711 | 0 | 110,244 | 0 |
 | Spotswood Borough | not in the database | | | |
 | Woodbridge Township | 205,649,521 | 3,324,662 | 3,319,662 | -5,817,009 |
 
 - **Usable:** Carteret, Highland Park, Middlesex, Perth Amboy, Piscataway, South Amboy, South River and Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.
-- **Usable with a note:** Old Bridge and Plainsboro, whose gaps are about $400,000 more than their grants, and New Brunswick, whose property tax is $1,192,552 more than its levy. The causes were not found.
-- **Not usable:** Milltown (its property tax is exactly 2024’s levy, so the entry is probably the 2024 budget) and Spotswood (none).
+- **Usable with a note:** Old Bridge, whose gap is about $400,000 more than its grants. The cause was not found.
+- **Not usable:** Spotswood (none).
 
 ## Entries copied from another town
 
@@ -93,20 +93,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 20 of 21 | 0.0% | 5.7% |
-| Revenues | Surplus | 20 of 21 | 0.0% | 3.1% |
-| Revenues | State aid | 21 of 21 | 0.0% | 0.0% |
-| Revenues | Grants | 18 of 21 | 0.0% | 12.4% |
-| Revenues | Local and other revenue, with PILOTs | 17 of 21 | 0.0% | 12.4% |
-| Appropriations | General government | 19 of 21 | 0.3% | 2.5% |
-| Appropriations | Police, fire and EMS | 14 of 21 | 0.6% | 7.4% |
-| Appropriations | Public works | 13 of 21 | 0.4% | 7.4% |
-| Appropriations | Parks and recreation | 20 of 21 | 0.3% | 1.0% |
-| Appropriations | Library | 20 of 21 | 0.0% | 1.3% |
-| Appropriations | Insurance | 20 of 21 | 0.0% | 1.3% |
-| Appropriations | Utilities | 14 of 21 | 0.0% | 5.6% |
-| Appropriations | Pensions | 21 of 21 | 0.0% | 0.1% |
-| Appropriations | Capital | 20 of 21 | 0.0% | 2.4% |
-| Appropriations | Debt service | 21 of 21 | 0.0% | 0.1% |
-| Appropriations | Reserve for uncollected taxes | 21 of 21 | 0.0% | 0.4% |
-| Appropriations | Other | 13 of 21 | 0.6% | 5.7% |
+| Revenues | Property tax | 22 of 24 | 0.0% | 5.7% |
+| Revenues | Surplus | 22 of 24 | 0.0% | 5.8% |
+| Revenues | State aid | 24 of 24 | 0.0% | 0.3% |
+| Revenues | Grants | 21 of 24 | 0.0% | 12.4% |
+| Revenues | Local and other revenue, with PILOTs | 19 of 24 | 0.0% | 12.4% |
+| Appropriations | General government | 22 of 24 | 0.3% | 2.5% |
+| Appropriations | Police, fire and EMS | 16 of 24 | 0.8% | 7.4% |
+| Appropriations | Public works | 16 of 24 | 0.3% | 7.4% |
+| Appropriations | Parks and recreation | 22 of 24 | 0.3% | 1.1% |
+| Appropriations | Library | 23 of 24 | 0.0% | 1.3% |
+| Appropriations | Insurance | 22 of 24 | 0.0% | 2.1% |
+| Appropriations | Utilities | 17 of 24 | 0.0% | 5.6% |
+| Appropriations | Pensions | 24 of 24 | 0.0% | 0.5% |
+| Appropriations | Capital | 22 of 24 | 0.0% | 2.4% |
+| Appropriations | Debt service | 23 of 24 | 0.0% | 1.1% |
+| Appropriations | Reserve for uncollected taxes | 24 of 24 | 0.0% | 0.4% |
+| Appropriations | Other | 15 of 24 | 0.7% | 5.7% |

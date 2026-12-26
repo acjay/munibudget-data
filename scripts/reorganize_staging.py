@@ -227,6 +227,7 @@ SHARED_DISTRICTS = {
     '0785': '1404,1405',  # The Chathams: Chatham Borough and Chatham Township
     '0870': '0808,0810',  # Clearview Regional: Harrison and Mantua
     '1255': '0405,0413,0434',  # Eastern Camden County Regional: Berlin Borough, Gibbsboro and Voorhees
+    '1900': '0417,0433',  # Haddonfield: Haddonfield and Tavistock
     '2610': '0313,0320,0321,0324,0332,0333,0335,0339',  # Lenape Regional: eight towns in Burlington County
     '4670': '2005,2016',  # Scotch Plains-Fanwood: Fanwood and Scotch Plains
     '4900': '0711,0719',  # South Orange-Maplewood: Maplewood and South Orange

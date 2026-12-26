@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/collingswood",
+  "title": "Collingswood school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0412"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_0940.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "918a37d7b801d1fdcb621c96731033049bcb6fa93b1cd08ce1f27806a6794745",
+      "bytes": 328334,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:34:00Z",
+      "etag": "\"5028e-68e80dcc\"",
+      "lastModified": "2025-10-09T19:32:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

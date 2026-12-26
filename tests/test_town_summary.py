@@ -49,8 +49,9 @@ def test_reads_the_abstract_and_skips_rows_that_are_not_towns(tmp_path: Path) ->
 
 
 def test_every_town_has_the_same_sections() -> None:
-    """The one thing that may differ is the condominiums, which are None where the tax list cannot tell them."""
+    """The one section that only some towns have is the regional school district's."""
     sections = {
-        frozenset(json.loads(path.read_text())) for path in (ROOT / 'data/munibudget').glob('*-munibudget.json')
+        frozenset(json.loads(path.read_text())) - {'regional_school_district'}
+        for path in (ROOT / 'data/munibudget').glob('*-munibudget.json')
     }
     assert len(sections) == 1

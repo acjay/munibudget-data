@@ -121,7 +121,6 @@ TOWN_DOCUMENTS = {
     # Collingswood
     '0412': TownDocuments(
         budgets={
-            2024: Scan('town_collingswood/2024/2024_adopted_budget.pdf'),
             2026: 'town_collingswood/2026/2026_Adopted_budget.pdf',
         },
         surplus={

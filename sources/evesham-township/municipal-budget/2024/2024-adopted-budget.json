@@ -1,0 +1,22 @@
+{
+  "id": "evesham-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Evesham Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Evesham Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0313"
+  },
+  "originalUrl": "https://evesham-nj.org/government/budgets/2024/1568-2024-adopted-municipal-budget/file",
+  "foundAt": "https://evesham-nj.org/government/budgets/2024",
+  "recipe": "towns/evesham-township",
+  "versions": [
+    {
+      "sha256": "26a61e196290cb47734c08602a2a45aa096aa71dbcc02f1e5b3772d01c11c232",
+      "bytes": 1272351,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:34:01Z",
+      "lastModified": "2024-07-25T14:24:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

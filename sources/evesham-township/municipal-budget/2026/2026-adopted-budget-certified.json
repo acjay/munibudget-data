@@ -1,0 +1,22 @@
+{
+  "id": "evesham-township/municipal-budget/2026/2026-adopted-budget-certified",
+  "title": "Evesham Township municipal budget, 2026 (2026 Adopted Budget Certified)",
+  "publisher": "Evesham Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0313"
+  },
+  "originalUrl": "https://evesham-nj.org/government/budgets/2026/2713-2026-adopted-budget-certified/file",
+  "foundAt": "https://evesham-nj.org/government/budgets/2026",
+  "recipe": "towns/evesham-township",
+  "versions": [
+    {
+      "sha256": "8b805937c2e60ce08ab7e51bf7a2df650a13423e333a6a8d8ca2856c972bcbca",
+      "bytes": 1287123,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:35:40Z",
+      "lastModified": "2026-07-20T14:19:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

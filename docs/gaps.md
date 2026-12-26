@@ -200,7 +200,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-61 The 11 South Jersey towns' files (2026-12-26): what each lacks.** Ten have their own debt figure and surplus for the end of 2025, and nine their own 2025 budget.
 
 - **Voorhees (0434):** its website refuses scripts (HTTP 403 with a bot check), so none of its documents were collected. A person needs to save them.
-- **Collingswood (0412):** the borough's website has the 2025 budget only as introduced in February 2025, so it was not used. The 2024 and 2026 adopted budgets were. Its surplus was copied from its 2025 audit, because the file that it calls an Annual Financial Statement is one page of its debt statement.
+- **Collingswood (0412):** the borough's website has the 2025 budget only as introduced in February 2025, so it was not used. The 2026 adopted budget was. The scan of the 2024 one was read too badly to use: its lines add up to $39.9 million, and its printed total is $21.5 million. Its surplus was copied from its 2025 audit, because the file that it calls an Annual Financial Statement is one page of its debt statement.
 - **Haddon Heights (0418):** the 2026 adopted budget on its website is an Excel workbook that is named as a PDF. It was not read.
 - **Washington Township in Gloucester County (0818):** no debt statement is on its website. Its debt was copied from its 2025 audit, which prints two percentages for the same net debt: 0.680% and 0.676%. The second is what its figures give, so the file has that one. The audit also says that the township should file a revised debt statement.
 - **Cherry Hill (0409):** its budget year runs from July to June, so its budgets are not compared with the calendar year's levy.

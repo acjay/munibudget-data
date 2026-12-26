@@ -132,10 +132,10 @@ def test_summary_lists_figures_and_groups_the_rest() -> None:
     assert '| `.a[].note` | 1 | 2 | "x" | "w" |' in summary
 
 
-def test_the_repositorys_files_are_the_indexed_ones() -> None:
-    """While the files are in git too, a changed one has to be published with `site_files.py publish`."""
+def test_the_local_files_are_the_indexed_ones() -> None:
+    """The other tests of the towns' files read the local copies, which are not in git."""
     indexed = {version.path: version.json_sha256 for version in site_files.read_index().files}
-    committed = {
+    local = {
         path: hashlib.sha256(content).hexdigest() for path, content in site_files.files_in(site_files.ROOT).items()
     }
-    assert committed == indexed
+    assert local == indexed, 'run `python3 -I scripts/site_files.py fetch`, or `publish` if you changed the files'

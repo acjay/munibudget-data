@@ -22,6 +22,8 @@ One JSON file for each covered town, which the site is built from. The aim is to
 3. `70_munibudget_assemble.py` puts the files together. Each town's summary comes from the statewide tables (`town_summary.py`). Every other section has its code in `town_sections/`, one module for each group of sections.
 4. `71_cite_sources.py` adds the source records.
 
+The files are stored in R2, not in git ("The site's files in R2", below).
+
 To change or add a town, edit those two lists, rebuild, and publish the rebuilt folder's files (below).
 
 `docs/gaps.md`, G-47 and G-53, say what each town lacks.
@@ -77,7 +79,7 @@ The towns' and the county's files are built from the tables and documents, so th
 - **Get them:** `python3 -I scripts/site_files.py fetch` downloads the current files to `data/`.
 - **See what changed:** `python3 -I scripts/site_files.py diff origin/main` lists each changed figure, and groups other changes by field, as Markdown. Put its output in the pull request.
 
-For now the files are in git as well, because the site still copies them from there. A test checks that the two agree. Once the site reads them from R2, they leave git.
+The files are not in git, so **run `fetch` first in a new clone**, and again after switching to a commit with another index: the tests read them from `data/`, and one fails if they are not the versions in the index. The site reads the index from a commit of this repository, and downloads the files through the gateway's public route (`r2-gateway/README.md`).
 
 ## Rebuilding the tables and the towns' files (2026-12-26)
 

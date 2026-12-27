@@ -74,6 +74,28 @@ def test_reads_only_the_budget_years_column() -> None:
     assert line.section == '(A) Operations - within "CAPS"'
 
 
+def test_leaves_out_a_page_that_was_scanned_twice() -> None:
+    page = budget_page(('Police Department', '', '', ''), ('Other Expenses', '25-240 2', '75.00', '70.00'))
+    text = '\f'.join([page, page])
+    [line] = reader.read_budget(text, 'budget.pdf', 2025, is_scan=False, repeated_pages=[2]).appropriations_raw
+    assert line.page == 1
+
+
+@pytest.mark.parametrize(
+    ('read', 'printed'),
+    [
+        ('263.680.00', '263,680.00'),
+        ('2,928.200.00', '2,928,200.00'),
+        ('2.541,642.00', '2,541,642.00'),
+        ('5,800.54', '5,800.54'),
+        ('99.538', '99.538'),
+        ('7.00', '7.00'),
+    ],
+)
+def test_puts_back_commas_that_a_scan_shows_as_periods(read: str, printed: str) -> None:
+    assert reader.restore_commas(f'Salaries  {read}  -') == f'Salaries  {printed}  -'
+
+
 def test_a_code_on_a_heading_is_kept_for_the_lines_below() -> None:
     text = budget_page(('Municipal Clerk', '20-120', '', ''), ('Other Expenses', '', '75.00', '70.00'))
     [line] = reader.read_budget(text, 'budget.pdf', 2025, is_scan=False).appropriations_raw

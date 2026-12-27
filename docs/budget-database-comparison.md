@@ -116,8 +116,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Washington Township | 2025 | 50,454,069 | 0 | -502,393 | 502,393 |
 | Washington Township | 2026 | 55,003,462 | 0 | -437,677 | 437,677 |
 | West Windsor Township | 2025 | 53,465,919 | 0 | -7,356 | 7,356 |
+| Westfield Town | 2025 | 57,991,254 | 0 | -25,507 | 25,507 |
 
-Not in the database for that year: East Brunswick Township 2024, Jamesburg Borough 2025, Metuchen Borough 2026, Ridgewood Village 2025, South Brunswick Township 2025, South Brunswick Township 2026.
+Not in the database for that year: East Brunswick Township 2024, Jamesburg Borough 2025, Metuchen Borough 2026, Ridgewood Village 2025, South Brunswick Township 2025, South Brunswick Township 2026, Spotswood Borough 2025.
 
 ## Towns whose 2025 budget was not read
 
@@ -129,8 +130,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Collingswood Borough | 22,947,973 | 807,272 | 993,200 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
 | Piscataway Township | 86,250,688 | 0 | 10,000 | 0 |
-| Spotswood Borough | not in the database | | | |
-| Westfield Town | 57,991,254 | 25,507 | 25,507 | 0 |
 | Woodbridge Township | 205,649,521 | 3,324,662 | 3,319,662 | -5,817,009 |
 
 - **Usable:** Carteret, Highland Park, Piscataway and Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.
@@ -159,20 +158,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 89 of 94 | 0.0% | 70.6% |
-| Revenues | Surplus | 91 of 94 | 0.0% | 5.8% |
-| Revenues | State aid | 93 of 94 | 0.0% | 3.8% |
-| Revenues | Grants | 87 of 94 | 0.0% | 12.4% |
-| Revenues | Local and other revenue, with PILOTs | 83 of 94 | 0.0% | 17.3% |
-| Appropriations | General government | 81 of 94 | 0.2% | 2.5% |
-| Appropriations | Police, fire and EMS | 64 of 94 | 0.4% | 15.8% |
-| Appropriations | Public works | 65 of 94 | 0.2% | 8.8% |
-| Appropriations | Parks and recreation | 89 of 94 | 0.0% | 1.6% |
-| Appropriations | Library | 88 of 94 | 0.0% | 3.7% |
-| Appropriations | Insurance | 88 of 94 | 0.0% | 3.4% |
-| Appropriations | Utilities | 64 of 94 | 0.1% | 8.8% |
-| Appropriations | Pensions | 93 of 94 | 0.0% | 1.1% |
-| Appropriations | Capital | 91 of 94 | 0.0% | 2.4% |
-| Appropriations | Debt service | 93 of 94 | 0.0% | 1.1% |
-| Appropriations | Reserve for uncollected taxes | 94 of 94 | 0.0% | 0.4% |
-| Appropriations | Other | 58 of 94 | 0.7% | 16.2% |
+| Revenues | Property tax | 90 of 95 | 0.0% | 70.6% |
+| Revenues | Surplus | 92 of 95 | 0.0% | 5.8% |
+| Revenues | State aid | 94 of 95 | 0.0% | 3.8% |
+| Revenues | Grants | 88 of 95 | 0.0% | 12.4% |
+| Revenues | Local and other revenue, with PILOTs | 84 of 95 | 0.0% | 17.3% |
+| Appropriations | General government | 82 of 95 | 0.2% | 2.5% |
+| Appropriations | Police, fire and EMS | 64 of 95 | 0.4% | 15.8% |
+| Appropriations | Public works | 65 of 95 | 0.2% | 8.8% |
+| Appropriations | Parks and recreation | 90 of 95 | 0.0% | 1.6% |
+| Appropriations | Library | 89 of 95 | 0.0% | 3.7% |
+| Appropriations | Insurance | 89 of 95 | 0.0% | 3.4% |
+| Appropriations | Utilities | 64 of 95 | 0.1% | 8.8% |
+| Appropriations | Pensions | 94 of 95 | 0.0% | 1.1% |
+| Appropriations | Capital | 92 of 95 | 0.0% | 2.4% |
+| Appropriations | Debt service | 93 of 95 | 0.0% | 4.7% |
+| Appropriations | Reserve for uncollected taxes | 94 of 95 | 0.0% | 4.7% |
+| Appropriations | Other | 58 of 95 | 0.7% | 16.2% |

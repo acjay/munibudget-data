@@ -643,6 +643,152 @@
         "read": "432,000.00",
         "printed": "132,000.00"
       }
+    ],
+    "saved/12/2025 Budget Data Sheet.pdf": [
+      {
+        "page": 16,
+        "line": "11-107",
+        "read": "59.198.00",
+        "printed": "59,198.00"
+      },
+      {
+        "page": 20,
+        "line": "10-739",
+        "read": "4.187.00",
+        "printed": "4,187.00"
+      },
+      {
+        "page": 20,
+        "line": "10-739",
+        "read": "IH-B",
+        "printed": "III-B"
+      },
+      {
+        "page": 20,
+        "line": "10-735",
+        "read": "HI-B",
+        "printed": "III-B"
+      },
+      {
+        "page": 22,
+        "line": "Cell Lease Agreements",
+        "read": "300.000.00",
+        "printed": "300,000.00"
+      },
+      {
+        "page": 24,
+        "line": "07-190",
+        "read": "8.376,703.21",
+        "printed": "8,376,703.21"
+      },
+      {
+        "page": 28,
+        "line": "48,500.00",
+        "read": "Salanes",
+        "printed": "Salaries"
+      },
+      {
+        "page": 29,
+        "line": "26-305",
+        "read": "Salanes",
+        "printed": "Salaries"
+      },
+      {
+        "page": 29,
+        "line": "Maintenance:",
+        "read": "Maintenance:",
+        "printed": "Vehicle Maintenance:"
+      },
+      {
+        "page": 31,
+        "line": "12,250.00",
+        "read": "1 12,250.00",
+        "printed": "112,250.00"
+      },
+      {
+        "page": 31,
+        "line": "P.L. 1997",
+        "read": "1997, .256",
+        "printed": "1997, C.256"
+      },
+      {
+        "page": 40,
+        "line": "36-477",
+        "read": "6,000.00",
+        "printed": "5,000.00"
+      },
+      {
+        "page": 40,
+        "line": "36-472",
+        "read": "(O.AS.!)",
+        "printed": "(O.A.S.I.)"
+      },
+      {
+        "page": 41,
+        "line": "412,701.00",
+        "read": "29-380",
+        "printed": "29-390"
+      },
+      {
+        "page": 44,
+        "line": "250,000.00",
+        "read": "42-407",
+        "printed": "42-107"
+      },
+      {
+        "page": 44,
+        "line": "Department of Health",
+        "read": "Middtesex",
+        "printed": "Middlesex"
+      },
+      {
+        "page": 45,
+        "line": "EMS Services",
+        "read": "42-409",
+        "printed": "42-109"
+      },
+      {
+        "page": 48,
+        "line": "41-602",
+        "read": "Ciean",
+        "printed": "Clean"
+      },
+      {
+        "page": 48,
+        "line": "41-736",
+        "read": "iI-B",
+        "printed": "III-B"
+      },
+      {
+        "page": 48,
+        "line": "41-736",
+        "read": "Assistive",
+        "printed": "ARP Assistive"
+      },
+      {
+        "page": 48,
+        "line": "41-737",
+        "read": "II-B",
+        "printed": "III-B"
+      },
+      {
+        "page": 48,
+        "line": "41-739",
+        "read": "II-B",
+        "printed": "III-B"
+      },
+      {
+        "page": 49,
+        "line": "41-877",
+        "read": "Middtesex",
+        "printed": "Middlesex"
+      },
+      {
+        "page": 53,
+        "line": "71,530.00",
+        "read": "ar",
+        "printed": "45-942"
+      }
     ]
   }
 }

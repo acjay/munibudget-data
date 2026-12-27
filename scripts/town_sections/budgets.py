@@ -1,9 +1,11 @@
-"""The town's adopted budget: the `budget_revenues` and `budget_appropriations` sections, which list every line.
+"""The town's own budget: the `budget_revenues` and `budget_appropriations` sections, which list every line.
 
 New Jersey's budget form gives each line an account code (FCOA), e.g. 08-101 for the surplus used.
 """
 
 from itertools import takewhile
+
+from town_documents import BudgetStage
 
 from town_sections.checks import CENT, check, format_amount, with_prefix
 from town_sections.inputs import SITE_YEAR, TownInputs
@@ -24,6 +26,11 @@ UTILITY_SURPLUS_CAPTION = '08-500'
 UTILITY_SURPLUS_USED = '08-501'
 UTILITY_TOTAL_REVENUES = '08-599'
 UTILITY_TOTAL_APPROPRIATIONS = '55-599'
+
+INTRODUCED_NOTE = (
+    'This is the budget as introduced, not as adopted, because the adopted one is not available. Its property tax equals '
+    'the final levy, but other lines may have changed before it was adopted.'
+)
 
 UNLABELED_LINE_NOTE = (
     'amount printed on an unlabelled line between the Rents (08-503) and Miscellaneous (08-505) captions; '
@@ -144,9 +151,18 @@ def utility_budgets(year: int, budget: dict) -> dict[str, dict]:
     }
 
 
-def revenues_of_year(year: int, budget: dict) -> dict:
+def describe_stage(stage: BudgetStage) -> dict:
+    """Whether a budget is as adopted or as introduced, with a note for readers if it is not the adopted one."""
+    if stage is BudgetStage.ADOPTED:
+        return {'stage': stage}
+
+    return {'stage': stage, 'stage_note': INTRODUCED_NOTE}
+
+
+def revenues_of_year(year: int, budget: dict, stage: BudgetStage) -> dict:
     return {
         'year': year,
+        **describe_stage(stage),
         'source': budget['source_pdf'],
         'lines': budget['revenue_lines'],
         'by_category': budget['revenue_by_category'],
@@ -154,9 +170,10 @@ def revenues_of_year(year: int, budget: dict) -> dict:
     }
 
 
-def appropriations_of_year(year: int, budget: dict) -> dict:
+def appropriations_of_year(year: int, budget: dict, stage: BudgetStage) -> dict:
     return {
         'year': year,
+        **describe_stage(stage),
         'source': budget['source_pdf'],
         'lines': budget['appropriation_lines'],
         'by_category': budget['appropriation_by_category'],
@@ -173,13 +190,15 @@ def budget_sections(inputs: TownInputs) -> dict:
         ('budget_appropriations', appropriations_of_year),
     ):
         if SITE_YEAR in inputs.budgets:
-            section = describe(SITE_YEAR, inputs.budgets[SITE_YEAR])
+            section = describe(SITE_YEAR, inputs.budgets[SITE_YEAR], inputs.documents.budget_stage(SITE_YEAR))
         else:
             reason = f'No line-level (FCOA) municipal budget for {SITE_YEAR} was readable for {inputs.town.place}.'
             section = {'year': SITE_YEAR, 'lines': None, 'not_available': reason}
 
         section['other_years'] = {
-            str(year): describe(year, budget) for year, budget in inputs.budgets.items() if year != SITE_YEAR
+            str(year): describe(year, budget, inputs.documents.budget_stage(year))
+            for year, budget in inputs.budgets.items()
+            if year != SITE_YEAR
         }
         if inputs.town.code in FISCAL_YEAR_TOWNS:
             section['fiscal_year_note'] = FISCAL_YEAR_TOWNS[inputs.town.code]

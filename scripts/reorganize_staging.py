@@ -338,6 +338,15 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
 
         return Source(slug(town_name), series, year, scope, title, town_name, code)
 
+    if path == 'saved/12/2025 Budget Data Sheet.pdf':
+        # Spotswood's budget as introduced, which its website names without the town or the stage.
+        code, town_name = towns['spotswood']
+        title = f'{town_name} municipal budget, 2025 (2025 Introduced Budget Data Sheet)'
+
+        return Source(
+            slug(town_name), 'municipal-budget', '2025', '2025-introduced-budget-data-sheet', title, town_name, code
+        )
+
     if match := re.fullmatch(r'saved/12/(?P<town>[A-Z][a-z]+(?: [A-Z][a-z]+)?)(?: -)? (?P<document>.+)\.pdf', path):
         # Documents of Middlesex County towns, with the town's name in front of the document's own.
         code, town_name = towns[slug(match['town'])]

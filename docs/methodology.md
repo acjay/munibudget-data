@@ -77,10 +77,11 @@ Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesserac
 
 Section 2.5 reads only totals. To read every line of a scanned budget:
 
-1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
+1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
 2. Scripts 60 and 61 then read `<out.txt>` as they read any other budget.
 3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
-4. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work.
+4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget).
+5. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work.
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.
 
@@ -96,6 +97,15 @@ The county's site refuses scripts, so a person saved the files and uploaded them
 - **Categories** come from the first two digits of each line's account code. Public safety includes the sheriff, prosecutor, jail, youth detention and medical examiner.
 - **Checks:** each section's lines must add up to its printed total, revenue must equal appropriations, and the property tax must equal the county levy in the Abstract of Ratables. The script stops if a section does not add up.
 - **A shared label is completed** with the heading above it, such as "County Counsel - Other Expenses".
+
+### 2.8 Budgets as introduced (2026-12-27)
+
+A town proposes its budget (introduces it), and can change it before adopting it. Where the adopted budget is not available, the introduced one may stand in for it, under two rules:
+
+1. **Its property tax must be the final levy to the cent,** as the state published it in `tax_levies`. Westfield's and Spotswood's 2025 budgets pass. Collingswood's 2025 budget does not: its municipal tax was cut by $219,363 before adoption, so it is not used.
+2. **It must be marked as introduced.** Wrap it in `Introduced(...)` in `scripts/town_documents.py`. Each year of `budget_revenues` and `budget_appropriations` then has a `stage`, `adopted` or `introduced`, and an introduced one has a `stage_note` for readers.
+
+An equal levy does not prove that every line stayed the same. When the adopted budget turns up, replace the introduced one.
 
 ## 3. Checks and spot-checks (run after any pull)
 `30_checks.py` writes `docs/checks.md` (class sums, rate x value vs levy, levy components, budget PDFs vs tidy tables, orphans); `34_spot_checks.py` writes `docs/spot-checks.md` (at least five figures per Tier 1 town re-read from the original with a separate parser). A re-run should reproduce the same exact matches; any new DIFF is listed, not hidden.

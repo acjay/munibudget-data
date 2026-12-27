@@ -73,6 +73,11 @@ DOCUMENTS = {
             'montclair-township/annual-financial-statement/2025/2025-afs-montclair',
             '0713',
         ),
+        (
+            'saved/12/2025 Budget Data Sheet.pdf',
+            'spotswood-borough/municipal-budget/2025/2025-introduced-budget-data-sheet',
+            '1224',
+        ),
         ('saved/54/2025-Voorhees-Audit.pdf', 'voorhees-township/audit/2025/2025-voorhees-audit', '0434'),
     ],
 )

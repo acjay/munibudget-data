@@ -5,16 +5,39 @@ tables give; docs/gaps.md says why.
 """
 
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import NamedTuple
 
 
 class Scan(NamedTuple):
-    """An adopted budget that is a scan, so its text has to be read from the image (59_read_scanned_budget.py)."""
+    """A budget that is a scan, so its text has to be read from the image (59_read_scanned_budget.py)."""
 
     path: str
 
     # The degrees to turn each page counterclockwise, for a document scanned sideways.
     turn: int = 0
+
+    # Whether the table's cells have a grey background, which has to be cleared first.
+    is_shaded: bool = False
+
+
+class BudgetStage(StrEnum):
+    """How far a budget had come when its document was made."""
+
+    # Proposed to the public by the town's governing body, which can still change it.
+    INTRODUCED = 'introduced'
+
+    ADOPTED = 'adopted'
+
+
+class Introduced(NamedTuple):
+    """A budget as introduced, used where the adopted one is not available.
+
+    Use one only if its property tax is the town's final levy to the cent, as the state published it. That shows that
+    the tax was not changed before adoption, though lines could still have moved. A test checks it.
+    """
+
+    document: str | Scan
 
 
 # In place of a path: the document could not be read by a script, so its figures were copied by eye into
@@ -26,14 +49,23 @@ COPIED_BY_EYE = None
 class TownDocuments:
     """One town's documents, by the year that each is for."""
 
-    # Adopted budgets. A plain path is a PDF with text, or the state's form as a workbook.
-    budgets: dict[int, str | Scan] = field(default_factory=dict)
+    # Adopted budgets, unless marked as Introduced. A plain path is a PDF with text, or the state's form as a workbook.
+    budgets: dict[int, str | Scan | Introduced] = field(default_factory=dict)
 
     # The year-end surplus of the general budget, from an Annual Financial Statement or audit. The first is the one shown.
     surplus: dict[int, str | None] = field(default_factory=dict)
 
     # Annual Debt Statements, or a summary of one.
     debt_statements: dict[int, str | None] = field(default_factory=dict)
+
+    def budget_stage(self, year: int) -> BudgetStage:
+        return BudgetStage.INTRODUCED if isinstance(self.budgets[year], Introduced) else BudgetStage.ADOPTED
+
+    def budget_document(self, year: int) -> str | Scan:
+        """The document of one year's budget, whatever its stage."""
+        budget = self.budgets[year]
+
+        return budget.document if isinstance(budget, Introduced) else budget
 
 
 TOWN_DOCUMENTS = {
@@ -589,6 +621,9 @@ TOWN_DOCUMENTS = {
     ),
     # Spotswood
     '1224': TownDocuments(
+        budgets={
+            2025: Introduced(Scan('saved/12/2025 Budget Data Sheet.pdf', turn=90, is_shaded=True)),
+        },
         debt_statements={
             2024: COPIED_BY_EYE,
         },
@@ -723,6 +758,11 @@ TOWN_DOCUMENTS = {
     ),
     # Westfield
     '2020': TownDocuments(
+        budgets={
+            2025: Introduced(
+                'town_westfield/2025/2025-Introduced-Budget__2025_Introduced_Budget_PDF.pdf',
+            ),
+        },
         surplus={
             2025: COPIED_BY_EYE,
         },

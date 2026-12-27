@@ -1102,5 +1102,35 @@
     "excess_from_operations": 1026553.1,
     "appropriated_in_budget_cash": 650000.0,
     "closing_balance_dec31": 2529249.33
+  },
+  "secaucus_2025": {
+    "year": 2025,
+    "source_file": "saved/77/Secaucus - 2025 audit.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 13806664.81,
+    "excess_from_operations": 8957031.12,
+    "appropriated_in_budget_cash": 7500000.0,
+    "closing_balance_dec31": 15263695.93
+  },
+  "watchung_2025": {
+    "year": 2025,
+    "source_file": "saved/84/Watchung - 2025 audit.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 5648721.62,
+    "excess_from_operations": 2882433.71,
+    "appropriated_in_budget_cash": 2400000.0,
+    "closing_balance_dec31": 6131155.33
+  },
+  "tuckerton_2025": {
+    "year": 2025,
+    "source_file": "saved/84/Tuckerton - 2025 audit.pdf",
+    "source_page": 19,
+    "read_from": "text",
+    "opening_balance_jan1": 511513.36,
+    "excess_from_operations": 472683.38,
+    "appropriated_in_budget_cash": 500000.0,
+    "closing_balance_dec31": 484196.74
   }
 }

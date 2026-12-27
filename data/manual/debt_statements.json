@@ -3158,5 +3158,37 @@
     "net_debt_pct_of_basis": 0.673,
     "equalized_valuation_basis": 2503036397.67,
     "statement_date": "December 31, 2025"
+  },
+  "secaucus_2025": {
+    "source_file": "saved/77/Secaucus - 2025 audit.pdf",
+    "found": true,
+    "source_page": 71,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 13040000.0,
+        "deduction": 13040000.0,
+        "net_debt": 0.0
+      },
+      "pool_utility": {
+        "gross_debt": 1115100.0,
+        "deduction": 0.0,
+        "net_debt": 1115100.0
+      },
+      "general": {
+        "gross_debt": 52482078.85,
+        "deduction": 0.0,
+        "net_debt": 52482078.85
+      },
+      "total": {
+        "gross_debt": 66637178.85,
+        "deduction": 13040000.0,
+        "net_debt": 53597178.85
+      }
+    },
+    "net_debt_pct_of_basis": 0.756,
+    "equalized_valuation_basis": 7089267775.33,
+    "statement_date": "December 31, 2025"
   }
 }

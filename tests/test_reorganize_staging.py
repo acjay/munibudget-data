@@ -97,6 +97,7 @@ DOCUMENTS = {
             'north-hanover-township/annual-debt-statement/2025/2025-annual-debt-statement',
             '0326',
         ),
+        ('saved/84/Watchung - 2025 audit.pdf', 'watchung-borough/audit/2025/2025-audit', '1821'),
     ],
 )
 def test_describe(path: str, source_id: str, towns: str) -> None:

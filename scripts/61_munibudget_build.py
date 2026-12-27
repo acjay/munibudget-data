@@ -73,6 +73,13 @@ UNCOLLECTED_TAX_RESERVE = '50-899'
 TRANSFER_TO_SCHOOLS = '29-405'
 JUDGMENTS = '37-480'
 MATCHING_FUNDS = '41-899'
+
+# The label of a line for the part of a grant program that the town pays itself, e.g. "Municipal Alliance - Local Share".
+# The other parts, such as the "State Share" and "County Share", are grants.
+OWN_SHARE = re.compile(
+    r"\b(?:local|municipal|municipality'?s?|borough|boro|township|twp|town|city|village)\b.{0,12}\bshare\b",
+    re.IGNORECASE,
+)
 TOTAL_APPROPRIATIONS = '34-499'
 
 # A cash deficit that the state's Local Finance Board let the town leave outside the cap (Paterson).
@@ -321,30 +328,47 @@ def sum_by_category(lines: list[dict], *always: str) -> dict[str, float]:
     return {category: sum_amounts(line for line in lines if line['category'] == category) for category in categories}
 
 
+def is_matching_funds(line: dict) -> bool:
+    """Whether the line is labelled as the money that a town adds to match its grants."""
+    return line['fcoa'] == MATCHING_FUNDS or 'MATCH' in line['label_in_source'].upper()
+
+
+def is_own_share(line: dict) -> bool:
+    """Whether the line is labelled as the town's own share of a grant program."""
+    return OWN_SHARE.search(line['label_in_source']) is not None
+
+
+def explain_grants_difference(difference: float, matching: float, own: float) -> str:
+    """Say how much of the difference between a town's grants and the programs they pay for is its own money.
+
+    `matching` is the sum of the lines labelled as matching funds, and `own` the same with the town's own shares added.
+    A town's own part of a program is not in the grants. Some towns list a share that a grant also covers, so the
+    matching funds are tried alone first.
+    """
+    if are_close(difference, matching):
+        return (
+            f'difference {difference:.2f} is the local matching-funds line(s) (labelled match / {MATCHING_FUNDS}, '
+            f'{matching:.2f}); '
+        )
+
+    if are_close(difference, own):
+        return f"difference {difference:.2f} is the town's own share of the programs (labelled match or share); "
+
+    return (
+        f'difference {difference:.2f}; lines labelled as matching funds total {own:.2f}; the rest is not explained by '
+        'the form; '
+    )
+
+
 def check_grants(budget: dict) -> dict:
     """Check that grants, which are revenues, equal the appropriations that they pay for."""
     revenue = budget['revenue_by_category']['grants']
     spending = budget['appropriation_by_category']['grantFundedPrograms']
-    matching = sum_amounts(
-        line
-        for line in budget['appropriation_lines']
-        if line['category'] == 'grantFundedPrograms'
-        and (line['fcoa'] == MATCHING_FUNDS or 'MATCH' in line['label_in_source'].upper())
-    )
+    programs = [line for line in budget['appropriation_lines'] if line['category'] == 'grantFundedPrograms']
+    matching = sum_amounts(line for line in programs if is_matching_funds(line))
+    own = sum_amounts(line for line in programs if is_matching_funds(line) or is_own_share(line))
     is_equal = are_close(revenue, spending)
-    difference = spending - revenue
-    explanation = ''
-    if not is_equal and are_close(difference, matching):
-        # The town's own part of a program is not in the grants.
-        explanation = (
-            f'difference {difference:.2f} is the local matching-funds line(s) (labelled match / {MATCHING_FUNDS}, '
-            f'{matching:.2f}); '
-        )
-    elif not is_equal:
-        explanation = (
-            f'difference {difference:.2f}; lines labelled as matching funds total {matching:.2f}; the rest is not '
-            'explained by the form; '
-        )
+    explanation = '' if is_equal else explain_grants_difference(spending - revenue, matching, own)
 
     totals = budget['printed_totals']
 

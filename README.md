@@ -56,7 +56,7 @@ Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `-
 
 Every original file that a table or a town's JSON file cites is stored in R2 (`munibudget-data`, `files/<sha256>.<ext>`), and has a record in `sources/<publisher>/<series>/<year>/<scope>.json`: what it is, where it came from, and each version held. `scripts/source_records.py` is the schema.
 
-- `python3 -I scripts/source_files.py` also keeps all of `sources/` in R2, as three compressed files that anyone can read, with their current versions in `source-files/index.json`. The files stay in git too until the site reads them from R2. After a change to `sources/`, run `publish`, and put the output of `diff origin/main` in the pull request. `publish` stops if a source or a cited path has gone.
+- `sources/` is not in git. `python3 -I scripts/source_files.py` keeps all of it in R2, as three compressed files that anyone can read, with their current versions in `source-files/index.json`. **Run `fetch` first in a new clone**, and again after switching to a commit with another index: it writes the files to `sources/`, and names any that the current version lacks, to delete unless they are new. After a change to `sources/`, run `publish`, and put the output of `diff origin/main` in the pull request. `publish` stops if a source or a cited path has gone.
 - `sources/staging-paths.csv` gives the source of each `source_file` path the tables cite.
 - `sources/staging-unused.csv` lists the staged files that nothing cites. They stay in `munibudget-staging`, under `2026-12/`, and each one moves across when a table first uses it. Do not delete that folder: it is the only copy the project has of them.
 - `scripts/reorganize_staging.py` did the move. It needs `requests` and `pydantic`.

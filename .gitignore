@@ -14,6 +14,8 @@ data/tidy/*
 # the towns' and the county's files live in R2 (site-files/index.json)
 data/munibudget/
 data/counties/
+# the source records live in R2 (source-files/index.json)
+sources/
 .venv/
 node_modules/
 .ruff_cache/

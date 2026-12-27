@@ -428,3 +428,37 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Monroe (1213) | 2025 | $8,757.00 |
 
 **G-75 Island Heights' 2026 water and sewer budget.** The file (`2026_Adopted_Budget.pdf`) has the budget's last sheet twice, on pages 51 and 54. Only page 54 lists a deficit of $7,189.68 from earlier years, and only its total ($1,099,189.68) equals the lines, so page 51 is left out. The revenues come to $1,099,000.00, which is $189.68 less than the spending. That is kept as printed.
+
+**G-76 The sixth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **Websites that scripts cannot read:** Watchung's (1821) refuses scripts, and Tuckerton's (1532) has an expired security certificate. Neither town has a budget, debt or surplus here until a person saves the files ([issue 84](https://github.com/acjay/munibudget-data/issues/84)).
+- **Budgets not found:** Mannington's (1705) for 2026, and Branchville's (1903) for 2024 and 2026.
+- **Budgets found as introduced only:** Byram's (1904) for 2025, Raritan Borough's (1816) for 2026, and Stanhope's (1919) for 2024 and 2026. They are used, because their property tax is the final levy.
+- **Debt or surplus only for 2024:** both for Woodstown (1715), and the debt of Wantage (1924).
+- **Net debt at the end of 2025 that differs between two documents.** The Annual Debt Statement's is used:
+
+| Town | Annual Debt Statement | Audit |
+| --- | ---: | ---: |
+| Pompton Lakes (1609) | $12,772,117.38 | $12,714,117.38 |
+| Manville (1811) | $1,216,971.39 | $1,742,295.25 |
+| Newton (1915) | $14,814,609.00 | $15,799,530.00 |
+| Ogdensburg (1916) | $2,285,460.81 | $1,966,248.39 |
+| Sussex Borough (1921) | $1,123,125.00 | $862,616.00 |
+
+- **Vernon's (1922) net debt** is the audit's, $30,669,477.60. Its Annual Debt Statement gives $30,382,369.00, but does not take off the school debt as the form asks.
+- **Bloomingdale's (1601) surplus at the end of 2025** is the audit's, $147,898.57. Its Annual Financial Statement gives $152,397.51.
+- **Sussex Borough's 2024 levies** in the Abstract add up to $4,400,084.84, and its printed total is $4,400,082.77.
+- **Hardyston's (1911) population in 2000** is misprinted as 3,171 in the state's report of population trends. The Census Bureau's own report (PHC-3-32) says 6,171, which is used.
+- **Grants that differ from the spending they pay for,** as in G-68. The form does not say what pays for the difference:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Mannington (1705) | 2024 and 2025 | $480.17 |
+| Pilesgrove (1709) | 2024 to 2026 | $765.50 |
+| Woodstown (1715) | 2024 | $378.00 |
+| Woodstown (1715) | 2025 | $500.00 |
+| Frankford (1905) | 2026 | $252.33 |
+| Newton (1915) | 2024 and 2025 | $400.00 |
+| Kenilworth (2008) | 2024 | $3,367.00 |
+| Kenilworth (2008) | 2025 | $3,417.00 |
+| Kenilworth (2008) | 2026 | $2,205.00 |

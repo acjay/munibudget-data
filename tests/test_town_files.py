@@ -57,6 +57,17 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights', 'New-Hanover', 'Pemberton', 'Westwood'),
         *('Englishtown', 'Lambertville', 'Manalapan', 'Matawan', 'Pennington', 'West-Caldwell'),
         *('Aberdeen', 'Beachwood', 'Chester-Borough', 'Morris', 'Shrewsbury-Township', 'South-Toms-River'),
+        *(
+            'Branchville',
+            'Fanwood',
+            'Frankford',
+            'Pilesgrove',
+            'Pittsgrove',
+            'Raritan',
+            'Sussex',
+            'Wantage',
+            'Woodstown',
+        ),
     }
 
     # Helmetta and Spotswood are the whole of theirs.

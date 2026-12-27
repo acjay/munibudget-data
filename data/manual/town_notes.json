@@ -613,6 +613,18 @@
       "gap": "G-72"
     }
   ],
+  "1601": [
+    {
+      "topic": "surplus",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The surplus at the end of 2025 is $147,898.57 in the borough's audit, used here, and $152,397.51 in its financial statement.",
+      "gap": "G-76"
+    }
+  ],
   "1607": [
     {
       "topic": "debt",
@@ -625,6 +637,18 @@
       "gap": "G-67"
     }
   ],
+  "1609": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The borough's debt statement for 2025, used here, gives a net debt of $12,772,117.38. Its audit gives $12,714,117.38.",
+      "gap": "G-76"
+    }
+  ],
   "1610": [
     {
       "topic": "debt",
@@ -635,6 +659,78 @@
       ],
       "text": "Net debt at the end of 2024 is 1.885% of property value in the borough's debt statement, used here, and 1.923% in its audit.",
       "gap": "G-69"
+    }
+  ],
+  "1811": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,216,971.39. Its audit gives $1,742,295.25.",
+      "gap": "G-76"
+    }
+  ],
+  "1911": [
+    {
+      "topic": "population",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2000
+      ],
+      "text": "The state's report of past populations misprints the township's count for 2000 as 3,171. The Census Bureau's own report says 6,171, which is used here.",
+      "gap": "G-76"
+    }
+  ],
+  "1915": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's debt statement for 2025, used here, gives a net debt of $14,814,609.00. Its audit gives $15,799,530.00.",
+      "gap": "G-76"
+    }
+  ],
+  "1916": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The borough's debt statement for 2025, used here, gives a net debt of $2,285,460.81. Its audit gives $1,966,248.39.",
+      "gap": "G-76"
+    }
+  ],
+  "1921": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,123,125.00. Its audit gives $862,616.00.",
+      "gap": "G-76"
+    }
+  ],
+  "1922": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The debt comes from the township's audit, which gives a net debt of $30,669,477.60. The township's debt statement gives $30,382,369.00, but does not take off the school debt as the form asks.",
+      "gap": "G-76"
     }
   ],
   "1923": [

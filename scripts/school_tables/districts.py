@@ -7,10 +7,10 @@ are found in two ways, and `membership_basis` says which:
   among its towns;
 - another district's, from its name, if that is also the name of one town in its county.
 
-A district whose members are not found has none in the table.
+A district whose members are not found has none in the table. Districts that run no schools, and send all their
+students to others, are not in it, because the performance reports leave them out.
 """
 
-import difflib
 import re
 from pathlib import Path
 from typing import NamedTuple
@@ -34,8 +34,89 @@ FIRST_REGIONAL_ROW = 7
 CODE_COLUMN = 1
 SHARE_COLUMN = 3
 
-# How alike two districts' names must be, from 0 to 1, to be taken as the same district.
-LEAST_LIKENESS = 0.6
+# The code of each district in the regional reports, by its county and its name there. The names are written out, not
+# matched by likeness, because a town's own district can have the name closest to a regional one's: "Red Bank RHS" is
+# more like Red Bank Borough's district than like Red Bank Regional's.
+REGIONAL_CODES = {
+    ('Atlantic', 'Buena Regional'): '010590',
+    ('Atlantic', 'Greater Egg Harbor RHS'): '011790',
+    ('Atlantic', 'Mainland Regional HS'): '012910',
+    ('Bergen', 'Carlstadt-E. Rutherford RHS'): '030745',
+    ('Bergen', 'Northern Highlands RHS'): '033700',
+    ('Bergen', 'Northern Valley RHS'): '033710',
+    ('Bergen', 'Pascack Valley RHS'): '033960',
+    ('Bergen', 'Ramapo Indian Hills RHS'): '034300',
+    ('Bergen', 'River Dell RHS'): '034405',
+    ('Bergen', 'Westwood Regional SD'): '035755',
+    ('Burlington', 'Bordentown Reg. HS'): '050475',
+    ('Burlington', 'Lenape RHS'): '052610',
+    ('Burlington', 'Northern Burlington RHS'): '053690',
+    ('Burlington', 'New Hanover Consolidated'): '053540',
+    ('Burlington', 'Rancocas Valley RHS'): '054320',
+    ('Camden', 'Black Horse Pike RHS'): '070390',
+    ('Camden', 'Eastern Camden Co. RHS'): '071255',
+    ('Camden', 'Sterling High School'): '075035',
+    ('Cape May', 'Lower Cape May RHS'): '092820',
+    ('Cumberland', 'Cumberland RHS'): '110997',
+    ('Essex', 'West Essex RHS'): '135630',
+    ('Essex', 'Caldwell-W. Caldwell Cons.'): '130660',
+    ('Essex', 'So.Orange-Maplewood Cons.'): '134900',
+    ('Gloucester', 'Clearview RHS'): '150870',
+    ('Gloucester', 'Gateway RHS'): '151715',
+    ('Gloucester', 'Kingsway RHS'): '152440',
+    ('Gloucester', 'Delsea Regional School District'): '154940',
+    ('Gloucester', 'Swedesboro-Woolwich Cons.'): '155120',
+    ('Hunterdon', 'Delaware Valley RHS'): '191050',
+    ('Hunterdon', 'Clinton - Glen Gardner RSD'): '190910',
+    ('Hunterdon', 'Flemington-Raritan RSD'): '191510',
+    ('Hunterdon', 'Hunterdon Central RHS'): '192300',
+    ('Hunterdon', 'North Hunterdon RHS'): '193660',
+    ('Hunterdon', 'South Hunterdon Regional'): '191376',
+    ('Mercer', 'East Windsor RHS'): '211245',
+    ('Mercer', 'Hopewell Valley RHS'): '212280',
+    ('Mercer', 'West Windsor-Plainsboro RHS'): '215715',
+    ('Monmouth', 'Freehold RHS'): '251650',
+    ('Monmouth', 'Henry Hudson RHS'): '251456',
+    ('Monmouth', 'Manalapan-Englishtown RHS'): '252920',
+    ('Monmouth', 'Matawan-Aberdeen RHS'): '253040',
+    ('Monmouth', 'Monmouth RHS'): '253270',
+    ('Monmouth', 'Ocean Twp Consolidated School'): '253810',
+    ('Monmouth', 'Red Bank RHS'): '254365',
+    ('Monmouth', 'Rumson-Fair Haven RHS'): '254580',
+    ('Monmouth', 'Shore Reg. HS'): '254760',
+    ('Monmouth', 'Tinton Falls School'): '255185',
+    ('Monmouth', 'Upper Freehold Reg'): '255310',
+    ('Morris', 'Chatham School District'): '270785',
+    ('Morris', 'Hanover Park RHS'): '271990',
+    ('Morris', 'Chester Twp Consolidated'): '270820',
+    ('Morris', 'Morris Hills RHS'): '273370',
+    ('Morris', 'Morris Reg School Dist'): '273385',
+    ('Morris', 'West Morris RHS'): '275660',
+    ('Ocean', 'Central RHS'): '290770',
+    ('Ocean', 'Pinelands RHS'): '294105',
+    ('Ocean', 'Southern Ocean RHS'): '294950',
+    ('Ocean', 'Long Beach Island Consol'): '292760',
+    ('Ocean', 'Toms River RSD'): '295190',
+    ('Passaic', 'Lakeland RHS'): '312510',
+    ('Passaic', 'Passaic Co.-Manchester RHS'): '313980',
+    ('Passaic', 'Passaic Co. RHS'): '313990',
+    ('Salem', 'Penns Grove-Carneys Point RSD'): '334070',
+    ('Salem', 'Woodstown-Pilesgrove RSD'): '335910',
+    ('Somerset', 'Bridgewater-Raritan Reg.'): '350555',
+    ('Somerset', 'Somerset Hills Regional'): '354815',
+    ('Somerset', 'Watchung Hills RHS'): '355550',
+    ('Sussex', 'Andover Reg'): '370090',
+    ('Sussex', 'High Point RHS'): '372165',
+    ('Sussex', 'Kittatinny RHS'): '372465',
+    ('Sussex', 'Sandyston-Walpack Consol'): '374650',
+    ('Sussex', 'Lenape Valley RHS'): '372615',
+    ('Sussex', 'Sussex-Wantage Reg'): '375100',
+    ('Sussex', 'Wallkill Valley RHS'): '375435',
+    ('Union', 'Scotch Plains-Fanwood Reg'): '394670',
+    ('Warren', 'North Warren RHS'): '413675',
+    ('Warren', 'Warren Hills RHS'): '415465',
+    ('Warren', 'Great Meadows RSD'): '411785',
+}
 
 # Words in a district's name that do not tell which place it is in.
 DISTRICT_WORDS = re.compile(
@@ -154,22 +235,12 @@ def read_regional_members(root: Path) -> dict[tuple[str, str], list[Member]]:
 
 
 def add_regional_members(districts: pd.DataFrame, root: Path) -> None:
-    """Fill in the members of the regional districts, which the two sources name differently."""
-    unmatched = []
-    regional = read_regional_members(root)
-    for (county, name), members in regional.items():
-        in_county = districts[districts.county.str.lower() == county.lower()]
-        rows = {place_in_district_name(candidate): row for row, candidate in in_county.name.items()}
-        closest = difflib.get_close_matches(place_in_district_name(name), list(rows), n=1, cutoff=LEAST_LIKENESS)
-        if not closest:
-            unmatched.append((county, name))
-            continue
-
-        row = rows[closest[0]]
+    """Fill in the members of the regional districts. Stops at a district that REGIONAL_CODES does not list."""
+    rows = {code: row for row, code in districts.district_code.items()}
+    for name, members in read_regional_members(root).items():
+        row = rows[REGIONAL_CODES[name]]
         districts.at[row, 'member_munis'] = ';'.join(f'{member.code}({member.share:.3f})' for member in members)
         districts.at[row, 'membership_basis'] = REGIONAL_BASIS
-
-    print('regional report districts', len(regional), 'unmatched', unmatched)
 
 
 def add_members_by_name(districts: pd.DataFrame, towns: pd.DataFrame) -> None:

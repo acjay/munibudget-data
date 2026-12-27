@@ -77,6 +77,11 @@ Their files were first made from the statewide sources only. What those needed f
 - **Merged districts.** The budget of a district that another was merged into names every town that it taxes, which `school_district_towns.py` uses.
 - **Names.** Two of the towns are called Washington Township, so their names have the county. `covered_towns.py` makes the shortest name that no other covered town has.
 
+**The largest towns' own documents** were read next, for those whose websites allow it: budgets for 2024 to 2026, and the latest debt and surplus. Where a town posts no debt statement, its audit's note on debt has the same summary, which was copied by eye. What these budgets needed:
+
+- **A line's category comes from its own name and code.** The heading above it is used only if the line says no more than the kind of expense ("Other Expenses"), or if its name and code fit no rule. A heading can be for a department whose lines have ended: insurance and tax appeals are often listed below the library's heading.
+- **Split sheets.** Some budgets print one sheet of the form on two pages, its top and its bottom. Script 60 joins them.
+
 ### 2.5 OCR of scanned PDFs (script 44; first used on Tier 2, 2026-12-23)
 For one town, every kind of document: `python3 -I scripts/44_ocr_scanned.py plan --all <slug>` (other towns' rows in the plan are kept), then the same `run`, `rotate` and `assemble`. `OCR_WORKERS` sets the number of parallel workers. On macOS, tesseract cannot open images under a literal `/tmp`; the script uses the system temporary folder and stops on a failed page instead of saving it as empty. The version used is recorded beside the text and named in `source_locator`.
 Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesseract` 4.1.1 (languages `eng`, `osd`) was found on the device (check with `which tesseract; tesseract --list-langs`).
@@ -92,10 +97,10 @@ Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesserac
 
 Section 2.5 reads only totals. To read every line of a scanned budget:
 
-1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
+1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded] [--reduced]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
 2. Scripts 60 and 61 then read `<out.txt>` as they read any other budget.
 3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
-4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget).
+4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget). If the scan is of a page printed smaller than the form, add `--reduced`, which enlarges it first.
 5. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work.
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.
@@ -112,7 +117,6 @@ The county's site refuses scripts, so a person saved the files and uploaded them
 - **Categories** come from the first two digits of each line's account code. Public safety includes the sheriff, prosecutor, jail, youth detention and medical examiner.
 - **Checks:** each section's lines must add up to its printed total, revenue must equal appropriations, and the property tax must equal the county levy in the Abstract of Ratables. The script stops if a section does not add up.
 - **A shared label is completed** with the heading above it, such as "County Counsel - Other Expenses".
-- **A line's category comes from its own name and code.** The heading above it is used only if the line says no more than the kind of expense ("Other Expenses"), or if its name and code fit no rule. A heading can be for a department whose lines have ended: insurance and tax appeals are often listed below the library's heading.
 
 ### 2.8 Budgets as introduced (2026-12-27)
 

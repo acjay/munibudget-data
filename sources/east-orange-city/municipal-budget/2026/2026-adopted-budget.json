@@ -1,0 +1,21 @@
+{
+  "id": "east-orange-city/municipal-budget/2026/2026-adopted-budget",
+  "title": "East Orange City municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "East Orange City",
+  "covers": {
+    "year": "2026",
+    "towns": "0705"
+  },
+  "originalUrl": "https://www.eastorange-nj.gov/Archive.aspx?ADID=236",
+  "foundAt": "https://www.eastorange-nj.gov/Archive.aspx",
+  "recipe": "towns/east-orange-city",
+  "versions": [
+    {
+      "sha256": "9f078c15a7c0f4fb7c055aba57a33b67611e88527d8bcbc7a8a296f3d6665188",
+      "bytes": 1661063,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

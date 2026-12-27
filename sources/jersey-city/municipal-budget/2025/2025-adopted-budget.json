@@ -1,0 +1,22 @@
+{
+  "id": "jersey-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Jersey City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Jersey City",
+  "covers": {
+    "year": "2025",
+    "towns": "0906"
+  },
+  "originalUrl": "https://www.jerseycitynj.gov/UserFiles/Servers/Server_6189660/File/City%20Hall/Finance/Budgets/2025%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.jerseycitynj.gov/cityhall/finance/municipalfinancialreports/",
+  "recipe": "towns/jersey-city",
+  "versions": [
+    {
+      "sha256": "8bf409e089c3ee52a33bdce1c7feddc2631fd960780464ed18fda8c3b0a68208",
+      "bytes": 1290802,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:30Z",
+      "lastModified": "2026-12-26T06:14:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

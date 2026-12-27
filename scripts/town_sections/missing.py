@@ -9,6 +9,7 @@ from town_sections.surplus import WOODBRIDGE
 
 # Why each town without a budget for SITE_YEAR has none, by code.
 BUDGET_GAPS = {
+    '0901': 'the adopted budgets for 2024 to 2026 are poor scans, with too many amounts misread to correct reliably',
     '0412': "the borough's website has only the budget as introduced in February 2025, and its tax was cut before adoption",
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
     '1207': 'the adopted budgets collected are scanned, and could not be read line by line',

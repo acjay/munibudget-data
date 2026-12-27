@@ -230,7 +230,10 @@ SAVED_SERIES = {
 }
 
 # The folders of towns whose whole name another town has too, with the town's code and a name that tells them apart.
-SHARED_TOWN_NAMES = {'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)')}
+SHARED_TOWN_NAMES = {
+    'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)'),
+    'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
+}
 
 DLGS_TABLES = {
     'abstract': ('property-tax-abstract', 'Property tax abstract'),

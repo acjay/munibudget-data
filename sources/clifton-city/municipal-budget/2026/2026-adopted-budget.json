@@ -1,0 +1,21 @@
+{
+  "id": "clifton-city/municipal-budget/2026/2026-adopted-budget",
+  "title": "Clifton City municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Clifton City",
+  "covers": {
+    "year": "2026",
+    "towns": "1602"
+  },
+  "originalUrl": "https://www.cliftonnj.org/Archive.aspx?ADID=201",
+  "foundAt": "https://www.cliftonnj.org/Archive.aspx?AMID=37",
+  "recipe": "towns/clifton-city",
+  "versions": [
+    {
+      "sha256": "0db05dae041c84903466c50bb177f06a35f389b473b7138960c7256440814a67",
+      "bytes": 6026545,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

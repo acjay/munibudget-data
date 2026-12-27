@@ -894,5 +894,45 @@
     "borrowing_limit": 205996018.0,
     "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
     "statement_date": "December 31, 2025"
+  },
+  "tomsriver_2025": {
+    "source_file": "town_toms_river/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "read from the page's image, because the PDF is a scan; the figures pass the checks below",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 131336417.95,
+        "deduction": 131336417.95,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Golf Course Utility": {
+        "gross_debt": 395540.0,
+        "deduction": 395540.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Ice Rink Utility": {
+        "gross_debt": 450000.0,
+        "deduction": 450000.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 156208591.54,
+        "deduction": 772251.44,
+        "net_debt": 155436340.1
+      },
+      "total": {
+        "gross_debt": 288390549.49,
+        "deduction": 132954209.39,
+        "net_debt": 155436340.1
+      }
+    },
+    "net_debt_pct_of_basis": 0.607,
+    "equalized_valuations_3yr": {
+      "2023": 23878634654.0,
+      "2024": 25480158813.0,
+      "2025": 27414786172.0
+    },
+    "statement_date": "December 31, 2025"
   }
 }

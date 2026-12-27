@@ -1,0 +1,22 @@
+{
+  "id": "franklin-township-somerset/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Franklin Township (Somerset) annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Franklin Township (Somerset)",
+  "covers": {
+    "year": "2025",
+    "towns": "1808"
+  },
+  "originalUrl": "https://www.franklintwpnj.org/DocumentCenter/View/5309/Franklin-Twp-Annual-Debt-Statement-12-31-25-PDF",
+  "foundAt": "https://www.franklintwpnj.org/208/Finance",
+  "recipe": "towns/franklin-township-somerset",
+  "versions": [
+    {
+      "sha256": "f9c4fa136477d4368872886320fc41ff2f30d7e8ed45850760c9c71c274428f4",
+      "bytes": 628499,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:32Z",
+      "lastModified": "2026-12-27T02:18:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

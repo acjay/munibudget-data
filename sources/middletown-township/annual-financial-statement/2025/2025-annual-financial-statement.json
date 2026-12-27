@@ -1,0 +1,21 @@
+{
+  "id": "middletown-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Middletown Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Middletown Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1331"
+  },
+  "originalUrl": "https://www.middletownnj.org/DocumentCenter/View/12194/2025-Annual-Financial-Statement-",
+  "foundAt": "https://www.middletownnj.org/275/Budget-Finance-Documents",
+  "recipe": "towns/middletown-township",
+  "versions": [
+    {
+      "sha256": "670edfb5d6f0df4e530335ba98fa726a633c5ed47700cbbd9d0362adb12534b2",
+      "bytes": 372793,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

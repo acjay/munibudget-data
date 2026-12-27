@@ -804,11 +804,6 @@ TOWN_DOCUMENTS = {
     ),
     # Bayonne
     '0901': TownDocuments(
-        budgets={
-            2024: Scan('town_bayonne/2024/2024_Adopted_Budget.pdf', turn=270, is_reduced=True),
-            2025: Scan('town_bayonne/2025/2025_Adopted_Budget.pdf', is_reduced=True),
-            2026: Scan('town_bayonne/2026/2026_Adopted_Budget.pdf', is_reduced=True),
-        },
         surplus={
             2025: COPIED_BY_EYE,
         },
@@ -883,7 +878,7 @@ TOWN_DOCUMENTS = {
             2025: 'town_toms_river/2025/2025_Annual_Financial_Statement.pdf',
         },
         debt_statements={
-            2025: 'town_toms_river/2025/2025_Annual_Debt_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Lakewood

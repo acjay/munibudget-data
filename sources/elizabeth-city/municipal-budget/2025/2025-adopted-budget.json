@@ -1,0 +1,21 @@
+{
+  "id": "elizabeth-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Elizabeth City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Elizabeth City",
+  "covers": {
+    "year": "2025",
+    "towns": "2004"
+  },
+  "originalUrl": "https://www.elizabethnj.org/DocumentCenter/View/8451/Municipal-Budget-2025-SFY-Adopted",
+  "foundAt": "https://www.elizabethnj.org/299/Financials",
+  "recipe": "towns/elizabeth-city",
+  "versions": [
+    {
+      "sha256": "28cdcae1fc1508c653ea1e9cff187e553c11d4f197b77180dc7a512ab1fb80cf",
+      "bytes": 1546327,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:40Z",
+      "origin": "fetched"
+    }
+  ]
+}

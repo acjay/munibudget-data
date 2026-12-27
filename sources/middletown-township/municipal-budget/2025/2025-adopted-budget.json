@@ -1,0 +1,21 @@
+{
+  "id": "middletown-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Middletown Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Middletown Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1331"
+  },
+  "originalUrl": "https://www.middletownnj.org/DocumentCenter/View/11544/2025-Municipal-Budget-Adopted",
+  "foundAt": "https://www.middletownnj.org/275/Budget-Finance-Documents",
+  "recipe": "towns/middletown-township",
+  "versions": [
+    {
+      "sha256": "4b794ecaac2eb6a2526f1d832cd282a795d6175647c7e521b4de3c209fc98573",
+      "bytes": 2941744,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:30Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "paterson-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Paterson City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Paterson City",
+  "covers": {
+    "year": "2025",
+    "towns": "1608"
+  },
+  "originalUrl": "https://www.patersonnj.gov/DocumentCenter/View/192/CY-2025-Budget-as-Adopted",
+  "foundAt": "https://www.patersonnj.gov/Archive.aspx?AMID=37",
+  "recipe": "towns/paterson-city",
+  "versions": [
+    {
+      "sha256": "9fe0f1fcd93368b7f8b5248b43d4f123b961fad906d24723dbd239052b73bde8",
+      "bytes": 1723102,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:46Z",
+      "lastModified": "2026-12-27T02:18:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

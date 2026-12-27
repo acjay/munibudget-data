@@ -112,6 +112,7 @@ The county's site refuses scripts, so a person saved the files and uploaded them
 - **Categories** come from the first two digits of each line's account code. Public safety includes the sheriff, prosecutor, jail, youth detention and medical examiner.
 - **Checks:** each section's lines must add up to its printed total, revenue must equal appropriations, and the property tax must equal the county levy in the Abstract of Ratables. The script stops if a section does not add up.
 - **A shared label is completed** with the heading above it, such as "County Counsel - Other Expenses".
+- **A line's category comes from its own name and code.** The heading above it is used only if the line says no more than the kind of expense ("Other Expenses"), or if its name and code fit no rule. A heading can be for a department whose lines have ended: insurance and tax appeals are often listed below the library's heading.
 
 ### 2.8 Budgets as introduced (2026-12-27)
 

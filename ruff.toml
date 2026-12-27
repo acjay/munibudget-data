@@ -15,7 +15,6 @@ extend-exclude = [
   "scripts/16_ufb_tidy.py",
   "scripts/17_demographics.py",
   "scripts/18_spr_extract.py",
-  "scripts/19_school_tables.py",
   "scripts/20_state_aid_calculators.py",
   "scripts/21_state_context.py",
   "scripts/22_housing_units_parcels.py",

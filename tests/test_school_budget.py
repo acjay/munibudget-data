@@ -112,3 +112,31 @@ def test_costs_per_student() -> None:
     assert (costs['row'], costs['tges_group']) == (4, 'G')
     assert costs['per_pupil'] == {'2023-24': {'label': '2023-24 Actual Per Pupil Amount', 'value': 18952}}
     assert 'share_of_budgetary_cost' not in costs
+
+
+@pytest.mark.parametrize(
+    ('line', 'town'),
+    [
+        ('     Maplewood Twp', 'Maplewood Twp'),
+        ('     Mantua', 'Mantua'),
+        ('     Mt Laurel      (B) Estimated Net Taxable Valuation   9,000', 'Mt Laurel'),
+        ('     1,234,567', None),
+    ],
+)
+def test_town_name(line: str, town: str | None) -> None:
+    match = schools.TOWN_NAME.match(line)
+    assert (match['town'] if match else None) == town
+
+
+@pytest.mark.parametrize(('grades', 'first'), [('PK-8', 0), ('KG-6', 0), ('7-12', 7), ('9-12', 9)])
+def test_first_grade(grades: str, first: int) -> None:
+    assert schools.first_grade(grades) == first
+
+
+@pytest.mark.parametrize(
+    ('older', 'younger', 'is_next'), [('9-12', 'PK-8', True), ('7-12', 'PK-6', True), ('PK-12', 'PK-8', False)]
+)
+def test_a_second_district_must_start_where_the_first_ends(older: str, younger: str, is_next: bool) -> None:
+    older_district = schools.District('', '', 'Regional', older)
+    younger_district = schools.District('', '', 'Local', younger)
+    assert schools.teaches_older_grades(older_district, younger_district) is is_next

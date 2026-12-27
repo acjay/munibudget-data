@@ -29,7 +29,7 @@ from town_sections.inputs import SITE_YEAR, TownInputs, read_inputs
 from town_sections.levies import county_checks, county_share, levy_checks, levy_split
 from town_sections.missing import missing_items
 from town_sections.pilots import pilots_section
-from town_sections.schools import school_checks, school_section
+from town_sections.schools import school_checks, school_sections
 from town_sections.surplus import surplus_checks, surplus_section, surplus_statements
 from town_summary import summary_from_tables
 
@@ -81,7 +81,7 @@ def assemble(inputs: TownInputs) -> dict:
         'site_opening': site_opening(inputs),
         'levy_split': levy_split(inputs),
         **budget_sections(inputs),
-        'school_district': school_section(inputs),
+        **school_sections(inputs),
         'county_share': county_share(inputs),
         'census_acs': census_section(inputs),
         'population_history': read_population_history(inputs.root / 'data/raw', inputs.town),

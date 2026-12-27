@@ -28,9 +28,13 @@ def read_table(root: Path, table: str) -> list[dict[str, str]]:
         return list(csv.DictReader(file))
 
 
+def interim_path(root: Path, name: str) -> Path:
+    return root / f'data/interim/munibudget/{name}.json'
+
+
 def read_interim(root: Path, name: str) -> dict:
     """A file that another script made in data/interim/munibudget/, without its `.json`."""
-    return json.loads((root / f'data/interim/munibudget/{name}.json').read_text())
+    return json.loads(interim_path(root, name).read_text())
 
 
 @cache
@@ -67,6 +71,9 @@ class TownInputs:
     # The school district's budget (65_school_munibudget.py).
     school: dict
 
+    # The budget of the regional district that the town's older students go to, if they do.
+    regional_school: dict | None
+
 
 def by_year(values: dict[str, dict]) -> dict[int, dict]:
     """The parts of a file that are for one of LEVY_YEARS."""
@@ -78,6 +85,7 @@ def read_inputs(root: Path, town: CoveredTown) -> TownInputs:
     documents = TOWN_DOCUMENTS.get(town.code, TownDocuments())
     levies = by_year(read_interim(root, f'levy_{town.code}'))
     county_shares = by_year(read_interim(root, f'county_{town.code}'))
+    regional = f'school_{town.code}_regional'
 
     return TownInputs(
         root=root,
@@ -89,4 +97,5 @@ def read_inputs(root: Path, town: CoveredTown) -> TownInputs:
         census=read_interim(root, f'acs_{town.code}'),
         condominiums=read_interim(root, f'condos_{town.code}'),
         school=read_interim(root, f'school_{town.code}'),
+        regional_school=read_interim(root, regional) if interim_path(root, regional).exists() else None,
     )

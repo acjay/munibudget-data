@@ -56,6 +56,12 @@ Same discover-then-download method as 2.2, with these additions found in practic
 7. **Statewide data** (taxes, ratables, UFB, DLGS budget and AFS workbooks, debt, staffing) already cover all 564 towns, so Tier 3 needed no new statewide pull; `python3 -I scripts/36_tier1_summary.py tier3` and `python3 -I scripts/37_coverage.py tier3` make the Tier 3 tables.
 8. **Run order that worked** (each call has a 3-minute limit): `--list` for all towns in parallel with `timeout 165`, review `_links.tsv` counts, then `--reuse` rounds until the counts stop changing; check `data/raw/failures.log`.
 
+### 2.4a South Jersey towns (2026-12-26)
+
+Each town's finance page was read once, and only the documents that its file uses were downloaded: adopted budgets for 2024 to 2026, and the 2025 debt and financial statements (or audit). They were never in the staging bucket. `scripts/reorganize_staging.py` stores such files straight from their publisher, if the hash is the one in the manifest. Moorestown's and Haddonfield's document lists are drawn by JavaScript, so they were read with a browser. Whether a budget is the adopted one was taken from the clerk's certification, and from its property tax matching the levy in the Abstract of Ratables.
+
+Each school district's 2025-26 budget is at `https://www.nj.gov/education/budget/ufb/2526/reports/<county>/UFB26_<district code>.pdf`.
+
 ### 2.5 OCR of scanned PDFs (script 44; first used on Tier 2, 2026-12-23)
 For one town, every kind of document: `python3 -I scripts/44_ocr_scanned.py plan --all <slug>` (other towns' rows in the plan are kept), then the same `run`, `rotate` and `assemble`. `OCR_WORKERS` sets the number of parallel workers. On macOS, tesseract cannot open images under a literal `/tmp`; the script uses the system temporary folder and stops on a failed page instead of saving it as empty. The version used is recorded beside the text and named in `source_locator`.
 Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesseract` 4.1.1 (languages `eng`, `osd`) was found on the device (check with `which tesseract; tesseract --list-langs`).

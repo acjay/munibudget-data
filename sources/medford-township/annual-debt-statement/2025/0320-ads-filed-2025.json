@@ -1,0 +1,23 @@
+{
+  "id": "medford-township/annual-debt-statement/2025/0320-ads-filed-2025",
+  "title": "Medford Township annual debt statement, 2025 (0320 ads filed 2025)",
+  "publisher": "Medford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0320"
+  },
+  "originalUrl": "https://medfordtownship.com/wp-content/uploads/2026/02/0320_ads_filed_2025.pdf",
+  "foundAt": "https://medfordtownship.com/administration/",
+  "recipe": "towns/medford-township",
+  "versions": [
+    {
+      "sha256": "53a9cc5a594294934ccb07941a44b5e36d04748e19788177119e6877ffbbde18",
+      "bytes": 399963,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:35Z",
+      "etag": "",
+      "lastModified": "2026-02-02T16:07:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

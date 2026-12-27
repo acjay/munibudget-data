@@ -6,6 +6,8 @@ Run it in a folder made by rebuild.py. The statement is a PDF's path in data/raw
 data/interim/munibudget/surplus_<name>.json, from the form's sheet "SURPLUS - CURRENT FUND", which gives the balance on
 January 1, what was added and used in the year, and the balance on December 31. If the PDF has no such sheet, `found` is
 false.
+
+A few towns' years run from July to June. The fields' names are the same for them, and `fiscal_year_note` says so.
 """
 
 import argparse
@@ -26,17 +28,19 @@ SHEET_TITLE = re.compile(r'SURPLUS\s*-\s*CURRENT FUND')
 
 # The labels of the lines that are read, by the name of each in the result.
 LINES = {
-    'opening_balance_jan1': r'Balance\s*-\s*January 1',
-    'excess_from_operations': r'Excess Resulting from \d{4} Operations',
-    'appropriated_in_budget_cash': r'Amount Appropriated in the \d{4} Budget\s*-\s*Cash',
-    'closing_balance_dec31': r'Balance\s*-\s*December 31',
+    'opening_balance_jan1': r'Balance\s*-\s*(?:January|July) 1\b',
+    'excess_from_operations': r'Excess Resulting from (?:Fiscal Year )?\d{4} Operations',
+    'appropriated_in_budget_cash': r'Amount Appropriated in the (?:Fiscal Year )?\d{4} Budget\s*-\s*Cash',
+    'closing_balance_dec31': r'Balance\s*-\s*(?:December 31|June 30)',
 }
+
+FISCAL_YEAR_START = re.compile(r'Balance\s*-\s*July 1, (?P<year>\d{4})', re.IGNORECASE)
 
 # Lines 2 and 6 of the sheet are blank, for a town to write in. What it writes there reduces the balance.
 OTHER_LINE = re.compile(r'^\s*(?P<line>[26])\.\s+(?P<label>\S[^\n]*?)\s{2,}' + AMOUNT + LINE_END, re.MULTILINE)
 
 # The lines whose text is kept, to compare with the figures.
-KEPT_LINE = re.compile(r'Balance\s*-\s*(?:January|December)|Excess Resulting|Appropriated in', re.IGNORECASE)
+KEPT_LINE = re.compile(r'Balance\s*-\s*(?:January|December|July|June)|Excess Resulting|Appropriated in', re.IGNORECASE)
 KEPT_LENGTH = 150
 
 # Sums of cents are not exact.
@@ -100,9 +104,19 @@ def read_statement(text: str) -> dict:
         if 'xxxxxxxxx' not in match['label']
     ]
 
+    fiscal_year = FISCAL_YEAR_START.search(sheet)
+    notes = {}
+    if fiscal_year:
+        start = int(fiscal_year['year'])
+        notes['fiscal_year_note'] = (
+            f"The town's year runs from July to June, so the opening balance is of July 1, {start}, and the closing "
+            f'balance of June 30, {start + 1}'
+        )
+
     return {
         'found': True,
         'source_page': number,
+        **notes,
         **amounts,
         'other_rows': other_lines,
         'line_text': [line.strip()[:KEPT_LENGTH] for line in sheet.splitlines() if KEPT_LINE.search(line)],

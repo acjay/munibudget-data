@@ -629,6 +629,20 @@
         "read": "7,900.00",
         "printed": "7,500.00"
       }
+    ],
+    "town_haddon_heights/2024/2024-Adopted-Budget.pdf": [
+      {
+        "page": 29,
+        "line": "26-310",
+        "read": "42,000.00",
+        "printed": "12,000.00"
+      },
+      {
+        "page": 30,
+        "line": "Street Lighting",
+        "read": "432,000.00",
+        "printed": "132,000.00"
+      }
     ]
   }
 }

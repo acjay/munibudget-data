@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/evesham-township",
+  "title": "Evesham Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0313"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_1420.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "4010e3e7ea1bb0971b6513a60b7e416489b9859db9c0eaed4dcb8cf83a6d240c",
+      "bytes": 377056,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:34:03Z",
+      "etag": "\"5c0e0-68e80d94\"",
+      "lastModified": "2025-10-09T19:31:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

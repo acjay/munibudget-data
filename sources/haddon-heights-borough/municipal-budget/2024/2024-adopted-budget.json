@@ -1,0 +1,22 @@
+{
+  "id": "haddon-heights-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Haddon Heights Borough municipal budget, 2024 (2024-Adopted-Budget)",
+  "publisher": "Haddon Heights Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0418"
+  },
+  "originalUrl": "https://www.haddonhts.com/DocumentCenter/View/2266/2024-Adopted-Budget",
+  "foundAt": "https://www.haddonhts.com/1395/Budgets",
+  "recipe": "towns/haddon-heights-borough",
+  "versions": [
+    {
+      "sha256": "4773f3080ba1d614447f2363009ee5583aa203fc0e54102a0020f0dab008f38f",
+      "bytes": 6622706,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:34:01Z",
+      "lastModified": "2026-12-26T19:34:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -196,3 +196,16 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 - **A tenfold slip in 2017:** Gloucester Township's Fire District 1 (0.85) and Pennington's (0.42) have rates ten times what their levies need.
 - **Fees that are not rates:** Allamuchy's G01 charges each property a flat fee. The table has $223.69 as its 2025 rate, and no rate in other years, where the list has words after the number. Stillwater's water district in 2016 has $300.84 for each of 365 units.
 - **Levies that do not match their rates:** in Bound Brook, Carteret and Somerville, the levy is more than the rate raises in most years, maybe because part of it is a fixed charge. The lists do not say.
+
+**G-61 The 11 South Jersey towns' files (2026-12-26): what each lacks.** Ten have their own debt figure and surplus for the end of 2025, and nine their own 2025 budget.
+
+- **Voorhees (0434):** its website refuses scripts (HTTP 403 with a bot check), so none of its documents were collected. A person needs to save them: [issue 54](https://github.com/acjay/munibudget-data/issues/54) has the list.
+- **Collingswood (0412):** the borough's website has the 2025 budget only as introduced in February 2025, so it was not used. The 2026 adopted budget was. The scan of the 2024 one was read too badly to use: its lines add up to $39.9 million, and its printed total is $21.5 million. Its surplus was copied from its 2025 audit, because the file that it calls an Annual Financial Statement is one page of its debt statement.
+- **Haddon Heights (0418):** the 2026 adopted budget on its website is an Excel workbook that is named as a PDF. It was not read.
+- **Washington Township in Gloucester County (0818):** no debt statement is on its website. Its debt was copied from its 2025 audit, which prints two percentages for the same net debt: 0.680% and 0.676%. The second is what its figures give, so the file has that one. The audit also says that the township should file a revised debt statement.
+- **Cherry Hill (0409):** its budget year runs from July to June, so its budgets are not compared with the calendar year's levy.
+- **Collingswood's special districts:** the Abstract calls them only "SPECIAL TAX" S01 to S03. Its 2025 audit shows what they are: its Special Improvement District's tax, $330,227.51, is the sum of the three.
+
+**G-62 Grants in Moorestown (0322) and Collingswood (0412).** Moorestown's 2025 budget spends $122,050.28 on programs paid for by grants, but lists $116,071.28 of grants. It has no line of local matching money that would explain the $5,979.00 between them. Collingswood's 2026 budget has the same kind of difference, of $2,000.00 ($120,781.40 and $118,781.40). All are kept as printed, and one check in each town's file is marked as failed.
+
+**G-63 Regional school districts in South Jersey.** Evesham, Medford and Mount Laurel share the Lenape Regional district for grades 9 to 12, Voorhees shares the Eastern Camden County Regional district for 9 to 12, and Harrison shares Clearview Regional for 7 to 12. Their files have a section for each district, `school_district` and `regional_school_district`. Costs per student are not combined: each is for its own grades, so neither is the cost of a whole education, and they do not compare with a district that teaches every grade.

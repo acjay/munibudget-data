@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/haddonfield",
+  "title": "Haddonfield school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0417,0433"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_1900.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "201dd0f5161016899eafaf7e0b63459e3a8e98fb2921f10e8b6fad44debe6273",
+      "bytes": 296804,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:39Z",
+      "etag": "\"48764-68e80dcd\"",
+      "lastModified": "2025-10-09T19:32:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

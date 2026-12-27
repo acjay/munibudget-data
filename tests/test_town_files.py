@@ -43,7 +43,8 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
     shares = {name: town['school_district'].get('town_share') for name, town in TOWNS.items()}
     assert {name for name, share in shares.items() if share} == {
         *('Helmetta', 'Plainsboro', 'Spotswood', 'West-Windsor', 'Bridgewater', 'Scotch-Plains'),
-        *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange'),
+        # Haddonfield's district also serves Tavistock, a golf club that is a borough of its own.
+        *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange', 'Haddonfield'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
@@ -56,6 +57,14 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         ('Maplewood', 'South-Orange'),
     ]:
         assert sum(shares[name]['value'] for name in pair) == pytest.approx(1, abs=1e-5)
+
+
+def test_a_regional_district_is_shared_and_teaches_the_older_grades() -> None:
+    regional = {name: town for name, town in TOWNS.items() if 'regional_school_district' in town}
+    assert regional.keys() == {'Evesham', 'Medford', 'Mount-Laurel', 'Voorhees', 'Harrison'}
+    for town in regional.values():
+        assert 0 < town['regional_school_district']['town_share']['value'] < 1
+        assert 'older_students_note' in town['school_district']
 
 
 @pytest.mark.parametrize('name', TOWNS)

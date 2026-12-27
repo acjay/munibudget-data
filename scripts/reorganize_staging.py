@@ -221,15 +221,23 @@ SERIES_TITLES = {
     'user-friendly-budget': 'User-Friendly Budget',
 }
 
-# The towns of each collected school district that serves more than one, by the state's district code.
+# The towns of each collected school district that serves more than one, or whose name does not tell the town, by the state's district code.
 SHARED_DISTRICTS = {
     '0555': '1806,1816',  # Bridgewater-Raritan: Bridgewater and Raritan Borough
     '0785': '1404,1405',  # The Chathams: Chatham Borough and Chatham Township
+    '0870': '0808,0810',  # Clearview Regional: Harrison and Mantua
+    '1255': '0405,0413,0434',  # Eastern Camden County Regional: Berlin Borough, Gibbsboro and Voorhees
+    '1900': '0417,0433',  # Haddonfield: Haddonfield and Tavistock
+    '2610': '0313,0320,0321,0324,0332,0333,0335,0339',  # Lenape Regional: eight towns in Burlington County
     '4670': '2005,2016',  # Scotch Plains-Fanwood: Fanwood and Scotch Plains
     '4900': '0711,0719',  # South Orange-Maplewood: Maplewood and South Orange
     '4970': '1206,1224',  # Spotswood: Helmetta and Spotswood
+    '5500': '0818',  # Washington Township in Gloucester County, one of five with the name
     '5715': '1113,1218',  # West Windsor-Plainsboro: West Windsor and Plainsboro
 }
+
+# The folders of towns whose whole name another town has too, with the town's code and a name that tells them apart.
+SHARED_TOWN_NAMES = {'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)')}
 
 DLGS_TABLES = {
     'abstract': ('property-tax-abstract', 'Property tax abstract'),
@@ -266,6 +274,8 @@ def read_towns() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
         short = re.sub(r'-(?:borough|township|city|town|village)$', '', name)
         if short_names[short] == 1:
             towns.setdefault(short, towns[name])
+
+    towns |= SHARED_TOWN_NAMES
 
     return towns, counties
 

@@ -16,6 +16,9 @@ RAISED_FOR_SCHOOLS = '07-191'
 
 SURPLUS_USED = '08-101'
 
+# Surplus that a town may use only with the written consent of the state's Division of Local Government Services.
+SURPLUS_USED_WITH_CONSENT = '08-102'
+
 # Codes of a utility's own budget. The first is a caption, not a line.
 UTILITY_SURPLUS_CAPTION = '08-500'
 UTILITY_SURPLUS_USED = '08-501'
@@ -29,6 +32,8 @@ UNLABELED_LINE_NOTE = (
 
 # Towns whose budget year does not match the calendar year that the levy is for.
 FISCAL_YEAR_TOWNS = {
+    '0409': 'Cherry Hill budgets by state fiscal year (July to June), so its 2025 budget is for July 2024 to June 2025, '
+    'and the levy, for the calendar year, draws on two budgets',
     '1215': 'North Brunswick budgets by state fiscal year (July to June), so its 2025 budget is for July 2024 to June '
     '2025, and the levy, for the calendar year, draws on two budgets',
 }

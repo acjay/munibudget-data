@@ -28,6 +28,23 @@ def test_reads_the_surplus_sheet() -> None:
     assert statement['other_rows'] == [{'row': 2, 'label': "Refund of a prior year's tax", 'amount': 50.0}]
     assert statement['reconciliation']['difference'] == 50.0
     assert statement['reconciliation']['passes_after_other_rows']
+    assert 'fiscal_year_note' not in statement
+
+
+def test_reads_the_surplus_sheet_of_a_fiscal_year() -> None:
+    changes = {
+        'January 1, 2025': 'July 1, 2024',
+        'December 31, 2025': 'June 30, 2025',
+        'from 2025': 'from Fiscal Year 2025',
+        'the 2025': 'the Fiscal Year 2025',
+    }
+    sheet = SURPLUS_SHEET
+    for calendar_year, fiscal_year in changes.items():
+        sheet = sheet.replace(calendar_year, fiscal_year)
+
+    statement = surplus.read_statement(sheet)
+    assert [statement[name] for name in surplus.LINES] == [1000.0, 300.0, 200.0, 1050.0]
+    assert statement['fiscal_year_note'].endswith('of July 1, 2024, and the closing balance of June 30, 2025')
 
 
 def test_a_document_without_the_sheet_is_not_found() -> None:

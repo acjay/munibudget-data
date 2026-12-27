@@ -1,0 +1,23 @@
+{
+  "id": "washington-township-gloucester/municipal-budget/2026/2026-adopted-budget",
+  "title": "Washington Township (Gloucester) municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Washington Township (Gloucester)",
+  "covers": {
+    "year": "2026",
+    "towns": "0818"
+  },
+  "originalUrl": "https://www.twp.washington.nj.us/2026%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.twp.washington.nj.us/government/boards_commissions/budget_audit_information.php",
+  "recipe": "towns/washington-township-gloucester",
+  "versions": [
+    {
+      "sha256": "50710f60670e9134f7f7c518fa04aab8dde022a9b1944fe7d57d4f5469b46a5f",
+      "bytes": 1197413,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:44Z",
+      "etag": "\"60bb22fb267dd1:0\"",
+      "lastModified": "2026-10-29T14:31:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

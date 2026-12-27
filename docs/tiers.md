@@ -22,9 +22,11 @@ New Jersey agencies use two different 4-digit municipal codes that agree for som
 
 
 
-## Tiers 2-5 (from the brief; Tier 2 collected 2026-12-22, see report section 10; Tier 3 collected 2026-12-23, see report section 11; Tiers 4-6 not yet collected)
+## Tiers 2-5 (from the brief; Tier 2 collected 2026-12-22, see report section 10; Tier 3 collected 2026-12-23, see report section 11; Tier 4 collected 2026-12-26; Tiers 5-6 not yet collected)
 
 Tier 3 status (2026-12-26): every town has a file in `data/munibudget/`, and 14 of the 19 have their own 2025 budget in it. `docs/gaps.md`, G-53, says what the others lack.
+
+Tier 4 status (2026-12-26): every town has a file, and 9 of the 11 have their own 2025 budget in it. `docs/gaps.md`, G-61, says what the others lack. Only the documents that their files use were collected, for 2024 to 2026.
 
 Tier 3 documents (2026-12-23): 15 of 19 towns have town documents (1,697 files, about 7.2 GB): Westfield 2020, Cranford 2003, Summit 2018, Bridgewater 1806, Scotch Plains 2016 (3 files only), New Providence 2011, Livingston 0710, South Orange 0719, Glen Ridge 0708, Chatham Borough 1404, Chatham Township 1405 (budgets from search only), Madison 1417, Ridgewood 0251, Princeton 1114, West Windsor 1113. Not collected: Millburn 0712, Maplewood 0711, Montclair 0713 (site blocks), Berkeley Heights 2001 (site not identified); see gaps G-30 to G-39.
 

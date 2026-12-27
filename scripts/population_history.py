@@ -39,6 +39,7 @@ COUNTY_SUBDIVISION = '061'
 # What the scans call a town that was later renamed, or that is a village or town in them.
 SCANNED_NAMES = {
     '0251': 'Ridgewood village',
+    '0409': 'Delaware township',
     '0713': 'Montclair town',
     '0719': 'South Orange village',
     '1205': 'Raritan township',
@@ -56,6 +57,7 @@ FIRST_CENSUS = {'1114': 2020}
 # What a reader needs to know to compare a count with the ones beside it. From the notes in the 1910 census
 # (volume 3, table 1 of New Jersey), the 1920 and 1930 censuses, and "New Jersey Population Trends".
 RENAMED = {
+    '0409': ('Delaware Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '0711': ('South Orange Township', (1900, 1910, 1920)),
     '1201': ('Roosevelt Borough', (1910, 1920)),
     '1205': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950)),
@@ -64,7 +66,14 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('0322', 1930): 'Formed from part of Chester Township in 1922.',
+    ('0412', 1930): 'Part of the borough joined Haddon Township in 1924.',
+    ('0417', 1930): 'Part of Centre Township joined the borough in 1926.',
+    ('0418', 1910): 'Formed from part of Haddon Township in 1904.',
+    ('0418', 1930): 'Part of Centre Township joined the borough in 1925.',
+    ('0434', 1930): 'Gibbsboro was formed from part of the town in 1924.',
     ('0710', 1910): 'Roseland was formed from part of the town in 1908.',
+    ('0818', 1930): 'Part of the town joined Camden County in 1926.',
     ('1114', 2020): 'Princeton Borough and Princeton Township merged in 2013, so earlier censuses did not count the '
     'town as a whole.',
     ('1201', 1910): 'Formed from part of Woodbridge in 1906.',

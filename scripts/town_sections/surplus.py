@@ -10,7 +10,7 @@ from pathlib import Path
 
 from town_documents import document_name
 
-from town_sections.budgets import SURPLUS_USED, sum_of_account
+from town_sections.budgets import SURPLUS_USED, SURPLUS_USED_WITH_CONSENT, sum_of_account
 from town_sections.checks import CENT, check, format_amount
 from town_sections.inputs import SITE_YEAR, TownInputs, read_copied, read_interim
 
@@ -110,6 +110,18 @@ def surplus_section(statements: dict[int, dict]) -> dict:
     }
 
 
+def budgeted_surplus(budget: dict, used: float) -> float:
+    """The surplus in a budget that a statement's cash line should match.
+
+    The statement has its own line for surplus used with the state's consent. Some towns count it in the cash line
+    instead, so if only the two together equal `used`, this is the total of both.
+    """
+    without_consent = sum_of_account(budget, SURPLUS_USED)
+    total = without_consent + sum_of_account(budget, SURPLUS_USED_WITH_CONSENT)
+
+    return total if abs(total - used) < CENT else without_consent
+
+
 def surplus_checks(inputs: TownInputs, statements: dict[int, dict]) -> list[dict]:
     """Checks that each statement adds up, and that it used as much surplus as that year's budget says."""
     checks = []
@@ -130,7 +142,7 @@ def surplus_checks(inputs: TownInputs, statements: dict[int, dict]) -> list[dict
             continue
 
         used = statement['appropriated_in_budget_cash']
-        budgeted = sum_of_account(inputs.budgets[year], SURPLUS_USED)
+        budgeted = budgeted_surplus(inputs.budgets[year], used)
         checks.append(
             check(
                 f'surplus {statement["name"]}: amount appropriated in the AFS equals the budget surplus anticipated '

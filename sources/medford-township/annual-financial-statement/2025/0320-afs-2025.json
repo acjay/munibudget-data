@@ -1,0 +1,23 @@
+{
+  "id": "medford-township/annual-financial-statement/2025/0320-afs-2025",
+  "title": "Medford Township annual financial statement, 2025 (0320 afs 2025)",
+  "publisher": "Medford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0320"
+  },
+  "originalUrl": "https://medfordtownship.com/wp-content/uploads/2026/03/0320_afs_2025.pdf",
+  "foundAt": "https://medfordtownship.com/administration/",
+  "recipe": "towns/medford-township",
+  "versions": [
+    {
+      "sha256": "1cebcbfdb74360e3b6518619a55a90b004b586e11e8963805b26ddf75bbbdba2",
+      "bytes": 1066497,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:37Z",
+      "etag": "",
+      "lastModified": "2026-03-04T17:44:08Z",
+      "origin": "fetched"
+    }
+  ]
+}

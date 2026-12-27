@@ -129,5 +129,15 @@
     "excess_from_operations": 6137691.14,
     "appropriated_in_budget_cash": 4900000.0,
     "closing_balance_dec31": 8315422.87
+  },
+  "collingswood_2025": {
+    "year": 2025,
+    "source_file": "town_collingswood/2025/Collingswood_2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 4950750.86,
+    "excess_from_operations": 1045986.8,
+    "appropriated_in_budget_cash": 3099248.74,
+    "closing_balance_dec31": 2897488.92
   }
 }

@@ -1,5 +1,7 @@
 """Reads the budget of each covered town's school district into data/interim/munibudget/school_<town code>.json.
 
+A town whose older students go to a regional district has two: the second is in school_<town code>_regional.json.
+
   python3 -I scripts/65_school_munibudget.py
 
 Run it in a folder made by rebuild.py. It takes, for the 2025-26 school year:
@@ -54,7 +56,8 @@ SPOTSWOOD = '1224'
 
 # The levy of a town that the district taxes, and the line below it that names the town.
 TOWN_LEVY = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
-TOWN_NAME = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?(?:Borough|Boro|Bor|Township|Twp|City|Town|Public Schls))\s*$')
+# The name is alone on its line, or beside the levy's next figure, e.g. "Mt Laurel     (B) Estimated Net Taxable ...".
+TOWN_NAME = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?)\s*(?:\([A-Z]\) .*)?$')
 
 # A whole amount, which can be negative, but not a part of an account code.
 AMOUNT = re.compile(r'(?<![\w\-])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?![\w\-])')
@@ -110,18 +113,29 @@ class District:
 
     name: str
 
+    # The grades it teaches, e.g. "PK-8".
+    grades: str
 
-def read_districts(root: Path) -> dict[str, District]:
-    """The school district that serves each covered town, by the town's code.
 
-    Left out: a town that no district lists as a member, and one whose district's budget is not collected.
+def first_grade(grades: str) -> int:
+    """The first grade of a district, with preschool and kindergarten below 1, from e.g. "PK-8" or "9-12"."""
+    first, _ = grades.split('-')
+
+    return int(first) if first.isdigit() else 0
+
+
+def read_districts(root: Path) -> dict[str, list[District]]:
+    """The school districts that serve each covered town, by the town's code, the one for the younger grades first.
+
+    Most towns have one. A few have their own for the younger grades and share a regional one for the older. Left out: a
+    town that no district lists as a member, and a district whose budget is not collected.
     """
     with open(root / 'data/tidy/school_districts.csv', newline='') as file:
         rows = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
 
     towns = read_covered_towns(root)
-    found = {}
-    for row in rows:
+    found: dict[str, list[District]] = {}
+    for row in sorted(rows, key=lambda row: first_grade(row['grades'])):
         code = row['district_code'][2:]
         folder = next((root / 'data/raw/njdoe_ufb').glob(f'{code}_*'), None)
         if folder is None:
@@ -129,16 +143,26 @@ def read_districts(root: Path) -> dict[str, District]:
 
         members = {member.split('(')[0] for member in row['member_munis'].split(';')}
         for town in members & towns.keys():
-            # Which of two districts to show would be a decision, so it is not made here.
-            if town in found:
-                raise ValueError(f'{town} is in two districts: {found[town].name} and {row["name"]}')
+            districts = found.setdefault(town, [])
+            district = District(folder.name, code, row['name'], row['grades'])
 
-            found[town] = District(folder.name, code, row['name'])
+            # Two districts can only be for different grades, or it would not be clear which one serves whom.
+            if districts and not teaches_older_grades(district, districts[-1]):
+                raise ValueError(f'{town} is in two districts: {districts[-1].name} and {district.name}')
+
+            districts.append(district)
 
     if SPOTSWOOD in found:
         found[HELMETTA] = found[SPOTSWOOD]
 
     return found
+
+
+def teaches_older_grades(district: District, other: District) -> bool:
+    """Whether a district starts at the grade after another one's last."""
+    _, last_grade = other.grades.split('-')
+
+    return first_grade(district.grades) == int(last_grade) + 1
 
 
 def parse_number(text: str) -> float:
@@ -358,33 +382,40 @@ def read_budget(text: str) -> dict:
     }
 
 
+def read_district(root: Path, town: str, district: District) -> dict:
+    """What the site needs about one of a town's districts."""
+    source = f'njdoe_ufb/{district.folder}/UFB_{SCHOOL_YEAR}.pdf'
+    text = subprocess.run(
+        ['pdftotext', '-layout', root / 'data/raw' / source, '-'],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=TIME_LIMIT,
+    ).stdout
+
+    return {
+        'levies_by_town': read_levies_by_town(text),
+        'muni_code': town,
+        'district': district.name,
+        'school_year': SCHOOL_YEAR,
+        'source_file': f'{source} (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
+        **read_budget(text),
+        'tges_2025_26': read_costs_per_student(root, district.code),
+    }
+
+
 def main() -> None:
     root = Path.cwd()
     results = root / 'data/interim/munibudget'
     results.mkdir(parents=True, exist_ok=True)
-    for town, district in read_districts(root).items():
-        source = f'njdoe_ufb/{district.folder}/UFB_{SCHOOL_YEAR}.pdf'
-        text = subprocess.run(
-            ['pdftotext', '-layout', root / 'data/raw' / source, '-'],
-            capture_output=True,
-            text=True,
-            check=True,
-            timeout=TIME_LIMIT,
-        ).stdout
-        budget = {
-            'levies_by_town': read_levies_by_town(text),
-            'muni_code': town,
-            'district': district.name,
-            'school_year': SCHOOL_YEAR,
-            'source_file': f'{source} (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
-            **read_budget(text),
-            'tges_2025_26': read_costs_per_student(root, district.code),
-        }
-        (results / f'school_{town}.json').write_text(json.dumps(budget, indent=1))
-        print(
-            f'{town} {district.name}: {len(budget["revenue_lines"])} revenues, '
-            f'{len(budget["appropriation_lines"])} spending lines, levy {budget["local_levy_in_ufb"]:,.0f}'
-        )
+    for town, districts in read_districts(root).items():
+        for district, suffix in zip(districts, ('', '_regional'), strict=False):
+            budget = read_district(root, town, district)
+            (results / f'school_{town}{suffix}.json').write_text(json.dumps(budget, indent=1))
+            print(
+                f'{town} {district.name}: {len(budget["revenue_lines"])} revenues, '
+                f'{len(budget["appropriation_lines"])} spending lines, levy {budget["local_levy_in_ufb"]:,.0f}'
+            )
 
 
 if __name__ == '__main__':

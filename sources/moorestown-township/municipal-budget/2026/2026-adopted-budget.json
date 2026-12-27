@@ -1,0 +1,21 @@
+{
+  "id": "moorestown-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Moorestown Township municipal budget, 2026 (2026-Adopted-Budget)",
+  "publisher": "Moorestown Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0322"
+  },
+  "originalUrl": "https://www.moorestown.nj.us/DocumentCenter/View/10110/2026-Adopted-Budget",
+  "foundAt": "https://www.moorestown.nj.us/DocumentCenter/Index/302",
+  "recipe": "towns/moorestown-township",
+  "versions": [
+    {
+      "sha256": "6ee4f2eeb59913a35dbf15bd0f4c497043706b0fa89d259cf256ff4ed6b37c2c",
+      "bytes": 1004972,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:31:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

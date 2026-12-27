@@ -1,0 +1,22 @@
+{
+  "id": "haddon-heights-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Haddon Heights Borough annual financial statement, 2025 (2025-Annual-Financial-Statement)",
+  "publisher": "Haddon Heights Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0418"
+  },
+  "originalUrl": "https://www.haddonhts.com/DocumentCenter/View/2281/2025-Annual-Financial-Statement",
+  "foundAt": "https://www.haddonhts.com/1396/Financial-Statements",
+  "recipe": "towns/haddon-heights-borough",
+  "versions": [
+    {
+      "sha256": "d07c15eaadfc22124797bff26822f786f1557896f269d6dc9e8f85878b58f1fc",
+      "bytes": 1009469,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26T19:34:08Z",
+      "lastModified": "2026-12-26T19:34:08Z",
+      "origin": "fetched"
+    }
+  ]
+}

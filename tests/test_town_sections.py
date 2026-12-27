@@ -12,8 +12,8 @@ from town_sections.budgets import utility_budget
 from town_sections.condominiums import condominium_problem
 from town_sections.inputs import TownInputs
 from town_sections.levies import check_levy_against_budget
-from town_sections.schools import WHOLE_AMOUNT, levies_by_school_year, town_levy_in_school_budget
-from town_sections.surplus import amount_in_audit
+from town_sections.schools import WHOLE_AMOUNT, abstract_levies, levies_by_school_year, town_levy_in_school_budget
+from town_sections.surplus import amount_in_audit, budgeted_surplus
 
 
 def make_inputs(**changes: object) -> TownInputs:
@@ -21,7 +21,9 @@ def make_inputs(**changes: object) -> TownInputs:
     town = CoveredTown('0719', '0719', 'South Orange Village', 'South Orange', 'Essex', '3401369274')
     empty = {name: {} for name in ('levies', 'county_shares', 'budgets', 'census', 'condominiums', 'school')}
 
-    return TownInputs(**{'root': Path(), 'town': town, 'documents': TownDocuments(), **empty, **changes})
+    return TownInputs(
+        **{'root': Path(), 'town': town, 'documents': TownDocuments(), 'regional_school': None, **empty, **changes}
+    )
 
 
 @pytest.mark.parametrize(
@@ -53,10 +55,28 @@ def test_school_levies_without_debt_service() -> None:
 
 def test_finds_the_towns_levy_in_a_shared_district() -> None:
     levies = {'Maplewood Twp': 70.0, 'So Orange Vil Twp': 50.0}
-    assert town_levy_in_school_budget(make_inputs(school={'levies_by_town': levies})) == 50.0
+    assert town_levy_in_school_budget(make_inputs(), {'levies_by_town': levies}) == 50.0
 
     with pytest.raises(ValueError, match='not enough values'):
-        town_levy_in_school_budget(make_inputs(school={'levies_by_town': {'Maplewood Twp': 70.0, 'Newark City': 1.0}}))
+        town_levy_in_school_budget(make_inputs(), {'levies_by_town': {'Maplewood Twp': 70.0, 'Newark City': 1.0}})
+
+
+def test_a_town_with_two_districts_has_a_levy_for_each() -> None:
+    parts = {'school_district': 30.0, 'school_local': 2.0, 'school_regional_consolidated_joint': 20.0}
+    levies = {2025: {'figures': {name: {'value': value} for name, value in parts.items()}}}
+    own = {'district': 'Medford Township'}
+    regional = {'district': 'Lenape Regional'}
+
+    with_two = make_inputs(levies=levies, regional_school=regional)
+    assert abstract_levies(with_two, own) == {2025: 32.0}
+    assert abstract_levies(with_two, regional) == {2025: 20.0}
+    assert abstract_levies(make_inputs(levies=levies), own) == {2025: 52.0}
+
+
+@pytest.mark.parametrize(('used', 'budgeted'), [(5.0, 5.0), (12.0, 12.0), (9.0, 5.0)])
+def test_budgeted_surplus_can_include_what_needed_consent(used: float, budgeted: float) -> None:
+    budget = {'revenue_lines': [{'fcoa': '08-101', 'amount': 5.0}, {'fcoa': '08-102', 'amount': 7.0}]}
+    assert budgeted_surplus(budget, used) == budgeted
 
 
 def test_amount_in_audit_is_this_years() -> None:

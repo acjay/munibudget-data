@@ -66,7 +66,7 @@ DATE_HEADING = re.compile(r'\d\d-\d\d-20\d\d')
 # The rows of the enrollment table that are kept, and a number of students, e.g. "1,081.0".
 ENROLLMENT_ROW = re.compile(
     r'\s*(?P<category>On Roll Regular Full-Time|On Roll Special Ed Full-Time|On Roll Subtotal'
-    r'|In Private School Placements|Sent to Other Districts Special Ed|Received)\s+(?P<values>.*)$'
+    r'|In Private School Placements|Sent to Other Districts (?:Regular|Special Ed)|Received)\s+(?P<values>.*)$'
 )
 STUDENTS = re.compile(r'\d[\d,]*\.\d')
 

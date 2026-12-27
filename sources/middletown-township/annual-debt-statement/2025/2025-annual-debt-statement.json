@@ -1,0 +1,21 @@
+{
+  "id": "middletown-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Middletown Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Middletown Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1331"
+  },
+  "originalUrl": "https://www.middletownnj.org/DocumentCenter/View/12195/2025-Annual-Debt-Statement-",
+  "foundAt": "https://www.middletownnj.org/275/Budget-Finance-Documents",
+  "recipe": "towns/middletown-township",
+  "versions": [
+    {
+      "sha256": "98b4a23199941b8bc644deabeb4ea8120f5a549350a1a84a77e827c11d50daf5",
+      "bytes": 282159,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

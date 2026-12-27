@@ -21,14 +21,14 @@ from budget_categories import categorize_appropriation, categorize_revenue
 from budget_lines import BudgetLine, BudgetLines
 from town_sections.checks import check
 
+# The codes of the totals of the revenues' sections of local revenue, fees and other items.
+SECTION_TOTAL_CODES = frozenset({'08-001', '08-002', '08-003', '08-004'})
+
 # Codes of the form's totals, which are not lines of their own.
 REVENUE_TOTAL_CODES = frozenset(
     {
         '07-199',
-        '08-001',
-        '08-002',
-        '08-003',
-        '08-004',
+        *SECTION_TOTAL_CODES,
         '09-001',
         '10-001',
         '11-001',
@@ -75,6 +75,9 @@ JUDGMENTS = '37-480'
 MATCHING_FUNDS = '41-899'
 TOTAL_APPROPRIATIONS = '34-499'
 
+# A cash deficit that the state's Local Finance Board let the town leave outside the cap (Paterson).
+CASH_DEFICIT_OUTSIDE_CAP = '46-885'
+
 # The school lines of a town whose school district is part of the town's government (Type I). They are outside the cap.
 SCHOOL_CODE = re.compile(r'48-9|29-40[5-9]')
 
@@ -83,6 +86,10 @@ JUDGMENTS_OUTSIDE_CAP = '40A:4-45.3cc'
 
 # The start of a label that is a total, e.g. "Total Operations", or "(A) Total" and "H) Subtotal" on appropriations.
 TOTAL_LABEL = re.compile(r'Total\b')
+
+# The labels of the lines with a section's total among the revenues. Jersey City gives two lines of its own the codes of
+# such totals, so the code alone does not tell.
+REVENUE_TOTAL_LABEL = re.compile(r'Total|Subtotal|Section|Consent of Director')
 SECTION_TOTAL_LABEL = re.compile(r'\(?[A-Z]\)?\s*(?:Total|Subtotal|Reserve|\()')
 
 # A label that only makes sense with the heading above it.
@@ -161,6 +168,13 @@ def describe_revenue(line: BudgetLine) -> dict:
     return revenue
 
 
+def is_revenue_total(line: BudgetLine) -> bool:
+    if line.fcoa in SECTION_TOTAL_CODES and line.label:
+        return REVENUE_TOTAL_LABEL.match(line.label) is not None
+
+    return line.fcoa in REVENUE_TOTAL_CODES or line.label.startswith(('Total', 'Subtotal'))
+
+
 def sort_revenues(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, float]]:
     """The revenues, and the printed totals by code."""
     revenues, totals = [], {}
@@ -172,10 +186,7 @@ def sort_revenues(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, fl
 
             continue
 
-        is_total = (
-            line.fcoa in REVENUE_TOTAL_CODES or TOTAL_LABEL.match(line.label) or line.label.startswith('Subtotal')
-        )
-        if is_total and not line.summary_page:
+        if is_revenue_total(line) and not line.summary_page:
             if line.fcoa:
                 totals.setdefault(line.fcoa, line.amount)
 
@@ -189,6 +200,9 @@ def sort_revenues(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, fl
 def is_inside_cap(line: BudgetLine) -> bool | None:
     """Whether the line counts toward the state's limit on spending. None if the budget does not say."""
     if line.fcoa and SCHOOL_CODE.match(line.fcoa):
+        return False
+
+    if line.fcoa == CASH_DEFICIT_OUTSIDE_CAP:
         return False
 
     if line.fcoa == JUDGMENTS:
@@ -236,7 +250,9 @@ def is_repeated(line: BudgetLine, appropriations: list[dict]) -> bool:
     if line.fcoa in (UNCOLLECTED_TAX_RESERVE, TRANSFER_TO_SCHOOLS):
         return bool(same_code)
 
-    return REPEATED_FROM_SHEET.search(line.label.strip()) is not None and any(
+    is_from_sheet = REPEATED_FROM_SHEET.search(line.label.strip()) is not None
+
+    return (is_from_sheet or line.fcoa == CASH_DEFICIT_OUTSIDE_CAP) and any(
         earlier['amount'] == round_cents(line.amount) for earlier in same_code
     )
 
@@ -257,7 +273,6 @@ def name_other_expenses(line: BudgetLine, previous: BudgetLine | None) -> Budget
 def sort_appropriations(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, float]]:
     """The appropriations, and the printed totals by code."""
     appropriations, totals = [], {}
-    seen = set()
     previous = None
     for line in lines:
         if is_appropriation_total(line):
@@ -276,13 +291,7 @@ def sort_appropriations(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[s
             continue
 
         previous = name_other_expenses(line, previous)
-        appropriation = describe_appropriation(previous)
-
-        # A page can print the same line twice.
-        identity = tuple(appropriation[name] for name in ('fcoa', 'label_in_source', 'amount', 'source_page'))
-        if identity not in seen:
-            seen.add(identity)
-            appropriations.append(appropriation)
+        appropriations.append(describe_appropriation(previous))
 
     return appropriations, totals
 

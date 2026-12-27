@@ -11,6 +11,7 @@ account code has none.
 """
 
 import argparse
+import itertools
 import json
 import re
 import subprocess
@@ -25,8 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_lines import BudgetLine, BudgetLines
 from budget_workbook import workbook_text
 
-# An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)".
-AMOUNT = re.compile(r'(?<![\w.,:/\-])\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?!\d)\)?')
+# An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)". A long label can run into an amount
+# of thousands, as in "Program Grant1,500,000.00" (Franklin in Somerset County). Fewer than three letters are not a word,
+# but a scan's misread code, as in "44999a1,250,000.00".
+AMOUNT = re.compile(r'(?:(?<![\w.,:/\-])|(?<=[a-z]{3})(?=\d{1,3},\d{3}))\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?!\d)\)?')
 
 # An account code, and the number after it for the kind of expense, e.g. "20-100 2".
 ACCOUNT = re.compile(r'(?<![\d-])(?P<code>\d{2}-\d{3})(?!\d)(?:\s+(?P<suffix>[12])(?=\s))?')
@@ -327,11 +330,27 @@ def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_sc
         )
 
 
+def join_split_sheets(pages: list[list[str]], is_scan: bool) -> list[list[str]]:
+    """The pages' lines, with the end of a sheet that was printed on two pages moved to the first of them.
+
+    Trenton's 2024 budget is printed so. The first page has the sheet's title but not its number, which every sheet ends
+    with, and the page after it has the number but no title. The lines that move are recorded under the first page.
+    """
+    joined = [list(lines) for lines in pages]
+    for first, second in itertools.pairwise(joined):
+        is_cut_off = find_page_kind(first, is_scan) and not find_sheet(first)
+        if is_cut_off and find_sheet(second) and not find_page_kind(second, is_scan):
+            first += second
+            second.clear()
+
+    return joined
+
+
 def read_budget(text: str, name: str, year: int, is_scan: bool) -> BudgetLines:
     """Every line of a budget, from its text with a form feed between pages. `name` is the file it is from."""
     found = defaultdict(list)
-    for number, page in enumerate(text.split('\f'), start=1):
-        lines = page.split('\n')
+    pages = [page.split('\n') for page in text.split('\f')]
+    for number, lines in enumerate(join_split_sheets(pages, is_scan), start=1):
         kind = find_page_kind(lines, is_scan)
         column = find_column(lines, year)
         if kind and column:

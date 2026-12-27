@@ -1,10 +1,11 @@
 """A reader for scanned budgets: turns each page's image into text laid out as `pdftotext -layout` lays it out, so that
 60_munibudget_lines.py can read a scan as it reads other budgets.
 
-  python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded]
+  python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded] [--reduced]
 
 --turn gives the degrees to turn each page counterclockwise, for a document scanned sideways. --shaded clears the grey
-behind a table's cells, which a scanner turns into specks that hide the text.
+behind a table's cells, which a scanner turns into specks that hide the text. --reduced is for a budget scanned from
+letter-size pages, on which the form, made for legal-size pages, is printed smaller.
 
 Each page is turned, straightened and cleared of the table's grid lines, then read with Tesseract, which misreads
 amounts that touch a line. A misread digit is still possible, so a budget read this way is used only if its lines add up
@@ -30,6 +31,9 @@ from PIL import Image, ImageFilter
 CORRECTIONS = Path(__file__).resolve().parent.parent / 'data' / 'manual' / 'scan_corrections.json'
 
 DOTS_PER_INCH = 300
+
+# The same for letter-size pages, 11 inches wide rather than 14, so that the form has as many pixels as on the others.
+REDUCED_DOTS_PER_INCH = round(DOTS_PER_INCH * 14 / 11)
 
 # Darkness, of 255, above which a pixel counts as ink.
 INK = 110
@@ -232,11 +236,13 @@ def corrections_for(scan: str) -> dict[int, list[dict]]:
     return by_page
 
 
-def read_page(pdf: str, number: int, turn: int, is_shaded: bool) -> str:
+def read_page(pdf: str, number: int, turn: int, is_shaded: bool, is_reduced: bool) -> str:
     """One page of the scan, as laid-out text."""
+    dots_per_inch = REDUCED_DOTS_PER_INCH if is_reduced else DOTS_PER_INCH
+
     # pdftoppm draws a page as an image (https://poppler.freedesktop.org/).
     drawn = subprocess.run(
-        ['pdftoppm', '-r', str(DOTS_PER_INCH), '-gray', '-f', str(number), '-l', str(number), pdf],
+        ['pdftoppm', '-r', str(dots_per_inch), '-gray', '-f', str(number), '-l', str(number), pdf],
         capture_output=True,
         check=True,
     ).stdout
@@ -255,6 +261,7 @@ def main() -> None:
     parser.add_argument('out')
     parser.add_argument('--turn', type=int, default=0)
     parser.add_argument('--shaded', action='store_true')
+    parser.add_argument('--reduced', action='store_true')
     arguments = parser.parse_args()
 
     information = subprocess.run(['pdfinfo', arguments.scan], capture_output=True, check=True).stdout
@@ -268,6 +275,7 @@ def main() -> None:
             numbers,
             [arguments.turn] * page_count,
             [arguments.shaded] * page_count,
+            [arguments.reduced] * page_count,
         )
         corrections = corrections_for(arguments.scan)
         corrected = [correct(text, corrections.get(number, [])) for number, text in enumerate(texts, 1)]

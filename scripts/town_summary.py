@@ -240,14 +240,18 @@ def debt_from_statement(year: int, statement: dict) -> dict:
     elsewhere (data/manual/debt_statements.json)."""
     source, percent_place = DEBT_PRINTED_IN[statement.get('printed_in')]
     valuations = statement.get('equalized_valuations_3yr')
-    basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
+    basis = statement.get('equalized_valuation_basis')
+    if basis is None and valuations:
+        basis = sum(valuations.values()) / len(valuations)
+
     total = statement['rows']['total']
 
     return {
         'year': year,
         'source': source,
         'net_debt': {'value': total['net_debt'], 'unit': 'USD'},
-        'equalized_valuation_basis_3yr_avg': {'value': round(basis, 2), 'unit': 'USD'},
+        # Passaic's audit gives only the legal limit on debt, not the property value that it is a part of.
+        'equalized_valuation_basis_3yr_avg': {'value': basis and round(basis, 2), 'unit': 'USD'},
         'net_debt_pct_of_basis': {
             'value': statement['net_debt_pct_of_basis'],
             'note': f'the percent printed {percent_place}',

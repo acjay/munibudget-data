@@ -96,13 +96,18 @@ def test_a_district_without_schools_has_no_grades_or_costs_per_student() -> None
 @pytest.mark.parametrize('name', TOWNS)
 def test_the_printed_debt_percent_is_the_debt_over_its_basis(name: str) -> None:
     debt = TOWNS[name].get('debt')
-    if not debt:
+    if not debt or debt['equalized_valuation_basis_3yr_avg']['value'] is None:
         return
 
     # The form prints three decimals; some audits round to two.
     tolerance = 0.005 if 'audit' in debt['source'] else 0.001
     percent = 100 * debt['net_debt']['value'] / debt['equalized_valuation_basis_3yr_avg']['value']
     assert percent == pytest.approx(debt['net_debt_pct_of_basis']['value'], abs=tolerance)
+
+
+def test_a_statement_without_a_property_value_leaves_it_blank() -> None:
+    statement = {'rows': {'total': {'net_debt': 2.0, 'gross_debt': 3.0}}, 'net_debt_pct_of_basis': 1.0}
+    assert debt_from_statement(2025, statement)['equalized_valuation_basis_3yr_avg']['value'] is None
 
 
 def test_a_statement_with_three_years_of_values_uses_their_average() -> None:

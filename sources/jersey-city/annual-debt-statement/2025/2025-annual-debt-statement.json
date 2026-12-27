@@ -1,0 +1,22 @@
+{
+  "id": "jersey-city/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Jersey City annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Jersey City",
+  "covers": {
+    "year": "2025",
+    "towns": "0906"
+  },
+  "originalUrl": "https://www.jerseycitynj.gov/UserFiles/Servers/Server_6189660/File/City%20Hall/Finance/Financial%20Statements/0906_ads_revised_2025.pdf",
+  "foundAt": "https://www.jerseycitynj.gov/cityhall/finance/municipalfinancialreports/",
+  "recipe": "towns/jersey-city",
+  "versions": [
+    {
+      "sha256": "a4cea9604c60c93d9b58c625e83bfbc2547652200ef1795d7770c83c029da000",
+      "bytes": 572474,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:32Z",
+      "lastModified": "2026-12-25T14:42:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

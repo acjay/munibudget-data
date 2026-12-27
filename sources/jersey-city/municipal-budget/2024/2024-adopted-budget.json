@@ -1,0 +1,22 @@
+{
+  "id": "jersey-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Jersey City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Jersey City",
+  "covers": {
+    "year": "2024",
+    "towns": "0906"
+  },
+  "originalUrl": "https://www.jerseycitynj.gov/UserFiles/Servers/Server_6189660/File/City%20Hall/Finance/Budgets/0906_adoptbudget_2024.pdf",
+  "foundAt": "https://www.jerseycitynj.gov/cityhall/finance/municipalfinancialreports/",
+  "recipe": "towns/jersey-city",
+  "versions": [
+    {
+      "sha256": "6bf1e2e0a760aceb3c54242f3dc7444910200569f72eb0a2d8b6e1195db551e6",
+      "bytes": 1352949,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:27Z",
+      "lastModified": "2026-12-26T03:33:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

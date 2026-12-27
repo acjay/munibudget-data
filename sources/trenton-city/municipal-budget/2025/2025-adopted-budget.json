@@ -1,0 +1,21 @@
+{
+  "id": "trenton-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Trenton City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Trenton City",
+  "covers": {
+    "year": "2025",
+    "towns": "1111"
+  },
+  "originalUrl": "https://www.trentonnj.org/DocumentCenter/View/10457/CY-2025-Adopted-Budget",
+  "foundAt": "https://www.trentonnj.org/468/Budgets",
+  "recipe": "towns/trenton-city",
+  "versions": [
+    {
+      "sha256": "f9359dcf5c3387442dcf4bae2cb03524212e31907c68b32b321b8d3efb891b84",
+      "bytes": 9690019,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

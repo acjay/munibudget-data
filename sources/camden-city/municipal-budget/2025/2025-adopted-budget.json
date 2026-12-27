@@ -1,0 +1,22 @@
+{
+  "id": "camden-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Camden City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Camden City",
+  "covers": {
+    "year": "2025",
+    "towns": "0408"
+  },
+  "originalUrl": "https://www.camdennj.gov/wp-content/uploads/2025/09/0408_Adoptedbudget_2025-Camden-City.pdf",
+  "foundAt": "https://www.camdennj.gov/audit-budget-reports/",
+  "recipe": "towns/camden-city",
+  "versions": [
+    {
+      "sha256": "9133c6913ff736866eb48afc6b0c9425098adeb6a4c17d4cf199e0f945d9e214",
+      "bytes": 1672553,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:39Z",
+      "lastModified": "2025-09-04T12:43:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

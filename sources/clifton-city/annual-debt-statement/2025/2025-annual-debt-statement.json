@@ -1,0 +1,21 @@
+{
+  "id": "clifton-city/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Clifton City annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Clifton City",
+  "covers": {
+    "year": "2025",
+    "towns": "1602"
+  },
+  "originalUrl": "https://www.cliftonnj.org/Archive.aspx?ADID=204",
+  "foundAt": "https://www.cliftonnj.org/Archive.aspx?AMID=39",
+  "recipe": "towns/clifton-city",
+  "versions": [
+    {
+      "sha256": "c3a9c9c1761599acafa608523f49bc24747c4f7fc794112ae3cf14f4a1810b62",
+      "bytes": 632639,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

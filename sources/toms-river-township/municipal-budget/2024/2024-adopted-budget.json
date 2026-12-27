@@ -1,0 +1,21 @@
+{
+  "id": "toms-river-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Toms River Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Toms River Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1507"
+  },
+  "originalUrl": "https://www.tomsrivertownship.com/DocumentCenter/View/10731",
+  "foundAt": "https://www.tomsrivertownship.com/178/Finance",
+  "recipe": "towns/toms-river-township",
+  "versions": [
+    {
+      "sha256": "8bbae22aef1ac53db94ed91911ccfcf0e058675e92338c4f5e1c7e5dc5a3daa2",
+      "bytes": 1438262,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

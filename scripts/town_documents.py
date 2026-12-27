@@ -21,6 +21,10 @@ class Scan(NamedTuple):
     # Whether the table's cells have a grey background, which has to be cleared first.
     is_shaded: bool = False
 
+    # Whether the form, made for legal-size pages, was printed smaller on letter-size ones, and is read better enlarged.
+    # Two letter-size budgets that were read and corrected without this do not have it: Ridgewood's and South River's.
+    is_reduced: bool = False
+
 
 class BudgetStage(StrEnum):
     """How far a budget had come when its document was made."""
@@ -763,6 +767,193 @@ TOWN_DOCUMENTS = {
             2025: Introduced(
                 'town_westfield/2025/2025-Introduced-Budget__2025_Introduced_Budget_PDF.pdf',
             ),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Camden
+    '0408': TownDocuments(
+        budgets={
+            2025: 'town_camden/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_camden/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # East Orange
+    '0705': TownDocuments(
+        budgets={
+            2024: 'town_east_orange/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_east_orange/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_east_orange/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_east_orange/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_east_orange/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Bayonne
+    '0901': TownDocuments(
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Jersey City
+    '0906': TownDocuments(
+        budgets={
+            2024: 'town_jersey_city/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_jersey_city/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_jersey_city/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_jersey_city/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_jersey_city/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Trenton
+    '1111': TownDocuments(
+        budgets={
+            2024: Scan('town_trenton/2024/2024_Adopted_Budget.pdf'),
+            2025: Scan('town_trenton/2025/2025_Adopted_Budget.pdf'),
+            2026: 'town_trenton/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Middletown
+    '1331': TownDocuments(
+        budgets={
+            2024: Scan('town_middletown/2024/2024_Adopted_Budget.pdf'),
+            2025: Scan('town_middletown/2025/2025_Adopted_Budget.pdf', is_reduced=True),
+            2026: 'town_middletown/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_middletown/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_middletown/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Brick
+    '1506': TownDocuments(
+        budgets={
+            2024: Scan('town_brick/2024/2024_Adopted_Budget.pdf', is_shaded=True),
+            2025: Scan('town_brick/2025/2025_Adopted_Budget.pdf', is_shaded=True),
+            2026: 'town_brick/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_brick/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_brick/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Toms River
+    '1507': TownDocuments(
+        budgets={
+            2024: 'town_toms_river/2024/2024_Adopted_Budget.pdf',
+            2025: Scan('town_toms_river/2025/2025_Adopted_Budget.pdf'),
+            2026: Scan('town_toms_river/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: 'town_toms_river/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Lakewood
+    '1514': TownDocuments(
+        budgets={
+            2025: 'town_lakewood/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_lakewood/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_lakewood/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_lakewood/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Clifton
+    '1602': TownDocuments(
+        budgets={
+            2024: Scan('town_clifton/2024/2024_Adopted_Budget.pdf', turn=270, is_reduced=True),
+            2025: 'town_clifton/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_clifton/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: 'town_clifton/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_clifton/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Passaic
+    '1607': TownDocuments(
+        budgets={
+            2024: 'town_passaic/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_passaic/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_passaic/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Paterson
+    '1608': TownDocuments(
+        budgets={
+            2024: 'town_paterson/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_paterson/2025/2025_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Franklin, Somerset County
+    '1808': TownDocuments(
+        budgets={
+            2024: 'town_franklin_somerset/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_franklin_somerset/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_franklin_somerset/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_franklin_somerset/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_franklin_somerset/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Elizabeth
+    '2004': TownDocuments(
+        budgets={
+            2025: 'town_elizabeth/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_elizabeth/2026/2026_Adopted_Budget.pdf', is_shaded=True),
         },
         surplus={
             2025: COPIED_BY_EYE,

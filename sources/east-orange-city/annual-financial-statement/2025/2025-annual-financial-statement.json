@@ -1,0 +1,21 @@
+{
+  "id": "east-orange-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "East Orange City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "East Orange City",
+  "covers": {
+    "year": "2025",
+    "towns": "0705"
+  },
+  "originalUrl": "https://www.eastorange-nj.gov/Archive.aspx?ADID=192",
+  "foundAt": "https://www.eastorange-nj.gov/Archive.aspx",
+  "recipe": "towns/east-orange-city",
+  "versions": [
+    {
+      "sha256": "cd737ff00c63bfba6786286b0840ce3c53e3b0f967343e24e428cfa97fff3281",
+      "bytes": 2241586,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

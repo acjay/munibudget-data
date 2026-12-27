@@ -1,0 +1,21 @@
+{
+  "id": "passaic-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Passaic City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Passaic City",
+  "covers": {
+    "year": "2025",
+    "towns": "1607"
+  },
+  "originalUrl": "https://www.cityofpassaic.com/Archive.aspx?ADID=512",
+  "foundAt": "https://www.cityofpassaic.com/Archive.aspx",
+  "recipe": "towns/passaic-city",
+  "versions": [
+    {
+      "sha256": "23487bc16b46076d1a6b7b6a64f9df9104d897b31ceb6786978a6b08f556d4b9",
+      "bytes": 3958545,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

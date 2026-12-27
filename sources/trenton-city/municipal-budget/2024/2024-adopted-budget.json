@@ -1,0 +1,21 @@
+{
+  "id": "trenton-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Trenton City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Trenton City",
+  "covers": {
+    "year": "2024",
+    "towns": "1111"
+  },
+  "originalUrl": "https://www.trentonnj.org/DocumentCenter/View/9129/CY-2024-Adopted-Budget",
+  "foundAt": "https://www.trentonnj.org/468/Budgets",
+  "recipe": "towns/trenton-city",
+  "versions": [
+    {
+      "sha256": "395781dc2a854235f667bb4ed2c2b29e43587d7ad319224d7d3311d6726ecca2",
+      "bytes": 1818200,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:39Z",
+      "origin": "fetched"
+    }
+  ]
+}

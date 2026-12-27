@@ -1,0 +1,23 @@
+{
+  "id": "brick-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Brick Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Brick Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1506"
+  },
+  "originalUrl": "https://www.bricknj.gov/2024%20Adopted%20Budget.pdf?t=202502250917520",
+  "foundAt": "https://www.bricknj.gov/departments/finance/budgets_and_financial_information.php",
+  "recipe": "towns/brick-township",
+  "versions": [
+    {
+      "sha256": "ab147912576fe19b0c7653c7177a268ec713205fb35bc5d72c11d65dc0afc8df",
+      "bytes": 3296407,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:27Z",
+      "etag": "\"30385b239187db1:0\"",
+      "lastModified": "2025-02-25T14:25:37Z",
+      "origin": "fetched"
+    }
+  ]
+}

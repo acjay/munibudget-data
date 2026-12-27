@@ -98,8 +98,12 @@ def debt_checks(inputs: TownInputs, statements: dict[int, dict]) -> list[dict]:
     if debt is None:
         return checks
 
+    basis = debt['equalized_valuation_basis_3yr_avg']['value']
+    if basis is None:
+        return checks
+
     printed = debt['net_debt_pct_of_basis']['value']
-    calculated = 100 * debt['net_debt']['value'] / debt['equalized_valuation_basis_3yr_avg']['value']
+    calculated = 100 * debt['net_debt']['value'] / basis
     is_from_audit = statements[debt['year']].get('printed_in') == 'audit'
     checks.append(
         check(

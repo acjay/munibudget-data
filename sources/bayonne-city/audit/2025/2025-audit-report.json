@@ -1,0 +1,23 @@
+{
+  "id": "bayonne-city/audit/2025/2025-audit-report",
+  "title": "Bayonne City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Bayonne City",
+  "covers": {
+    "year": "2025",
+    "towns": "0901"
+  },
+  "originalUrl": "https://www.bayonnenj.org/_Content/pdf/budgets/2025-Audit.pdf",
+  "foundAt": "https://www.bayonnenj.org/",
+  "recipe": "towns/bayonne-city",
+  "versions": [
+    {
+      "sha256": "bafa6d3406819e0efd51223c2086c8cb408b953c91e70a2e3e8260bf63a57f19",
+      "bytes": 9842734,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T02:18:41Z",
+      "etag": "\"6daff55d9768dd1:0\"",
+      "lastModified": "2026-10-30T17:52:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

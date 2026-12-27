@@ -211,7 +211,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0711,Maplewood Township,Essex,,,,,
 0712,Millburn Township,Essex,,,,,
 0713,Montclair Township,Essex,,,,,
-0714,Newark City,Essex,by hand,13,,,Its website refuses scripts; issue 62 lists the files for a person to save
+0714,Newark City,Essex,by hand,13,https://www.newarknj.gov/643/2025-Budget,,Its website refuses scripts; a person saved its documents (issue 62)
 0715,North Caldwell Borough,Essex,text,7,https://www.northcaldwell.org/1258/2025-Budget-Documents,https://www.northcaldwell.org/DocumentCenter/View/355/2025-Introduced-Budget-PDF,Only an introduced budget was found for 2025
 0716,Nutley Township,Essex,text,4,https://www.nutleynj.org/budget-and-financial-documents,https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Budget/2025%20Adopted%20Municipal%20Budget.pdf,
 0717,Orange City,Essex,text,1,https://orangenj.gov/302/Financial-Transparency,https://orangenj.gov/DocumentCenter/View/5762/2025-Adopted-Budget-8-6-25,
@@ -284,7 +284,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1026,West Amwell Township,Hunterdon,text,8,https://www.westamwelltwp.org/1389/Annual-Budget-Documents,https://www.westamwelltwp.org/DocumentCenter/View/2244/2026-introduced-budget,Only an introduced budget was found for 2026
 1101,East Windsor Township,Mercer,by hand,16,https://www.east-windsor.nj.us/financial-statements,,No recent budget was found on its website
 1102,Ewing Township,Mercer,scan,10,https://ecode360.com/EW1628/documents/Financial_Documents,,Its documents are in a separate document portal
-1103,Hamilton Township,Mercer,by hand,13,,,Its website refuses scripts; issue 62 lists the files for a person to save
+1103,Hamilton Township,Mercer,by hand,13,https://www.hamiltonnj.com/budget,,Its website refuses scripts; a person saved its documents (issue 62)
 1104,Hightstown Borough,Mercer,scan,10,https://www.hightstownborough.com/finance/,https://www.hightstownborough.com/wp-content/uploads/2025/10/2025-Certified-Adopted-Budget.pdf,
 1105,Hopewell Borough,Mercer,by hand,16,https://www.hopewellboroughnj.gov/,,No recent budget was found on its website
 1106,Hopewell Township,Mercer,scan,10,https://www.hopewelltwp.org/Archive.aspx?AMID=40,https://www.hopewelltwp.org/Archive.aspx?ADID=698,"Its budget page was found, but the file could not be opened automatically"

@@ -192,6 +192,8 @@ Differences are the database less the document. Grants are the document’s spen
 | Haddonfield Borough | 2024 | 27,219,602 | 0 | -5,902,728 | 5,902,728 |
 | Haddonfield Borough | 2025 | 25,041,640 | 0 | -206,515 | 206,515 |
 | Haddonfield Borough | 2026 | 25,005,957 | 0 | -1,043,058 | 1,043,058 |
+| Hamilton Township | 2024 | 162,582,567 | 0 | -1,154,780 | 1,154,780 |
+| Hamilton Township | 2025 | 175,430,936 | 0 | -2,889,615 | 2,889,615 |
 | Harrison Township | 2024 | 14,676,306 | 0 | -60,034 | 60,034 |
 | Harrison Township | 2025 | 14,590,331 | 0 | -110,784 | 110,784 |
 | Harrison Township | 2026 | 14,394,738 | -13,289,938 | -79,714 | 79,714 |
@@ -338,6 +340,7 @@ Differences are the database less the document. Grants are the document’s spen
 | New Hanover Township | 2026 | 2,181,077 | 0 | -92,449 | 92,449 |
 | New Providence Borough | 2025 | 26,573,376 | 0 | -13,421 | 297,372 |
 | New Providence Borough | 2026 | 28,138,727 | 0 | -22,400 | 38,780 |
+| Newark City | 2024 | 968,151,493 | 0 | -69,240,205 | 112,240,205 |
 | North Brunswick Township | 2025 | 65,495,000 | 0 | -2,954,607 | 2,954,607 |
 | North Brunswick Township | 2026 | 67,556,254 | 0 | -2,146,103 | 2,156,103 |
 | North Hanover Township | 2024 | 4,181,000 | 0 | 0 | 261,022 |
@@ -549,7 +552,7 @@ Differences are the database less the document. Grants are the document’s spen
 | Woodland Township | 2025 | 1,832,044 | 0 | -219,760 | 219,760 |
 | Woodland Township | 2026 | 1,829,926 | 0 | -201,497 | 201,497 |
 
-Not in the database for that year: Aberdeen Township 2024, Bridgeton City 2026, East Brunswick Township 2024, East Orange City 2026, Jackson Township 2024, Jamesburg Borough 2025, Jersey City 2026, Lakewood Township 2026, Metuchen Borough 2026, Ocean City 2026, Orange City 2024, Orange City 2026, Paterson City 2024, Paterson City 2025, Pleasantville City 2026, Prospect Park Borough 2026, Ridgewood Village 2025, Roosevelt Borough 2024, Roosevelt Borough 2026, South Brunswick Township 2025, South Brunswick Township 2026, Spotswood Borough 2025, Trenton City 2026.
+Not in the database for that year: Aberdeen Township 2024, Bridgeton City 2026, East Brunswick Township 2024, East Orange City 2026, Jackson Township 2024, Jamesburg Borough 2025, Jersey City 2026, Lakewood Township 2026, Metuchen Borough 2026, Newark City 2025, Ocean City 2026, Orange City 2024, Orange City 2026, Paterson City 2024, Paterson City 2025, Pleasantville City 2026, Prospect Park Borough 2026, Ridgewood Village 2025, Roosevelt Borough 2024, Roosevelt Borough 2026, South Brunswick Township 2025, South Brunswick Township 2026, Spotswood Borough 2025, Trenton City 2026.
 
 ## Towns whose 2025 budget was not read
 
@@ -580,7 +583,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Fair Haven Borough | 12,382,759 | 51,625 | 51,625 | 0 |
 | Fieldsboro Borough | 1,014,379 | 0 | 254,928 | 0 |
 | Franklin Lakes Borough | 23,383,942 | 26,642 | 26,642 | 0 |
-| Hamilton Township | 175,430,936 | 2,889,615 | 2,889,615 | 0 |
 | Harvey Cedars Borough | 6,595,396 | 2,204,230 | 42,207 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
 | Ho-Ho-Kus Borough | 12,060,064 | 71,758 | 36,758 | 0 |
@@ -594,7 +596,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Monmouth Beach Borough | 10,517,400 | 19,337 | 19,337 | 0 |
 | Mountain Lakes Borough | 12,076,613 | 729,300 | 729,300 | 0 |
 | Neptune Township | 56,560,000 | 732,589 | 349,292 | 0 |
-| Newark City | not in the database | | | |
 | North Wildwood City | 39,815,634 | 113,894 | 113,894 | 0 |
 | Ocean Gate Borough | 4,793,465 | 125,636 | 143,636 | 0 |
 | Penns Grove Borough | not in the database | | | |
@@ -647,20 +648,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 515 of 526 | 0.0% | 70.6% |
-| Revenues | Surplus | 521 of 526 | 0.0% | 5.8% |
-| Revenues | State aid | 521 of 526 | 0.0% | 44.0% |
-| Revenues | Grants | 481 of 526 | 0.0% | 44.0% |
-| Revenues | Local and other revenue, with PILOTs | 475 of 526 | 0.0% | 18.1% |
-| Appropriations | General government | 430 of 526 | 0.2% | 7.1% |
-| Appropriations | Police, fire and EMS | 354 of 526 | 0.3% | 38.9% |
-| Appropriations | Public works | 362 of 526 | 0.0% | 20.8% |
-| Appropriations | Parks and recreation | 512 of 526 | 0.0% | 3.6% |
-| Appropriations | Library | 509 of 526 | 0.0% | 15.2% |
-| Appropriations | Insurance | 506 of 526 | 0.0% | 7.7% |
-| Appropriations | Utilities | 380 of 526 | 0.0% | 22.1% |
-| Appropriations | Pensions | 514 of 526 | 0.0% | 12.2% |
-| Appropriations | Capital | 508 of 526 | 0.0% | 10.3% |
-| Appropriations | Debt service | 507 of 526 | 0.0% | 17.1% |
-| Appropriations | Reserve for uncollected taxes | 513 of 526 | 0.0% | 12.4% |
-| Appropriations | Other | 274 of 526 | 0.9% | 40.1% |
+| Revenues | Property tax | 518 of 529 | 0.0% | 70.6% |
+| Revenues | Surplus | 524 of 529 | 0.0% | 5.8% |
+| Revenues | State aid | 524 of 529 | 0.0% | 44.0% |
+| Revenues | Grants | 484 of 529 | 0.0% | 44.0% |
+| Revenues | Local and other revenue, with PILOTs | 478 of 529 | 0.0% | 18.1% |
+| Appropriations | General government | 432 of 529 | 0.2% | 7.1% |
+| Appropriations | Police, fire and EMS | 357 of 529 | 0.3% | 38.9% |
+| Appropriations | Public works | 364 of 529 | 0.0% | 20.8% |
+| Appropriations | Parks and recreation | 515 of 529 | 0.0% | 3.6% |
+| Appropriations | Library | 512 of 529 | 0.0% | 15.2% |
+| Appropriations | Insurance | 509 of 529 | 0.0% | 7.7% |
+| Appropriations | Utilities | 382 of 529 | 0.0% | 22.1% |
+| Appropriations | Pensions | 517 of 529 | 0.0% | 12.2% |
+| Appropriations | Capital | 511 of 529 | 0.0% | 10.3% |
+| Appropriations | Debt service | 510 of 529 | 0.0% | 17.1% |
+| Appropriations | Reserve for uncollected taxes | 516 of 529 | 0.0% | 12.4% |
+| Appropriations | Other | 276 of 529 | 0.9% | 40.1% |

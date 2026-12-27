@@ -81,6 +81,12 @@ DOCUMENTS = {
         ),
         ('saved/54/2025-Voorhees-Audit.pdf', 'voorhees-township/audit/2025/2025-voorhees-audit', '0434'),
         ('saved/77/Secaucus - 2024 audit.pdf', 'secaucus-town/audit/2024/2024-audit', '0909'),
+        ('saved/62/P21957974.pdf', 'newark-city/municipal-budget/2025/2025-adopted-budget', '0714'),
+        (
+            'saved/62/2025 Audit Report (PDF).pdf',
+            'hamilton-township-mercer/audit/2025/2025-audit',
+            '1103',
+        ),
         (
             'saved/80/Chester Borough - 2025 adopted budget.pdf',
             'chester-borough/municipal-budget/2025/2025-adopted-budget',

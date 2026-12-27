@@ -18,8 +18,8 @@ APPROPRIATIONS_TITLE = 'APPROPRIATIONS'
 # The heading of the column of account codes. The columns of amounts come after it.
 CODE_HEADING = 'FCOA'
 
-# The last line of a page, e.g. "Sheet  11". What is below it is the workbook's own arithmetic, which is not printed.
-PAGE_END = re.compile(r'Sheet \d+\w*')
+# The last line of a page, e.g. "Sheet  11", or "Sheet  17.1" on a page that a town added. What is below it is the workbook's own arithmetic, which is not printed.
+PAGE_END = re.compile(r'Sheet \d+(?:\.\d+)?\w*')
 
 # The columns past this one are working areas, which are not printed either.
 LAST_PRINTED_COLUMN = 15

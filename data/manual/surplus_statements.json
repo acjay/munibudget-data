@@ -722,5 +722,15 @@
     "excess_from_operations": 1031121.41,
     "appropriated_in_budget_cash": 800000.0,
     "closing_balance_dec31": 3366196.76
+  },
+  "hamilton_2025": {
+    "year": 2025,
+    "source_file": "saved/62/2025 Audit Report (PDF).pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 16104156.53,
+    "excess_from_operations": 5387665.04,
+    "appropriated_in_budget_cash": 9200000.0,
+    "closing_balance_dec31": 12291821.57
   }
 }

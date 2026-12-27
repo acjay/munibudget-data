@@ -2928,6 +2928,32 @@ TOWN_DOCUMENTS = {
             2026: 'saved/68/Bernardsville - 2026 adopted budget.pdf',
         },
     ),
+    # Newark
+    '0714': TownDocuments(
+        budgets={
+            2024: 'saved/62/2024 City of Newark Adopted Budget 09272024 (XLSM).xlsm',
+            2025: 'saved/62/P21957974.pdf',
+        },
+        surplus={
+            2025: 'saved/62/P21995946.pdf',
+        },
+        debt_statements={
+            2025: 'saved/62/P22005652.pdf',
+        },
+    ),
+    # Hamilton Township, in Mercer County. Its debt statement leaves out a note of $55,000,000 that its audit lists.
+    '1103': TownDocuments(
+        budgets={
+            2024: Scan('saved/62/Hamilton Twp -Mercer - 2024 Budget.pdf'),
+            2025: 'saved/62/2025 Adopted Budget (PDF).pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
 }
 
 

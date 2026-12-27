@@ -542,9 +542,9 @@
     },
     {
       "path": "data/munibudget/Hamilton-latest-finances-munibudget.json",
-      "sha256": "f94f5f030b2520027aa4eab4e11740c1ba1472f66bd4617f60afdaad95cbb26a",
-      "bytes": 18119,
-      "jsonSha256": "94181ba2797ad38387a476f7417098d6d110782125aa0734befbabe6c6e308f0"
+      "sha256": "731ab71524c56b23d8a83c9084d4e5c15ef0bb5519c5b82a59512da8258fa2fe",
+      "bytes": 31787,
+      "jsonSha256": "53dc8cf5f5c9646e635f4a1ee60eb399d1c3ca1bad9292c68698cb5ea8408caf"
     },
     {
       "path": "data/munibudget/Harrison-latest-finances-munibudget.json",
@@ -980,9 +980,9 @@
     },
     {
       "path": "data/munibudget/Newark-latest-finances-munibudget.json",
-      "sha256": "a94f790bd116dc88cab18e380b7ec49b7cab3939decefc44381cc95ab6c508af",
-      "bytes": 18983,
-      "jsonSha256": "c425ce14f560e987cecadde2e750104747d57afacdb8b2ce1bb3ce2d85d988cf"
+      "sha256": "c9532d19d038de02fd408f75aefdafeb54f95e4e13743561c299fa60ab35d205",
+      "bytes": 48084,
+      "jsonSha256": "5030e1147cc87c67d55a0af18caeb324f9d6d5f7c724f2e7557ccd42c5172936"
     },
     {
       "path": "data/munibudget/North-Brunswick-latest-finances-munibudget.json",

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "path": "sources/source-paths.json",
+      "sha256": "07df8253a16bc070dfc49363a0b10ccab21891d1980a2f2a2ec757096493babf",
+      "bytes": 60277,
+      "jsonSha256": "a5101c623279c05d0cd6b4dbf504dd2eefbb8246f2fff2ba9c28b2a87b329016"
+    },
+    {
+      "path": "sources/source-records.json",
+      "sha256": "e82c649acd920ead126caa4cd82666eb854b23e79dc52b7dd6f61f30de3e1d4e",
+      "bytes": 98601,
+      "jsonSha256": "60c7e6914fe45d94106fbfebd40c9da400c18e2a108d815d6239b9a4e75787fa"
+    },
+    {
+      "path": "sources/source-unused.json",
+      "sha256": "f1f6b82c7d4801fc39c72ec4b9fbb70c63bd06c250c6af324e9dfb878a19137b",
+      "bytes": 74058,
+      "jsonSha256": "9490a58a93bad37d5644d00dd7b030a829c722c6884347dcc0ff9e014e8a0fc0"
+    }
+  ]
+}

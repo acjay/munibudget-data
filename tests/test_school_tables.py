@@ -50,6 +50,21 @@ def test_a_shared_name_goes_to_the_town_of_the_same_kind() -> None:
     assert list(table.member_munis) == ['0406', '']
 
 
+def test_regional_districts_have_codes_of_their_own() -> None:
+    codes = list(districts.REGIONAL_CODES.values())
+    assert len(set(codes)) == len(codes)
+
+
+def test_a_regional_districts_towns_go_to_it_and_not_to_a_similar_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    members = [districts.Member('1340', 0.4), districts.Member('1345', 0.6)]
+    monkeypatch.setattr(districts, 'read_regional_members', lambda root: {('Monmouth', 'Red Bank RHS'): members})
+    table = pd.DataFrame(
+        {'district_code': ['254360', '254365'], 'member_munis': ['', ''], 'membership_basis': ['', '']}
+    )
+    districts.add_regional_members(table, Path())
+    assert list(table.member_munis) == ['', '1340(0.400);1345(0.600)']
+
+
 def test_describes_the_grades_with_students() -> None:
     enrollment = pd.DataFrame({'measure': ['GradePK', 'GradeKG', 'Grade01', 'Grade02'], 'students': [0, 20, 25, None]})
     assert districts.describe_grades(enrollment) == 'K-1'

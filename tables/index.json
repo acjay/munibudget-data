@@ -230,9 +230,9 @@
     {
       "table": "school_districts",
       "partition": "all",
-      "sha256": "17856d75f6c598edf1e01a028b062041ef319946dba97474680f76b2b5ea383c",
-      "bytes": 13121,
-      "csvSha256": "5593df3df1ba3dad0ad3019def8408ee07b5c0a8e3152b8ee0892fa8d72d04c1",
+      "sha256": "78801f5da77b0d253ae58db8e47b24e5f915c39b2eff09c34bc411c894be59ff",
+      "bytes": 13228,
+      "csvSha256": "9d68cc53595a6619c1892297213736948effb6d97d3fbc47b8e03fb0acc1887d",
       "rows": 666,
       "columns": [
         "district_code",
@@ -243,8 +243,7 @@
         "membership_basis",
         "source_file",
         "source_locator"
-      ],
-      "builtByCommit": "07c859b8e7cc471697e8b37bd94e6a49745232b2"
+      ]
     },
     {
       "table": "school_finance",

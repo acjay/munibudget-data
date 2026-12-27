@@ -820,7 +820,7 @@ TOWN_DOCUMENTS = {
     # Trenton
     '1111': TownDocuments(
         budgets={
-            2024: 'town_trenton/2024/2024_Adopted_Budget.pdf',
+            2024: Scan('town_trenton/2024/2024_Adopted_Budget.pdf'),
             2025: Scan('town_trenton/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_trenton/2026/2026_Adopted_Budget.pdf',
         },
@@ -880,7 +880,7 @@ TOWN_DOCUMENTS = {
     # Clifton
     '1602': TownDocuments(
         budgets={
-            2024: 'town_clifton/2024/2024_Adopted_Budget.pdf',
+            2024: Scan('town_clifton/2024/2024_Adopted_Budget.pdf'),
             2025: 'town_clifton/2025/2025_Adopted_Budget.pdf',
             2026: Scan('town_clifton/2026/2026_Adopted_Budget.pdf'),
         },

@@ -26,6 +26,9 @@ def make_line(**changes: object) -> BudgetLine:
         ('Fees  1,234.56   $ 7.00', [1234.56, 7.0]),
         ('Reduction (1,234.56)', [-1234.56]),
         ('08-101  12.5  1234  40A:4-45.33', []),
+        ('Program Grant1,500,000.00', [1500000.0]),
+        ('Account A1.25 and x2.50', []),
+        ('44999a1,250,000.00 1,520,000.00', [1520000.0]),
     ],
 )
 def test_amounts(text: str, amounts: list[float]) -> None:
@@ -173,3 +176,22 @@ def test_grants_check_explains_matching_funds() -> None:
     [result] = [result for result in budget['checks'] if result['name'] == 'grantFundedPrograms equals grants']
     assert result['result'] == 'failed'
     assert result['detail'].startswith('difference 20.00 is the local matching-funds line(s)')
+
+
+def test_a_line_can_have_the_code_of_a_sections_total() -> None:
+    lines = [
+        make_line(label='CAPITAL FUND BALANCE', fcoa='08-002', section='G', amount=5.0),
+        make_line(label='Total Section C: Dedicated Uniform Construction Code Fees', fcoa='08-002', amount=7.0),
+    ]
+    revenues, totals = builder.sort_revenues(lines)
+    assert [revenue['label_in_source'] for revenue in revenues] == ['CAPITAL FUND BALANCE']
+    assert totals == {'08-002': 7.0}
+
+
+def test_a_cash_deficit_with_consent_is_outside_the_cap_and_counted_once() -> None:
+    lines = [
+        make_line(label='Cash Deficit of Preceding Year', fcoa='46-885'),
+        make_line(label='(G) Cash Deficit - With Prior Consent of Local Finance Board', fcoa='46-885'),
+    ]
+    [deficit], _ = builder.sort_appropriations(lines)
+    assert deficit['inside_cap'] is False

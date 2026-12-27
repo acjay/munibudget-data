@@ -25,8 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_lines import BudgetLine, BudgetLines
 from budget_workbook import workbook_text
 
-# An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)".
-AMOUNT = re.compile(r'(?<![\w.,:/\-])\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?!\d)\)?')
+# An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)". A long label can run into an amount
+# of thousands, as in "Program Grant1,500,000.00" (Franklin in Somerset County). Fewer than three letters are not a word,
+# but a scan's misread code, as in "44999a1,250,000.00".
+AMOUNT = re.compile(r'(?:(?<![\w.,:/\-])|(?<=[a-z]{3})(?=\d{1,3},\d{3}))\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?!\d)\)?')
 
 # An account code, and the number after it for the kind of expense, e.g. "20-100 2".
 ACCOUNT = re.compile(r'(?<![\d-])(?P<code>\d{2}-\d{3})(?!\d)(?:\s+(?P<suffix>[12])(?=\s))?')

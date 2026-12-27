@@ -155,7 +155,7 @@ def budget_notes(code: str, contents: dict) -> list[DataNote]:
             )
 
     if note := contents['budget_revenues'].get('fiscal_year_note'):
-        notes.append(DataNote(topic=Topic.BUDGET, kind=Kind.CONTEXT, importance=Importance.MINOR, text=note))
+        notes.append(DataNote(topic=Topic.BUDGET, kind=Kind.CONTEXT, importance=Importance.MINOR, text=f'{note}.'))
 
     return notes
 

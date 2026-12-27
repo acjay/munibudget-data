@@ -254,9 +254,9 @@
     },
     {
       "path": "data/munibudget/Cherry-Hill-latest-finances-munibudget.json",
-      "sha256": "537dc6670ffef2fc336b97cf81769d74ee0a63a20f0317db85a2f5ec3e575cb8",
-      "bytes": 32152,
-      "jsonSha256": "c2dc57a69839bba5bc7cc00384e08bcdbd0b64b4c928e8bf381411f59f5034d7"
+      "sha256": "cba5f08dc8ff79624527ea8b32896ef786727aa6d0b6b857a5103eb238637dde",
+      "bytes": 32153,
+      "jsonSha256": "6b71d209df0dc86f0263f07c8426c3788a8388a6e9079787469b1a8501a85563"
     },
     {
       "path": "data/munibudget/Chesilhurst-latest-finances-munibudget.json",
@@ -410,9 +410,9 @@
     },
     {
       "path": "data/munibudget/Elizabeth-latest-finances-munibudget.json",
-      "sha256": "5addee21d6b8c2af05ce87a8e92779ef0ca796bca00c69d0f85ce54503c4293a",
+      "sha256": "5cb41c9104d9c083c4236cfca58fb24ecc9a811d886e1b6c3901e24edb115bb6",
       "bytes": 35286,
-      "jsonSha256": "8f5f8841110af2f32e1cc083e2f29b5f060cb6d56adb7b503e7fbe8332ec0f92"
+      "jsonSha256": "1a0b680541047b6964bbc558cd6cb23ea9602b34f2d6fd7bab52c7c6e7f486db"
     },
     {
       "path": "data/munibudget/Englewood-Cliffs-latest-finances-munibudget.json",
@@ -986,9 +986,9 @@
     },
     {
       "path": "data/munibudget/North-Brunswick-latest-finances-munibudget.json",
-      "sha256": "2133288c82c973b69822d28c233a1d0f7e7aafe83510952d642175105b00d20d",
-      "bytes": 32039,
-      "jsonSha256": "c5f9e55131905b2ccfb220592590f454f6af57df5d7c7406698ef49b75a7a7af"
+      "sha256": "10b354acc867261b1287e301555c7fca5828d37fa09d073ea66e2575232caa25",
+      "bytes": 32040,
+      "jsonSha256": "a8ee5e0ca2d9f4eda7ce291e58b4441fa4720409223af6de9a4e28214b6eefa5"
     },
     {
       "path": "data/munibudget/North-Hanover-latest-finances-munibudget.json",
@@ -1118,9 +1118,9 @@
     },
     {
       "path": "data/munibudget/Piscataway-latest-finances-munibudget.json",
-      "sha256": "06e4804cb3603cc68c59691ad183e82ced613158f482252ea252b6d2e4fe4400",
-      "bytes": 28946,
-      "jsonSha256": "1d4e706bf0d9602cc3a744db1f74f1231c6dcb14be249adc06ce3be8c778640e"
+      "sha256": "3a3a001a07dafecbdc81b07527993f55d637ef04931df6a74fdbd93a15c270f6",
+      "bytes": 28934,
+      "jsonSha256": "700f508fcc98d593e4f7af5413dd20cd35395cefeb0cb8796ed72493f4e344b3"
     },
     {
       "path": "data/munibudget/Plainsboro-latest-finances-munibudget.json",

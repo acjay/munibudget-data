@@ -80,6 +80,17 @@ DOCUMENTS = {
             '1224',
         ),
         ('saved/54/2025-Voorhees-Audit.pdf', 'voorhees-township/audit/2025/2025-voorhees-audit', '0434'),
+        ('saved/77/Secaucus - 2024 audit.pdf', 'secaucus-town/audit/2024/2024-audit', '0909'),
+        (
+            'saved/80/Chester Borough - 2025 adopted budget.pdf',
+            'chester-borough/municipal-budget/2025/2025-adopted-budget',
+            '1406',
+        ),
+        (
+            'saved/74/North Hanover - 2025 annual debt statement.pdf',
+            'north-hanover-township/annual-debt-statement/2025/2025-annual-debt-statement',
+            '0326',
+        ),
     ],
 )
 def test_describe(path: str, source_id: str, towns: str) -> None:
@@ -137,6 +148,29 @@ def test_a_bot_checked_website_is_not_requested_again(tmp_path: Path, monkeypatc
 
     with pytest.raises(ValueError, match='not the hash in the manifest'):
         reorganize_staging.store_new_file(path, {'url': BOT_CHECKED_URL, 'sha256': 'other'}, 'application/pdf')
+
+
+def test_a_file_given_to_the_session_is_stored_without_a_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = 'saved/77/Secaucus - 2024 audit.pdf'
+    copy = tmp_path / 'data/raw' / path
+    copy.parent.mkdir(parents=True)
+    copy.write_bytes(b'%PDF-')
+    sha256 = hashlib.sha256(b'%PDF-').hexdigest()
+    stored = []
+
+    def refuse_request(url: str, destination: str) -> None:
+        raise AssertionError(f'{url} was requested')
+
+    monkeypatch.setattr(reorganize_staging, 'ROOT', tmp_path)
+    monkeypatch.setattr(reorganize_staging, 'fetch_original', refuse_request)
+    monkeypatch.setattr(reorganize_staging.r2, 'put', lambda source, key, media_type: stored.append(key))
+
+    row = {'url': 'https://secaucusnj.gov/audit/file', 'sha256': sha256}
+    result = reorganize_staging.store_new_file(path, row, 'application/pdf')
+    assert stored == [f'files/{sha256}.pdf']
+    assert result.outcome == 'saved'
 
 
 def test_a_bot_checked_website_needs_an_earlier_download(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

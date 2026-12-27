@@ -2292,5 +2292,74 @@
     "net_debt_pct_of_basis": 0.45,
     "equalized_valuation_basis": 106615738.33,
     "statement_date": "December 31, 2025"
+  },
+  "secaucus_2024": {
+    "source_file": "saved/77/Secaucus - 2024 audit.pdf",
+    "found": true,
+    "source_page": 76,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 14130000.0,
+        "deduction": 14130000.0,
+        "net_debt": 0.0
+      },
+      "pool_utility": {
+        "gross_debt": 1180600.0,
+        "deduction": 0.0,
+        "net_debt": 1180600.0
+      },
+      "general": {
+        "gross_debt": 55971984.98,
+        "deduction": 95897.22,
+        "net_debt": 55876087.76
+      },
+      "total": {
+        "gross_debt": 71282584.98,
+        "deduction": 14225897.22,
+        "net_debt": 57056687.76
+      }
+    },
+    "net_debt_pct_of_basis": 0.881,
+    "equalized_valuation_basis": 6473787846.33,
+    "statement_date": "December 31, 2024"
+  },
+  "chesterborough_2025": {
+    "source_file": "saved/80/Chester Borough - 2025 audit.pdf",
+    "found": true,
+    "source_page": 55,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 3106849.42,
+        "deduction": 3106849.42,
+        "net_debt": 0.0
+      },
+      "sewer_utility": {
+        "gross_debt": 266000.0,
+        "deduction": 266000.0,
+        "net_debt": 0.0
+      },
+      "pool_utility": {
+        "gross_debt": 789400.0,
+        "deduction": 789400.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 2576119.55,
+        "deduction": 0.0,
+        "net_debt": 2576119.55
+      },
+      "total": {
+        "gross_debt": 6738368.97,
+        "deduction": 4162249.42,
+        "net_debt": 2576119.55
+      }
+    },
+    "net_debt_pct_of_basis": 0.481,
+    "equalized_valuation_basis": 535090299.67,
+    "statement_date": "December 31, 2025"
   }
 }

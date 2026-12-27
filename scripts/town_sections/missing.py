@@ -9,25 +9,17 @@ from town_sections.surplus import WOODBRIDGE
 
 # Why each town without a budget for SITE_YEAR has none, by code.
 BUDGET_GAPS = {
-    '0256': "the borough's website refuses scripts, so a person has to save its budgets",
-    '0326': "the township's website refuses scripts, so a person has to save its budgets",
-    '0208': "the borough's website began to refuse scripts before its 2025 budget was collected",
     '1817': "the borough's website has its budget for 2026, but not for 2025",
     '0119': "the city's website has its adopted budgets for 2024 and 2026, but not for 2025",
     '0516': "the borough's website has only its 2026 budget as introduced",
     '0601': "the city's website has its budgets for 2024 (as introduced) and 2026, but not for 2025",
     '1348': "the borough's website began to refuse scripts before its 2025 budget was collected",
-    '1803': "the borough's website refuses scripts, so a person has to save its budgets",
     '0412': "the borough's website has only the budget as introduced in February 2025, and its tax was cut before adoption",
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
     '1207': 'the adopted budgets collected are scanned, and could not be read line by line',
     '1217': "the town's documents for 2025 have only a summary with no budget lines, so its 2026 budget is in "
     'other_years',
     '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
-    '0909': "the town's website refuses scripts, so a person has to save its budgets",
-    '1001': "the township's website refuses scripts, so a person has to save its budgets",
-    '1406': "the borough's website refuses scripts, so a person has to save its budgets",
-    '1017': "the city's website refuses scripts, so a person has to save its budgets",
 }
 
 

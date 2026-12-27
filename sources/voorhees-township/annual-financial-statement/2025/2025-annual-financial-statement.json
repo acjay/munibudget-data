@@ -1,0 +1,20 @@
+{
+  "id": "voorhees-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Voorhees Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Voorhees Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0434"
+  },
+  "originalUrl": "https://voorheesnj.com/",
+  "recipe": "towns/voorhees-township",
+  "versions": [
+    {
+      "sha256": "5d39ed5238cf3e2204ee0ecb70786116d1f4202af5d9249caff7dc12f11a6661",
+      "bytes": 442220,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

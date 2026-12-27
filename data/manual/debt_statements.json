@@ -647,5 +647,32 @@
     "equalized_valuation_basis": 7199616526.33,
     "statement_date": "December 31, 2025",
     "note": "The percent is the one the audit prints beside its calculation; the page before says .680%. The audit says that the township should file a revised Annual Debt Statement."
+  },
+  "voorhees_2025": {
+    "source_file": "saved/54/2025-Voorhees-Audit.pdf",
+    "found": true,
+    "source_page": 70,
+    "read_by": "copied from the audit's note on capital debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility: Bonds and Notes for the Sewer Utility": {
+        "gross_debt": 8283310.0,
+        "deduction": 8283310.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 39583673.0,
+        "deduction": 5130.19,
+        "net_debt": 39578542.81
+      },
+      "total": {
+        "gross_debt": 47866983.0,
+        "deduction": 8288440.19,
+        "net_debt": 39578542.81
+      }
+    },
+    "net_debt_pct_of_basis": 0.802,
+    "equalized_valuation_basis": 4932386458.0,
+    "statement_date": "December 31, 2025"
   }
 }

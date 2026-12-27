@@ -308,9 +308,9 @@
     },
     {
       "path": "data/munibudget/Voorhees-latest-finances-munibudget.json",
-      "sha256": "b84c7f7d18d31c6c2939b1630d29c2d6a5da4f22f5b563c6d993f2990f656a78",
-      "bytes": 20453,
-      "jsonSha256": "403e85cfc76ded6a6affbdcef78b653003a2a072ad40d367cf88cad7d686024d"
+      "sha256": "4e039e61ab9c3e8e8d6ef617e4189cf815fabd0bf9edd936deeb0bd6d030a5ac",
+      "bytes": 39388,
+      "jsonSha256": "45570e0b367f3d12750b852757819b072b22fe5efa68cbdc9037377890590105"
     },
     {
       "path": "data/munibudget/Washington-latest-finances-munibudget.json",

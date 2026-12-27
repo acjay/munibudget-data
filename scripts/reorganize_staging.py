@@ -342,6 +342,21 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
 
         return Source(slug(town_name), series, year, slug(match['document']), title, town_name, code)
 
+    if match := re.fullmatch(
+        r'saved/54/(?P<year>\d{4})-(?P<document>Adopted-Budget|Annual-Financial-Statement|Voorhees-Audit)\.pdf', path
+    ):
+        # Voorhees' documents, which its website names without the town.
+        code, town_name = towns['voorhees']
+        series = {
+            'Adopted-Budget': 'municipal-budget',
+            'Annual-Financial-Statement': 'annual-financial-statement',
+            'Voorhees-Audit': 'audit',
+        }[match['document']]
+        label = f'{match["year"]} {match["document"].replace("-", " ")}'
+        title = f'{town_name} {SERIES_TITLES[series]}, {match["year"]} ({label})'
+
+        return Source(slug(town_name), series, match['year'], slug(label), title, town_name, code)
+
     if match := re.fullmatch(r'saved/13/(?P<year>\d{4}) (?P<series>Adopted Budget|Annual Debt Statement)\.pdf', path):
         # Middlesex County's own documents.
         series = {'Adopted Budget': 'county-budget', 'Annual Debt Statement': 'annual-debt-statement'}[match['series']]
@@ -759,7 +774,7 @@ def write_records() -> None:
                 found_at=row['found_on'] or None,
                 original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
                 recipe=f'towns/{source.publisher}'
-                if path.startswith(('town_', 'saved/12/'))
+                if path.startswith(('town_', 'saved/12/', 'saved/54/'))
                 else f'{source.publisher}/{source.series}',
                 versions=versions,
             )

@@ -24,6 +24,7 @@ from population_history import read_population_history
 from town_sections.budgets import TOTAL_REVENUES, budget_checks, budget_sections
 from town_sections.census import PERIOD, POPULATION_TABLE, census_checks, census_section, population_row
 from town_sections.condominiums import condominium_checks, condominium_section
+from town_sections.data_notes import data_notes
 from town_sections.debt import debt_checks, debt_detail_section, debt_section, debt_statements
 from town_sections.inputs import SITE_YEAR, TownInputs, read_inputs
 from town_sections.levies import county_checks, county_share, levy_checks, levy_split
@@ -36,7 +37,8 @@ from town_summary import summary_from_tables
 # What each town's file says about itself.
 ABOUT = (
     "The town's figures from the statewide tables, and from its own documents where they could be read. Years differ "
-    'by measure; each section carries its own. Nothing is estimated: missing_from_this_draft lists what is not here.'
+    'by measure; each section carries its own. Nothing is estimated. data_notes says, for readers, what is missing or unusual, and '
+    'missing_from_this_draft lists what is not here and what was tried.'
 )
 
 
@@ -74,7 +76,7 @@ def assemble(inputs: TownInputs) -> dict:
     surplus = surplus_statements(inputs)
     levies = {str(year): levy for year, levy in inputs.levies.items()}
 
-    return {
+    contents = {
         '_about': ABOUT,
         'prepared': datetime.datetime.now().astimezone().date().isoformat(),
         **summary_from_tables(inputs.root, inputs.town, levies, population_row(inputs)['estimate']),
@@ -102,6 +104,8 @@ def assemble(inputs: TownInputs) -> dict:
         ],
         'missing_from_this_draft': missing_items(inputs, surplus),
     }
+
+    return contents | {'data_notes': data_notes(inputs.town.code, contents)}
 
 
 def main() -> None:

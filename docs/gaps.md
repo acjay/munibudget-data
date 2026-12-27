@@ -1,5 +1,7 @@
 # Gaps log
 
+This log is for whoever works on the data. What a reader of the site should know is in each town's `data_notes` (`README.md`).
+
 Rule followed: no number was invented or estimated. Where a figure is missing the cell is blank / the row is absent and the gap is listed here with what is missing, where I looked, and how to get it. IDs: G-n. `data/raw/failures.log` has every individual failed download (721 lines at 2026-12-23; mostly HTTP 404, plus a few HTTP 429 retries and HTML-instead-of-file cases).
 
 ## A. Access problems (documents exist but I could not obtain them)
@@ -380,31 +382,29 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Point Pleasant (1524) | $5,036,818 | $3,346,879.63 |
 
 - **Manchester's (1518) surplus at the end of 2025,** from its Annual Financial Statement, is $2,897,584.38. Its audit has $2,897,884.38.
-- **Grants that differ from the spending they pay for,** as in G-68:
+- **Grants that differ from the spending they pay for,** as in G-68. Until December 27, this table gave the whole difference for seven towns, without taking off their matching funds. Aberdeen (2024) and Beachwood (2025) are not in it, because their lines of matching funds come to more than the difference:
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
-| Aberdeen (1330) | 2024 | $637,187.11 |
 | Hazlet (1339) | 2024 | $3,672.50 |
 | Hazlet (1339) | 2025 | $13,148.50 |
-| Red Bank (1340) | 2024 | $502,471.00 |
-| Red Bank (1340) | 2025 | $521,078.00 |
+| Red Bank (1340) | 2024 | $175.00 |
+| Red Bank (1340) | 2025 | $30,000.00 |
 | Shrewsbury Borough (1345) | 2024 | $128,172.00 |
 | Shrewsbury Borough (1345) | 2025 | $52,370.00 |
 | Shrewsbury Borough (1345) | 2026 | $55,824.00 |
 | Montville (1421) | 2024 | $10,476.25 |
 | Montville (1421) | 2025 | $10,476.25 |
-| Montville (1421) | 2026 | $15,997.00 |
-| Beachwood (1504) | 2024 | $3,198.25 |
-| Beachwood (1504) | 2025 | $3,198.25 |
-| Jackson (1511) | 2024 | $40,906.25 |
-| Jackson (1511) | 2025 | $41,905.95 |
-| Jackson (1511) | 2026 | $33,374.25 |
-| Manchester (1518) | 2025 | $455,001.00 |
+| Montville (1421) | 2026 | $10,037.00 |
+| Beachwood (1504) | 2024 | $2,198.25 |
+| Jackson (1511) | 2024 | $28,026.00 |
+| Jackson (1511) | 2025 | $25,025.70 |
+| Jackson (1511) | 2026 | $12,000.00 |
+| Manchester (1518) | 2025 | $445,001.00 |
 | Manchester (1518) | 2026 | $3,553.75 |
-| Plumsted (1523) | 2024 | $16,888.17 |
-| Plumsted (1523) | 2025 | $19,780.75 |
-| Plumsted (1523) | 2026 | $10,000.00 |
+| Plumsted (1523) | 2024 | $11,888.17 |
+| Plumsted (1523) | 2025 | $9,780.75 |
+| Plumsted (1523) | 2026 | $4,200.00 |
 
 **G-73 The files a person saved for nine towns: what does not agree.** Read on 2026-12-27.
 
@@ -416,3 +416,13 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | --- | --- | ---: |
 | North Hanover (0326) | 2024 | $54,045.00 |
 | North Hanover (0326) | 2025 and 2026 | $47,670.00 |
+
+**G-74 Grants in three Middlesex County towns.** Their budgets differ from the spending they pay for, as in G-68. This was found on 2026-12-27, when the notes for readers were written (`data_notes` in each town's file):
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Jamesburg (1208) | 2024 | −$1,924.00 |
+| Jamesburg (1208) | 2025 and 2026 | $1,876.00 |
+| Old Bridge (1209) | 2025 | $410,127.00 |
+| Old Bridge (1209) | 2026 | $457,042.00 |
+| Monroe (1213) | 2025 | $8,757.00 |

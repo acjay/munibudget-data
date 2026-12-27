@@ -21,7 +21,7 @@ def levy_split(inputs: TownInputs) -> dict:
     return {
         'year': SITE_YEAR,
         'source': f'NJ Division of Taxation, Abstract of Ratables, {county} County files '
-        f'(nj_taxation/abstract_of_ratables/{county}<year>.xlsx); special districts from tidy tax_levies.csv built '
+        f'(nj_taxation/abstract_of_ratables/{county.replace(" ", "")}<year>.xlsx); special districts from tidy tax_levies.csv built '
         'from the same file',
         **parts_of(inputs.levies[SITE_YEAR]),
         'other_years': {

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/lake-como",
+  "title": "Lake Como school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1347"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_4840.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "c872744897a93866c5c64720d1a122787dbd4fc7069b41b551909299993399d5",
+      "bytes": 207850,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:25Z",
+      "etag": "\"32bea-68e80ffc\"",
+      "lastModified": "2025-10-09T19:41:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

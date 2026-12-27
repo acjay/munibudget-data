@@ -39,6 +39,7 @@ from pydantic import BaseModel
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
+from school_district_towns import read_district_towns
 from source_records import SOURCES, Covers, SourceRecord, Version, write_record
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -226,21 +227,6 @@ SAVED_SERIES = {
     'municipal-budget': re.compile(r'budget', re.IGNORECASE),
     'annual-debt-statement': re.compile(r'debt.statement|(?<![a-z])ads(?![a-z])', re.IGNORECASE),
     'annual-financial-statement': re.compile(r'financial.statement|(?<![a-z])afs(?![a-z])', re.IGNORECASE),
-}
-
-# The towns of each collected school district that serves more than one, or whose name does not tell the town, by the state's district code.
-SHARED_DISTRICTS = {
-    '0555': '1806,1816',  # Bridgewater-Raritan: Bridgewater and Raritan Borough
-    '0785': '1404,1405',  # The Chathams: Chatham Borough and Chatham Township
-    '0870': '0808,0810',  # Clearview Regional: Harrison and Mantua
-    '1255': '0405,0413,0434',  # Eastern Camden County Regional: Berlin Borough, Gibbsboro and Voorhees
-    '1900': '0417,0433',  # Haddonfield: Haddonfield and Tavistock
-    '2610': '0313,0320,0321,0324,0332,0333,0335,0339',  # Lenape Regional: eight towns in Burlington County
-    '4670': '2005,2016',  # Scotch Plains-Fanwood: Fanwood and Scotch Plains
-    '4900': '0711,0719',  # South Orange-Maplewood: Maplewood and South Orange
-    '4970': '1206,1224',  # Spotswood: Helmetta and Spotswood
-    '5500': '0818',  # Washington Township in Gloucester County, one of five with the name
-    '5715': '1113,1218',  # West Windsor-Plainsboro: West Windsor and Plainsboro
 }
 
 # The folders of towns whose whole name another town has too, with the town's code and a name that tells them apart.
@@ -479,7 +465,7 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
     if match := re.fullmatch(r'njdoe_ufb/(?P<code>\d{4})_(?P<district>[\w-]+)/UFB_(?P<first>\d{4})-\d\d\.pdf', path):
         # The folders of the first six towns' districts have only the town's name.
         district = re.sub(r'(?:_Public|_Regional|_Board_of_Education)?_School_District$', '', match['district'])
-        code = SHARED_DISTRICTS.get(match['code']) or towns[slug(district)][0]
+        code = ','.join(sorted(read_district_towns(ROOT)[match['code']]))
         year = school_year(match['first'])
         title = f'{district.replace("_", " ")} school district user-friendly budget, {year}'
 

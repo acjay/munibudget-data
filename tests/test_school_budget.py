@@ -120,6 +120,8 @@ def test_costs_per_student() -> None:
         ('     Maplewood Twp', 'Maplewood Twp'),
         ('     Mantua', 'Mantua'),
         ('     Mt Laurel      (B) Estimated Net Taxable Valuation   9,000', 'Mt Laurel'),
+        ('     Pt. Pleasant Beach Bor', 'Pt. Pleasant Beach Bor'),
+        ('     Peapack-Gladstone Borough', 'Peapack-Gladstone Borough'),
         ('     1,234,567', None),
     ],
 )
@@ -128,15 +130,26 @@ def test_town_name(line: str, town: str | None) -> None:
     assert (match['town'] if match else None) == town
 
 
-@pytest.mark.parametrize(('grades', 'first'), [('PK-8', 0), ('KG-6', 0), ('7-12', 7), ('9-12', 9)])
-def test_first_grade(grades: str, first: int) -> None:
-    assert schools.first_grade(grades) == first
+@pytest.mark.parametrize(
+    ('grades', 'has_only_older'), [('PK-8', False), ('KG-6', False), ('7-12', True), ('9-12', True)]
+)
+def test_has_only_older_grades(grades: str, has_only_older: bool) -> None:
+    assert schools.has_only_older_grades(grades) is has_only_older
 
 
 @pytest.mark.parametrize(
-    ('older', 'younger', 'is_next'), [('9-12', 'PK-8', True), ('7-12', 'PK-6', True), ('PK-12', 'PK-8', False)]
+    ('older', 'younger', 'is_next'),
+    [
+        ('9-12', 'PK-8', True),
+        ('7-12', 'PK-6', True),
+        # Northern Valley Regional's high schools also teach young children with special needs.
+        ('PK-12', 'PK-8', True),
+        ('PK-8', 'PK-8', False),
+        # After a district that runs no schools.
+        ('7-12', '', True),
+    ],
 )
-def test_a_second_district_must_start_where_the_first_ends(older: str, younger: str, is_next: bool) -> None:
+def test_a_second_district_must_go_on_after_the_first(older: str, younger: str, is_next: bool) -> None:
     older_district = schools.District('', '', 'Regional', older)
     younger_district = schools.District('', '', 'Local', younger)
     assert schools.teaches_older_grades(older_district, younger_district) is is_next

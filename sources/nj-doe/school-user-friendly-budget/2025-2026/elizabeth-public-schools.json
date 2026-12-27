@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/elizabeth-public-schools",
+  "title": "Elizabeth Public Schools school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "2004"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/39/UFB26_1320.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "e97c740ba2b06a6fb6d463e22263f2f4dc18105161d6bdb9109cb1a74b241a66",
+      "bytes": 455229,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:23Z",
+      "etag": "\"6f23d-68e8117c\"",
+      "lastModified": "2025-10-09T19:48:12Z",
+      "origin": "fetched"
+    }
+  ]
+}

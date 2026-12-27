@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/lakewood-township",
+  "title": "Lakewood Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1514"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/29/UFB26_2520.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "abea4b20ed19566e92d88697a49ae73bbe99517a59b7b623b30575c95039b175",
+      "bytes": 483076,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:53Z",
+      "etag": "\"75f04-68e81080\"",
+      "lastModified": "2025-10-09T19:44:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

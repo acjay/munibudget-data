@@ -23,6 +23,8 @@ from abstract_of_ratables import (
     COUNTY_OPEN_SPACE,
     EQUALIZED_VALUE,
     NET_TAXABLE_VALUE,
+    STATE_AID_FOR_COUNTY_LEVY,
+    STATE_AID_FOR_SCHOOLS,
     YEARS,
     abstract_path,
     find_town_rows,
@@ -40,7 +42,7 @@ OTHER_COLUMNS = {
 }
 TOTAL_COLUMN = {'total_levy': 33}
 
-# The parts of the levy, which add up to the total. The spreadsheet labels the third school levy "(C) Local School".
+# The parts of the levy, which add up to the total, once the state aid that pays some of the first is taken off. The spreadsheet labels the third school levy "(C) Local School".
 LEVY_COLUMNS = {
     'county_general': COUNTY_LEVY,
     'county_library': COUNTY_LIBRARY,
@@ -54,6 +56,11 @@ LEVY_COLUMNS = {
     'municipal_library': 32,
 }
 
+# State aid that pays part of the county's levy, and of the schools'. Only in the files of the towns that have it. The
+# Abstract prints the county's levy before the aid is taken off, and the schools' after.
+COUNTY_AID = 'state_aid_for_county_general'
+AID_COLUMNS = {COUNTY_AID: STATE_AID_FOR_COUNTY_LEVY, 'state_aid_for_schools': STATE_AID_FOR_SCHOOLS}
+
 COLUMNS = {**OTHER_COLUMNS, **LEVY_COLUMNS, **TOTAL_COLUMN}
 
 # The headings are spread over this many rows at the top.
@@ -63,6 +70,10 @@ DISTRICT_KINDS = ('fire_district', 'special_district')
 
 # The published rate has three decimals, so it can be off by this much for each $100 of taxable value.
 RATE_ROUNDING = 0.001
+
+# Cumberland County rounds the rate of each part up to three decimals, so its towns' whole rates can be this much more.
+ROUNDED_UP_COUNTY = 'Cumberland'
+RATE_ROUNDED_UP = RATE_ROUNDING * len(LEVY_COLUMNS)
 
 # How far the sum of the parts may be from the total.
 SUM_TOLERANCE = 0.05
@@ -104,13 +115,23 @@ def read_districts(root: Path) -> dict[tuple[str, int], list[dict]]:
     return districts
 
 
-def check_levy(figures: dict[str, dict]) -> list[dict]:
+def check_levy(figures: dict[str, dict], county: str) -> list[dict]:
     """Checks that the levy's parts add up to its total, and that the total is what the tax rate raises."""
+    is_rounded_up = county == ROUNDED_UP_COUNTY
     total = figures['total_levy']['value']
     part_sum = sum(figures[name]['value'] or 0 for name in LEVY_COLUMNS)
+    if COUNTY_AID in figures:
+        part_sum -= figures[COUNTY_AID]['value']
+
     taxable, rate = figures['net_taxable_value']['value'], figures['general_tax_rate_per_100']['value']
     raised = taxable * rate / 100
-    tolerance = taxable * RATE_ROUNDING / 100 + 1
+    tolerance = taxable * (RATE_ROUNDED_UP if is_rounded_up else RATE_ROUNDING) / 100 + 1
+    rounding = (
+        f'published rate adds up parts that are each rounded up to 3 decimals; tolerance {len(LEVY_COLUMNS)} '
+        'thousandths per $100'
+        if is_rounded_up
+        else 'published rate has 3 decimals; tolerance one thousandth per $100'
+    )
 
     return [
         check(
@@ -119,8 +140,7 @@ def check_levy(figures: dict[str, dict]) -> list[dict]:
             f'components {part_sum:.2f} vs total {total:.2f}',
         ),
         check(
-            'total levy equals general rate x net taxable value within rounding (published rate has 3 decimals; '
-            'tolerance one thousandth per $100)',
+            f'total levy equals general rate x net taxable value within rounding ({rounding})',
             abs(raised - total) <= tolerance,
             f'{taxable:.0f} x {rate} / 100 = {raised:.2f} vs {total:.2f}; difference {raised - total:.2f}; allowed +/- '
             f'{tolerance:.2f}',
@@ -137,25 +157,25 @@ def main() -> None:
         if rows is None:
             continue
 
-        headings = {name: read_heading(rows, column) for name, column in COLUMNS.items()}
         town_rows = find_town_rows(rows)
         for town in towns:
             number, row = town_rows[town.tax_code]
+            columns = {**COLUMNS, **{name: column for name, column in AID_COLUMNS.items() if row[column]}}
             figures = {
                 name: {
                     'value': number_or_none(row[column]),
                     'source_file': abstract_path(county, year),
                     'source_locator': f'row {number}, column index {column}',
-                    'column_header': headings[name],
+                    'column_header': read_heading(rows, column),
                 }
-                for name, column in COLUMNS.items()
+                for name, column in columns.items()
             }
             levies[town.code][year] = {
                 'year': year,
                 'town': town.place,
                 'figures': figures,
                 'special_and_fire_districts': districts.get((town.code, year), []),
-                'checks': check_levy(figures),
+                'checks': check_levy(figures, county),
             }
 
     for code, by_year in levies.items():

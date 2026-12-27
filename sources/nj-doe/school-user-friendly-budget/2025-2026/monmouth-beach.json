@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/monmouth-beach",
+  "title": "Monmouth Beach school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1333"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_3250.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "2eb087976695132baebbcdb045c136ad006eea4899aae3f837fecfc1555cbd00",
+      "bytes": 285481,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:17:18Z",
+      "etag": "\"45b29-68e80ffa\"",
+      "lastModified": "2025-10-09T19:41:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

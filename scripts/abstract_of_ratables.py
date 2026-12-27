@@ -16,14 +16,22 @@ TOWN_NAME_COLUMN = 1
 NET_TAXABLE_VALUE = 8
 EQUALIZED_VALUE = 15
 COUNTY_LEVY = 21
+
+# State aid to the town that pays part of its county levy, so its taxpayers do not. Few towns have any.
+STATE_AID_FOR_COUNTY_LEVY = 22
+
 COUNTY_LIBRARY = 24
 COUNTY_HEALTH = 25
 COUNTY_OPEN_SPACE = 26
 
+# State aid that makes up for a tax on business equipment that towns lost. The levy for schools in the Abstract is what
+# is left after it. Mostly cities have any.
+STATE_AID_FOR_SCHOOLS = 65
+
 
 def abstract_path(county: str, year: int) -> str:
-    """The file's path in data/raw/."""
-    return f'nj_taxation/abstract_of_ratables/{county}{year}.xlsx'
+    """The file's path in data/raw/. Cape May County's name has no space there."""
+    return f'nj_taxation/abstract_of_ratables/{county.replace(" ", "")}{year}.xlsx'
 
 
 def read_abstract(root: Path, county: str, year: int) -> list[tuple] | None:

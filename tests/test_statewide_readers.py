@@ -63,10 +63,25 @@ def levy_figures(**changes: float) -> dict[str, dict]:
         ({}, ['passed', 'passed']),
         ({'school_local': 90.0}, ['failed', 'passed']),
         ({'general_tax_rate_per_100': 2.1}, ['passed', 'failed']),
+        # State aid pays 25 of the county's levy.
+        ({'county_general': 125.0, 'state_aid_for_county_general': 25.0}, ['passed', 'passed']),
     ],
 )
 def test_levy_checks(changes: dict, results: list[str]) -> None:
-    assert [result['result'] for result in levies.check_levy(levy_figures(**changes))] == results
+    assert [result['result'] for result in levies.check_levy(levy_figures(**changes), 'Essex')] == results
+
+
+def test_cumberland_county_rounds_every_part_of_the_rate_up() -> None:
+    # Up by 0.004, on a value where the total alone may be off by 0.001.
+    figures = levy_figures(net_taxable_value=50_000_000.0, general_tax_rate_per_100=0.006)
+    assert levies.check_levy(figures, 'Essex')[1]['result'] == 'failed'
+    assert levies.check_levy(figures, 'Cumberland')[1]['result'] == 'passed'
+
+
+def test_a_town_that_a_census_file_leaves_out_has_blank_rows() -> None:
+    [row] = census.describe_table('B19301', ['Per capita income'], None)
+    assert (row['estimate'], row['estimate_code']) == (None, 'not published')
+    assert census.describe_table('B19301', ['Per capita income'], ['10', '2'])[0]['estimate'] == 10
 
 
 def test_heading_joins_its_rows() -> None:

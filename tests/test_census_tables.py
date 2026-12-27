@@ -27,7 +27,9 @@ def test_only_a_capped_median_has_the_highest_number(town: str) -> None:
     for table in ('B19013', 'B19113'):
         [row] = TABLES[town][table]['rows']
         assert row.get('is_capped', False) == (row['estimate'] == 250_001)
-        assert (row['margin_of_error'] is None) == row.get('is_capped', False)
+
+        # The Census gives no median either for the towns with the fewest homes.
+        assert (row['margin_of_error'] is None) == (row.get('is_capped', False) or row['estimate'] is None)
 
 
 @pytest.mark.parametrize('town', TABLES)

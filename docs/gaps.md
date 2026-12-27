@@ -214,3 +214,18 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-63 Regional school districts in South Jersey.** Evesham, Medford and Mount Laurel share the Lenape Regional district for grades 9 to 12, Voorhees shares the Eastern Camden County Regional district for 9 to 12, and Harrison shares Clearview Regional for 7 to 12. Their files have a section for each district, `school_district` and `regional_school_district`. Costs per student are not combined: each is for its own grades, so neither is the cost of a whole education, and they do not compare with a district that teaches every grade.
 
 **G-64 Towns that `school_districts.csv` does not place.** The table comes from reports on districts that run schools. So it leaves out the districts that run none and send all their students elsewhere, such as Longport's (2780), and it does not name every town of a district that another one was merged into: Teterboro is taxed by Hasbrouck Heights's district, for example, and Mantoloking by Point Pleasant Beach's. Each district's User Friendly Budget prints the levy of every town that it taxes, which settles it. `65_school_munibudget.py` uses that for the covered towns.
+
+**G-65 The 101 towns added on 2026-12-27: what each lacks.** Their own budgets, debt statements and audits have not been read yet, so they have no budget by line and no surplus, and their debt is the state's User-Friendly Budget database's. Also:
+
+- **Monmouth County's 2026 levy:** the state had not published its 2026 Abstract of Ratables, like Essex County's, so its 19 towns stop at 2025.
+- **Audubon Park (0402):** a mutual housing corporation owns the borough's homes, and they are taxed together as apartments. No home is taxed on its own, so there is no average tax bill, assessment or sale price.
+- **Too few people for some figures:** the Census gives no median household income for Rockleigh, Tavistock and Walpack, and no median family income for Cape May Point, Tavistock, Teterboro and Walpack. Tavistock's and Walpack's income per person is not published either.
+
+**G-66 School levies that differ between the district's budget and the Abstract, for 2025.** Aid from the state explains the difference in most cities (`docs/methodology.md`, 2.4b). In these towns, and in New Brunswick, it does not. For these four, one check in the town's file is marked as failed, and both figures are kept:
+
+| Town | School district's budget | Abstract of Ratables |
+| --- | ---: | ---: |
+| Asbury Park (1303) | $32,676,977 | $32,564,722 |
+| East Newark (0902) | $1,565,847 | $1,547,705 |
+| Jersey City (0906) | $488,977,070 | $490,803,695, without what the city raises in its own budget |
+| Walpack (1923) | $28,840 | $0 |

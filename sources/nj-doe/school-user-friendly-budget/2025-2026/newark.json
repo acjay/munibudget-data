@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/newark",
+  "title": "Newark school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0714"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/13/UFB26_3570.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "1551104c168ba54cc797ad25a399177572c6a8d3ccfd72f8493baff08a2a16be",
+      "bytes": 861440,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:17:28Z",
+      "etag": "\"d2500-68e80ea5\"",
+      "lastModified": "2025-10-09T19:36:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

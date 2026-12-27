@@ -13,7 +13,6 @@ Run it in a folder made by rebuild.py. It takes, for the 2025-26 school year:
 Nothing is estimated. An amount is taken only from the column for 2025-26.
 """
 
-import csv
 import json
 import re
 import subprocess
@@ -28,6 +27,7 @@ import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from covered_towns import read_covered_towns
+from school_district_towns import COUNTY_DIGITS, DISTRICTS_WITHOUT_SCHOOLS, read_district_rows, read_members
 
 SCHOOL_YEAR = '2025-26'
 
@@ -49,15 +49,10 @@ GUIDE_TABLES = {
 GUIDE_HEADING_ROW = 2
 GUIDE_CODE_COLUMN = 2
 
-# Helmetta runs no schools. Its district was merged into Spotswood's on July 1, 2009 (Spotswood's audit for 2025,
-# note 1), whose budget prints the levy of each of the two towns.
-HELMETTA = '1206'
-SPOTSWOOD = '1224'
-
 # The levy of a town that the district taxes, and the line below it that names the town.
 TOWN_LEVY = re.compile(r'\(D\) Total School Levy\s+(?P<levy>[\d,]+)\s*$')
 # The name is alone on its line, or beside the levy's next figure, e.g. "Mt Laurel     (B) Estimated Net Taxable ...".
-TOWN_NAME = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z ]+?)\s*(?:\([A-Z]\) .*)?$')
+TOWN_NAME = re.compile(r'^\s+(?P<town>[A-Z][A-Za-z .\-]+?)\s*(?:\([A-Z]\) .*)?$')
 
 # A whole amount, which can be negative, but not a part of an account code.
 AMOUNT = re.compile(r'(?<![\w\-])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?![\w\-])')
@@ -108,43 +103,69 @@ class District:
 
     folder: str
 
-    # The state's code for the district, without the county's two digits.
+    # The state's code for the district, e.g. "121210", which starts with its county's two digits.
     code: str
 
     name: str
 
-    # The grades it teaches, e.g. "PK-8".
+    # The grades it teaches, e.g. "PK-8", or nothing if it runs no schools.
     grades: str
 
 
-def first_grade(grades: str) -> int:
-    """The first grade of a district, with preschool and kindergarten below 1, from e.g. "PK-8" or "9-12"."""
+def grade_number(grade: str) -> int:
+    """A grade as a number, with preschool and kindergarten as 0."""
+    return int(grade) if grade.isdigit() else 0
+
+
+def has_only_older_grades(grades: str) -> bool:
+    """Whether a district, such as a regional high school's, teaches no young children."""
     first, _ = grades.split('-')
 
-    return int(first) if first.isdigit() else 0
+    return grade_number(first) > 0
+
+
+def last_grade(grades: str) -> int:
+    _, last = grades.split('-')
+
+    return grade_number(last)
+
+
+def find_folder(root: Path, code: str) -> str | None:
+    """The folder with a district's budget, if it was collected."""
+    folder = next((root / 'data/raw/njdoe_ufb').glob(f'{code}_*'), None)
+
+    return folder.name if folder else None
 
 
 def read_districts(root: Path) -> dict[str, list[District]]:
     """The school districts that serve each covered town, by the town's code, the one for the younger grades first.
 
-    Most towns have one. A few have their own for the younger grades and share a regional one for the older. Left out: a
+    Most towns have one. Some have their own for the younger grades and share a regional one for the older. Left out: a
     town that no district lists as a member, and a district whose budget is not collected.
     """
-    with open(root / 'data/tidy/school_districts.csv', newline='') as file:
-        rows = [row for row in csv.DictReader(file) if row['member_munis'] and 'Charter' not in row['name']]
+    rows = read_district_rows(root)
 
     towns = read_covered_towns(root)
     found: dict[str, list[District]] = {}
-    for row in sorted(rows, key=lambda row: first_grade(row['grades'])):
-        code = row['district_code'][2:]
-        folder = next((root / 'data/raw/njdoe_ufb').glob(f'{code}_*'), None)
+    for town in DISTRICTS_WITHOUT_SCHOOLS.keys() & towns.keys():
+        code, name = DISTRICTS_WITHOUT_SCHOOLS[town]
+        if folder := find_folder(root, code[COUNTY_DIGITS:]):
+            found[town] = [District(folder, code, name, grades='')]
+
+    for row in sorted(rows, key=lambda row: last_grade(row['grades'])):
+        code = row['district_code']
+        folder = find_folder(root, code[COUNTY_DIGITS:])
         if folder is None:
             continue
 
-        members = {member.split('(')[0] for member in row['member_munis'].split(';')}
-        for town in members & towns.keys():
+        for town in read_members(row) & towns.keys():
             districts = found.setdefault(town, [])
-            district = District(folder.name, code, row['name'], row['grades'])
+            district = District(folder, code, row['name'], row['grades'])
+
+            # A town whose district runs no schools can pay this one to teach its students, without being part of it.
+            # Loch Arbour does so with Ocean Township's, which the table still lists it in.
+            if town in DISTRICTS_WITHOUT_SCHOOLS and not has_only_older_grades(district.grades):
+                continue
 
             # Two districts can only be for different grades, or it would not be clear which one serves whom.
             if districts and not teaches_older_grades(district, districts[-1]):
@@ -152,17 +173,15 @@ def read_districts(root: Path) -> dict[str, list[District]]:
 
             districts.append(district)
 
-    if SPOTSWOOD in found:
-        found[HELMETTA] = found[SPOTSWOOD]
-
     return found
 
 
 def teaches_older_grades(district: District, other: District) -> bool:
-    """Whether a district starts at the grade after another one's last."""
-    _, last_grade = other.grades.split('-')
+    """Whether a district goes on after another one's last grade.
 
-    return first_grade(district.grades) == int(last_grade) + 1
+    It can start before that: a regional high school district may also teach young children with special needs.
+    """
+    return not other.grades or last_grade(district.grades) > last_grade(other.grades)
 
 
 def parse_number(text: str) -> float:
@@ -397,10 +416,12 @@ def read_district(root: Path, town: str, district: District) -> dict:
         'levies_by_town': read_levies_by_town(text),
         'muni_code': town,
         'district': district.name,
+        'district_code': district.code,
+        'grades': district.grades or None,
         'school_year': SCHOOL_YEAR,
         'source_file': f'{source} (NJDOE school User Friendly Budget Summary, text layer, generated October 2025)',
         **read_budget(text),
-        'tges_2025_26': read_costs_per_student(root, district.code),
+        'tges_2025_26': read_costs_per_student(root, district.code[COUNTY_DIGITS:]),
     }
 
 

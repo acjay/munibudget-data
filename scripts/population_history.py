@@ -36,19 +36,43 @@ CENSUS_SHEETS = {2010: 'Mcd2020', 2020: 'Mcd2025'}
 # The summary level of a county subdivision, which is what a New Jersey municipality is to the Census Bureau.
 COUNTY_SUBDIVISION = '061'
 
-# What the scans call a town that was later renamed, or that is a village or town in them.
+# What the scans call a town that was later renamed, or that is a village or town in them, or how they spell it.
 SCANNED_NAMES = {
+    '0228': 'Hohokus borough',
     '0251': 'Ridgewood village',
     '0409': 'Delaware township',
     '0713': 'Montclair town',
     '0719': 'South Orange village',
     '1205': 'Raritan township',
     '1209': 'Madison township',
+    '1347': 'South Belmar borough',
+    '1501': 'Barnegat City borough',
+    '1507': 'Dover township',
+    '1528': 'Ship Bottom-Beach Arlington borough',
     '2001': 'New Providence township',
 }
 
+# Towns that are newer than the scans.
+FORMED_AFTER_SCANS = (
+    '0402',  # Audubon Park
+    '1324',  # Loch Arbour
+)
+
 # What the state's report calls a town, where it is not the name with its kind.
-TRENDS_NAMES = {'0251': 'Ridgewood village', '0719': 'South Orange Village township'}
+TRENDS_NAMES = {
+    '0102': 'Atlantic City city',
+    '0106': 'Corbin City city',
+    '0116': 'Margate City city',
+    '0122': 'Ventnor City city',
+    '0251': 'Ridgewood village',
+    '0508': 'Ocean City city',
+    '0509': 'Sea Isle City city',
+    '0717': 'City of Orange township',
+    '0719': 'South Orange Village township',
+    '0906': 'Jersey City city',
+    '1347': 'South Belmar borough',
+    '1507': 'Dover township',
+}
 
 # Princeton is the borough and the township that merged in 2013. Its 2010 row in the workbook has the borough's count
 # alone, so 2020 is the first count of the whole town.
@@ -57,23 +81,55 @@ FIRST_CENSUS = {'1114': 2020}
 # What a reader needs to know to compare a count with the ones beside it. From the notes in the 1910 census
 # (volume 3, table 1 of New Jersey), the 1920 and 1930 censuses, and "New Jersey Population Trends".
 RENAMED = {
+    '0116': ('South Atlantic City', (1900,)),
     '0409': ('Delaware Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
+    '0507': ('Anglesea', (1900,)),
     '0711': ('South Orange Township', (1900, 1910, 1920)),
     '1201': ('Roosevelt Borough', (1910, 1920)),
     '1205': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950)),
     '1209': ('Madison Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
+    '1347': ('South Belmar Borough', (1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
+    '1501': ('Barnegat City Borough', (1910, 1920, 1930)),
+    '1507': ('Dover Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
+    '1528': ('Ship Bottom-Beach Arlington Borough', (1930,)),
+    '1602': ('Acquackanonk Township', (1900, 1910)),
     '2001': ('New Providence Township', (1900, 1910, 1920, 1930, 1940)),
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('0102', 1920): 'Parts of Egg Harbor and Galloway townships joined the city after 1910.',
+    ('0103', 1930): 'The city was called East Atlantic City until 1924, when part of Galloway Township joined it.',
+    ('0106', 1930): 'Formed from part of Weymouth Township in 1922.',
+    ('0122', 1910): 'Formed from part of Egg Harbor Township in 1903.',
+    ('0202', 1910): 'Formed from part of Harrington Township in 1903.',
+    ('0220', 1930): 'Formed from part of Franklin Township in 1922.',
+    ('0226', 1910): 'Formed from part of Harrington Township in 1904.',
+    ('0228', 1910): 'Formed from part of Orvil Township in 1908.',
+    ('0255', 1930): 'Formed from part of Northvale in 1923.',
+    ('0262', 1920): 'Formed from parts of Little Ferry, Moonachie and Lodi Township after 1910.',
     ('0322', 1930): 'Formed from part of Chester Township in 1922.',
+    ('0402', 1950): 'Formed from part of Audubon in 1947.',
     ('0412', 1930): 'Part of the borough joined Haddon Township in 1924.',
     ('0417', 1930): 'Part of Centre Township joined the borough in 1926.',
     ('0418', 1910): 'Formed from part of Haddon Township in 1904.',
     ('0418', 1930): 'Part of Centre Township joined the borough in 1925.',
     ('0434', 1930): 'Gibbsboro was formed from part of the town in 1924.',
+    ('0505', 1910): 'Wildwood Crest was formed from part of the town in 1910.',
+    ('0508', 1930): 'Part of Upper Township joined the city in 1929.',
+    ('0510', 1920): 'Formed from part of Middle Township after 1910.',
+    ('0511', 1930): 'Part of the town joined Ocean City in 1929.',
+    ('0513', 1930): 'Formed from part of Middle Township in 1920.',
+    ('0514', 1900): 'The counts of Holly Beach and Wildwood boroughs, which became the city after 1910.',
+    ('0514', 1910): 'The counts of Holly Beach and Wildwood boroughs, which became the city after 1910.',
+    ('0515', 1910): 'Formed from part of Lower Township in 1910.',
+    ('0516', 1910): 'Formed from part of Dennis Township in 1903.',
+    ('0611', 1930): 'Formed from parts of Hopewell and Stow Creek townships after 1920.',
+    ('0706', 1910): 'Formed from part of Caldwell Township in 1902.',
     ('0710', 1910): 'Roseland was formed from part of the town in 1908.',
+    ('0714', 1910): 'Part of Clinton Township joined the city in 1902, and Vailsburg in 1905.',
     ('0818', 1930): 'Part of the town joined Camden County in 1926.',
+    ('1103', 1930): 'Part of the town joined Trenton in 1921.',
+    ('1111', 1930): 'Part of Hamilton Township joined the city in 1921.',
     ('1114', 2020): 'Princeton Borough and Princeton Township merged in 2013, so earlier censuses did not count the '
     'town as a whole.',
     ('1201', 1910): 'Formed from part of Woodbridge in 1906.',
@@ -89,6 +145,39 @@ BOUNDARY_NOTES = {
     ('1222', 1930): 'Formed from part of Piscataway in 1926.',
     ('1224', 1910): 'Formed from part of East Brunswick in 1908.',
     ('1225', 1910): 'Carteret, then called Roosevelt, was formed from part of the town in 1906.',
+    ('1303', 1910): 'Part of Neptune Township joined the city in 1907.',
+    ('1305', 1910): 'Formed from part of Neptune Township in 1900.',
+    ('1313', 1920): 'Formed from part of Shrewsbury Township after 1910.',
+    ('1323', 1930): 'Formed from part of Shrewsbury Township in 1923.',
+    ('1324', 1960): 'Formed from part of Ocean Township in 1958.',
+    ('1325', 1910): 'Part of Ocean Township joined the city in 1904.',
+    ('1333', 1910): 'Formed from part of Ocean Township in 1906.',
+    ('1334', 1910): 'Avon was formed from part of the town in 1900, and part joined Asbury Park in 1907.',
+    ('1342', 1910): 'Formed from part of Shrewsbury Township in 1907.',
+    ('1344', 1920): 'Formed from part of Wall Township after 1910.',
+    ('1347', 1930): 'Formed from part of Wall Township in 1924.',
+    ('1348', 1910): 'North Spring Lake joined the borough in 1903.',
+    ('1407', 1940): 'Chester Borough was formed from part of the town in 1930.',
+    ('1419', 1910): 'Mendham Borough was formed from part of the town in 1906.',
+    ('1425', 1930): 'Formed from parts of Boonton and Hanover townships in 1924.',
+    ('1501', 1910): 'Formed from part of Long Beach Township in 1904.',
+    ('1505', 1920): 'Beachwood, Ocean Gate and part of Seaside Heights were formed from the town after 1910.',
+    ('1505', 1930): 'Pine Beach was formed from part of the town in 1925, and South Toms River in 1927.',
+    ('1505', 1970): 'Includes the former Island Beach Borough, which earlier censuses counted on its own.',
+    ('1506', 1920): 'Mantoloking was formed from part of the town after 1910.',
+    ('1506', 1930): 'Point Pleasant was formed from part of the town in 1920.',
+    ('1507', 1920): 'Part of Seaside Heights was formed from the town after 1910.',
+    ('1517', 1910): 'Barnegat City, now Barnegat Light, was formed from part of the town in 1904.',
+    ('1517', 1930): 'Ship Bottom was formed from part of the town in 1925.',
+    ('1519', 1920): 'Formed from part of Brick Township after 1910.',
+    ('1521', 1920): 'Formed from part of Berkeley Township after 1910.',
+    ('1526', 1920): 'Formed from parts of Berkeley and Dover townships after 1910.',
+    ('1528', 1930): 'Formed from part of Long Beach Township in 1925.',
+    ('1610', 1910): 'Formed from part of Manchester Township in 1901.',
+    ('1803', 1930): 'Formed from part of Bernards Township in 1924.',
+    ('1808', 1950): 'East Millstone joined the town in 1949.',
+    ('1901', 1910): 'Formed from part of Andover Township in 1904.',
+    ('2004', 1910): 'Part of Union Township joined the city in 1908.',
     ('2020', 1910): 'Formed from part of Westfield Township in 1903.',
 }
 
@@ -97,6 +186,9 @@ Count = dict[str, object]
 
 def read_scanned_counts(town: CoveredTown) -> dict[int, int]:
     """The town's counts from 1900 to 1930, by year. A year before it existed is left out."""
+    if town.code in FORMED_AFTER_SCANS:
+        return {}
+
     name = SCANNED_NAMES.get(town.code, town.full_name).lower()
     with SCANNED_COUNTS.open(newline='') as file:
         [row] = [row for row in csv.DictReader(file) if row['county'] == town.county and row['place'].lower() == name]

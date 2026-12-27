@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/long-branch",
+  "title": "Long Branch school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1325"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_2770.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8c75966a36a1632b1365be967358cf728dffc2fa8ca4ff4d86c30e9dacd29d20",
+      "bytes": 540499,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:17:02Z",
+      "etag": "\"83f53-68e80ff9\"",
+      "lastModified": "2025-10-09T19:41:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

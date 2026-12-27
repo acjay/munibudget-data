@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/seaside-heights",
+  "title": "Seaside Heights school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1526"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/29/UFB26_4710.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "65b47d57350f79d323498473ef2a7713444a49c928ad78f0bf305e0e1fc7bfc4",
+      "bytes": 254685,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:17Z",
+      "etag": "\"3e2dd-68e81081\"",
+      "lastModified": "2025-10-09T19:44:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

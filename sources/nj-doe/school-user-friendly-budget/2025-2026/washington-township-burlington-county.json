@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/washington-township-burlington-county",
+  "title": "Washington Township Burlington County school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0336"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_5490.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "4d4e69b5196ac8cd46f35dc215610d5fe88aa89703b8c53e4b4a258d76358a82",
+      "bytes": 216655,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:21:55Z",
+      "etag": "\"34e4f-68e80d97\"",
+      "lastModified": "2025-10-09T19:31:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

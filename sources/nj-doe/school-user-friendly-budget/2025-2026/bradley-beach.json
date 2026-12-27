@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/bradley-beach",
+  "title": "Bradley Beach school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1307"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_0500.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "69221afe7b0aea20f47c2a3ed32d65eae1565e226da5a05f9525765162060828",
+      "bytes": 287951,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:15:49Z",
+      "etag": "\"464cf-68e80ff6\"",
+      "lastModified": "2025-10-09T19:41:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

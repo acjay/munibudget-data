@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/audubon",
+  "title": "Audubon school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0401,0402"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_0150.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "bf6767911b8a9ca86bc9d76b50fa835dec7eef8c21b9434331bb3a519bb770c1",
+      "bytes": 283591,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:15:29Z",
+      "etag": "\"453c7-68e80dca\"",
+      "lastModified": "2025-10-09T19:32:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

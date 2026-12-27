@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/haworth",
+  "title": "Haworth school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0226"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_2090.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "eb2a96aa7e90c2efa8f31fcaf10e4c6a2fc41c274bc52e13fcb97a04e105cfe5",
+      "bytes": 288179,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:41Z",
+      "etag": "\"465b3-68e80b15\"",
+      "lastModified": "2025-10-09T19:20:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

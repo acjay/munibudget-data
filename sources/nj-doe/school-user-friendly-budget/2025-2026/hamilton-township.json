@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/hamilton-township",
+  "title": "Hamilton Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1103"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/21/UFB26_1950.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "1590527a2673279ad382ae9d126bf91b69458fed5616da55ed69fcb15099f399",
+      "bytes": 499809,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:37Z",
+      "etag": "\"7a061-68e80f85\"",
+      "lastModified": "2025-10-09T19:39:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

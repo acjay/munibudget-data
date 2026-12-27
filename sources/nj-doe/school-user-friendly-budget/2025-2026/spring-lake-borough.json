@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/spring-lake-borough",
+  "title": "Spring Lake Borough school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1348"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_4980.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "d6e91f78984f9a8642c01dd337a0353004857b47dfa604ce4a5194510b13dd30",
+      "bytes": 263612,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:29Z",
+      "etag": "\"405bc-68e80ffc\"",
+      "lastModified": "2025-10-09T19:41:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

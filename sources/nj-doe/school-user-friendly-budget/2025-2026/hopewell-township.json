@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/hopewell-township",
+  "title": "Hopewell Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0607,0611"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/11/UFB26_2270.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "95fc0192a8f9a379d510d451f4bbfab4a6aa01e3d7c3279a49259a82c85eed04",
+      "bytes": 282910,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:47Z",
+      "etag": "\"4511e-68e80e53\"",
+      "lastModified": "2025-10-09T19:34:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

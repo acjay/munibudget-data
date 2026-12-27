@@ -60,6 +60,9 @@ SOURCE = (
     'ACS2024_Table_Shells.xlsx)'
 )
 
+# Kept in place of the Census's own code where its file leaves the town out.
+NOT_PUBLISHED = 'not published'
+
 # What a town's code starts with in the survey's files: the code for a county subdivision.
 GEOGRAPHY_PREFIX = '0600000US'
 
@@ -182,6 +185,32 @@ def describe_row(table: str, number: int, label: str, estimate_text: str, margin
     return row
 
 
+def describe_unpublished_row(table: str, number: int, label: str) -> dict:
+    """A row that the file does not have, such as the income per person of a town with four people."""
+    return {
+        'table': table,
+        'column': f'{table}_E{number:03d}',
+        'row': label,
+        'estimate': None,
+        'margin_of_error': None,
+        'margin_of_error_code': NOT_PUBLISHED,
+        'estimate_code': NOT_PUBLISHED,
+    }
+
+
+def describe_table(table: str, row_labels: list[str], figures: list[str] | None) -> list[dict]:
+    """Every row of a table for one town. `figures` is None if the file does not have the town."""
+    if figures is None:
+        return [describe_unpublished_row(table, number, label) for number, label in enumerate(row_labels, start=1)]
+
+    pairs = zip(figures[::2], figures[1::2], strict=True)
+
+    return [
+        describe_row(table, number, label, estimate, margin)
+        for number, (label, (estimate, margin)) in enumerate(zip(row_labels, pairs, strict=True), start=1)
+    ]
+
+
 def combined_margin(rows: Iterable[dict]) -> float:
     """The margin of error of a sum, by the Census's formula: the square root of the sum of the squares."""
     return math.sqrt(sum((row['margin_of_error'] or 0) ** 2 for row in rows))
@@ -268,18 +297,14 @@ def main() -> None:
     titles, universes, labels = read_labels(folder / 'ACS2024_Table_Shells.xlsx')
     places = {geography_code(town) for town in towns.values()}
     figures = {table: read_figures(folder, table, places) for table in TABLES}
+    row_labels = {
+        table: [label for (labelled_table, _), label in sorted(labels.items()) if labelled_table == table]
+        for table in TABLES
+    }
 
     for code, town in towns.items():
         place = geography_code(town)
-        rows = {}
-        for table in TABLES:
-            values = figures[table][place]
-            pairs = zip(values[::2], values[1::2], strict=True)
-            rows[table] = [
-                describe_row(table, number, labels[table, number], estimate, margin)
-                for number, (estimate, margin) in enumerate(pairs, start=1)
-            ]
-
+        rows = {table: describe_table(table, row_labels[table], figures[table].get(place)) for table in TABLES}
         checks = make_checks(rows)
         result = {
             'muni_code': code,

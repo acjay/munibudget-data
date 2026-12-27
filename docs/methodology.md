@@ -62,6 +62,21 @@ Each town's finance page was read once, and only the documents that its file use
 
 Each school district's 2025-26 budget is at `https://www.nj.gov/education/budget/ufb/2526/reports/<county>/UFB26_<district code>.pdf`.
 
+### 2.4b The largest, smallest, richest, poorest and shore towns (2026-12-27)
+
+These 101 towns were chosen to test the unusual cases, and because people compare them. Each list has 20 towns, some of them covered already:
+
+- **Largest and smallest:** by the Census Bureau's estimate for 2025.
+- **Highest and lowest household income:** by the median in the American Community Survey for 2020 to 2024. The Census prints ten towns' medians only as "$250,000 or more". A town too small to have a median is left out.
+- **Shore towns:** every town with an ocean beach, and the towns in shore counties where over a fifth of the homes are for seasonal use, except Woodbine, which is inland.
+
+Their files were first made from the statewide sources only. What those needed for these towns:
+
+- **State aid in the levy.** The Abstract lists aid that pays part of the county's levy (column 22) and of the schools' (column 65), mostly in cities. The parts of the levy add up to its total only after the county's is taken off, and the school district's own budget has its levy before the schools' is.
+- **Districts that run no schools.** Eleven towns' districts pay others to teach their students. They have a budget, a levy and the tuition they pay, so they do have a cost for each student they send. What is missing is the state's own figure: its Taxpayers' Guide to Education Spending does not list these districts, so `cost_per_pupil_tges` is absent. They have no grades of their own either.
+- **Merged districts.** The budget of a district that another was merged into names every town that it taxes, which `school_district_towns.py` uses.
+- **Names.** Two of the towns are called Washington Township, so their names have the county. `covered_towns.py` makes the shortest name that no other covered town has.
+
 ### 2.5 OCR of scanned PDFs (script 44; first used on Tier 2, 2026-12-23)
 For one town, every kind of document: `python3 -I scripts/44_ocr_scanned.py plan --all <slug>` (other towns' rows in the plan are kept), then the same `run`, `rotate` and `assemble`. `OCR_WORKERS` sets the number of parallel workers. On macOS, tesseract cannot open images under a literal `/tmp`; the script uses the system temporary folder and stops on a failed page instead of saving it as empty. The version used is recorded beside the text and named in `source_locator`.
 Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesseract` 4.1.1 (languages `eng`, `osd`) was found on the device (check with `which tesseract; tesseract --list-langs`).

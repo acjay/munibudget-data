@@ -1,0 +1,22 @@
+{
+  "id": "lindenwold-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Lindenwold Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Lindenwold Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0422"
+  },
+  "originalUrl": "https://www.lindenwoldnj.gov/DocumentCenter/View/169/2025-Adopted-Budget-PDF",
+  "foundAt": "https://www.lindenwoldnj.gov/189/Budgets",
+  "recipe": "towns/lindenwold-borough",
+  "versions": [
+    {
+      "sha256": "de118dea3aaab3f7dc9d8d763f7431c891ae24b8b0584aaf0d4580519ca292b7",
+      "bytes": 1214888,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:46Z",
+      "lastModified": "2026-12-27T03:42:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

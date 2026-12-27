@@ -1,0 +1,22 @@
+{
+  "id": "stockton-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Stockton Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Stockton Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1023"
+  },
+  "originalUrl": "https://drive.usercontent.google.com/download?id=1wm2CH-I2xC6ZNOAs9cix7ehayeZCF-4J&export=download",
+  "foundAt": "https://stocktonboronj.us/departments/finance/",
+  "recipe": "towns/stockton-borough",
+  "versions": [
+    {
+      "sha256": "366f35ecdefa2645789c65491572abb2e3bd633e2c45e23c0b97cf8f62552244",
+      "bytes": 1257425,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:20Z",
+      "lastModified": "2026-06-17T13:25:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

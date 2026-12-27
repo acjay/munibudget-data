@@ -1,0 +1,23 @@
+{
+  "id": "ocean-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Ocean City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Ocean City",
+  "covers": {
+    "year": "2025",
+    "towns": "0508"
+  },
+  "originalUrl": "https://www.ocnj.us/media/City%20Hall/Finance/0508_adoptbudget_2025.pdf",
+  "foundAt": "https://www.ocnj.us/finance",
+  "recipe": "towns/ocean-city",
+  "versions": [
+    {
+      "sha256": "7da4bb028652b254be447626c945089a08b8096b93dd64d612274b8265f77d40",
+      "bytes": 1420674,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:58Z",
+      "etag": "W/\"8c19ad7594639e4838cc7e9afca795f4\"",
+      "lastModified": "2025-05-13T19:30:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

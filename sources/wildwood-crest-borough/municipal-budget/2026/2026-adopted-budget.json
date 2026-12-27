@@ -1,0 +1,23 @@
+{
+  "id": "wildwood-crest-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Wildwood Crest Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Wildwood Crest Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0515"
+  },
+  "originalUrl": "https://wildwoodcrest.org/uploadfiles/2026-adopted-budget.pdf",
+  "foundAt": "https://wildwoodcrest.org/budgets.php",
+  "recipe": "towns/wildwood-crest-borough",
+  "versions": [
+    {
+      "sha256": "a09421627d79ef4284cf8c4bc41355d289c473359af83a025b61edbc69e9d10d",
+      "bytes": 869141,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:15Z",
+      "etag": "\"69e3a976-d4315\"",
+      "lastModified": "2026-04-18T15:55:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

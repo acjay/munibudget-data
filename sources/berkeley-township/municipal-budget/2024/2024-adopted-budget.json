@@ -1,0 +1,21 @@
+{
+  "id": "berkeley-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Berkeley Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Berkeley Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1505"
+  },
+  "originalUrl": "https://www.berkeleytownship.org/DocumentCenter/View/294/2024-Adopted-Budget-PDF",
+  "foundAt": "https://www.berkeleytownship.org/176/Ordinances-Financial-Documents",
+  "recipe": "towns/berkeley-township",
+  "versions": [
+    {
+      "sha256": "2606c086116e4a6ad1b54d6709b77b15261ab5de18f89364533852647f7f1416",
+      "bytes": 1250062,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

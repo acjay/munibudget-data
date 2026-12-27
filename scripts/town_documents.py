@@ -1055,7 +1055,6 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_cape_may/2024/2024_Adopted_Budget.pdf',
             2025: 'town_cape_may/2025/2025_Adopted_Budget.pdf',
-            2026: Scan('town_cape_may/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
             2025: 'town_cape_may/2025/2025_Annual_Financial_Statement.pdf',
@@ -1298,7 +1297,7 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_lavallette/2024/2024_Adopted_Budget.pdf',
             2025: 'town_lavallette/2025/2025_Adopted_Budget.pdf',
-            2026: Scan('town_lavallette/2026/2026_Adopted_Budget.pdf'),
+            2026: Scan('town_lavallette/2026/2026_Adopted_Budget.pdf', turn=90),
         },
         surplus={
             2025: 'town_lavallette/2025/2025_Annual_Financial_Statement.pdf',

@@ -1,0 +1,23 @@
+{
+  "id": "lake-como-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Lake Como Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Lake Como Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1347"
+  },
+  "originalUrl": "https://lakecomonj.org/useruploads//ADS_2025_1347_filed.pdf",
+  "foundAt": "https://lakecomonj.org/home/page/16",
+  "recipe": "towns/lake-como-borough",
+  "versions": [
+    {
+      "sha256": "43ed7ba475694cace809f90aca3906d61d531d4a9f318e1fae03a3be17110332",
+      "bytes": 563900,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:50Z",
+      "etag": "\"89abc-64a165f3bc8f3\"",
+      "lastModified": "2026-02-05T16:43:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

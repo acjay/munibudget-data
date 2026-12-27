@@ -17,7 +17,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0116,Margate City,Atlantic,reconcile,12,https://www.margate-nj.com/1330/Municipal-Budgets,https://www.margate-nj.com/DocumentCenter/View/6456,Its own budget raises some school tax
 0117,Mullica Township,Atlantic,text,7,https://www.mullicatownship.org/departments/revenue-finance/chief-financial-officer/,https://mullicatownship.org/wp-content/uploads/2025/03/CY-2025-Introduced-Budget.pdf,Only an introduced budget was found for 2025
 0118,Northfield City,Atlantic,text,2,https://www.cityofnorthfield.org/government/budgets.asp,https://www.cityofnorthfield.org/pdf_files/0118_adoptbudget_2025 for web.pdf,
-0119,Pleasantville City,Atlantic,text,1,https://www.pleasantville-nj.org/government/budgets-audits.asp,https://www.pleasantville-nj.org/pdf/2026 Budget (Final).pdf,"No 2025 budget was found, only 2026"
+0119,Pleasantville City,Atlantic,text,1,https://www.pleasantville-nj.org/government/budgets-audits.asp,https://www.pleasantville-nj.org/pdf/2026 Budget (Final).pdf,"Done but for its 2025 budget, which is not on its website"
 0120,Port Republic City,Atlantic,text,2,https://www.portrepublicnj.org/government/financial/,https://www.portrepublicnj.org/wp-content/uploads/2025/04/2025-Budget-Port-Republic.pdf,
 0121,Somers Point City,Atlantic,text,2,https://www.somerspointgov.org/mainpages/adopted_budgets.asp,https://www.somerspointgov.org/pdfs/2025 ADOPTED BUDGET.pdf,
 0122,Ventnor City,Atlantic,reconcile,12,https://www.ventnorcity.org/departments/Finance/municipal-budgets,https://www.ventnorcity.org/media/Documents/Finance/0122_adoptbudget_2025.pdf,"For 2025, the state database has $895,358 of property tax for the town, and the levy is $28,236,361; Its own budget raises some school tax"
@@ -47,7 +47,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0223,Hackensack City,Bergen,scan,9,https://www.hackensack.org/finance/,https://www.hackensack.org/wp-content/uploads/2024/05/2025-Adopted-Budget.pdf,
 0224,Harrington Park Borough,Bergen,by hand,14,https://www.harringtonparknj.gov/government/budgets,,No recent budget was found on its website
 0225,Hasbrouck Heights Borough,Bergen,text,2,https://hasbrouck-heightsnj.org/pages/budgets-and-financials,https://cdn.shopify.com/s/files/1/0692/7309/2378/files/0225_adoptedbudget_2025.pdf?v=1748866488,
-0226,Haworth Borough,Bergen,text,1,https://haworthnj.org/index.asp?SEC=2B879FB4-E441-44D9-B812-4A865F79B426&DE=FE2B255B-2DCE-4D44-9088-CD2598148020,https://haworthnj.org/vertical/sites/%7B3226EF68-541C-456F-8644-AC724E9AC52C%7D/uploads/2025_Adopted_Budget.pdf,
+0226,Haworth Borough,Bergen,text,1,https://haworthnj.org/index.asp?SEC=2B879FB4-E441-44D9-B812-4A865F79B426&DE=FE2B255B-2DCE-4D44-9088-CD2598148020,https://haworthnj.org/vertical/sites/%7B3226EF68-541C-456F-8644-AC724E9AC52C%7D/uploads/2025_Adopted_Budget.pdf,"Done but for its debt statement, which was not found"
 0227,Hillsdale Borough,Bergen,scan,9,https://www.hillsdalenj.org/budgetreports,https://www.hillsdalenj.org/vertical/Sites/%7BFE916F8D-CA48-4788-B4B7-6A2BF8501398%7D/uploads/FINAL_WITH_VOTES_2025_Adopted_2025_Budget.pdf,
 0228,Ho-Ho-Kus Borough,Bergen,scan,9,https://www.hhkborough.com/1422/Budgets,https://www.hhkborough.com/DocumentCenter/View/1449/2025-Adopted-Budget,
 0229,Leonia Borough,Bergen,by hand,14,https://www.leonianj.gov/,,Its website refuses scripts
@@ -83,7 +83,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0259,South Hackensack Township,Bergen,by hand,15,https://www.southhackensacknj.org/,,No recent budget was found on its website
 0260,Teaneck Township,Bergen,text,7,https://www.teanecknj.gov/our-government/budget-documents/budget/,https://www.teanecknj.gov/media/bbudfemv/certified-introbudget-2025.pdf,Only an introduced budget was found for 2025
 0261,Tenafly Borough,Bergen,text,3,https://www.tenaflynj.gov/Archive.aspx?AMID=36,https://www.tenaflynj.gov/Archive.aspx?ADID=180,
-0262,Teterboro Borough,Bergen,text,1,https://www.teterboronj.org/government/financial-documents/budgets,https://www.teterboronj.org/government/financial-documents/budgets/147-2025-teterboro-adopted-budget,
+0262,Teterboro Borough,Bergen,text,1,https://www.teterboronj.org/government/financial-documents/budgets,https://www.teterboronj.org/government/financial-documents/budgets/147-2025-teterboro-adopted-budget,A person has to save its 2025 financial statement (issue 68)
 0263,Upper Saddle River Borough,Bergen,scan,9,https://www.usrtoday.org/Archive.aspx?AMID=38,https://www.usrtoday.org/Archive.aspx?ADID=106,
 0264,Waldwick Borough,Bergen,scan,9,https://www.waldwicknj.gov/departments/budgetfinance/financialstatements,https://www.waldwicknj.gov/media/departments/budget_finance/annual_budget/07-17-2025  2025 Adopted Budget.pdf,
 0265,Wallington Borough,Bergen,text,3,https://www.wallingtonnj.org/1512/Financial-Reports,https://www.wallingtonnj.org/DocumentCenter/View/1110/2025-Adopted-Budget,
@@ -163,7 +163,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0430,Runnemede Borough,Camden,by hand,15,https://runnemedenj.org/,,No recent budget was found on its website
 0431,Somerdale Borough,Camden,text,3,https://somerdale-nj.com/departments/finance-department/municipal-budget/,https://somerdale-nj.com/wp-content/uploads/2025/06/2025-Borough-of-Somerdale-Budget-1.pdf,
 0432,Stratford Borough,Camden,scan,10,https://www.stratfordnj.org/Archive.aspx?AMID=36,https://www.stratfordnj.org/Archive.aspx?ADID=48,"Its budget page was found, but the file could not be opened automatically"
-0433,Tavistock Borough,Camden,text,1,https://tavistocknj.org/finance/,https://tavistocknj.org/wp-content/uploads/2026/01/0433_certifiedadoptbudget_2025.pdf,
+0433,Tavistock Borough,Camden,text,1,https://tavistocknj.org/finance/,https://tavistocknj.org/wp-content/uploads/2026/01/0433_certifiedadoptbudget_2025.pdf,"Done but for its debt: its audit says that it has none, but gives no table"
 0434,Voorhees Township,Camden,,,,,
 0435,Waterford Township,Camden,reconcile,13,https://waterfordtwp.org/departments/finance/,https://waterfordtwp.org/wp-content/uploads/2025/06/2025-Budget.pdf,"For 2025, the state database has $20,671,119 of property tax for the town, and the levy is $9,355,771"
 0436,Winslow Township,Camden,text,3,https://www.winslowtownship.com/content/3298/3505/default.aspx,https://www.winslowtownship.com/filestorage/3298/3505/2025_Adopted_Budget.pdf,
@@ -183,8 +183,8 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0513,West Wildwood Borough,Cape May,by hand,13,http://westwildwoodnj.com/,,Its website refuses scripts
 0514,Wildwood City,Cape May,text,1,https://wildwoodnj.gov/documentcenter/25/Budgets/2024,https://wildwoodnj.gov/uploads/documents/1767361073_2025 Adopted Wildwood Budget.pdf,
 0515,Wildwood Crest Borough,Cape May,text,1,https://wildwoodcrest.org/budgets.php,https://wildwoodcrest.org/uploadfiles/2025 Borough of Wildwood Crest Adopted Budget.pdf,
-0516,Woodbine Borough,Cape May,text,1,https://www.boroughofwoodbine.net/,https://www.boroughofwoodbine.net/_files/ugd/55f87e_953401fce76a4210802974a916cc9e98.pdf,Only an introduced budget was found for 2026
-0601,Bridgeton City,Cumberland,text,1,https://www.cityofbridgetonnj.gov/262/Financial-Budgets,https://www.cityofbridgetonnj.gov/DocumentCenter/View/1727/2026-Adopted-Budget-PDF-,"No 2025 budget was found, only 2026"
+0516,Woodbine Borough,Cape May,text,1,https://www.boroughofwoodbine.net/,https://www.boroughofwoodbine.net/_files/ugd/55f87e_953401fce76a4210802974a916cc9e98.pdf,Only its introduced 2026 budget was found
+0601,Bridgeton City,Cumberland,text,1,https://www.cityofbridgetonnj.gov/262/Financial-Budgets,https://www.cityofbridgetonnj.gov/DocumentCenter/View/1727/2026-Adopted-Budget-PDF-,"Its 2025 budget, debt and surplus were not found"
 0602,Commercial Township,Cumberland,text,1,https://www.commercialtwp.com/182/Finance,https://www.commercialtwp.com/DocumentCenter/View/678/2025-Adopted-Budget,
 0603,Deerfield Township,Cumberland,by hand,15,https://sites.google.com/view/deerfieldtownship/departments/finance,,"No recent budget was found on its website; For 2025, the state database has $291,140 of property tax for the town, and the levy is $330,052"
 0604,Downe Township,Cumberland,text,3,https://downetwpnj.org/departments/finance/?eeFolder=finance/Township-Budgets&eeFront=1&eeListID=1&ee=1,https://downetwpnj.org/wp-content/uploads/docs/finance/Township-Budgets/BUDGET-2025-ADOPTED.pdf,
@@ -278,7 +278,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1020,Milford Borough,Hunterdon,scan,12,https://www.milfordnj.gov/finance-department,https://www.milfordnj.gov/_files/ugd/1a7eb3_e793a218450f41dbab4988bfa457120c.pdf,Only an introduced budget was found for 2026
 1021,Raritan Township,Hunterdon,scan,10,https://www.ecode360.com/documents/pub/RA0805/Budgets/,,Its documents are in a separate document portal
 1022,Readington Township,Hunterdon,reconcile,13,https://www.readington.gov/government/budgets/2024,https://www.readington.gov/government/budgets/2025/130-2025-adopted-budget/file,"For 2025, the state database has $18,400,123 of property tax for the town, and the levy is $18,891,123"
-1023,Stockton Borough,Hunterdon,text,1,https://stocktonboronj.us/departments/finance/,https://drive.google.com/file/d/1wm2CH-I2xC6ZNOAs9cix7ehayeZCF-4J/view?usp=drive_web,
+1023,Stockton Borough,Hunterdon,text,1,https://stocktonboronj.us/departments/finance/,https://drive.google.com/file/d/1wm2CH-I2xC6ZNOAs9cix7ehayeZCF-4J/view?usp=drive_web,Its debt and surplus were not found
 1024,Tewksbury Township,Hunterdon,by hand,16,https://www.tewksburynj.gov/,,No recent budget was found on its website
 1025,Union Township,Hunterdon,text,8,https://uniontwp-hcnj.gov/index.asp?SEC=4D655058-DE7D-4E4C-B3F8-289B9B33A232&DE=C20705A3-3D47-4778-B96B-D8EC26520700,https://uniontwp-hcnj.gov/vertical/sites/%7B45967581-AB8B-4219-9A83-39FE1CF6DFB8%7D/uploads/1025_adopted_2026.pdf,"No 2025 budget was found, only 2026"
 1026,West Amwell Township,Hunterdon,text,8,https://www.westamwelltwp.org/1389/Annual-Budget-Documents,https://www.westamwelltwp.org/DocumentCenter/View/2244/2026-introduced-budget,Only an introduced budget was found for 2026
@@ -324,7 +324,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1303,Asbury Park City,Monmouth,scan,9,https://www.cityofasburypark.com/220/Finance,https://www.cityofasburypark.com/DocumentCenter/View/6886/2025-Adopted-Budget-PDF,
 1304,Atlantic Highlands Borough,Monmouth,scan,10,https://www.ahnj.com/ahnj/Government/Budget%20Information/#gsc.tab=0,https://www.ahnj.com/ahnj/Government/Budget%20Information/2025%20Adopted%20Budget.pdf?1798339826,
 1305,Avon-by-the-Sea Borough,Monmouth,by hand,14,http://www.avon-by-the-sea.com/,,"Its website was not found or did not answer; For 2025, the state database has $4,398,679 of property tax for the town, and the levy is $3,798,686"
-1306,Belmar Borough,Monmouth,text,1,https://www.belmar.com/government/documents/resident-forms/financial-documents/2025,https://www.belmar.com/government/documents/resident-forms/financial-documents/2025/835-2025-adopted-budget/file,
+1306,Belmar Borough,Monmouth,text,1,https://www.belmar.com/government/documents/resident-forms/financial-documents/2025,https://www.belmar.com/government/documents/resident-forms/financial-documents/2025/835-2025-adopted-budget/file,A person has to save the rest of its documents (issue 68)
 1307,Bradley Beach Borough,Monmouth,reconcile,12,https://www.bradleybeachnj.gov/budgets-and-audits/,https://www.bradleybeachnj.gov/wp-content/uploads/2025/05/2025-Introduced-Budget.pdf,"Only an introduced budget was found for 2025; For 2025, the state database has $0 of property tax for the town, and the levy is $8,563,366"
 1308,Brielle Borough,Monmouth,text,4,https://www.briellenj.gov/230/Budgets,https://www.briellenj.gov/DocumentCenter/View/424/2025-Brielle-Budget-PDF,
 1309,Colts Neck Township,Monmouth,text,4,https://coltsneck.org/budgets/,https://files.heygov.com/coltsneck.org/file_01kyrp91hshw1k05aa01s444c2/2025-Budget-Adopted-043025.pdf,
@@ -366,7 +366,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1345,Shrewsbury Borough,Monmouth,text,5,https://www.shrewsburyboro.com/snj/Transparency/Financial%20Information/Budgets/,https://www.shrewsburyboro.com/snj/Transparency/Financial%20Information/Budgets/2025%20Adopted%20Budget.pdf?1798339890,
 1346,Shrewsbury Township,Monmouth,text,5,https://townshipofshrewsbury.com/finance.html,https://townshipofshrewsbury.com/uploads/3/4/2/9/34299549/1346_adoptbudget_2025v3.pdf,
 1347,Lake Como Borough,Monmouth,text,1,https://lakecomonj.org/home/page/16,https://lakecomonj.org/useruploads//2025_Adopted_Budget.pdf,
-1348,Spring Lake Borough,Monmouth,text,1,https://springlakeboro.org/government/budgets/2024,https://springlakeboro.org/government/budgets/2025/672-2025-municipal-budget-introduction/file,Only an introduced budget was found for 2025
+1348,Spring Lake Borough,Monmouth,text,1,https://springlakeboro.org/government/budgets/2024,https://springlakeboro.org/government/budgets/2025/672-2025-municipal-budget-introduction/file,A person has to save the rest of its documents (issue 68)
 1349,Spring Lake Heights Borough,Monmouth,reconcile,13,https://springlakehts.com/budgets-financial-statements-audits/,https://springlakehts.com/wp-content/uploads/2025/08/Budget_2025_Adopted.pdf,"For 2025, the state database has $6,899,542 of property tax for the town, and the levy is $7,111,669"
 1350,Union Beach Borough,Monmouth,scan,11,https://www.unionbeachnj.gov/ubnj/Administration/Financial%20Information/,https://www.unionbeachnj.gov/ubnj/Administration/Financial%20Information/2025%20Municipal%20Budget.pdf?1798339890,
 1351,Upper Freehold Township,Monmouth,reconcile,13,https://uftnj.com/departments/Finance/,https://uftnj.com/departments/finance/,"Its budget page was found, but the file could not be opened automatically; For 2025, the state database has $4,122,270 of property tax for the town, and the levy is $4,284,504"
@@ -477,7 +477,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1715,Woodstown Borough,Salem,text,6,https://historicwoodstown.org/index.asp?SEC=5181D0CF-296D-459B-986B-6EF7DE0CBBF5&DE=DC2462CB-6811-48E1-B946-A9C40CFD211C&Type=B_PR,https://historicwoodstown.org/vertical/sites/%7BE7F6D332-DC61-417D-8E31-6054B23067AE%7D/uploads/Woodstown_2025_Adopted_Budget.pdf,
 1801,Bedminster Township,Somerset,by hand,17,https://www.bedminster.us/government/financial_information,,No recent budget was found on its website
 1802,Bernards Township,Somerset,text,8,https://www.bernards.org/government/documents/forms-documents/department-documents/financial-documents/2024,https://www.bernards.org/government/documents/forms-documents/department-documents/financial-documents/2025/4647-2025-state-budget-form-introduced/file,Only an introduced budget was found for 2025
-1803,Bernardsville Borough,Somerset,text,1,https://bernardsville.gov/government/budgets/2024,https://bernardsville.gov/government/budgets/2025/740-2025-adopted-budget/file,
+1803,Bernardsville Borough,Somerset,text,1,https://bernardsville.gov/government/budgets/2024,https://bernardsville.gov/government/budgets/2025/740-2025-adopted-budget/file,A person has to save its documents (issue 68)
 1804,Bound Brook Borough,Somerset,scan,11,https://ecode360.com/BO3867/documents/Budgets,,Its documents are in a separate document portal
 1805,Branchburg Township,Somerset,scan,11,https://www.branchburg.nj.us/documents/index.php,https://www.branchburg.nj.us/2025%20Budget_Adopted.pdf?t=202504291106280,
 1806,Bridgewater Township,Somerset,,,,,

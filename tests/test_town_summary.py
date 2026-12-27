@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import pandas
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import town_summary
@@ -55,3 +56,11 @@ def test_every_town_has_the_same_sections() -> None:
         for path in (ROOT / 'data/munibudget').glob('*-munibudget.json')
     }
     assert len(sections) == 1
+
+
+def test_a_blank_debt_percent_is_zero_only_without_debt() -> None:
+    without_debt = {'rows': {'total': {'net_debt': 0.0}}}
+    assert town_summary.debt_percent(without_debt, 'on the form')['value'] == 0
+
+    with pytest.raises(KeyError):
+        town_summary.debt_percent({'rows': {'total': {'net_debt': 5.0}}}, 'on the form')

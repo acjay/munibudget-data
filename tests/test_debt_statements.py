@@ -15,11 +15,13 @@ AMOUNTS = ('gross_debt', 'deduction', 'net_debt')
 
 @pytest.mark.parametrize('name', STATEMENTS)
 def test_parts_add_up_to_the_total(name: str) -> None:
+    # Wildwood's audit rounds the parts to the dollar, so its total can be a dollar off.
+    tolerance = 1 if name == 'wildwood_2025' else 0.01
     rows = STATEMENTS[name]['rows']
     parts = [row for label, row in rows.items() if label != 'total']
 
     for amount in AMOUNTS:
-        assert sum(part[amount] for part in parts) == pytest.approx(rows['total'][amount], abs=0.01)
+        assert sum(part[amount] for part in parts) == pytest.approx(rows['total'][amount], abs=tolerance)
 
 
 @pytest.mark.parametrize('name', STATEMENTS)

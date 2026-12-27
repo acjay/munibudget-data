@@ -1,0 +1,23 @@
+{
+  "id": "wildwood-city/audit/2025/2025-audit-report",
+  "title": "Wildwood City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Wildwood City",
+  "covers": {
+    "year": "2025",
+    "towns": "0514"
+  },
+  "originalUrl": "https://wildwoodnj.gov/uploads/documents/1786628271_2025%20Wildwood%20Audit.pdf",
+  "foundAt": "https://wildwoodnj.gov/budgetsaudits",
+  "recipe": "towns/wildwood-city",
+  "versions": [
+    {
+      "sha256": "6e06043c889cfdd0e61d03f63db14841f561fd1e829c4953e6cb2cc932e76bd6",
+      "bytes": 1732122,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:13Z",
+      "etag": "\"6a7dc8af-1a6e1a\"",
+      "lastModified": "2026-08-13T13:37:51Z",
+      "origin": "fetched"
+    }
+  ]
+}

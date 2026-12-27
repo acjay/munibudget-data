@@ -40,7 +40,7 @@ from pydantic import BaseModel
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
 from school_district_towns import read_district_towns
-from source_records import SOURCES, Covers, SourceRecord, Version, write_record
+from source_records import SOURCES, Covers, Origin, SourceRecord, Version, write_record
 
 ROOT = Path(__file__).resolve().parent.parent
 TIDY = ROOT / 'data/tidy'
@@ -61,6 +61,19 @@ SLOW_WEBSITES = {'chathamborough.org': 6.0, 'www.chathamborough.org': 6.0}
 
 # These sites refuse scripts, so a person saved their files. Never request them.
 SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
+
+# These sites began to answer with a bot check after some of their files had been downloaded. Never request them again:
+# `run` stores the earlier download, if it is at its path under data/raw/.
+BOT_CHECKED = {
+    'belmar.com',
+    'bernardsville.gov',
+    'springlakeboro.org',
+    'teterboronj.org',
+    'www.belmar.com',
+    'www.bernardsville.gov',
+    'www.springlakeboro.org',
+    'www.teterboronj.org',
+}
 
 # Files a person uploaded after the download session. They are staged under this folder, not under STAGED, and
 # the path in the manifest is the whole key. The number after it is the issue that asked for them.
@@ -627,7 +640,11 @@ def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
     """Store a file found after the download session, so it was never staged, straight from its publisher.
 
     Its row in the manifest is added by hand. Raises ValueError if the publisher's file is not the one in the row.
+    A file from a website in BOT_CHECKED comes from an earlier download under data/raw/ instead.
     """
+    if urlsplit(row['url']).hostname in BOT_CHECKED:
+        return store_earlier_download(path, row, media_type)
+
     with tempfile.TemporaryDirectory() as folder:
         original = f'{folder}/original'
         outcome, detail, fetched = fetch_original(row['url'], original)
@@ -645,6 +662,32 @@ def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
             checked_at=now(),
             fetched=fetched,
         )
+
+
+def store_earlier_download(path: str, row: dict[str, str], media_type: str) -> Result:
+    """Store a file that was downloaded before its website began to show a bot check, without another request.
+
+    Raises ValueError if there is no such download, or if it is not the file in the manifest's row.
+    """
+    download = ROOT / 'data/raw' / path
+    if not download.exists():
+        raise ValueError(f'{path}: its website shows a bot check, and there is no earlier download of it')
+
+    contents = download.read_bytes()
+    sha256 = hashlib.sha256(contents).hexdigest()
+    if sha256 != row['sha256']:
+        raise ValueError(f'{path}: the earlier download is {sha256}, not the hash in the manifest')
+
+    r2.put(str(download), file_key(sha256, path), media_type)
+
+    return Result(
+        path=path,
+        sha256=sha256,
+        bytes=len(contents),
+        outcome='skipped',
+        detail='not requested again: the website began to show a bot check after this download',
+        checked_at=now(),
+    )
 
 
 def move_file(path: str, row: dict[str, str], has_refused: bool) -> Result:
@@ -741,6 +784,14 @@ def run() -> None:
 # --- Writing the records ---------------------------------------------------------------------------
 
 
+def copy_origin(row: dict[str, str], result: Result) -> Origin:
+    """Where the project's own copy of a file came from."""
+    if result.outcome == 'saved':
+        return 'saved'
+
+    return 'fetched' if urlsplit(row['url']).hostname in BOT_CHECKED else 'staged'
+
+
 def write_records() -> None:
     """Write a source record for every planned file. Fails if any of them has no result."""
     manifest = read_manifest()
@@ -772,7 +823,7 @@ def write_records() -> None:
             bytes=result.bytes,
             media_type=media_type,
             retrieved_at=datetime.date.fromisoformat(row['retrieved_at']),
-            origin='saved' if result.outcome == 'saved' else 'staged',
+            origin=copy_origin(row, result),
         )
         versions = [staged]
         if result.fetched:

@@ -1,0 +1,23 @@
+{
+  "id": "rumson-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Rumson Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Rumson Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1342"
+  },
+  "originalUrl": "https://www.rumsonnj.gov/_files/ugd/9497f2_49ce55c4634744dcad889cd249cf75ea.pdf",
+  "foundAt": "https://www.rumsonnj.gov/budgets",
+  "recipe": "towns/rumson-borough",
+  "versions": [
+    {
+      "sha256": "305677db85566f73079679e9e7d56e3eccba1fae220e7862ba4a21cd641e5f91",
+      "bytes": 1015322,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:03Z",
+      "etag": "\"19323460ede480e58e62f699553a360f\"",
+      "lastModified": "2026-03-17T20:46:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

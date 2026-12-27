@@ -1,0 +1,21 @@
+{
+  "id": "mendham-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Mendham Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Mendham Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1419"
+  },
+  "originalUrl": "https://www.mendhamtownship.org/DocumentCenter/View/2278/Certified-Adopted-Budget_2025",
+  "foundAt": "https://www.mendhamtownship.org/290/Budget-Financial-Documents",
+  "recipe": "towns/mendham-township",
+  "versions": [
+    {
+      "sha256": "77d4f9e6d6bc1d54f200b721360755de7b6136916b8824979a7183c496e05934",
+      "bytes": 1288405,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

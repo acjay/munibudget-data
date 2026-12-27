@@ -1,0 +1,23 @@
+{
+  "id": "rumson-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Rumson Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Rumson Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1342"
+  },
+  "originalUrl": "https://www.rumsonnj.gov/_files/ugd/9497f2_9dc7fa0606f54385af954c06f2b0c40c.pdf",
+  "foundAt": "https://www.rumsonnj.gov/budgets",
+  "recipe": "towns/rumson-borough",
+  "versions": [
+    {
+      "sha256": "c92d6b781a2f00456f1804732b2900aaf64fb135a98fc26eff0506ed157a5be3",
+      "bytes": 671544,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:59Z",
+      "etag": "\"65aa292fff67019c7d6fff383555020e\"",
+      "lastModified": "2025-07-15T16:42:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

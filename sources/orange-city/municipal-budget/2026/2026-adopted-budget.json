@@ -1,0 +1,21 @@
+{
+  "id": "orange-city/municipal-budget/2026/2026-adopted-budget",
+  "title": "Orange City municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Orange City",
+  "covers": {
+    "year": "2026",
+    "towns": "0717"
+  },
+  "originalUrl": "https://orangenj.gov/DocumentCenter/View/6373/2026-Adopted-Budget-62926",
+  "foundAt": "https://orangenj.gov/302/Financial-Transparency",
+  "recipe": "towns/orange-city",
+  "versions": [
+    {
+      "sha256": "d9a834e132f3539c1521c78fe2c167d4611a2217151878f83f9adbf882cff990",
+      "bytes": 901367,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rockleigh-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Rockleigh Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Rockleigh Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0255"
+  },
+  "originalUrl": "https://www.rockleighnj.org/s/Annual_Financial_Statement_2025_UA.pdf",
+  "foundAt": "https://www.rockleighnj.org/financial-archive",
+  "recipe": "towns/rockleigh-borough",
+  "versions": [
+    {
+      "sha256": "b8505b5541c128fa3688011b26677e322f295a168a57208c669ad9864e236c21",
+      "bytes": 1620733,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

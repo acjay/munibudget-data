@@ -1,0 +1,21 @@
+{
+  "id": "orange-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Orange City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Orange City",
+  "covers": {
+    "year": "2025",
+    "towns": "0717"
+  },
+  "originalUrl": "https://orangenj.gov/DocumentCenter/View/5762/2025-Adopted-Budget-8-6-25",
+  "foundAt": "https://orangenj.gov/302/Financial-Transparency",
+  "recipe": "towns/orange-city",
+  "versions": [
+    {
+      "sha256": "298c9c9469edc82f417ec23f11c834317f3905168354b7d1b48e89a60456cfea",
+      "bytes": 967080,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

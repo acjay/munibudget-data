@@ -1,0 +1,22 @@
+{
+  "id": "tavistock-borough/municipal-budget/2026/2026-introduced-budget",
+  "title": "Tavistock Borough municipal budget, 2026 (2026 Introduced Budget)",
+  "publisher": "Tavistock Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0433"
+  },
+  "originalUrl": "https://tavistocknj.org/wp-content/uploads/2026/05/0433_certifiedintrobudget_2026.pdf",
+  "foundAt": "https://tavistocknj.org/finance/",
+  "recipe": "towns/tavistock-borough",
+  "versions": [
+    {
+      "sha256": "c0a76ed5e056591aba2db4d488e272c99078fb977ff549cd257090c61d54d3ac",
+      "bytes": 1130558,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:16Z",
+      "lastModified": "2026-05-18T13:25:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

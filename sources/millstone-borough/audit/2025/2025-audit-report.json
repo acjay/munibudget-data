@@ -1,0 +1,23 @@
+{
+  "id": "millstone-borough/audit/2025/2025-audit-report",
+  "title": "Millstone Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Millstone Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1812"
+  },
+  "originalUrl": "https://www.millstoneboro.org/Document%20Center/Budget%20Documents/2025%20Audit%20-%20Borough.pdf",
+  "foundAt": "https://www.millstoneboro.org/ordinances_and_documents/budget_audit_documents.php",
+  "recipe": "towns/millstone-borough",
+  "versions": [
+    {
+      "sha256": "1f9d102469f1e1b97fc185e05d4a793985cb26b2f252c0df15f025d3d550e504",
+      "bytes": 2896928,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:04Z",
+      "etag": "\"30168ac1d829dd1:0\"",
+      "lastModified": "2026-08-11T21:31:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

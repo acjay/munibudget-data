@@ -1,0 +1,22 @@
+{
+  "id": "avalon-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Avalon Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Avalon Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0501"
+  },
+  "originalUrl": "https://avalonboro.net/wp-content/uploads/2026/04/2025-Annual-Financial-Statement.pdf",
+  "foundAt": "https://avalonboro.net/government/departments/department-of-revenue-finance/",
+  "recipe": "towns/avalon-borough",
+  "versions": [
+    {
+      "sha256": "7a37d2c98d679f7325a0fb6726010f18b7a23469d3d3bacda6f1e2934076cb6b",
+      "bytes": 558133,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:49Z",
+      "lastModified": "2026-04-22T14:30:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

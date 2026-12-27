@@ -1,0 +1,21 @@
+{
+  "id": "berkeley-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Berkeley Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Berkeley Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1505"
+  },
+  "originalUrl": "https://www.berkeleytownship.org/DocumentCenter/View/1229/2025-Annual-Financial-Statement-",
+  "foundAt": "https://www.berkeleytownship.org/176/Ordinances-Financial-Documents",
+  "recipe": "towns/berkeley-township",
+  "versions": [
+    {
+      "sha256": "250ac63ef176bbeb9e50419408fd85c3b88f4c99368d3de3b6a88141140c53dc",
+      "bytes": 353421,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

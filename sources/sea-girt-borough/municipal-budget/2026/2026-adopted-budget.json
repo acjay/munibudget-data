@@ -1,0 +1,22 @@
+{
+  "id": "sea-girt-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Sea Girt Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Sea Girt Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "1344"
+  },
+  "originalUrl": "https://www.seagirt-nj.gov/DocumentCenter/View/2049/2026-Certified-Adopted-Budget",
+  "foundAt": "https://www.seagirt-nj.gov/288/Budgets",
+  "recipe": "towns/sea-girt-borough",
+  "versions": [
+    {
+      "sha256": "6a691813112953abb5a553f74289df4efd1300136a33ce9f6f5e8fb0f11dfee3",
+      "bytes": 1305345,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:14Z",
+      "lastModified": "2026-12-27T03:43:14Z",
+      "origin": "fetched"
+    }
+  ]
+}

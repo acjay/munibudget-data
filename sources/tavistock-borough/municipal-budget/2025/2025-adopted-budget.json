@@ -1,0 +1,22 @@
+{
+  "id": "tavistock-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Tavistock Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Tavistock Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0433"
+  },
+  "originalUrl": "https://tavistocknj.org/wp-content/uploads/2026/01/0433_certifiedadoptbudget_2025.pdf",
+  "foundAt": "https://tavistocknj.org/finance/",
+  "recipe": "towns/tavistock-borough",
+  "versions": [
+    {
+      "sha256": "1fa6bcb04580df28ab47b7bd6b918717099aab907bc7a04d390d04677daf3c0d",
+      "bytes": 1095652,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:12Z",
+      "lastModified": "2026-01-02T20:41:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

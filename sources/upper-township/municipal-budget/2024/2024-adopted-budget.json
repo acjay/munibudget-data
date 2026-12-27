@@ -1,0 +1,22 @@
+{
+  "id": "upper-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Upper Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Upper Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0511"
+  },
+  "originalUrl": "https://uppertownship.com/wp-content/uploads/2024/03/101-2024-Adopted-Budget.pdf",
+  "foundAt": "https://uppertownship.com/departments/finance-and-treasurer/budget-documents/",
+  "recipe": "towns/upper-township",
+  "versions": [
+    {
+      "sha256": "c73b57ffd6bc47a56a20891ef5c526149e635a9430cda8bf6c2a7b97ef196363",
+      "bytes": 4779494,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:08Z",
+      "lastModified": "2024-03-26T15:44:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

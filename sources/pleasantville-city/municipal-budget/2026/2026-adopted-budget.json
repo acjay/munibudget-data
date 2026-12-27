@@ -1,0 +1,23 @@
+{
+  "id": "pleasantville-city/municipal-budget/2026/2026-adopted-budget",
+  "title": "Pleasantville City municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Pleasantville City",
+  "covers": {
+    "year": "2026",
+    "towns": "0119"
+  },
+  "originalUrl": "https://www.pleasantville-nj.org/pdf/2026%20Budget%20(Final).pdf",
+  "foundAt": "https://www.pleasantville-nj.org/government/budgets-audits.asp",
+  "recipe": "towns/pleasantville-city",
+  "versions": [
+    {
+      "sha256": "5dcc24a96c37c70491a72cfb4198aae8735c50980f9d0454883b18fb7c39d036",
+      "bytes": 1263821,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:21Z",
+      "etag": "\"1348cd-65ccba73d0dba\"",
+      "lastModified": "2026-10-01T18:33:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "commercial-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Commercial Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Commercial Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0602"
+  },
+  "originalUrl": "https://www.commercialtwp.com/DocumentCenter/View/673/0602-Adoptbudget-2026",
+  "foundAt": "https://www.commercialtwp.com/182/Finance",
+  "recipe": "towns/commercial-township",
+  "versions": [
+    {
+      "sha256": "26046c5849ef6413020beed3767e2e85f214ca2b6bbbd34903c8433ed3849c17",
+      "bytes": 1151610,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:15Z",
+      "lastModified": "2026-12-27T03:43:15Z",
+      "origin": "fetched"
+    }
+  ]
+}

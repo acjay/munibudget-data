@@ -426,3 +426,5 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Old Bridge (1209) | 2025 | $410,127.00 |
 | Old Bridge (1209) | 2026 | $457,042.00 |
 | Monroe (1213) | 2025 | $8,757.00 |
+
+**G-75 Island Heights' 2026 water and sewer budget.** The file (`2026_Adopted_Budget.pdf`) has the budget's last sheet twice, on pages 51 and 54. Only page 54 lists a deficit of $7,189.68 from earlier years, and only its total ($1,099,189.68) equals the lines, so page 51 is left out. The revenues come to $1,099,000.00, which is $189.68 less than the spending. That is kept as printed.

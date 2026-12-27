@@ -16,6 +16,7 @@ from town_documents import (
     BudgetStage,
     CopiedBudget,
     Introduced,
+    RepeatedPages,
     Scan,
     TownDocuments,
     document_name,
@@ -35,7 +36,9 @@ def test_every_document_has_a_source_record() -> None:
 
     for documents in TOWN_DOCUMENTS.values():
         budgets = [documents.budget_document(year) for year in documents.budgets]
-        budgets = [budget.path if isinstance(budget, Scan | CopiedBudget) else budget for budget in budgets]
+        budgets = [
+            budget.path if isinstance(budget, Scan | RepeatedPages | CopiedBudget) else budget for budget in budgets
+        ]
         statements = [*documents.surplus.values(), *documents.debt_statements.values()]
         assert {path for path in [*budgets, *statements] if path is not COPIED_BY_EYE} <= recorded
 

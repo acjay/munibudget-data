@@ -347,3 +347,57 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Englishtown (1312) | 2024 | $444.00 |
 | Howell (1319) | 2025 | $24,103.00 |
 | Howell (1319) | 2026 | $5,000.00 |
+
+**G-72 The fifth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **A website that refuses scripts:** Chester Borough (1406) has no document at all. A person has to save them ([issue 80](https://github.com/acjay/munibudget-data/issues/80)).
+- **Debt or surplus not found:** both for West Long Branch (1353) and Boonton Township (1402), and the debt of Roxbury (1436).
+- **Debt or surplus only for 2024:** both for Hazlet (1339) and Beachwood (1504), the debt of Shrewsbury Borough (1345), and the surplus of Roxbury.
+- **Riverdale's (1433) budgets for 2024 and 2026** are scans that the script could not read well enough to add up, so they are left out. The one for 2025 has its text.
+- **Butler's (1403) budget for 2024** was found only as the short, user-friendly one, which has no lines.
+- **Little Egg Harbor's (1516) budget for 2026** was found as introduced only. It is used, because its property tax is the final levy.
+- **Shrewsbury Township's (1346) budgets for 2024 and 2025** put a deferred charge ($91,150.17 and $69,299.00) outside the cap, where the script counts such charges as inside. The totals match.
+- **Utility budgets whose two sides differ as printed:** Florham Park's (1411) 2025 water budget has $3,850,500 of revenue and $3,850,560 of spending, and Beachwood's 2024 one has $2,302,600 and $2,302,510.
+- **Florham Park's 2026 library tax** is $1,965,571.95 in its budget and $1,968,516.11 in the Abstract.
+- **Plumsted's (1523) general tax rate** in the Abstract is a little higher than its levies divided by its taxable value, in 2024, 2025 and 2026: 3.150 against 3.148 in 2025. No reason was found.
+- **Surplus at the end of 2025 that differs between two documents.** The audit's is used, because it is the later one and an accountant has checked it:
+
+| Town | Audit | Annual Financial Statement |
+| --- | ---: | ---: |
+| Aberdeen (1330) | $1,797,544.65 | $1,797,551.06 |
+| Shrewsbury Borough (1345) | $3,007,599.80 | $3,006,116.49 |
+| Boonton Town (1401) | $5,413,253 | $5,460,406 |
+| Butler (1403) | $1,427,895.20 | $1,426,775.20 |
+| Florham Park (1411) | $5,819,196.71 | $5,727,994.02 |
+| Kinnelon (1415) | $6,296,115 | $6,272,066 |
+| Morris Township (1422) | $12,821,414.36 | $12,813,081.04 |
+| Long Hill (1430) | $2,504,520.87 | $2,511,747.86 |
+| Ocean Township (1520) | $2,061,154.45 | $2,022,354.72 |
+| Point Pleasant (1524) | $5,036,818 | $3,346,879.63 |
+
+- **Manchester's (1518) surplus at the end of 2025,** from its Annual Financial Statement, is $2,897,584.38. Its audit has $2,897,884.38.
+- **Grants that differ from the spending they pay for,** as in G-68:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Aberdeen (1330) | 2024 | $637,187.11 |
+| Hazlet (1339) | 2024 | $3,672.50 |
+| Hazlet (1339) | 2025 | $13,148.50 |
+| Red Bank (1340) | 2024 | $502,471.00 |
+| Red Bank (1340) | 2025 | $521,078.00 |
+| Shrewsbury Borough (1345) | 2024 | $128,172.00 |
+| Shrewsbury Borough (1345) | 2025 | $52,370.00 |
+| Shrewsbury Borough (1345) | 2026 | $55,824.00 |
+| Montville (1421) | 2024 | $10,476.25 |
+| Montville (1421) | 2025 | $10,476.25 |
+| Montville (1421) | 2026 | $15,997.00 |
+| Beachwood (1504) | 2024 | $3,198.25 |
+| Beachwood (1504) | 2025 | $3,198.25 |
+| Jackson (1511) | 2024 | $40,906.25 |
+| Jackson (1511) | 2025 | $41,905.95 |
+| Jackson (1511) | 2026 | $33,374.25 |
+| Manchester (1518) | 2025 | $455,001.00 |
+| Manchester (1518) | 2026 | $3,553.75 |
+| Plumsted (1523) | 2024 | $16,888.17 |
+| Plumsted (1523) | 2025 | $19,780.75 |
+| Plumsted (1523) | 2026 | $10,000.00 |

@@ -2000,5 +2000,297 @@
     "net_debt_pct_of_basis": 0.532,
     "equalized_valuation_basis": 714153380.0,
     "statement_date": "December 31, 2025"
+  },
+  "florhampark_2025": {
+    "source_file": "town_florham_park/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 59,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 34356622.0,
+        "deduction": 34356622.0,
+        "net_debt": 0.0
+      },
+      "water_utility": {
+        "gross_debt": 5648102.0,
+        "deduction": 5648102.0,
+        "net_debt": 0.0
+      },
+      "pool_utility": {
+        "gross_debt": 8217.0,
+        "deduction": 0.0,
+        "net_debt": 8217.0
+      },
+      "general": {
+        "gross_debt": 3287000.0,
+        "deduction": 514.0,
+        "net_debt": 3286486.0
+      },
+      "total": {
+        "gross_debt": 43299941.0,
+        "deduction": 40005238.0,
+        "net_debt": 3294703.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.064,
+    "equalized_valuation_basis": 5183996484.33,
+    "statement_date": "December 31, 2025"
+  },
+  "islandheights_2025": {
+    "source_file": "town_island_heights/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 55,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "water_sewer_utility": {
+        "gross_debt": 4426760.68,
+        "deduction": 3959090.88,
+        "net_debt": 467669.8
+      },
+      "general": {
+        "gross_debt": 2387915.01,
+        "deduction": 0.0,
+        "net_debt": 2387915.01
+      },
+      "total": {
+        "gross_debt": 6814675.69,
+        "deduction": 3959090.88,
+        "net_debt": 2855584.81
+      }
+    },
+    "net_debt_pct_of_basis": 0.496,
+    "equalized_valuation_basis": 575734630.0,
+    "statement_date": "December 31, 2025"
+  },
+  "littleeggharbor_2025": {
+    "source_file": "town_little_egg_harbor/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 54,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 12170000.0,
+        "deduction": 12170000.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 33334330.85,
+        "deduction": 33334330.85,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 36985804.86,
+        "deduction": 143592.47,
+        "net_debt": 36842212.39
+      },
+      "total": {
+        "gross_debt": 82490135.71,
+        "deduction": 45647923.32,
+        "net_debt": 36842212.39
+      }
+    },
+    "net_debt_pct_of_basis": 0.899,
+    "equalized_valuation_basis": 4095905040.67,
+    "statement_date": "December 31, 2025"
+  },
+  "morris_2025": {
+    "source_file": "town_morris_township/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 63,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "sewer_utility": {
+        "gross_debt": 8129734.96,
+        "deduction": 8129734.96,
+        "net_debt": 0.0
+      },
+      "pool_utility": {
+        "gross_debt": 2016453.67,
+        "deduction": 829188.47,
+        "net_debt": 1187265.2
+      },
+      "general": {
+        "gross_debt": 23064644.0,
+        "deduction": 412150.0,
+        "net_debt": 22652494.0
+      },
+      "total": {
+        "gross_debt": 33210832.63,
+        "deduction": 9371073.43,
+        "net_debt": 23839759.2
+      }
+    },
+    "net_debt_pct_of_basis": 0.343,
+    "equalized_valuation_basis": 6945381799.33,
+    "statement_date": "December 31, 2025"
+  },
+  "pequannock_2025": {
+    "source_file": "town_pequannock/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 64,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 4875000.0,
+        "deduction": 4875000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 11044063.0,
+        "deduction": 10456123.36,
+        "net_debt": 587939.64
+      },
+      "water_utility": {
+        "gross_debt": 11065000.0,
+        "deduction": 11065000.0,
+        "net_debt": 0.0
+      },
+      "sewer_utility": {
+        "gross_debt": 17125000.0,
+        "deduction": 17125000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 44109063.0,
+        "deduction": 43521123.36,
+        "net_debt": 587939.64
+      }
+    },
+    "net_debt_pct_of_basis": 0.0163,
+    "equalized_valuation_basis": 3609977900.0,
+    "statement_date": "December 31, 2025"
+  },
+  "plumsted_2025": {
+    "source_file": "town_plumsted/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 47,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 1005000.0,
+        "deduction": 1005000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 35258530.24,
+        "deduction": 4482457.87,
+        "net_debt": 30776072.37
+      },
+      "total": {
+        "gross_debt": 36263530.24,
+        "deduction": 5487457.87,
+        "net_debt": 30776072.37
+      }
+    },
+    "net_debt_pct_of_basis": 2.424,
+    "equalized_valuation_basis": 1269389919.67,
+    "statement_date": "December 31, 2025"
+  },
+  "redbank_2025": {
+    "source_file": "town_red_bank/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 86,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 5290000.0,
+        "deduction": 5290000.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 7309232.77,
+        "deduction": 7309232.77,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 29561581.39,
+        "deduction": 324666.69,
+        "net_debt": 29236914.7
+      },
+      "water_sewer_utility": {
+        "gross_debt": 24349532.58,
+        "deduction": 24349532.58,
+        "net_debt": 0.0
+      },
+      "parking_utility": {
+        "gross_debt": 2555000.0,
+        "deduction": 2555000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 69065346.74,
+        "deduction": 39828432.04,
+        "net_debt": 29236914.7
+      }
+    },
+    "net_debt_pct_of_basis": 0.874,
+    "equalized_valuation_basis": 3344092693.33,
+    "statement_date": "December 31, 2025"
+  },
+  "washingtontownshipmorriscounty_2025": {
+    "source_file": "town_washington_morris/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 37,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 27805000.0,
+        "deduction": 27805000.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 8349423.69,
+        "deduction": 8349423.69,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 10313900.0,
+        "deduction": 851770.54,
+        "net_debt": 9462129.46
+      },
+      "total": {
+        "gross_debt": 46468323.69,
+        "deduction": 37006194.23,
+        "net_debt": 9462129.46
+      }
+    },
+    "net_debt_pct_of_basis": 0.249,
+    "equalized_valuation_basis": 3799037887.33,
+    "statement_date": "December 31, 2025"
+  },
+  "shrewsburytownship_2025": {
+    "source_file": "town_shrewsbury_township/2025/2025_Annual_Debt_Statement.xlsm",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied from the statement's summary, in a workbook",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 812066.82,
+        "deduction": 812066.82,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 479979.63,
+        "deduction": 184.14,
+        "net_debt": 479795.49
+      },
+      "total": {
+        "gross_debt": 1292046.45,
+        "deduction": 812250.96,
+        "net_debt": 479795.49
+      }
+    },
+    "net_debt_pct_of_basis": 0.45,
+    "equalized_valuation_basis": 106615738.33,
+    "statement_date": "December 31, 2025"
   }
 }

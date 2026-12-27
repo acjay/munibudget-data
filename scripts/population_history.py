@@ -55,7 +55,10 @@ SCANNED_NAMES = {
     '1205': 'Raritan township',
     '1209': 'Madison township',
     '1309': 'Atlantic township',
+    '1330': 'Matawan township',
+    '1339': 'Raritan township',
     '1347': 'South Belmar borough',
+    '1430': 'Passaic township',
     '1501': 'Barnegat City borough',
     '1507': 'Dover township',
     '1528': 'Ship Bottom-Beach Arlington borough',
@@ -73,6 +76,8 @@ MERGED_PLACES = {
 FORMED_AFTER_SCANS = (
     '0402',  # Audubon Park
     '1324',  # Loch Arbour
+    '1341',  # Roosevelt, incorporated in 1937
+    '1406',  # Chester Borough, incorporated in 1930
 )
 
 # What the state's report calls a town, where it is not the name with its kind.
@@ -115,7 +120,10 @@ RENAMED = {
     '1205': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950)),
     '1209': ('Madison Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
     '1309': ('Atlantic Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
+    '1330': ('Matawan Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
+    '1339': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '1347': ('South Belmar Borough', (1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
+    '1430': ('Passaic Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990)),
     '1501': ('Barnegat City Borough', (1910, 1920, 1930)),
     '1507': ('Dover Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1528': ('Ship Bottom-Beach Arlington Borough', (1930,)),
@@ -124,6 +132,39 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('1339', 1920): 'Part of the town joined Keansburg, formed after 1910.',
+    ('1339', 1930): 'Part of the town joined Keansburg in 1924, and Union Beach was formed from part of it in 1925.',
+    ('1341', 1940): 'Formed from part of Millstone Township in 1937.',
+    ('1345', 1930): 'Formed from part of Shrewsbury Township in 1926.',
+    ('1346', 1910): 'Rumson was formed from part of the town in 1907.',
+    ('1346', 1920): 'Fair Haven was formed from part of the town after 1910.',
+    ('1346', 1930): 'Little Silver was formed from part of the town in 1923, and Shrewsbury Borough in 1926.',
+    ('1353', 1910): 'Formed from part of Eatontown Township in 1908.',
+    ('1401', 1910): 'Part of Boonton Township joined the town in 1906.',
+    ('1402', 1910): 'Part of the town joined the Town of Boonton in 1906.',
+    ('1402', 1930): 'Part of Mountain Lakes was formed from the town in 1924.',
+    ('1403', 1910): 'Formed from part of Pequannock Township in 1901.',
+    ('1406', 1940): 'Formed from part of Chester Township in 1930.',
+    (
+        '1411',
+        1920,
+    ): 'As corrected in 1930, when 217 people at the College of St. Elizabeth were moved to Morris Township.',
+    (
+        '1422',
+        1920,
+    ): 'As corrected in 1930, when 217 people at the College of St. Elizabeth were moved from Florham Park.',
+    ('1415', 1930): 'Formed from part of Pequannock Township in 1922.',
+    ('1416', 1930): 'Formed from part of Pequannock Township in 1922.',
+    ('1430', 1930): 'Harding Township was formed from part of the town in 1922.',
+    ('1431', 1910): 'Butler was formed from part of the town in 1901.',
+    ('1431', 1930): 'Kinnelon and Lincoln Park were formed from parts of the town in 1922, and Riverdale in 1923.',
+    ('1433', 1930): 'Formed from part of Pequannock Township in 1923.',
+    ('1504', 1920): 'Formed from part of Berkeley Township after 1910.',
+    ('1511', 1930): 'Part of Monmouth County joined the town in 1928.',
+    ('1516', 1910): 'Tuckerton was formed from part of the town in 1902.',
+    ('1518', 1930): 'Lakehurst was formed from part of the town in 1921.',
+    ('1524', 1930): 'Formed from part of Brick Township in 1920.',
+    ('1529', 1930): 'Formed from part of Berkeley Township in 1927.',
     ('0102', 1920): 'Parts of Egg Harbor and Galloway townships joined the city after 1910.',
     ('0101', 1930): 'Part of Egg Harbor Township joined the city in 1926.',
     ('0103', 1930): 'The city was called East Atlantic City until 1924, when part of Galloway Township joined it.',

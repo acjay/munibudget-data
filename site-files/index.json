@@ -7,6 +7,12 @@
       "jsonSha256": "c1996b50eb7a72fce5e4235f5a20197835eb7ec126ad15ed570e8ec5e8cf2406"
     },
     {
+      "path": "data/munibudget/Aberdeen-latest-finances-munibudget.json",
+      "sha256": "035367b283011571f1969799ca2e3baf32b7e9497745b184884effac81c0398b",
+      "bytes": 36682,
+      "jsonSha256": "79d1ebeee1f6f03e316b5ba3e716496d78c616139c1b960d793c77fd0b9cbf14"
+    },
+    {
       "path": "data/munibudget/Absecon-latest-finances-munibudget.json",
       "sha256": "b891e7aaf2176deb16e49c51814e7c103f1ec9465140a35e16271f644875cacd",
       "bytes": 28728,
@@ -103,6 +109,12 @@
       "jsonSha256": "05b77ae4e7dcd0004ecb6072da59fac0707629a0e9428536906f7b32a5c5f91d"
     },
     {
+      "path": "data/munibudget/Beachwood-latest-finances-munibudget.json",
+      "sha256": "7fabf26cf6d2b30dc6cbe146908ff2054385c3f216ceae2fc16c16c69190803d",
+      "bytes": 30003,
+      "jsonSha256": "8703217cbb7f2e6a1e899c0ee64fa5ae6b4cf910d903df79c46271e1c2f3d336"
+    },
+    {
       "path": "data/munibudget/Belmar-latest-finances-munibudget.json",
       "sha256": "31b013d664250a7ad6358eea183d3c20deeaaae71f166374de346ac7fb76d1c9",
       "bytes": 24861,
@@ -145,6 +157,18 @@
       "jsonSha256": "2a546c2d223b88e63dd9891438ec0a91b0bcef95e54f1a98956347890224b7e2"
     },
     {
+      "path": "data/munibudget/Boonton-Town-latest-finances-munibudget.json",
+      "sha256": "9521962b829856934df6639048f2391c02ff244ef2f3e229a5818ef974e03945",
+      "bytes": 34026,
+      "jsonSha256": "cb51d3ff705f02a37d0898f11a7d46a56c3b268d2b03b62380756b48a8c6e831"
+    },
+    {
+      "path": "data/munibudget/Boonton-Township-latest-finances-munibudget.json",
+      "sha256": "ea1d079158bfc0c71e9542328711e21d1eb32fab2a3f802f7eb8ec9c4923235b",
+      "bytes": 32031,
+      "jsonSha256": "63ec0ee0a7f3009e03988cfa9e4173076b9791fa7d0c3ad99ba5492ac66c7d7d"
+    },
+    {
       "path": "data/munibudget/Bradley-Beach-latest-finances-munibudget.json",
       "sha256": "efe881ab4656587b59a8a452e922c6551a4d22f304dbbae34a6b1f527c1ec00a",
       "bytes": 16197,
@@ -179,6 +203,12 @@
       "sha256": "06ced1ddaab688dc569a3d6eed0b86b5aa4a5fde491ff6f756bd5ff0e268fe4c",
       "bytes": 17374,
       "jsonSha256": "ccc4dcaaacfc054cff044f87266d424016f17589bce7c8b1ca2a01f54284e62f"
+    },
+    {
+      "path": "data/munibudget/Butler-latest-finances-munibudget.json",
+      "sha256": "ee5015e53457e4a4135602f8004a3f9a311dce150a76817036f79f56f8ed7c8c",
+      "bytes": 31084,
+      "jsonSha256": "8aad0e18ff43d37347b6cef5daf675892f1df81ad29d19b4cd886ee560f2880d"
     },
     {
       "path": "data/munibudget/Camden-latest-finances-munibudget.json",
@@ -235,10 +265,16 @@
       "jsonSha256": "384e20fce43a05dfef686c3cc1bb94a1cf62e12f476405f271b4f45ef407b7f3"
     },
     {
-      "path": "data/munibudget/Chester-latest-finances-munibudget.json",
-      "sha256": "f57228938c83c3545b78c24b2aa2821d98d6a9e4ef7b66795a7f6bdce0c1c9b5",
-      "bytes": 19754,
-      "jsonSha256": "e8e13b2885aeb8b25a3544128c66a1b5dc8a078d3487170d066cd5bea96291ec"
+      "path": "data/munibudget/Chester-Borough-latest-finances-munibudget.json",
+      "sha256": "98f83db8f8f0b05cd9d246505973d6ee03f96b1a9015fbd9f12019f1ff6874d4",
+      "bytes": 18449,
+      "jsonSha256": "1ceee8fbe00b9c399908f838b06a1e9ceb5d6627ac7295bd853aee1d1ec14850"
+    },
+    {
+      "path": "data/munibudget/Chester-Township-latest-finances-munibudget.json",
+      "sha256": "6a6ed223677c895586e92188eeee82195ba979b107ff8d65ee307a4b3d5a8322",
+      "bytes": 19759,
+      "jsonSha256": "6de4ecc389a0c6c0f41d04d3551b35937aac19f9b99a8bacaa71b1159cb10c28"
     },
     {
       "path": "data/munibudget/Clayton-latest-finances-munibudget.json",
@@ -320,9 +356,9 @@
     },
     {
       "path": "data/munibudget/Downe-latest-finances-munibudget.json",
-      "sha256": "1c5e016115b088c5ae95d8c95ac2c3dd6240a5a3d4f771612e8a447afff03f79",
-      "bytes": 27374,
-      "jsonSha256": "b87ec19e15a9ad2891c200bc4172c14d707b2d197942d2318142cddeed82ed83"
+      "sha256": "ea1269d54e1730a1caa0a8c505ce5b9bfa901899930de76f8b1badccd4314d74",
+      "bytes": 27377,
+      "jsonSha256": "bc67f69bef706093c6fb48628c2e22fae11f5c8fcaabc782689f2a6e1f429bcf"
     },
     {
       "path": "data/munibudget/Dunellen-latest-finances-munibudget.json",
@@ -332,9 +368,9 @@
     },
     {
       "path": "data/munibudget/East-Amwell-latest-finances-munibudget.json",
-      "sha256": "7df9ca64dfde04f8b8a260f8ef68afb9b32fec6faef129f379384fafd6adf5c2",
-      "bytes": 27878,
-      "jsonSha256": "cfb4375f50dfb7043ffc95f11c424e469dca6faf17b0e4ffd074680e53a81198"
+      "sha256": "4f9f7971a15fa7085cd4abc5179e99d3c4dcbfc146b2086d29e8ea387ea8e0b8",
+      "bytes": 27880,
+      "jsonSha256": "7c12dfee39710c87535e96493f9e530fea9fdad43fcaab31b259eeea793a910a"
     },
     {
       "path": "data/munibudget/East-Brunswick-latest-finances-munibudget.json",
@@ -392,9 +428,9 @@
     },
     {
       "path": "data/munibudget/Englishtown-latest-finances-munibudget.json",
-      "sha256": "fa8d79250d4b1c720abc9873632aca02cf40f6e9a42a564278f03a57b7381d8e",
-      "bytes": 33849,
-      "jsonSha256": "3fe0ac9e8bfed14aac0175ead27ff0400ef49a505f9ad0e0cebd2fcf961401dc"
+      "sha256": "ba63da07f967077e32418c04cb72cc3114adcb9ed1e20d700c30b901abc51b93",
+      "bytes": 33852,
+      "jsonSha256": "e60d88e688ee0d9544afe0048072d4c12954e23fd72219076e77099aeebf1788"
     },
     {
       "path": "data/munibudget/Essex-Fells-latest-finances-munibudget.json",
@@ -431,6 +467,12 @@
       "sha256": "852e716d3ccfd51597ee78095a44badb0df83d8446b6176aeb7f40adff96ad82",
       "bytes": 33527,
       "jsonSha256": "d9caafb35fc5bc39c83988aa062edc4aed953bbc9f4921e48d3ddb6c1cea0e9f"
+    },
+    {
+      "path": "data/munibudget/Florham-Park-latest-finances-munibudget.json",
+      "sha256": "a2df8aad168be999b35cc9ae87e24114efadb9e4e2e6b89d612cdd1963a9fcff",
+      "bytes": 35269,
+      "jsonSha256": "7cdf7ce667cf08491fb032bb0d682568be5c3503cfc3a8ee6ac484723b533797"
     },
     {
       "path": "data/munibudget/Fort-Lee-latest-finances-munibudget.json",
@@ -529,6 +571,12 @@
       "jsonSha256": "616380c0b875fa031df22a7411a63de79e88f5f82d39a18ee4e264286b08ac94"
     },
     {
+      "path": "data/munibudget/Hazlet-latest-finances-munibudget.json",
+      "sha256": "5d00aea2d7c645ac9b9522a9a306ae15526c07b970591bbaaf50219a2758f9b2",
+      "bytes": 29989,
+      "jsonSha256": "b9eb3ef5946f8fe4acbd10d5b80a5d0d89e06cb5164124a8f5336832c094ef9b"
+    },
+    {
       "path": "data/munibudget/Helmetta-latest-finances-munibudget.json",
       "sha256": "c3c61313eb3432c090793848f90ff5e5b1d624a12329e8407608d73714a30356",
       "bytes": 24301,
@@ -559,6 +607,18 @@
       "jsonSha256": "1b11086898d57f31ec188273bef79d1b0d0c461956a6c0a715ccdee88df98476"
     },
     {
+      "path": "data/munibudget/Island-Heights-latest-finances-munibudget.json",
+      "sha256": "bfdb6dfbf27fc9310901a50a490aa1d00d1e840a4e53b7f6d84b9a375846083e",
+      "bytes": 34229,
+      "jsonSha256": "5c19f50bcf0baee6209ee0a088a2cb6f9bf00c7f27ee6e915f54dd90dee1ed0e"
+    },
+    {
+      "path": "data/munibudget/Jackson-latest-finances-munibudget.json",
+      "sha256": "989048ee98af2a72711a92d15464d6de037e4d710e4a7c45bb0f0101f1243247",
+      "bytes": 36586,
+      "jsonSha256": "32a3800bddb2e4315046f93649a4b0faa5f33674e34b1c7008a76a1f9f1473b0"
+    },
+    {
       "path": "data/munibudget/Jamesburg-latest-finances-munibudget.json",
       "sha256": "c448efb075472da6113a4049d77b23c49fb03e4a3091307ca3cd0d258f6a03ee",
       "bytes": 33371,
@@ -575,6 +635,12 @@
       "sha256": "5ea11e1c98014788b379bf8b5813c2b75904cee713e0fafebceab34aff213e84",
       "bytes": 30300,
       "jsonSha256": "04ce4e96cd9beee4883ac682feacc691809887fd6d0b6debab5303c89a31a9c1"
+    },
+    {
+      "path": "data/munibudget/Kinnelon-latest-finances-munibudget.json",
+      "sha256": "3356c78ca78ee4c31487f2e420eb2cb06c5ac949145d9e8b678e316d27a021ba",
+      "bytes": 33812,
+      "jsonSha256": "85be42f926d0555b9692210709695ae9779d44ffd353a279fdfaa1dfc0843d1b"
     },
     {
       "path": "data/munibudget/Lake-Como-latest-finances-munibudget.json",
@@ -619,6 +685,12 @@
       "jsonSha256": "073b06d6c107dd9f82a69239e52119451075e27d70cef4ef75adeb23e65e2e5a"
     },
     {
+      "path": "data/munibudget/Lincoln-Park-latest-finances-munibudget.json",
+      "sha256": "860e7fb1980f1063296fc3c9aea411375d00dd9bd7f2c0b775062243530c4a8d",
+      "bytes": 35167,
+      "jsonSha256": "9e58c3068d3ec914e6c6138e19c73840b6a2d1fcecfebe259271c8d1f532e047"
+    },
+    {
       "path": "data/munibudget/Lindenwold-latest-finances-munibudget.json",
       "sha256": "440c1c055cb94de3f5b9d705d61c649581dd1dfc6626cf4d628dc336d82184e0",
       "bytes": 35062,
@@ -629,6 +701,12 @@
       "sha256": "5bd699eb63d9505e9acb898de24242dcddf08de9cc0bf75be55b99b0d2f2bad4",
       "bytes": 33685,
       "jsonSha256": "03083706d01b496076b3b93299040752d9f31c37e45ce65816866c55c22a53c2"
+    },
+    {
+      "path": "data/munibudget/Little-Egg-Harbor-latest-finances-munibudget.json",
+      "sha256": "c780fa2f52db4f3e3be7b8dc373f98a47b520591e62dcde71163604ba10fcbc9",
+      "bytes": 34598,
+      "jsonSha256": "af9b88f82d05411a370dd4b312baae695ea26eaada7772dc9a1d07f41445d909"
     },
     {
       "path": "data/munibudget/Little-Ferry-latest-finances-munibudget.json",
@@ -665,6 +743,12 @@
       "sha256": "5ad5d8d96b990ffd420c2ee0907e67eeefcc810aa2f77f0ec9349535390efb9f",
       "bytes": 18187,
       "jsonSha256": "0938d246ffd01e3fc816f5ebcfb58909af2cd22341fe5db40f2c525eadee5666"
+    },
+    {
+      "path": "data/munibudget/Long-Hill-latest-finances-munibudget.json",
+      "sha256": "58c6df37724f3175a1ac7d9dcfda4ba4d6ddad65679fb6c62441c27791063a52",
+      "bytes": 34340,
+      "jsonSha256": "3cea56836c1e9698e97555f3313010ebafb31cb23a3375c733eb96a37ecdf816"
     },
     {
       "path": "data/munibudget/Longport-latest-finances-munibudget.json",
@@ -707,6 +791,12 @@
       "sha256": "d38d3ab75b2111d1981fee38b6612aa4b957aff07c588f0094303ca1ddce84c7",
       "bytes": 17436,
       "jsonSha256": "377e588610aff9bb24173662241fca4fce7578bcc02640da2f5ebf308375c966"
+    },
+    {
+      "path": "data/munibudget/Manchester-latest-finances-munibudget.json",
+      "sha256": "ab395a81842da69c4769de54db066f3c7c1aa8bf67890e93af64ad7642ffcdf4",
+      "bytes": 37129,
+      "jsonSha256": "65ff6a4d97e988c322660178d33679ebd2253002523988f14519ee641f4acef2"
     },
     {
       "path": "data/munibudget/Mansfield-latest-finances-munibudget.json",
@@ -829,6 +919,12 @@
       "jsonSha256": "ca0e6c71b2f98e286d6f1c192632efc1175c2df01955580b735c3535ec36d745"
     },
     {
+      "path": "data/munibudget/Montville-latest-finances-munibudget.json",
+      "sha256": "cf77701136526328e4537a36562d2ebdc24960318aa500e05770e1bce9c779f5",
+      "bytes": 38726,
+      "jsonSha256": "f6bf517711338ae82b064075be1e7ce8f5781e47a2daaef6f509f1e2139800cd"
+    },
+    {
       "path": "data/munibudget/Moonachie-latest-finances-munibudget.json",
       "sha256": "59e1ceb83b57e7db15c898e6ea5749566697acf42be2168bb9b6ae5e54381e4a",
       "bytes": 32418,
@@ -839,6 +935,12 @@
       "sha256": "28c633a8b9ae02ac200bda87fef03f9ecd6f6e7e14fe3dcd1007411b51fc0b99",
       "bytes": 30574,
       "jsonSha256": "0d0332c2456733f31777ac498eadb34e81bcaa9b65b8fbad8d19d4836dc99bb8"
+    },
+    {
+      "path": "data/munibudget/Morris-latest-finances-munibudget.json",
+      "sha256": "752a1338eca456d4a3769a3793fc0a370f4831afceb16ae6b0a694e90a2fee6c",
+      "bytes": 36430,
+      "jsonSha256": "dde695f1d3e4206f8239ec00d208bd4bc78b30721dae67e274ed657edc619f7a"
     },
     {
       "path": "data/munibudget/Mount-Laurel-latest-finances-munibudget.json",
@@ -931,6 +1033,12 @@
       "jsonSha256": "2379f6b9a286110377b51958cfccdbd0e23e2d5be57ebf1af39948562c6074cd"
     },
     {
+      "path": "data/munibudget/Ocean-latest-finances-munibudget.json",
+      "sha256": "ec828385ed8df40f32faab1d8cfecb2f1d3ffbb028eb27b8ff3ee59a8701b45e",
+      "bytes": 33233,
+      "jsonSha256": "3f897f1c6cc1fd61055fd4e0be51db35fed65137c776792d4be48e52ccb0f7f6"
+    },
+    {
       "path": "data/munibudget/Old-Bridge-latest-finances-munibudget.json",
       "sha256": "d902416ae33f1c9da446331c91c41b6bf44b0662031888feb9cdf95c4188d090",
       "bytes": 34326,
@@ -956,9 +1064,9 @@
     },
     {
       "path": "data/munibudget/Paramus-latest-finances-munibudget.json",
-      "sha256": "19c13b7e54de15484b74333c4e875df5100bf52764e48527a4c017b29bf83c3b",
-      "bytes": 37624,
-      "jsonSha256": "911653880b9cfd816de30b2932e65236a67676f7c8cb9f0f45791fb175c9247b"
+      "sha256": "521df09c33b5990e5a68ca78a4339d211af42baff1cf45c741e0504f5b7a9118",
+      "bytes": 37627,
+      "jsonSha256": "58b31332bc67eec6d3f998be98a591a93396f1b7d05601f142831fcfceed531a"
     },
     {
       "path": "data/munibudget/Passaic-latest-finances-munibudget.json",
@@ -968,9 +1076,9 @@
     },
     {
       "path": "data/munibudget/Paterson-latest-finances-munibudget.json",
-      "sha256": "12ac1534a886434b0db24b68e38b7fa393c15aaf8c27685fb712ab81b1d786a4",
-      "bytes": 37854,
-      "jsonSha256": "8eb312e0e7920a3e39307ca249c28a8886afd80578b8be0b6c9f695a3c602f1c"
+      "sha256": "1e8d3c4bff45bf1d1ab755176fa3f65795739867a6e06c2fb0d53d521661cff3",
+      "bytes": 37857,
+      "jsonSha256": "33c5ab6e433dec067ee7bddf2db6a78d6a61f5c75d89d70375f63ebb2ef87e24"
     },
     {
       "path": "data/munibudget/Paulsboro-latest-finances-munibudget.json",
@@ -997,6 +1105,12 @@
       "jsonSha256": "2cbd6194f2a7b43e1615f48100845ac2cf7341be0cccf0d026287a0d3c9ffbaa"
     },
     {
+      "path": "data/munibudget/Pequannock-latest-finances-munibudget.json",
+      "sha256": "db8c29132c2c65b27b76e66f8067477fe7e4a99e2adb3dddc196bc1c47a72345",
+      "bytes": 38355,
+      "jsonSha256": "93be2a4c0ab2f520601e4e360ca2e186235194cde5dd00d4380d7fcc742a5fbe"
+    },
+    {
       "path": "data/munibudget/Perth-Amboy-latest-finances-munibudget.json",
       "sha256": "f5c45a02d41af7d5dbf8b6905dde72c72dacfaaa93998c85d8fea532b6129795",
       "bytes": 27381,
@@ -1021,10 +1135,22 @@
       "jsonSha256": "78d7b9b16d900191a359faf323a603cb3b05600275ccdfb222ee2fe4c5e5f19c"
     },
     {
+      "path": "data/munibudget/Plumsted-latest-finances-munibudget.json",
+      "sha256": "68e036b6cf649ce1df54f0e3a247ff1c28afecb1e2a3b778c7db8ae9778e3ea8",
+      "bytes": 32764,
+      "jsonSha256": "485bf146cd4f78fd983312e163d6c33b54ffba5c7f5d983652f373eb934e8ce6"
+    },
+    {
       "path": "data/munibudget/Point-Pleasant-Beach-latest-finances-munibudget.json",
       "sha256": "bce341e0a9ae0a831338b4a03cee4f134e923067262fec675cc1a18602629879",
       "bytes": 17988,
       "jsonSha256": "cb57495a866974f254e33e989a3a0ee2aa51e28c0926b9c26153f9eed4da67ce"
+    },
+    {
+      "path": "data/munibudget/Point-Pleasant-latest-finances-munibudget.json",
+      "sha256": "4c724f07a4e6a0a764cf61027f64d7a70a149f1f9436e39b21414348724dcb6e",
+      "bytes": 35028,
+      "jsonSha256": "a9460ac98b0421f1dd2c64bfcc387842cb56ebd8b641ba2fc0dd60f9204a0374"
     },
     {
       "path": "data/munibudget/Port-Republic-latest-finances-munibudget.json",
@@ -1040,15 +1166,21 @@
     },
     {
       "path": "data/munibudget/Prospect-Park-latest-finances-munibudget.json",
-      "sha256": "16cb48d1cf0169675efce8ea916e0b3379f148df2d9042d1a7d3a2243ba4a5bf",
-      "bytes": 34430,
-      "jsonSha256": "2c190c6ddd1b397c2178ec9e8768e4ef13ddb338ab9ac6d15cf1710a14bab3e3"
+      "sha256": "0b4646ae4acb2f4b683b862bb73ced8f8c97fd747c1aed24126c0f3c9a2f3bdf",
+      "bytes": 34433,
+      "jsonSha256": "a0a001b63deb8c3fc17651d1a2966b5b714cd17dba827264c2b7f65d6d41345b"
     },
     {
       "path": "data/munibudget/Ramsey-latest-finances-munibudget.json",
       "sha256": "9bcebe233bca03f43d9509aa9f7ca63d0a7337323b8a7610ad4ab59f4632f99d",
       "bytes": 36200,
       "jsonSha256": "b00a43d03ff415f95a3cdbb73584ba86da06c9915ef1c523a1461b626adb7198"
+    },
+    {
+      "path": "data/munibudget/Red-Bank-latest-finances-munibudget.json",
+      "sha256": "6fa0df69e38cc03f5508dfb4d32a6509d849de778a4d94eb822bc796b7a6b9a1",
+      "bytes": 41574,
+      "jsonSha256": "4273106dca954dc02ecfd110f10015faf1f76f7839a4fd86c93653cccdccbb22"
     },
     {
       "path": "data/munibudget/Ridgefield-latest-finances-munibudget.json",
@@ -1075,6 +1207,12 @@
       "jsonSha256": "eac84c8e51945a53757be50fe3467f4952860c16800d3712fbdaf16bcc17c9fe"
     },
     {
+      "path": "data/munibudget/Riverdale-latest-finances-munibudget.json",
+      "sha256": "60a1ce28d1c5119a2663c55dcb0433c7d71500f39498bac7cb69540b7501ca02",
+      "bytes": 23674,
+      "jsonSha256": "546183d234bf5c6b2330d9438bd1f7b7235a27c6fc95b4f845d6140c8b20eace"
+    },
+    {
       "path": "data/munibudget/Rochelle-Park-latest-finances-munibudget.json",
       "sha256": "e2fd78b51b32a2e11d5ceded608ff0a6c01f307c23343944f4afaaa301bb38be",
       "bytes": 32801,
@@ -1091,6 +1229,18 @@
       "sha256": "8b1fd976f9928268fb558f94a522df301b51d3ade23620157fd6c9abedb80089",
       "bytes": 22102,
       "jsonSha256": "d51cc5afae119913ef3a8af46e71d3608c0da4947428bff9cc5a114c0d3b2975"
+    },
+    {
+      "path": "data/munibudget/Roosevelt-latest-finances-munibudget.json",
+      "sha256": "fd5f090e662418bd2e5400cde7dafd0ca9a4fd223e0cc50da23783f7b86e158c",
+      "bytes": 27001,
+      "jsonSha256": "05091f7595281a5e81330283590fe7dedd5e0151495b44fdde1688657f2f4246"
+    },
+    {
+      "path": "data/munibudget/Roxbury-latest-finances-munibudget.json",
+      "sha256": "4c66980478674ce9e62d148921574705c9bf9d6001c5ff422d5d982e6976085a",
+      "bytes": 34443,
+      "jsonSha256": "7b3622ff2b3ab24b2c7ec40361bb7d230ad7a98b1c99099859eb41c4372831dc"
     },
     {
       "path": "data/munibudget/Rumson-latest-finances-munibudget.json",
@@ -1183,6 +1333,18 @@
       "jsonSha256": "7f7fe48c8d0c0af42a2c0883256209257800313755b195080bbc1d7f5c3e6014"
     },
     {
+      "path": "data/munibudget/Shrewsbury-Borough-latest-finances-munibudget.json",
+      "sha256": "4b752004c854f47c7dc8d1e48fb4cf2b915b94cf1ea468d03aff12c60018ff66",
+      "bytes": 31589,
+      "jsonSha256": "7cd154a5b3d22edb788fe41094ac157c11dce74a8818d49742fff71f3d689618"
+    },
+    {
+      "path": "data/munibudget/Shrewsbury-Township-latest-finances-munibudget.json",
+      "sha256": "29e3ba9f135eb182770a36ca1b5b8ee6683498cd95d797cada2d8e52388eb59b",
+      "bytes": 26494,
+      "jsonSha256": "ab9bea1f611de386b04915a392c6ac1621175e0f91912188059c863ec92ab0f3"
+    },
+    {
       "path": "data/munibudget/Somerdale-latest-finances-munibudget.json",
       "sha256": "c2283763b99b85dc8b72ace682c6bb7112f66243ecdec3324eddc245c672ed69",
       "bytes": 31124,
@@ -1223,6 +1385,12 @@
       "sha256": "37abc6e73a2c682cca36d0c3e9e774dc9151fafbcc00df60b2f5743a1dbbba24",
       "bytes": 24829,
       "jsonSha256": "c23caeab845300a1cf66a47a9cbc6ca8314e5e7906efba0d741ac406f8585be7"
+    },
+    {
+      "path": "data/munibudget/South-Toms-River-latest-finances-munibudget.json",
+      "sha256": "0d0a62583484f6a8e247b52e22c46364aac21d962144bafc3b57106f17d72dd9",
+      "bytes": 31565,
+      "jsonSha256": "22f226d92b9c21f88d55557bc4ccc71f23a6675233ec472612e980c6c8ea1d6d"
     },
     {
       "path": "data/munibudget/Southampton-latest-finances-munibudget.json",
@@ -1292,9 +1460,9 @@
     },
     {
       "path": "data/munibudget/Trenton-latest-finances-munibudget.json",
-      "sha256": "1909296328d0a653d4cf1affdf1400c3632788bf2951c2f332e1054c92e9a5ad",
-      "bytes": 48165,
-      "jsonSha256": "097f9f7f91d484db7bd0e1c38d0d65f8880277e590b5f8187873d50cf9bdd286"
+      "sha256": "bfa50b30768a598246229fbd6b6f04f556c8c15d96357d1b8d852e5d1157fe5c",
+      "bytes": 48167,
+      "jsonSha256": "2612798b574e53385f9fdd73393cc052b6dbc922a60a73da52960bc307851654"
     },
     {
       "path": "data/munibudget/Union-City-latest-finances-munibudget.json",
@@ -1363,6 +1531,12 @@
       "jsonSha256": "df4bd97e61e0282be56001bff3d417ebd79f74424e2fd24dc416a389a22ca12f"
     },
     {
+      "path": "data/munibudget/Washington-Township-Morris-County-latest-finances-munibudget.json",
+      "sha256": "ce7a30c19ca1720cc74293799746c2006e637806979b70b5f6d06f2bb466a76f",
+      "bytes": 33335,
+      "jsonSha256": "38010005a3fa3d4f6cde1450c9526882ea32ff2209cedf7671f4fa1b8c7cdc88"
+    },
+    {
       "path": "data/munibudget/West-Caldwell-latest-finances-munibudget.json",
       "sha256": "9b3757f2d53ba6e09d78d27d40920eb8163b389bf4a87e91af0ba51e4fda4e85",
       "bytes": 36213,
@@ -1373,6 +1547,12 @@
       "sha256": "277e12d16426cd0e477f27ee53f2543956a7cff8624657c9ed30588c52c7a7d1",
       "bytes": 19378,
       "jsonSha256": "d98e9c12b4f3c597bb88375cc031113ca0f7cbc386280d04fc1fea114281a13b"
+    },
+    {
+      "path": "data/munibudget/West-Long-Branch-latest-finances-munibudget.json",
+      "sha256": "df037c60c1ca7aebdc7c66db9d28c8e53fa0531405f9b5fd32305173667f4086",
+      "bytes": 33605,
+      "jsonSha256": "c3be7c08bbb5d7c61f50af15b30ba7d0679475f7545b8caed978e0f2e22abc3c"
     },
     {
       "path": "data/munibudget/West-Wildwood-latest-finances-munibudget.json",
@@ -1418,9 +1598,9 @@
     },
     {
       "path": "data/munibudget/Winslow-latest-finances-munibudget.json",
-      "sha256": "9987e1be03db52d87961320117ffa4e9112fbbe6d6e1870935955c1b0c0e5592",
-      "bytes": 29278,
-      "jsonSha256": "15c982e88a18ee7522900effc31528e91714e7fbe24f34ce7e2103fc39e65c36"
+      "sha256": "1673866c1212e2a7093ee6514a20ea57e3711dd70a9177e45b628f0a8819c64e",
+      "bytes": 29281,
+      "jsonSha256": "cdc52d373b4663eee26a74cc990a90e178dec90fc60c73bd20b3326d77f08272"
     },
     {
       "path": "data/munibudget/Woodbine-latest-finances-munibudget.json",

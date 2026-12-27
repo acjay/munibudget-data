@@ -2571,6 +2571,146 @@
         "read": "2,/29,140.16",
         "printed": "2,729,140.16"
       }
+    ],
+    "town_morris_township/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 18,
+        "line": "08-110",
+        "read": "450,000.00",
+        "printed": "150,000.00"
+      },
+      {
+        "page": 18,
+        "line": "08-112",
+        "read": "480,000.00",
+        "printed": "180,000.00"
+      },
+      {
+        "page": 18,
+        "line": "35,000.00",
+        "read": "35,000.00",
+        "printed": "Fire UFS Fees  08-120                                       35,000.00"
+      },
+      {
+        "page": 28,
+        "line": "10-505",
+        "read": "2.3!9.47",
+        "printed": "3,379.47"
+      },
+      {
+        "page": 30,
+        "line": "08-120",
+        "read": "161(909.51",
+        "printed": "161,909.51"
+      },
+      {
+        "page": 33,
+        "line": "20-110",
+        "read": "300.00",
+        "printed": "500.00"
+      },
+      {
+        "page": 33,
+        "line": "posto",
+        "read": "posto",
+        "printed": "20-110"
+      },
+      {
+        "page": 33,
+        "line": "20-1202",
+        "read": "20-1202",
+        "printed": "20-120 2"
+      },
+      {
+        "page": 33,
+        "line": "20-130",
+        "read": "210,14 15.84",
+        "printed": "210,115.84"
+      },
+      {
+        "page": 36,
+        "line": "25-252",
+        "read": "43,850.00",
+        "printed": "14,600.00            13,850.00"
+      },
+      {
+        "page": 36,
+        "line": "25-244",
+        "read": "36,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 36,
+        "line": "25-265",
+        "read": "2,876,560.27",
+        "printed": "2,476,560.27"
+      },
+      {
+        "page": 37,
+        "line": "90,045.51",
+        "read": "90,045.51",
+        "printed": "Salaries and Wages     26-310  1           90,945.51"
+      },
+      {
+        "page": 37,
+        "line": "95,200.00",
+        "read": "95,200.00",
+        "printed": "55,200.00"
+      },
+      {
+        "page": 37,
+        "line": "56,858.26",
+        "read": "500.00",
+        "printed": "Other Expenses     26-325  2            53,500.00"
+      },
+      {
+        "page": 37,
+        "line": "813,587.18",
+        "read": "15   1",
+        "printed": "26-315   1"
+      },
+      {
+        "page": 39,
+        "line": "168,000.00",
+        "read": "168,000.00",
+        "printed": "Electricity      31-430    2            168,000.00"
+      },
+      {
+        "page": 39,
+        "line": "31-435",
+        "read": "460,000.00",
+        "printed": "160,000.00"
+      },
+      {
+        "page": 48,
+        "line": "2.232,565.00",
+        "read": "2.232,565.00",
+        "printed": "Police and Firemen's Retirement System of NJ      36-475         2,232,555.00"
+      },
+      {
+        "page": 58,
+        "line": "34-3052",
+        "read": "34-3052            2241 296.95",
+        "printed": "34-305 2        2,241,296.95"
+      },
+      {
+        "page": 33,
+        "line": "32,645.00             32,645.00",
+        "read": "Other Expenses",
+        "printed": "Other Expenses     20-135  2"
+      },
+      {
+        "page": 33,
+        "line": "20-135-",
+        "read": "20-135-        2",
+        "printed": "2"
+      },
+      {
+        "page": 33,
+        "line": "aaanne eee",
+        "read": "aaanne eee",
+        "printed": "Computer Information Technology"
+      }
     ]
   }
 }

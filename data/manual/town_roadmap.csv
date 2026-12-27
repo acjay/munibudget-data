@@ -371,13 +371,13 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1350,Union Beach Borough,Monmouth,scan,11,https://www.unionbeachnj.gov/ubnj/Administration/Financial%20Information/,https://www.unionbeachnj.gov/ubnj/Administration/Financial%20Information/2025%20Municipal%20Budget.pdf?1798339890,
 1351,Upper Freehold Township,Monmouth,reconcile,13,https://uftnj.com/departments/Finance/,https://uftnj.com/departments/finance/,"Its budget page was found, but the file could not be opened automatically; For 2025, the state database has $4,122,270 of property tax for the town, and the levy is $4,284,504"
 1352,Wall Township,Monmouth,scan,11,https://www.wallnj.gov/751/Budgets-Audits-and-More,https://www.wallnj.gov/DocumentCenter/View/16600/2025-Municipal-Budget---Adopted-PDF,
-1353,West Long Branch Borough,Monmouth,text,5,https://www.westlongbranch.org/1283/Proposed-Adopted-Budgets,https://www.westlongbranch.org/DocumentCenter/View/1992/2025-Adopted-Municipal-Budget,
+1353,West Long Branch Borough,Monmouth,text,5,https://www.westlongbranch.org/1283/Proposed-Adopted-Budgets,https://www.westlongbranch.org/DocumentCenter/View/1992/2025-Adopted-Municipal-Budget,"No debt statement, audit or financial statement was found on its website"
 1401,Boonton Town,Morris,text,5,https://www.boonton.org/207/Budget-Summaries,https://www.boonton.org/DocumentCenter/View/6394/2025-Adopted-Budget,
-1402,Boonton Township,Morris,text,5,https://www.boontontownship.com/municipal-budget,https://www.boontontownship.com/media/Departments/finance%20department/2025%20Municipal%20Budget.pdf,
+1402,Boonton Township,Morris,text,5,https://www.boontontownship.com/municipal-budget,https://www.boontontownship.com/media/Departments/finance%20department/2025%20Municipal%20Budget.pdf,"No debt statement, audit or financial statement was found on its website"
 1403,Butler Borough,Morris,text,5,https://www.butlerborough.com/cn/FormCenter/?tpid=19247&DID=585,https://www.butlerborough.com/documents/2025%20Adopted%20Budget.pdf,
 1404,Chatham Borough,Morris,,,,,
 1405,Chatham Township,Morris,,,,,
-1406,Chester Borough,Morris,text,5,https://www.chesterborough.org/forms-documents/forms/financial-documents/2025,https://www.chesterborough.org/forms-documents/forms/financial-documents/2025/693-2025-budget/file,
+1406,Chester Borough,Morris,text,5,https://www.chesterborough.org/forms-documents/forms/financial-documents/2025,https://www.chesterborough.org/forms-documents/forms/financial-documents/2025/693-2025-budget/file,The website refuses scripts
 1407,Chester Township,Morris,scan,9,https://drive.google.com/drive/folders/0BzfNq4BnE5lGb19fNVgxT1AxeVU?resourcekey=0-s1TIQDUgi5DWnd3kKQiRrA&usp=sharing,,Its documents are in a separate document portal
 1408,Denville Township,Morris,by hand,16,https://www.denvillenj.gov/departments/municipal_budget.php,,No recent budget was found on its website
 1409,Dover Town,Morris,text,8,https://www.dover.nj.us/cn/FormCenter/?tpid=18701,https://www.dover.nj.us/FCpdf/2025%20Introduced%20Budget%281%29%2Epdf,Only an introduced budget was found for 2025
@@ -407,7 +407,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1433,Riverdale Borough,Morris,text,5,https://www.riverdalenj.gov/,https://www.riverdalenj.gov/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
 1434,Rockaway Borough,Morris,scan,11,https://www.rockawayborough.org/departments/finance/,https://www.rockawayborough.org/departments/finance/2025Budget-Adopted.pdf,
 1435,Rockaway Township,Morris,scan,11,https://www.rockawaytownship.org/Archive.aspx?AMID=37,https://www.rockawaytownship.org/Archive.aspx?ADID=396,
-1436,Roxbury Township,Morris,text,5,https://www.roxburynj.us/199/Municipal-Budget-Information,https://www.roxburynj.us/DocumentCenter/View/6947/2025-Adopted-Budget,
+1436,Roxbury Township,Morris,text,5,https://www.roxburynj.us/199/Municipal-Budget-Information,https://www.roxburynj.us/DocumentCenter/View/6947/2025-Adopted-Budget,No debt statement was found on its website
 1437,Victory Gardens Borough,Morris,by hand,16,https://www.victorygardensnj.gov/budget/,,No recent budget was found on its website
 1438,Washington Township,Morris,text,5,https://www.wtmorris.org/index.php/government/budgets-audits,https://www.wtmorris.org/media/attachments/2025/05/30/1438_adoptbudget_2025_website.pdf,
 1439,Wharton Borough,Morris,text,8,https://www.whartonnj.com/index.php/departments/finance,https://www.whartonnj.com/media/attachments/2025/03/11/1439_introbudget_2025-1.pdf,Only an introduced budget was found for 2025

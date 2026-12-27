@@ -49,6 +49,10 @@ SPACE_BEFORE_COMMA = re.compile(r'(?<=\d) ,')
 # rewritten with its cents, ending where it ended before.
 BARE_AMOUNT = re.compile(r'(?<=\d{2}-\d{3})(?P<gap>\s{4,})(?P<whole>\d{4,6})(?=\s{2,}[\d,]+\.\d\d(?!\d))')
 
+# The same on a line without a code, where the other columns are empty: "HISTORIC PRESERVATION GRANT    360    -    -"
+# (Kinnelon). A single digit there is a kind of expense: 1 for salaries, 2 for other expenses.
+BARE_AMOUNT_BEFORE_DASHES = re.compile(r'(?<=[A-Za-z]{3})(?P<gap>\s{4,})(?P<whole>\d{2,6})(?=\s{2,}-\s{2,}-)')
+
 # A line that names only the kind of expense, under a department's heading.
 EXPENSE_KIND = re.compile(r'(?:Salaries\s*(?:&|and)\s*Wages|Other Expenses?)', re.IGNORECASE)
 
@@ -149,7 +153,10 @@ def repair_line(line: str) -> str:
     """The line with codes and amounts written in the usual way."""
     line = DOTTED_CODE.sub(lambda match: f'{match["group"]}-{match["account"]} ', SPACE_BEFORE_COMMA.sub(',', line))
 
-    return BARE_AMOUNT.sub(lambda match: f'{int(match["whole"]):,}.00'.rjust(len(match[0])), line)
+    for bare_amount in (BARE_AMOUNT, BARE_AMOUNT_BEFORE_DASHES):
+        line = bare_amount.sub(lambda match: f'{int(match["whole"]):,}.00'.rjust(len(match[0])), line)
+
+    return line
 
 
 def tidy_label(label: str) -> str:

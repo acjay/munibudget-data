@@ -149,5 +149,67 @@
     "excess_from_operations": 5142442.62,
     "appropriated_in_budget_cash": 3850000.0,
     "closing_balance_dec31": 13563039.67
+  },
+  "camden_2025": {
+    "year": 2025,
+    "source_file": "town_camden/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 101252316.61,
+    "excess_from_operations": 21035038.15,
+    "appropriated_in_budget_cash": 27283630.0,
+    "closing_balance_dec31": 95003724.76
+  },
+  "passaic_2025": {
+    "year": 2025,
+    "source_file": "town_passaic/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 32206326.0,
+    "excess_from_operations": 10110115.0,
+    "appropriated_in_budget_cash": 13400000.0,
+    "closing_balance_dec31": 28916441.0
+  },
+  "bayonne_2025": {
+    "year": 2025,
+    "source_file": "town_bayonne/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 10765790.0,
+    "excess_from_operations": 13648539.0,
+    "appropriated_in_budget_cash": 7932992.0,
+    "closing_balance_dec31": 16481337.0
+  },
+  "trenton_2024": {
+    "year": 2024,
+    "source_file": "town_trenton/2024/2024_Audit_Report.pdf",
+    "source_page": 27,
+    "read_from": "text",
+    "opening_balance_jan1": 37954579.38,
+    "excess_from_operations": 12033868.86,
+    "appropriated_in_budget_cash": 18500000.0,
+    "closing_balance_dec31": 31488448.24
+  },
+  "paterson_2024": {
+    "year": 2024,
+    "source_file": "town_paterson/2024/2024_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 19750326.0,
+    "excess_from_operations": 0.0,
+    "appropriated_in_budget_cash": 1844103.0,
+    "closing_balance_dec31": 17906223.0,
+    "note": "The year ended with a deficit of $808,473, which is charged to a later budget and so did not reduce the surplus."
+  },
+  "elizabeth_2025": {
+    "year": 2025,
+    "source_file": "town_elizabeth/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 91169195.59,
+    "excess_from_operations": 51703531.43,
+    "appropriated_in_budget_cash": 57000000.0,
+    "closing_balance_dec31": 85872727.02,
+    "fiscal_year_note": "Elizabeth reports on a fiscal year ending June 30, so the balances are those of July 1, 2024 and June 30, 2025."
   }
 }

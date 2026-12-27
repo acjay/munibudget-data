@@ -41,6 +41,8 @@ UNLABELED_LINE_NOTE = (
 FISCAL_YEAR_TOWNS = {
     '0409': 'Cherry Hill budgets by state fiscal year (July to June), so its 2025 budget is for July 2024 to June 2025, '
     'and the levy, for the calendar year, draws on two budgets',
+    '2004': 'Elizabeth budgets by state fiscal year (July to June), so its 2025 budget is for July 2024 to June 2025, '
+    'and the levy, for the calendar year, draws on two budgets',
     '1215': 'North Brunswick budgets by state fiscal year (July to June), so its 2025 budget is for July 2024 to June '
     '2025, and the levy, for the calendar year, draws on two budgets',
 }

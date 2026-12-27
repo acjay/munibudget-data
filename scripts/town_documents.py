@@ -778,7 +778,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_camden/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_camden/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
     # East Orange
@@ -787,6 +790,9 @@ TOWN_DOCUMENTS = {
             2024: 'town_east_orange/2024/2024_Adopted_Budget.pdf',
             2025: 'town_east_orange/2025/2025_Adopted_Budget.pdf',
             2026: 'town_east_orange/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_east_orange/2025/2025_Annual_Financial_Statement.pdf',
         },
         debt_statements={
             2025: 'town_east_orange/2025/2025_Annual_Debt_Statement.pdf',
@@ -800,7 +806,10 @@ TOWN_DOCUMENTS = {
             2026: Scan('town_bayonne/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
-            2025: 'town_bayonne/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
     # Jersey City
@@ -824,6 +833,12 @@ TOWN_DOCUMENTS = {
             2025: Scan('town_trenton/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_trenton/2026/2026_Adopted_Budget.pdf',
         },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
     ),
     # Middletown
     '1331': TownDocuments(
@@ -842,8 +857,8 @@ TOWN_DOCUMENTS = {
     # Brick
     '1506': TownDocuments(
         budgets={
-            2024: Scan('town_brick/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_brick/2025/2025_Adopted_Budget.pdf'),
+            2024: Scan('town_brick/2024/2024_Adopted_Budget.pdf', is_shaded=True),
+            2025: Scan('town_brick/2025/2025_Adopted_Budget.pdf', is_shaded=True),
             2026: 'town_brick/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
@@ -862,6 +877,9 @@ TOWN_DOCUMENTS = {
         },
         surplus={
             2025: 'town_toms_river/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_toms_river/2025/2025_Annual_Debt_Statement.pdf',
         },
     ),
     # Lakewood
@@ -899,7 +917,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_passaic/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_passaic/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
     # Paterson
@@ -907,6 +928,12 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_paterson/2024/2024_Adopted_Budget.pdf',
             2025: 'town_paterson/2025/2025_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
         },
     ),
     # Franklin, Somerset County
@@ -930,7 +957,10 @@ TOWN_DOCUMENTS = {
             2026: Scan('town_elizabeth/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
-            2025: 'town_elizabeth/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
 }

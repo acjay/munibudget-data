@@ -710,5 +710,189 @@
     "net_debt_pct_of_basis": 0.464,
     "equalized_valuation_basis": 6023898646.0,
     "statement_date": "December 31, 2025"
+  },
+  "camden_2025": {
+    "source_file": "town_camden/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 75,
+    "read_by": "copied from the audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility: Water Utility": {
+        "gross_debt": 109609778.6,
+        "deduction": 109609778.6,
+        "net_debt": 0.0
+      },
+      "utility: Sewer Utility": {
+        "gross_debt": 25569209.23,
+        "deduction": 25569209.23,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 9330000.0,
+        "deduction": 0.0,
+        "net_debt": 9330000
+      },
+      "total": {
+        "gross_debt": 144508987.83,
+        "deduction": 135178987.83,
+        "net_debt": 9330000.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.359,
+    "equalized_valuation_basis": 2601514753.0,
+    "statement_date": "December 31, 2025"
+  },
+  "bayonne_2025": {
+    "source_file": "town_bayonne/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 66,
+    "read_by": "copied from the audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 15071000.0,
+        "deduction": 15071000.0,
+        "net_debt": 0
+      },
+      "utility: Self-Liquidating Purposes": {
+        "gross_debt": 13575000.0,
+        "deduction": 13575000.0,
+        "net_debt": 0
+      },
+      "general": {
+        "gross_debt": 209969599.0,
+        "deduction": 12649947.0,
+        "net_debt": 197319652
+      },
+      "total": {
+        "gross_debt": 238615599.0,
+        "deduction": 41295947.0,
+        "net_debt": 197319652
+      }
+    },
+    "net_debt_pct_of_basis": 1.843,
+    "equalized_valuation_basis": 10704819939.0,
+    "statement_date": "December 31, 2025",
+    "note": "The audit prints the tables of 2024 and 2025 under each other's headings. These are the figures that its text and two other pages (51 and 104) give for the end of 2025."
+  },
+  "trenton_2024": {
+    "source_file": "town_trenton/2024/2024_Audit_Report.pdf",
+    "found": true,
+    "source_page": 37,
+    "read_by": "copied from the audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 10082945.7,
+        "deduction": 10082945.7,
+        "net_debt": 0.0
+      },
+      "utility: Water, Parking and Sewer Utility Debt": {
+        "gross_debt": 197237196.16,
+        "deduction": 197237196.16,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 85534568.65,
+        "deduction": 15135000.0,
+        "net_debt": 70399568.65
+      },
+      "total": {
+        "gross_debt": 292854710.51,
+        "deduction": 222455141.86,
+        "net_debt": 70399568.65
+      }
+    },
+    "net_debt_pct_of_basis": 2.115,
+    "equalized_valuation_basis": 3328079064.0,
+    "statement_date": "December 31, 2024"
+  },
+  "paterson_2024": {
+    "source_file": "town_paterson/2024/2024_Audit_Report.pdf",
+    "found": true,
+    "source_page": 48,
+    "read_by": "copied by eye from the scanned audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility: Sewer Utility": {
+        "gross_debt": 13883985.0,
+        "deduction": 0.0,
+        "net_debt": 13883985
+      },
+      "general": {
+        "gross_debt": 90948780.0,
+        "deduction": 292301.0,
+        "net_debt": 90656479
+      },
+      "total": {
+        "gross_debt": 104832765.0,
+        "deduction": 292301.0,
+        "net_debt": 104540464
+      }
+    },
+    "net_debt_pct_of_basis": 0.888,
+    "equalized_valuation_basis": 11774168166.0,
+    "statement_date": "December 31, 2024"
+  },
+  "elizabeth_2025": {
+    "source_file": "town_elizabeth/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 63,
+    "read_by": "copied from the audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 2800000.0,
+        "deduction": 2800000.0,
+        "net_debt": 0
+      },
+      "utility: Utility Debt": {
+        "gross_debt": 131194534.93,
+        "deduction": 131194534.93,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 120246655.48,
+        "deduction": 556340.93,
+        "net_debt": 119690314.55
+      },
+      "total": {
+        "gross_debt": 254241190.41,
+        "deduction": 134550875.86,
+        "net_debt": 119690314.55
+      }
+    },
+    "net_debt_pct_of_basis": 0.885,
+    "equalized_valuation_basis": 13522169836.33,
+    "statement_date": "June 30, 2025"
+  },
+  "passaic_2025": {
+    "source_file": "town_passaic/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 47,
+    "read_by": "copied from the audit's note on debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility: Sewer Utility": {
+        "gross_debt": 360000.0,
+        "deduction": 14794.0,
+        "net_debt": 345206.0
+      },
+      "general": {
+        "gross_debt": 16132930.0,
+        "deduction": 0.0,
+        "net_debt": 16132930.0
+      },
+      "total": {
+        "gross_debt": 16492930.0,
+        "deduction": 14794.0,
+        "net_debt": 16478136.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.28,
+    "borrowing_limit": 205996018.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
+    "statement_date": "December 31, 2025"
   }
 }

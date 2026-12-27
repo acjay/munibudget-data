@@ -7,6 +7,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 STATEMENTS = json.loads((ROOT / 'data/manual/debt_statements.json').read_text())
+
+# New Jersey limits a town's net debt to this part of its property value.
+LIMIT_SHARE = 0.035
 AMOUNTS = ('gross_debt', 'deduction', 'net_debt')
 
 
@@ -23,7 +26,11 @@ def test_parts_add_up_to_the_total(name: str) -> None:
 def test_printed_percent_is_the_debt_over_the_property_value(name: str) -> None:
     statement = STATEMENTS[name]
     valuations = statement.get('equalized_valuations_3yr')
-    basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
+    if 'borrowing_limit' in statement:
+        basis = statement['borrowing_limit'] / LIMIT_SHARE
+    else:
+        basis = statement.get('equalized_valuation_basis') or sum(valuations.values()) / len(valuations)
+
     percent = 100 * statement['rows']['total']['net_debt'] / basis
 
     # Woodbridge's and Monroe's audits print two decimals.

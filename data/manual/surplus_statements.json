@@ -211,5 +211,56 @@
     "appropriated_in_budget_cash": 57000000.0,
     "closing_balance_dec31": 85872727.02,
     "fiscal_year_note": "Elizabeth reports on a fiscal year ending June 30, so the balances are those of July 1, 2024 and June 30, 2025."
+  },
+  "haworth_2025": {
+    "year": 2025,
+    "source_file": "town_haworth/2025/2025_Annual_Financial_Statement.xlsm",
+    "source_page": null,
+    "read_from": "text",
+    "opening_balance_jan1": 1940697.0,
+    "excess_from_operations": 830098.0,
+    "appropriated_in_budget_cash": 970000.0,
+    "closing_balance_dec31": 1800795.0,
+    "note": "The statement is a workbook. The figures are on its sheet \"21-Current Fund Surplus\"."
+  },
+  "lakecomo_2025": {
+    "year": 2025,
+    "source_file": "town_lake_como/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 2157876.73,
+    "excess_from_operations": 308302.33,
+    "appropriated_in_budget_cash": 718000.0,
+    "closing_balance_dec31": 1748179.06
+  },
+  "pleasantville_2025": {
+    "year": 2025,
+    "source_file": "town_pleasantville/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 2525848.22,
+    "excess_from_operations": 755820.87,
+    "appropriated_in_budget_cash": 2100000.0,
+    "closing_balance_dec31": 1181669.09
+  },
+  "seagirt_2025": {
+    "year": 2025,
+    "source_file": "town_sea_girt/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 4094081.15,
+    "excess_from_operations": 1735441.75,
+    "appropriated_in_budget_cash": 1200000.0,
+    "closing_balance_dec31": 4629522.9
+  },
+  "tavistock_2025": {
+    "year": 2025,
+    "source_file": "town_tavistock/2025/2025_Audit_Report.pdf",
+    "source_page": 10,
+    "read_from": "text",
+    "opening_balance_jan1": 49720.87,
+    "excess_from_operations": 27624.57,
+    "appropriated_in_budget_cash": 17623.25,
+    "closing_balance_dec31": 59722.19
   }
 }

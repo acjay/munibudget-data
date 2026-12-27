@@ -70,6 +70,9 @@ JOINED_WORDS = re.compile(r'(?<=[a-z])(?<!\bMc)(?=[A-Z])')
 SCANNED_AMOUNT = re.compile(r'(?<![\d.,])(?P<whole>\d{1,3}(?:[.,]\d{3})+)\.(?P<cents>\d\d)(?!\d)')
 
 SHEET_NUMBER = re.compile(r'\bSheet\s+(?P<sheet>\d+[a-z]?)\b')
+# The code of the total of a utility's appropriations.
+UTILITY_TOTAL = '55-599'
+
 UTILITY_TITLE = re.compile(r'DEDICATED\s+(?P<name>.+?)\s+UTILITY BUDGET')
 REVENUE_SECTION = re.compile(r'Section (?P<letter>[A-G]):')
 
@@ -298,6 +301,27 @@ def update_section(headings: Headings, line: str, kind: PageKind, is_summary: bo
             headings.block = 'grants'
 
 
+def join_utility_total(lines: list[str]) -> list[str]:
+    """A utility page's lines, with the code of its total appropriations and the amounts on one line.
+
+    The form's heading for that total is so long that some budgets print the amounts on the line below the code. Read
+    apart, the amounts would be one more line of spending.
+    """
+    for index, line in enumerate(lines):
+        if UTILITY_TOTAL in line and not AMOUNT.search(line):
+            following = next((later for later in range(index + 1, len(lines)) if AMOUNT.search(lines[later])), None)
+            if following is None or ACCOUNT.search(lines[following]):
+                return lines
+
+            # The amounts stay where they are, because the budget's columns are told apart by it.
+            amounts_start = AMOUNT.search(lines[following]).start()
+            total = f'{UTILITY_TOTAL}  '.rjust(amounts_start) + lines[following][amounts_start:]
+
+            return [*lines[:index], total, *lines[following + 1 :]]
+
+    return lines
+
+
 def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_scan: bool) -> Iterator[BudgetLine]:
     """The lines of a page that have an amount for the budget year."""
     sheet = find_sheet(lines)
@@ -307,6 +331,7 @@ def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_sc
         extra = {'summary_page': is_summary}
     elif kind is PageKind.UTILITY:
         extra = {'utility': find_utility(lines)}
+        lines = join_utility_total(lines)
 
     headings = Headings()
     for original in lines:
@@ -331,7 +356,14 @@ def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_sc
             headings.parent, headings.parent_code = parsed.label, parsed.code
             continue
 
-        if parsed.amount is None:
+        amount = parsed.amount
+        if amount is None and parsed.code == UTILITY_TOTAL and parsed.has_amounts:
+            # Trenton's 2026 budget prints this line further left than its columns. An amount to the right of the column
+            # is an earlier year's, for a utility that the town no longer has.
+            first = AMOUNT.search(line)
+            amount = parse_amount(first[0]) if first.end() < column.start else None
+
+        if amount is None:
             continue
 
         yield BudgetLine(
@@ -340,7 +372,7 @@ def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_sc
             label=parsed.label,
             fcoa=parsed.code,
             suffix=parsed.suffix,
-            amount=parsed.amount,
+            amount=amount,
             parent=headings.parent,
             parent_fcoa=headings.parent_code,
             section=headings.section,

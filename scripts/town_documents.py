@@ -29,6 +29,15 @@ class Scan(NamedTuple):
     repeated_pages: tuple[int, ...] = ()
 
 
+class RepeatedPages(NamedTuple):
+    """A budget with text, some of whose pages are in the file twice, so their lines would be counted twice."""
+
+    path: str
+
+    # The pages to leave out, counting from 1.
+    pages: tuple[int, ...]
+
+
 class CopiedBudget(NamedTuple):
     """A scanned budget that software cannot read, so its lines were copied by eye (copied_budget.py)."""
 
@@ -52,7 +61,7 @@ class Introduced(NamedTuple):
     the tax was not changed before adoption, though lines could still have moved. A test checks it.
     """
 
-    document: str | Scan | CopiedBudget
+    document: str | Scan | RepeatedPages | CopiedBudget
 
 
 # In place of a path: the document could not be read by a script, so its figures were copied by eye into
@@ -65,7 +74,7 @@ class TownDocuments:
     """One town's documents, by the year that each is for."""
 
     # Adopted budgets, unless marked as Introduced. A plain path is a PDF with text, or the state's form as a workbook.
-    budgets: dict[int, str | Scan | CopiedBudget | Introduced] = field(default_factory=dict)
+    budgets: dict[int, str | Scan | RepeatedPages | CopiedBudget | Introduced] = field(default_factory=dict)
 
     # The year-end surplus of the general budget, from an Annual Financial Statement or audit. The first is the one shown.
     surplus: dict[int, str | None] = field(default_factory=dict)
@@ -76,7 +85,7 @@ class TownDocuments:
     def budget_stage(self, year: int) -> BudgetStage:
         return BudgetStage.INTRODUCED if isinstance(self.budgets[year], Introduced) else BudgetStage.ADOPTED
 
-    def budget_document(self, year: int) -> str | Scan | CopiedBudget:
+    def budget_document(self, year: int) -> str | Scan | RepeatedPages | CopiedBudget:
         """The document of one year's budget, whatever its stage."""
         budget = self.budgets[year]
 
@@ -2747,7 +2756,8 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_island_heights/2024/2024_Adopted_Budget.pdf',
             2025: 'town_island_heights/2025/2025_Adopted_Budget.pdf',
-            2026: 'town_island_heights/2026/2026_Adopted_Budget.pdf',
+            # The last sheet of its water and sewer budget is there twice. The first leaves out a deficit of $7,189.68.
+            2026: RepeatedPages('town_island_heights/2026/2026_Adopted_Budget.pdf', pages=(51,)),
         },
         surplus={
             2025: COPIED_BY_EYE,

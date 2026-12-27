@@ -11,6 +11,9 @@ Each page is turned, straightened and cleared of the table's grid lines, then re
 amounts that touch a line. A misread digit is still possible, so a budget read this way is used only if its lines add up
 to the totals that it prints (61_munibudget_build.py runs those checks). Misread figures that were corrected by looking
 at the scan are listed in data/manual/scan_corrections.json.
+
+The text as read, before its corrections, is stored (scan_cache.py), so a scan is not read again when only its corrections
+change. Set REREAD_SCANS=1 to read it again all the same, and check that the text is the one stored.
 """
 
 import argparse
@@ -21,12 +24,18 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+import PIL
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import r2
+from scan_cache import ScanInputs, text_of
 
 CORRECTIONS = Path(__file__).resolve().parent.parent / 'data' / 'manual' / 'scan_corrections.json'
 
@@ -34,6 +43,9 @@ DOTS_PER_INCH = 300
 
 # The same for letter-size pages, 11 inches wide rather than 14, so that the form has as many pixels as on the others.
 REDUCED_DOTS_PER_INCH = round(DOTS_PER_INCH * 14 / 11)
+
+# What `pdftotext` puts between pages.
+PAGE_BREAK = '\f'
 
 # Darkness, of 255, above which a pixel counts as ink.
 INK = 110
@@ -255,6 +267,46 @@ def read_page(pdf: str, number: int, turn: int, is_shaded: bool, is_reduced: boo
     return lay_out(read_words(Image.fromarray(without_grid_lines(np.asarray(page)))))
 
 
+def first_line(command: list[str]) -> str:
+    """The first line that a program prints, on either output: its name and version."""
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    return (result.stdout or result.stderr).splitlines()[0]
+
+
+def describe_inputs(scan: str, turn: int, is_shaded: bool, is_reduced: bool) -> ScanInputs:
+    """Everything that decides the scan's text, which is what its text is stored under."""
+    return ScanInputs(
+        scan_sha256=r2.sha256_of(scan),
+        turn=turn,
+        is_shaded=is_shaded,
+        is_reduced=is_reduced,
+        reader_sha256=r2.sha256_of(__file__),
+        versions={
+            'tesseract': first_line(['tesseract', '--version']),
+            'pdftoppm': first_line(['pdftoppm', '-v']),
+            'numpy': np.__version__,
+            'pillow': PIL.__version__,
+        },
+    )
+
+
+def read_scan(scan: str, turn: int, is_shaded: bool, is_reduced: bool) -> str:
+    """The whole scan as laid-out text, with a form feed between pages, as `pdftotext` puts it."""
+    information = subprocess.run(['pdfinfo', scan], capture_output=True, check=True).stdout
+    page_count = next(int(line.split()[1]) for line in information.splitlines() if line.startswith(b'Pages:'))
+
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        pages = pool.map(
+            read_page,
+            [scan] * page_count,
+            range(1, page_count + 1),
+            [turn] * page_count,
+            [is_shaded] * page_count,
+            [is_reduced] * page_count,
+        )
+        return PAGE_BREAK.join(pages)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('scan')
@@ -264,24 +316,15 @@ def main() -> None:
     parser.add_argument('--reduced', action='store_true')
     arguments = parser.parse_args()
 
-    information = subprocess.run(['pdfinfo', arguments.scan], capture_output=True, check=True).stdout
-    page_count = next(int(line.split()[1]) for line in information.splitlines() if line.startswith(b'Pages:'))
+    settings = (arguments.scan, arguments.turn, arguments.shaded, arguments.reduced)
+    text, was_read = text_of(describe_inputs(*settings), lambda: read_scan(*settings))
 
-    with concurrent.futures.ProcessPoolExecutor() as pool:
-        numbers = range(1, page_count + 1)
-        texts = pool.map(
-            read_page,
-            [arguments.scan] * page_count,
-            numbers,
-            [arguments.turn] * page_count,
-            [arguments.shaded] * page_count,
-            [arguments.reduced] * page_count,
-        )
-        corrections = corrections_for(arguments.scan)
-        corrected = [correct(text, corrections.get(number, [])) for number, text in enumerate(texts, 1)]
-        Path(arguments.out).write_text('\f'.join(corrected))
+    pages = text.split(PAGE_BREAK)
+    corrections = corrections_for(arguments.scan)
+    corrected = [correct(page, corrections.get(number, [])) for number, page in enumerate(pages, 1)]
+    Path(arguments.out).write_text(PAGE_BREAK.join(corrected))
 
-    print(f'{arguments.scan}: {page_count} pages read')
+    print(f'{arguments.scan}: {len(pages)} pages {"read" if was_read else "found, read before"}')
 
 
 if __name__ == '__main__':

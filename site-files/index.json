@@ -884,9 +884,9 @@
     },
     {
       "path": "data/munibudget/Washington-Township-Gloucester-County-latest-finances-munibudget.json",
-      "sha256": "098987681f65440cc663505864ed456f02c9beca0eff49e516c7bd586cfc94eb",
-      "bytes": 34275,
-      "jsonSha256": "b14c04ce888f56d127db3a58619e5257a6d04a5c7ea90bb6292b0158d764187c"
+      "sha256": "d614473a6cd38839be415e78547ee0d280cfb53db34613fa471ea2a197a492b1",
+      "bytes": 34276,
+      "jsonSha256": "dfdf04bf54f9966d3803d86d958cd2f79932353bc8c394dc959e9a3eb5899fa4"
     },
     {
       "path": "data/munibudget/West-Cape-May-latest-finances-munibudget.json",

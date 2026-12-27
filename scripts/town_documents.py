@@ -1213,6 +1213,13 @@ TOWN_DOCUMENTS = {
     '1306': TownDocuments(
         budgets={
             2025: 'town_belmar/2025/2025_Adopted_Budget.pdf',
+            2026: 'saved/68/Belmar - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/68/Belmar - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/68/Belmar - 2025 annual debt statement.pdf',
         },
     ),
     # Little Silver
@@ -1448,6 +1455,7 @@ TOWN_DOCUMENTS = {
     '0208': TownDocuments(
         budgets={
             2024: 'town_cresskill/2024/2024_Adopted_Budget.pdf',
+            2025: 'saved/72/Cresskill - 2025 adopted budget.pdf',
         },
     ),
     # Englewood
@@ -2844,6 +2852,80 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: 'town_south_toms_river/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Rutherford
+    '0256': TownDocuments(
+        budgets={
+            2024: 'saved/74/Rutherford - 2024 adopted budget.pdf',
+            2025: 'saved/74/Rutherford - 2025 adopted budget.pdf',
+            2026: 'saved/74/Rutherford - 2026 adopted budget.pdf',
+        },
+    ),
+    # North Hanover
+    '0326': TownDocuments(
+        budgets={
+            2024: 'saved/74/North Hanover - 2024 adopted budget.pdf',
+            2025: 'saved/74/North Hanover - 2025 adopted budget.pdf',
+            2026: 'saved/74/North Hanover - 2026 adopted budget.pdf',
+        },
+    ),
+    # Secaucus
+    '0909': TownDocuments(
+        budgets={
+            2024: CopiedBudget('saved/77/Secaucus - 2024 adopted budget.pdf'),
+            2025: CopiedBudget('saved/77/Secaucus - 2025 adopted budget.pdf'),
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Alexandria
+    '1001': TownDocuments(
+        budgets={
+            2024: 'saved/77/Alexandria - 2024 adopted budget.pdf',
+            2025: 'saved/77/Alexandria - 2025 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/77/Alexandria - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/77/Alexandria - 2025 annual debt statement.pdf',
+        },
+    ),
+    # Lambertville
+    '1017': TownDocuments(
+        budgets={
+            2025: 'saved/77/Lambertville - 2025 adopted budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'saved/77/Lambertville - 2025 annual debt statement.pdf',
+        },
+    ),
+    # Chester Borough
+    '1406': TownDocuments(
+        budgets={
+            2025: 'saved/80/Chester Borough - 2025 adopted budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Bernardsville
+    '1803': TownDocuments(
+        budgets={
+            2024: 'saved/68/Bernardsville - 2024 adopted budget.pdf',
+            2025: 'saved/68/Bernardsville - 2025 adopted budget.pdf',
+            2026: 'saved/68/Bernardsville - 2026 adopted budget.pdf',
         },
     ),
 }

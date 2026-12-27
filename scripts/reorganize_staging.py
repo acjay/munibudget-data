@@ -253,6 +253,13 @@ SERIES_TITLES = {
     'user-friendly-budget': 'User-Friendly Budget',
 }
 
+# A document that a person saved from a website that refuses scripts, in the folder of its issue on GitHub. It matches
+# `saved/77/Secaucus - 2024 audit.pdf`: town `Secaucus`, year `2024`, document `audit`.
+SAVED_BY_TOWN = re.compile(
+    r'saved/(?:62|68|72|74|77|80)/(?P<town>[^/]+) - (?P<year>\d{4}) '
+    r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
+)
+
 # The words that name each series in the files of saved/36/.
 SAVED_SERIES = {
     'municipal-budget': re.compile(r'budget', re.IGNORECASE),
@@ -395,6 +402,16 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
 
         return Source(slug(town_name), series, year, slug(match['document']), title, town_name, code)
+
+    if match := SAVED_BY_TOWN.fullmatch(path):
+        # Documents of towns whose websites refuse scripts, each named for its town, year and kind.
+        code, town_name = towns[slug(match['town'])]
+        series = 'audit' if match['document'] == 'audit' else match['document'].replace(' ', '-')
+        series = 'municipal-budget' if series == 'adopted-budget' else series
+        label = f'{match["year"]} {match["document"]}'
+        title = f'{town_name} {SERIES_TITLES[series]}, {match["year"]} ({label})'
+
+        return Source(slug(town_name), series, match['year'], slug(label), title, town_name, code)
 
     if match := re.fullmatch(
         r'saved/54/(?P<year>\d{4})-(?P<document>Adopted-Budget|Annual-Financial-Statement|Voorhees-Audit)\.pdf', path
@@ -665,9 +682,9 @@ def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
     """Store a file found after the download session, so it was never staged, straight from its publisher.
 
     Its row in the manifest is added by hand. Raises ValueError if the publisher's file is not the one in the row.
-    A file from a website in BOT_CHECKED comes from an earlier download under data/raw/ instead.
+    A file from a website in BOT_CHECKED, or one that a person saved, comes from its copy under data/raw/ instead.
     """
-    if urlsplit(row['url']).hostname in BOT_CHECKED:
+    if path.startswith(UPLOADED) or urlsplit(row['url']).hostname in BOT_CHECKED:
         return store_earlier_download(path, row, media_type)
 
     with tempfile.TemporaryDirectory() as folder:
@@ -690,9 +707,11 @@ def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
 
 
 def store_earlier_download(path: str, row: dict[str, str], media_type: str) -> Result:
-    """Store a file that was downloaded before its website began to show a bot check, without another request.
+    """Store a file from its copy under data/raw/, without a request to its website, which refuses scripts.
 
-    Raises ValueError if there is no such download, or if it is not the file in the manifest's row.
+    The copy was downloaded before the website began to show a bot check, or a person saved it and gave it to this
+    session, not to the staging bucket. Raises ValueError if there is no copy, or if it is not the file in the manifest's
+    row.
     """
     download = ROOT / 'data/raw' / path
     if not download.exists():
@@ -704,13 +723,16 @@ def store_earlier_download(path: str, row: dict[str, str], media_type: str) -> R
         raise ValueError(f'{path}: the earlier download is {sha256}, not the hash in the manifest')
 
     r2.put(str(download), file_key(sha256, path), media_type)
+    is_saved = path.startswith(UPLOADED)
 
     return Result(
         path=path,
         sha256=sha256,
         bytes=len(contents),
-        outcome='skipped',
-        detail='not requested again: the website began to show a bot check after this download',
+        outcome='saved' if is_saved else 'skipped',
+        detail='saved by a person'
+        if is_saved
+        else 'not requested again: the website began to show a bot check after this download',
         checked_at=now(),
     )
 
@@ -866,7 +888,7 @@ def write_records() -> None:
                 found_at=row['found_on'] or None,
                 original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
                 recipe=f'towns/{source.publisher}'
-                if path.startswith(('town_', 'saved/12/', 'saved/36/', 'saved/54/'))
+                if path.startswith(('town_', 'saved/12/', 'saved/36/', 'saved/54/')) or SAVED_BY_TOWN.fullmatch(path)
                 else f'{source.publisher}/{source.series}',
                 versions=versions,
             )

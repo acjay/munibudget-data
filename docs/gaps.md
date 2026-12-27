@@ -252,7 +252,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-68 The first batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Bernardsville (1803) has no document at all, Spring Lake (1348) only its 2024 budget, and Belmar (1306) only its 2025 budget. Teterboro (0262) lacks its surplus. A person has to save the rest ([issue 68](https://github.com/acjay/munibudget-data/issues/68)).
+- **Websites that began to show a bot check:** Bernardsville (1803) lacks its debt and surplus, Spring Lake (1348) has only its 2024 budget, and Belmar (1306) lacks its 2024 budget. Teterboro (0262) lacks its surplus. A person has to save the rest ([issue 68](https://github.com/acjay/munibudget-data/issues/68)).
 - **Budgets not found on the town's website:** Pleasantville's (0119) and Bridgeton's (0601) for 2025, and Woodbine's (0516) for 2024 and 2025. Bridgeton's for 2024 and Woodbine's for 2026 are as introduced.
 - **Debt or surplus not found:** both for Bridgeton, Woodbine and Stockton (1023), and the debt statements of Haworth (0226) and Tavistock (0433). Tavistock's audit says that it has no long-term debt, but gives no table of it.
 - **Cape May (0502):** its 2026 budget is a scan with dozens of misread amounts, so it is not used.
@@ -275,7 +275,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-69 The second batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Cresskill (0208) has only its 2024 budget, and Little Ferry (0230) only its 2025 budget. Neither has debt or surplus. A person has to save the rest ([issue 72](https://github.com/acjay/munibudget-data/issues/72)).
+- **Websites that began to show a bot check:** Cresskill (0208) has only its 2024 and 2025 budgets, and Little Ferry (0230) only its 2025 budget. Neither has debt or surplus. A person has to save the rest ([issue 72](https://github.com/acjay/munibudget-data/issues/72)).
 - **Budgets not found on the town's website:** Rocky Hill's (1817) for 2025, and Englewood's (0215) for 2026. Rocky Hill's 2024 document has no usable budget lines. As introduced only: Andover Borough's (1901) for 2025 and 2026, Prospect Park's (1610) for 2025 and Ramsey's (0248) for 2024.
 - **Debt or surplus not found:** both for Rocky Hill, the debt statements of Fort Lee (0219) and Northvale (0240), and the surplus of Glen Rock (0222). The latest found is for 2024 for the debt of Andover Borough, Englewood, Paramus (0246) and Prospect Park, and for the surplus of Paramus and Prospect Park.
 - **Scans that are not used:** Absecon's (0101) 2026 budget, and Glen Rock's for 2024 and 2026, have too many misread amounts. Glen Rock's 2025 budget was copied by eye.
@@ -300,7 +300,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-70 The third batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Rutherford (0256) and North Hanover (0326) have no document at all. A person has to save them ([issue 74](https://github.com/acjay/munibudget-data/issues/74)).
+- **Websites that began to show a bot check:** Rutherford (0256) and North Hanover (0326) have their budgets, which a person saved, but no debt or surplus. A person has to save the rest ([issue 74](https://github.com/acjay/munibudget-data/issues/74)).
 - **Budgets not found on the town's website:** Pemberton Borough's (0328) for 2024 and 2026, and the 2026 ones of Tenafly (0261), Laurel Springs (0420), Somerdale (0431) and Winslow (0436). As introduced only: Chesilhurst's (0410), Gibbsboro's (0413) and Downe's (0604) for 2026.
 - **Debt or surplus not found:** both for Pemberton Borough and Chesilhurst, and the debt of Rochelle Park (0254) and Gibbsboro. The latest found for Winslow and Downe is for 2024.
 - **Bloomfield's (0702) 2024 budget** is not used. Its revenue sheet is split over two pages, with the names on one and the amounts on the other, so the script loses 11 lines.
@@ -325,7 +325,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-71 The fourth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Secaucus (0909), Alexandria (1001) and Lambertville (1017) have no document at all. A person has to save them ([issue 77](https://github.com/acjay/munibudget-data/issues/77)).
+- **Websites that began to show a bot check:** a person saved the documents of Secaucus (0909), Alexandria (1001) and Lambertville (1017). Secaucus still lacks its 2025 audit, so its debt and surplus are for 2024. Secaucus and Lambertville lack their 2026 budgets ([issue 77](https://github.com/acjay/munibudget-data/issues/77)).
 - **Budgets not found on the town's website:** Verona's (0720) for 2024, and East Amwell's (1008) for 2026 as adopted.
 - **Kearny's (0907) budgets for 2024 and 2026** were found as introduced only. The one for 2024 is used, because its property tax is the final levy. The one for 2026 is not: its tax is $44,550,000, and the final levy is $48,550,000.
 - **Debt or surplus only for 2024:** the debt of Kearny, the surplus of East Amwell, and both for Englishtown (1312).
@@ -350,7 +350,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-72 The fifth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **A website that refuses scripts:** Chester Borough (1406) has no document at all. A person has to save them ([issue 80](https://github.com/acjay/munibudget-data/issues/80)).
+- **A website that refuses scripts:** a person saved Chester Borough's (1406) 2025 budget and audit. Its budgets for 2024 and 2026 have not been collected ([issue 80](https://github.com/acjay/munibudget-data/issues/80)).
 - **Debt or surplus not found:** both for West Long Branch (1353) and Boonton Township (1402), and the debt of Roxbury (1436).
 - **Debt or surplus only for 2024:** both for Hazlet (1339) and Beachwood (1504), the debt of Shrewsbury Borough (1345), and the surplus of Roxbury.
 - **Riverdale's (1433) budgets for 2024 and 2026** are scans that the script could not read well enough to add up, so they are left out. The one for 2025 has its text.
@@ -401,3 +401,14 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Plumsted (1523) | 2024 | $16,888.17 |
 | Plumsted (1523) | 2025 | $19,780.75 |
 | Plumsted (1523) | 2026 | $10,000.00 |
+
+**G-73 The files a person saved for nine towns: what does not agree.** Read on 2026-12-27.
+
+- **Secaucus' (0909) budgets for 2024 and 2025 are scans that software misread,** so they were copied by eye (`data/manual/copied_budgets/`). Every section adds up to its printed total.
+- **Secaucus' 2024 audit prints its net debt twice:** $57,056,687.76 in two tables, used here, and $57,876,087.76 in the line that divides it by the property value. Only the first gives the 0.881% that the line prints.
+- **Grants that differ from the spending they pay for,** as in G-68. The form does not say what pays for the difference:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| North Hanover (0326) | 2024 | $54,045.00 |
+| North Hanover (0326) | 2025 and 2026 | $47,670.00 |

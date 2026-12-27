@@ -692,5 +692,35 @@
     "excess_from_operations": 246513.03,
     "appropriated_in_budget_cash": 150250.44,
     "closing_balance_dec31": 1023572.89
+  },
+  "secaucus_2024": {
+    "year": 2024,
+    "source_file": "saved/77/Secaucus - 2024 audit.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 11857159.66,
+    "excess_from_operations": 8449505.15,
+    "appropriated_in_budget_cash": 6500000.0,
+    "closing_balance_dec31": 13806664.81
+  },
+  "lambertville_2025": {
+    "year": 2025,
+    "source_file": "saved/77/Lambertville - 2025 annual financial statement.pdf",
+    "source_page": 41,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 1584672.57,
+    "excess_from_operations": 398557.73,
+    "appropriated_in_budget_cash": 523000.0,
+    "closing_balance_dec31": 1460230.3
+  },
+  "chesterborough_2025": {
+    "year": 2025,
+    "source_file": "saved/80/Chester Borough - 2025 audit.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 3135075.35,
+    "excess_from_operations": 1031121.41,
+    "appropriated_in_budget_cash": 800000.0,
+    "closing_balance_dec31": 3366196.76
   }
 }

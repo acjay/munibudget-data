@@ -1,0 +1,195 @@
+table,page,sheet,section,block,heading,label,code,expense_kind,amount
+revenues,25,4,surplus,,,Surplus Anticipated,08-101,,6500000.00
+revenues,25,4,surplus,,,Total Surplus Anticipated,08-100,,6500000.00
+revenues,25,4,A,,Licenses:,Alcoholic Beverages,08-103,,50000.00
+revenues,25,4,A,,,Fees and Permits,08-105,,300000.00
+revenues,25,4,A,,Fines and Costs:,Municipal Court,08-110,,725000.00
+revenues,25,4,A,,,Interest and Costs on Taxes,08-112,,90000.00
+revenues,25,4,A,,,Parking Meters,08-111,,40000.00
+revenues,25,4,A,,,Interest on Investments and Deposits,08-113,,800000.00
+revenues,25,4,A,,,Fees - Recreational Activities,08-115,,1450000.00
+revenues,28,4c,A,,,Total Section A: Local Revenue,08-001,,3455000.00
+revenues,29,5,B,,,"Energy Receipts Tax (P.L. 1997, Chapters 162 & 167)",09-202,,1838925.00
+revenues,29,5,B,,,Municipal Relief Act of 2022-Reserved,09-203,,189549.33
+revenues,29,5,B,,,Total Section B: State Aid Without Offsetting Appropriations,09-001,,2028474.33
+revenues,30,6,C,,,Uniform Construction Code Fees,08-160,,1600000.00
+revenues,30,6,C,,,Total Section C: Dedicated Uniform Construction Code Fees Offset with Appropriations,08-002,,1600000.00
+revenues,36,9,F,,,Body Armor-Reserved,10-501,,25528.04
+revenues,36,9,F,,,Municipal Alliance on Alcohol & Drug Abuse-Reserved,10-513,,7004.00
+revenues,36,9,F,,,Recycling Tonnage,10-522,,195184.90
+revenues,36,9,F,,,Hudson County Meals on Wheels,10-519,,102442.00
+revenues,36,9,F,,,Click It-Ticket It-Reserved,10-502,,7000.00
+revenues,36,9,F,,,Facilities Strike Team-NJ ACCHO by NJDOH,10-544,,141748.33
+revenues,36,9,F,,,NJDOT - Pandolfi Ave/Raydol Ave 2024 /Centre Ave 2023,10-547,,528185.00
+revenues,36,9,F,,,Drive Sober-Get Pulled Over-Reserved,10-507,,7000.00
+revenues,36,9,F,,,LEAD Grant Assistance-Reserved,10-511,,13000.00
+revenues,36,9,F,,,Clean Communities-Reserved,10-515,,42927.41
+revenues,36,9,F,,,Stormwater Assistance Grant-Reserved,10-520,,15000.00
+revenues,36,9,F,,,Facilities Strike Team-NJ ACCHO by NJDOH-Reserved,10-524,,61783.67
+revenues,37,9i,F,,,ARP-Firefighters Grant 2023/2024,10-531,,104000.00
+revenues,37,9i,F,,,Sustainable NJ - 2024,10-508,,2500.00
+revenues,37,9i,F,,,Drive Sober-Get Pulled Over,10-508,,7000.00
+revenues,37,9i,F,,,Distracted Driving-2024,10-508,,7000.00
+revenues,37,9i,F,,,County of Hudson-Open Space Schmidts Woods Park/Millridge Road Field Complex,10-697,,500000.00
+revenues,37,9i,F,,,Municipal Alliance-2024,10-513,,5141.00
+revenues,37,9i,F,,,NJDEP-Trolley Park Rain Garden Grant,10-507,,81972.00
+revenues,37,9i,F,,,Total Section F: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Public and Private Revenues,10-001,,1854416.35
+revenues,38,10,G,,,Uniform Fire Safety Act,08-112,,150000.00
+revenues,38,10,G,,,Hotel & Motel Occupancy Fees,08-105,,1900000.00
+revenues,38,10,G,,,Payment in Lieu of Taxes,08-106,,310000.00
+revenues,38,10,G,,,Payment in Lieu of Taxes-Harper,08-115,,1115000.00
+revenues,38,10,G,,,Cable Franchise Fee,08-122,,100000.00
+revenues,38,10,G,,,Parking Lot Fees,08-118,,900000.00
+revenues,38,10,G,,,General Capital Surplus,08-123,,500000.00
+revenues,38,10,G,,,Public Library and Business Resource Center-Bldg & Grounds Maintenance Fee,08-104,,300000.00
+revenues,39,10n,G,,,Total Section G: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Other Special Items,08-004,,5275000.00
+revenue summary,40,11,,,,"Surplus Anticipated (Sheet 4, #1)",08-101,,6500000.00
+revenue summary,40,11,A,,,Total Section A: Local Revenues,08-001,,3455000.00
+revenue summary,40,11,B,,,Total Section B: State Aid Without Offsetting Appropriations,09-001,,2028474.33
+revenue summary,40,11,C,,,Total Section C: Dedicated Uniform Construction Code Fees Offset with Appropriations,08-002,,1600000.00
+revenue summary,40,11,F,,,Total Section F: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Public and Private Revenues,10-001,,1854416.35
+revenue summary,40,11,G,,,Total Section G: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Other Special Items,08-004,,5275000.00
+revenue summary,40,11,,,,Total Miscellaneous Revenues,13-099,,14212890.68
+revenue summary,40,11,,,,Receipts from Delinquent Taxes,15-499,,360000.00
+revenue summary,40,11,,,,"Subtotal General Revenues (Items 1, 2, 3 and 4)",13-199,,21072890.68
+revenue summary,40,11,,,,Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes,07-190,,52872891.10
+revenue summary,40,11,,,,Minimum Library Tax,07-192,,1911865.30
+revenue summary,40,11,,,,Total Amount to be Raised by Taxes for Support of Municipal Budget,07-199,,54784756.40
+revenue summary,40,11,,,,Total General Revenues,13-299,,75857647.08
+appropriations,41,12,"(A) Operations - within ""CAPS""",,Administrative and Executive,Salaries and Wages,20-100,1,680000.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,Administrative and Executive,Other Expenses,20-100,2,529500.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,MAYOR AND COUNCIL,Salaries and Wages,20-110,1,225500.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,MAYOR AND COUNCIL,Other Expenses,20-110,2,1500.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,MUNICIPAL CLERK,Salaries and Wages,20-120,1,189000.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,MUNICIPAL CLERK,Other Expenses,20-120,2,61000.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,Elections,Other Expenses,20-120,2,30000.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,Treasurer's Office,Salaries and Wages,20-130,1,653000.00
+appropriations,41,12,"(A) Operations - within ""CAPS""",,Treasurer's Office,Other Expenses,20-130,2,406000.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,ANNUAL AUDIT,Other Expenses,20-135,2,97500.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,Collection of Taxes,Salaries and Wages,20-145,1,156000.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,Collection of Taxes,Other Expenses,20-145,2,43500.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,ASSESSMENT OF TAXES,Salaries and Wages,20-150,1,189000.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,ASSESSMENT OF TAXES,Other Expenses,20-150,2,59100.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,LEGAL SERVICES AND COSTS,Salaries and Wages,20-155,1,213000.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,LEGAL SERVICES AND COSTS,Other Expenses,20-155,2,617000.00
+appropriations,42,13,"(A) Operations - within ""CAPS""",,Tax Litigation,Other Expenses,20-155,2,170000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,ENGINEERING SERVICES AND COSTS,Salaries and Wages,20-165,1,206500.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,ENGINEERING SERVICES AND COSTS,Other Expenses,20-165,2,466000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,INFORMATION TECHNOLOGY,Salaries and Wages,20-170,1,244000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,INFORMATION TECHNOLOGY,Other Expenses,20-170,2,350000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,PLANNING BOARD,Salaries and Wages,21-180,1,2000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,PLANNING BOARD,Other Expenses,21-180,2,10000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,ZONING BOARD OF ADJUSTMENTS,Salaries and Wages,21-185,1,2000.00
+appropriations,43,14,"(A) Operations - within ""CAPS""",,ZONING BOARD OF ADJUSTMENTS,Other Expenses,21-185,2,51500.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,INSURANCE,Liability/Life Insurance,23-210,2,1345500.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,INSURANCE,Group Insurance Plan for Employees,23-220,2,9412190.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,INSURANCE,Health Benefit Waiver,23-222,2,65000.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,INSURANCE,UNEMPLOYMENT INSURANCE,23-225,2,25000.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,POLICE,Salaries and Wages,25-240,1,12141000.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,POLICE,Other Expenses,25-240,2,1150500.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,OFFICE OF EMERGENCY MANAGEMENT,Salaries and Wages,25-252,1,15000.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,OFFICE OF EMERGENCY MANAGEMENT,Other Expenses,25-252,2,15000.00
+appropriations,44,15,"(A) Operations - within ""CAPS""",,FIRE,Other Expenses,25-265,2,793500.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,CROSSING GUARDS,Salaries and Wages,25-241,1,475000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,ROAD REPAIRS AND MAINTENANCE,Salaries and Wages,26-290,1,4515000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,ROAD REPAIRS AND MAINTENANCE,Other Expenses,26-290,2,1142500.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,SOLID WASTE COLLECTION,OE-Contractual,26-305,2,1450000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,SEWER SYSTEMS,Salaries and Wages,25-252,1,11000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,SEWER SYSTEMS,Other Expenses,25-252,2,50000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,SOLID WASTE RECYCLING,Salaries and Wages,25-261,1,201000.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,PUBLIC BUILDING AND GROUNDS,Salaries and Wages,26-310,1,1780500.00
+appropriations,45,15a,"(A) Operations - within ""CAPS""",,PUBLIC BUILDING AND GROUNDS,Other Expenses,26-310,2,792000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,,MUNICIPAL SERVICES ACT,26-325,2,100000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,BOARD OF HEALTH,Salaries and Wages,27-330,1,183000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,BOARD OF HEALTH,Other Expenses,27-330,2,26000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,Environmental Comission,Salaries and Wages,27-340,1,106000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,Environmental Comission,Other Expenses,27-340,2,20500.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,Environmental Studies,Other Expenses,27-335,2,110000.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,Department of Social Services,S&W,28-370,1,738500.00
+appropriations,46,15b,"(A) Operations - within ""CAPS""",,Department of Social Services,Other Expenses,28-370,2,46700.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,Community Shuttle Bus Program,Salaries and Wages,27-365,1,80000.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,PARK & RECREATION FUNCTIONS,Salaries and Wages,28-370,1,250000.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,PARK & RECREATION FUNCTIONS,Other Expenses,28-370,2,68000.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,Parks & Playgrounds,Other Expenses,28-375,2,260000.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,Supervision of Recreational Activities,Salaries and Wages,28-375,1,2694000.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,Supervision of Recreational Activities,Other Expenses,28-375,2,1175500.00
+appropriations,47,15c,"(A) Operations - within ""CAPS""",,Cultural Affairs,Other Expenses,28-370,2,50000.00
+appropriations,48,15d,"(A) Operations - within ""CAPS""",,Municipal Court,Salaries and Wages,43-490,1,655000.00
+appropriations,48,15d,"(A) Operations - within ""CAPS""",,Municipal Court,Other Expenses,43-490,2,89200.00
+appropriations,48,15d,"(A) Operations - within ""CAPS""",,PUBLIC DEFENDER,Other Expenses,43-495,2,75000.00
+appropriations,48,15d,"(A) Operations - within ""CAPS""",,CELEBRATION OF PUBLIC EVENTS,Other Expenses,31-430,2,125000.00
+appropriations,48,15d,"(A) Operations - within ""CAPS""",,NJSEA MAYORS COMMITTEE,Other Expenses,31-455,2,15000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Electricity-All Departments,31-430,2,520000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Street Lighting,31-435,2,380000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Telephone,31-440,2,285000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Municipal Water Service,31-445,2,75000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Gasoline-All Departments,31-460,2,550000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Fire Hydrant Services,31-461,2,250000.00
+appropriations,49,15e,"(A) Operations - within ""CAPS""",,UTILITY EXPENSES AND BULK PURCHASES,Postage-All Departments,31-462,2,95000.00
+appropriations,50,16,"(A) Operations - within ""CAPS""",,Construction Official,Salaries and Wages,22-195,1,812000.00
+appropriations,50,16,"(A) Operations - within ""CAPS""",,Construction Official,Other Expenses,22-195,2,185500.00
+appropriations,50,16,"(A) Operations - within ""CAPS""",,Office of Inspections,Salaries and Wages,22-196,1,368000.00
+appropriations,50,16,"(A) Operations - within ""CAPS""",,Office of Inspections,Other Expenses,22-196,2,21000.00
+appropriations,53,17a,"(A) Operations - within ""CAPS""",,,"Total Operations {Item 8(A)} within ""CAPS""",34-199,,51441190.00
+appropriations,53,17a,"(A) Operations - within ""CAPS""",,,Contingent,35-470,2,50000.00
+appropriations,53,17a,"(A) Operations - within ""CAPS""",,,"Total Operations Including Contingent - within ""CAPS""",34-201,,51491190.00
+appropriations,54,18,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Anticipated Operating Deficit-Swimming Pool Utility,46-886,2,680000.00
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Public Employees' Retirement System,36-471,,2036262.00
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Social Security System (O.A.S.I.),36-472,,1500000.00
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Consolidated Police & Fireman's Pension Fund,36-474,,10000.00
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Police and Firemen's Retirement System of NJ,36-475,,3268773.08
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Defined Contribution Retirement Program (DCRP),36-477,,5000.00
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,"Total Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",34-209,,7500035.08
+appropriations,56,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,"Total General Appropriations for Municipal Purposes within ""CAPS""",34-299,,58991225.08
+appropriations,57,20,"(A) Operations - Excluded from ""CAPS""",,,Municipal Utilities Sewage Authority-Share of Costs,26-305,2,1930353.00
+appropriations,57,20,"(A) Operations - Excluded from ""CAPS""",,,Maintenance of Free Public Library,29-390,2,2370290.00
+appropriations,57,20,"(A) Operations - Excluded from ""CAPS""",,,Reserve for Tax Appeals,20-150,2,1000000.00
+appropriations,57,20,"(A) Operations - Excluded from ""CAPS""",,,Liability Insurance,23-210,2,454500.00
+appropriations,57,20,"(A) Operations - Excluded from ""CAPS""",,,Group Insurance Plan for Employees,23-220,2,287810.00
+appropriations,58,20a,"(A) Operations - Excluded from ""CAPS""",,,"Total Other Operations - Excluded from ""CAPS""",34-300,,6042953.00
+appropriations,60,22,"(A) Operations - Excluded from ""CAPS""",,Township of North Bergen,Health Service Agreement,42-330,2,40000.00
+appropriations,62,22b,"(A) Operations - Excluded from ""CAPS""",,,Total Interlocal Municipal Service Agreements,42-999,,40000.00
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Municipal Alliance on Alcohol & Drug Abuse,41-738,2,5141.00
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Municipal Alliance-Local Match,41-738,2,3951.25
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Recycling Tonnage Grant,41-754,2,195184.90
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Hudson County Meals on Wheels,41-806,2,102442.00
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Sustainable NJ 2024,40-502,2,2500.00
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,Facilities Strike Team-NJ ACCHO by NJDOH,40-576,2,141748.33
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,NJDOT - Pandolfi Ave/Raydol Ave 2024 /Centre Ave 2023,41-679,2,528185.00
+appropriations,64,24,"(A) Operations - Excluded from ""CAPS""",grants,,County -Open Space Schmidts Woods Park/Millridge,40-506,2,500000.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,ARP-Firefighters Grant-2024,40-565,2,75000.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,ARP-Firefighters Grant-2024,40-556,1,29000.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,ARP-Firefighters Grant-2024-Match,40-568,2,5140.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Drive Sober-Get Pulled Over,40-570,2,7000.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Distracted Driving-2024,40-502,2,7000.00
+appropriations,65,24a,"(A) Operations - Excluded from ""CAPS""",grants,,NJDEP-Troller Park Rain Garden,40-527,2,81972.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Click It-Ticket It - Reserved,40-539,2,7000.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Drive Sober-Get Pulled Over -Reserved,40-541,2,7000.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Clean Communities-Reserved,40-543,2,42927.41
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Stormwater Assistance Grant-Reserved,40-544,2,15000.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Facilities Strike Team-NJ ACCHO by NJDOH-Reserved,40-545,2,61783.67
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Body Armor Grant-Reserved,40-547,2,25528.04
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Municipal Alliance Grant-Reserved,40-548,2,7004.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,LEAD Grant Assistance -Reserved,40-562,2,13000.00
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",grants,,Total Public and Private Programs Offset by Revenues,40-999,,1863507.60
+appropriations,66,25,"(A) Operations - Excluded from ""CAPS""",,,"Total Operations - Excluded from ""CAPS""",34-305,,7946460.60
+appropriations,67,26,"(C) Capital Improvements - Excluded from ""CAPS""",,,Capital Improvement Fund,44-901,,265000.00
+appropriations,67,26,"(C) Capital Improvements - Excluded from ""CAPS""",,,Acquisition of New Equipment-Cameras,44-903,2,550000.00
+appropriations,68,26a,"(C) Capital Improvements - Excluded from ""CAPS""",,,"Total Capital Improvements Excluded from ""CAPS""",44-999,,815000.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Payment of Bond Principal,45-920,,2305000.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Payment of Bond Anticipation Notes and Capital Notes,45-925,,1183900.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Interest on Bonds,45-930,,581400.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Interest on Notes,45-935,,1908485.25
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,Green Trust Loan Program:,Loan Repayments for Principal and Interest,45-940,2,56060.36
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,Environmental Trust Fund Loan,Principal,45-943,2,187948.94
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,Environmental Trust Fund Loan,Interest,45-943,2,4869.10
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,Volunteer Emergency Service Organization Loan Program,Principal,45-942,2,1465.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,Volunteer Emergency Service Organization Loan Program,Interest,45-942,2,29.30
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Lease Payment - ESIP - Principal,45-944,2,82000.00
+appropriations,69,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Lease Payment - ESIP - Interest,45-944,2,43803.45
+appropriations,70,27a,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,"Total Municipal Debt Service Excluded from ""CAPS""",45-999,,6354961.40
+appropriations,71,28,,,,"Total General Appropriations for Municipal Purposes Excluded from ""CAPS""",34-309,,15116422.00
+appropriations,72,29,,,,"Total General Appropriations - Excluded from ""CAPS""",34-399,,15116422.00
+appropriations,72,29,,,,Subtotal General Appropriations,34-400,,74107647.08
+appropriations,72,29,(M) Reserve for Uncollected Taxes,,,Reserve for Uncollected Taxes,50-899,,1750000.00
+appropriations,72,29,,,,Total General Appropriations,34-499,,75857647.08

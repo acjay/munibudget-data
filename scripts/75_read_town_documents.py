@@ -42,7 +42,8 @@ def read_budget(name: str, year: int, budget: str | Scan) -> None:
         readable = SCANS / f'{name}.txt'
         turn = ['--turn', str(budget.turn)] if budget.turn else []
         shaded = ['--shaded'] if budget.is_shaded else []
-        run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded)
+        reduced = ['--reduced'] if budget.is_reduced else []
+        run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded, *reduced)
     else:
         path = budget
         readable = RAW / path

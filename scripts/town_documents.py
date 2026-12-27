@@ -21,6 +21,10 @@ class Scan(NamedTuple):
     # Whether the table's cells have a grey background, which has to be cleared first.
     is_shaded: bool = False
 
+    # Whether the form, made for legal-size pages, was printed smaller on letter-size ones, and is read better enlarged.
+    # Two letter-size budgets that were read and corrected without this do not have it: Ridgewood's and South River's.
+    is_reduced: bool = False
+
 
 class BudgetStage(StrEnum):
     """How far a budget had come when its document was made."""
@@ -801,9 +805,9 @@ TOWN_DOCUMENTS = {
     # Bayonne
     '0901': TownDocuments(
         budgets={
-            2024: Scan('town_bayonne/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_bayonne/2025/2025_Adopted_Budget.pdf'),
-            2026: Scan('town_bayonne/2026/2026_Adopted_Budget.pdf'),
+            2024: Scan('town_bayonne/2024/2024_Adopted_Budget.pdf', turn=270, is_reduced=True),
+            2025: Scan('town_bayonne/2025/2025_Adopted_Budget.pdf', is_reduced=True),
+            2026: Scan('town_bayonne/2026/2026_Adopted_Budget.pdf', is_reduced=True),
         },
         surplus={
             2025: COPIED_BY_EYE,
@@ -844,7 +848,7 @@ TOWN_DOCUMENTS = {
     '1331': TownDocuments(
         budgets={
             2024: Scan('town_middletown/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_middletown/2025/2025_Adopted_Budget.pdf'),
+            2025: Scan('town_middletown/2025/2025_Adopted_Budget.pdf', is_reduced=True),
             2026: 'town_middletown/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
@@ -898,7 +902,7 @@ TOWN_DOCUMENTS = {
     # Clifton
     '1602': TownDocuments(
         budgets={
-            2024: Scan('town_clifton/2024/2024_Adopted_Budget.pdf'),
+            2024: Scan('town_clifton/2024/2024_Adopted_Budget.pdf', turn=270, is_reduced=True),
             2025: 'town_clifton/2025/2025_Adopted_Budget.pdf',
             2026: Scan('town_clifton/2026/2026_Adopted_Budget.pdf'),
         },
@@ -954,7 +958,7 @@ TOWN_DOCUMENTS = {
     '2004': TownDocuments(
         budgets={
             2025: 'town_elizabeth/2025/2025_Adopted_Budget.pdf',
-            2026: Scan('town_elizabeth/2026/2026_Adopted_Budget.pdf'),
+            2026: Scan('town_elizabeth/2026/2026_Adopted_Budget.pdf', is_shaded=True),
         },
         surplus={
             2025: COPIED_BY_EYE,

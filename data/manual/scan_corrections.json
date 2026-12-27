@@ -809,6 +809,62 @@
         "read": "2,3£3,716.02",
         "printed": "2,353,716.02"
       }
+    ],
+    "town_brick/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 20,
+        "line": "10-503",
+        "read": "45,1 50.00",
+        "printed": "45,150.00"
+      },
+      {
+        "page": 21,
+        "line": "EMMA",
+        "read": "40,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 26,
+        "line": "Legal Services",
+        "read": "240,000.00",
+        "printed": "210,000.00"
+      },
+      {
+        "page": 28,
+        "line": "Buildings and Grounds - Salaries",
+        "read": "4,095,000.00",
+        "printed": "1,095,000.00"
+      }
+    ],
+    "town_brick/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 24,
+        "line": "Total Amount to be Raised",
+        "read": "07-499",
+        "printed": "07-199"
+      },
+      {
+        "page": 26,
+        "line": "20-165   1",
+        "read": "480,000.00",
+        "printed": "180,000.00"
+      }
+    ],
+    "town_toms_river/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 40,
+        "line": "36-472",
+        "read": "4,047 283.00",
+        "printed": "4,047,283.00"
+      }
+    ],
+    "town_toms_river/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 23,
+        "line": "Container Sales",
+        "read": "400,000.00",
+        "printed": "100,000.00"
+      }
     ]
   }
 }

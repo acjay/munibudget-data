@@ -150,9 +150,11 @@ def write_report(towns: list[PlannedTown], progress: dict[str, Progress]) -> str
         '',
         '> 🤖 **Agent-written.** This document was written by an AI agent.',
         '',
-        f"Where each of New Jersey's {len(towns)} towns stands. `scripts/76_town_status.py` writes this page, from the "
-        "towns' files and the plan in `data/manual/town_roadmap.csv`, so change those rather than this page. What each "
-        'town lacks, and why, is in `docs/gaps.md`.',
+        (
+            f"Where each of New Jersey's {len(towns)} towns stands. `scripts/76_town_status.py` writes this page, from the "
+            "towns' files and the plan in `data/manual/town_roadmap.csv`, so change those rather than this page. What each "
+            'town lacks, and why, is in `docs/gaps.md`.'
+        ),
         '',
         '## Status',
         '',
@@ -162,9 +164,11 @@ def write_report(towns: list[PlannedTown], progress: dict[str, Progress]) -> str
         '',
         '## Roadmap',
         '',
-        f'The towns that still need work are added {BATCH_SIZE} at a time, the easiest first. In each group, the towns that '
-        "already have a file come first. A town can move to another group once its documents are opened. The groups come from a survey of the towns' "
-        'websites in December 2026, by a program that opened a few pages of each. Where it found no budget, one may still be there.',
+        (
+            f'The towns that still need work are added {BATCH_SIZE} at a time, the easiest first. In each group, the towns that '
+            "already have a file come first. A town can move to another group once its documents are opened. The groups come from a survey of the towns' "
+            'websites in December 2026, by a program that opened a few pages of each. Where it found no budget, one may still be there.'
+        ),
         '',
         '| Group | Towns | Meaning |',
         '| --- | ---: | --- |',

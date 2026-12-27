@@ -105,10 +105,13 @@ def test_the_summary_names_what_is_new_changed_and_gone(tmp_path: Path) -> None:
     assert source_files.summarize(old, old).endswith('None.')
 
 
-def test_the_index_is_of_the_sources_in_git() -> None:
-    """Fails if sources/ changed and `source_files.py publish` was not run."""
+def test_the_local_sources_are_the_indexed_ones() -> None:
+    """Fails if sources/ was not fetched, or changed and was not published."""
     contents = source_files.pack(source_files.read_folder())
     described = [stored_files.describe(source_files.SourceFile, path, content)[0] for path, content in contents.items()]
     hashes = {version.path: version.json_sha256 for version in source_files.read_index().files}
 
-    assert {version.path: version.json_sha256 for version in described} == hashes
+    local = {version.path: version.json_sha256 for version in described}
+    assert local == hashes, (
+        'run `python3 -I scripts/source_files.py fetch`, and delete any file it names, or `publish` if you changed them'
+    )

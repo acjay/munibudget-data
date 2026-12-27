@@ -1,0 +1,23 @@
+{
+  "id": "northfield-city/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Northfield City annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Northfield City",
+  "covers": {
+    "year": "2025",
+    "towns": "0118"
+  },
+  "originalUrl": "https://www.cityofnorthfield.org/pdf_files/2025%20Annual%20Debt%20Statement.pdf",
+  "foundAt": "https://www.cityofnorthfield.org/government/budgets.asp",
+  "recipe": "towns/northfield-city",
+  "versions": [
+    {
+      "sha256": "7ff9f247fd3f474412db05df95d6c6438186c63a5b2851b283a4a73735d4f746",
+      "bytes": 565351,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:17Z",
+      "etag": "\"8a067-6486e754afd4a\"",
+      "lastModified": "2026-01-15T14:58:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

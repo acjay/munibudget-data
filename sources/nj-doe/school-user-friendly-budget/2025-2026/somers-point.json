@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/somers-point",
+  "title": "Somers Point school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0121"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_4800.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "9a032e1725b696761cc3de3f4431e7b7ed3ab8a3e609a87a0ef34f7143386b67",
+      "bytes": 287930,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:48Z",
+      "etag": "\"464ba-68e80377\"",
+      "lastModified": "2025-10-09T18:48:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "linwood-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Linwood City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Linwood City",
+  "covers": {
+    "year": "2024",
+    "towns": "0114"
+  },
+  "originalUrl": "http://www.linwoodcity.org/pdf/2024-AdoptBudget.pdf",
+  "foundAt": "http://www.linwoodcity.org/government/reports.asp",
+  "recipe": "towns/linwood-city",
+  "versions": [
+    {
+      "sha256": "a8bdf206b219053d51ddcd70d13972ca3efe85195a0f54953a165ed51d0a557a",
+      "bytes": 980874,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:01Z",
+      "etag": "\"ef78a-6186bdbddc886\"",
+      "lastModified": "2024-05-14T15:43:09Z",
+      "origin": "fetched"
+    }
+  ]
+}

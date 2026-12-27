@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/absecon-public-schools-district",
+  "title": "Absecon Public Schools District school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0101"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_0010.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "60444b3ccb70f54eb03ad85b6bc28a5fecdcb759c742c948485a49157c1f8bab",
+      "bytes": 290201,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:00Z",
+      "etag": "\"46d99-68e80319\"",
+      "lastModified": "2025-10-09T18:46:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

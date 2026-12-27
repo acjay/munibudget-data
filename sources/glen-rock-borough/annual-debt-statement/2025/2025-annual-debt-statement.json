@@ -1,0 +1,22 @@
+{
+  "id": "glen-rock-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Glen Rock Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Glen Rock Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0222"
+  },
+  "originalUrl": "https://glenrocknj.net/government/documents/forms-documents/financial-documents/2025-2/1739-2025-annual-debt-statement/file",
+  "foundAt": "https://glenrocknj.net/government/documents/forms-documents/financial-documents/2025-2",
+  "recipe": "towns/glen-rock-borough",
+  "versions": [
+    {
+      "sha256": "55879e582296136805d1755a03ed7d2b442a8b5a5adef0b74b7d08e3e6c38cbf",
+      "bytes": 585012,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:36Z",
+      "lastModified": "2026-03-11T16:41:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "seaside-park-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Seaside Park Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Seaside Park Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1527"
+  },
+  "originalUrl": "https://www.seasideparknj.org/Documents/Departments/Finance/1527_certifiedadoptbudget_2024.pdf",
+  "foundAt": "https://www.seasideparknj.org/departments/finance.php",
+  "recipe": "towns/seaside-park-borough",
+  "versions": [
+    {
+      "sha256": "6621090f7e98f61d153c22a6bc00a52137b7d45afbf06290d4f951219c6c1788",
+      "bytes": 1276707,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:15Z",
+      "etag": "\"dd82b2dda137dc1:0\"",
+      "lastModified": "2025-10-07T15:48:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

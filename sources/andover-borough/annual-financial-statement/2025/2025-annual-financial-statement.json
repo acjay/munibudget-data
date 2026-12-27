@@ -1,0 +1,22 @@
+{
+  "id": "andover-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Andover Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Andover Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1901"
+  },
+  "originalUrl": "https://www.andoverboroughnj.org/DocumentCenter/View/604/2025-Annual-Financial-Statement",
+  "foundAt": "https://www.andoverboroughnj.org/1198/Annual-Municipal-Budgets",
+  "recipe": "towns/andover-borough",
+  "versions": [
+    {
+      "sha256": "80e1b94333cae7c1606eca17a02d5da747092c5f5b4a0507e51bdba65f1b7168",
+      "bytes": 1060938,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:26Z",
+      "lastModified": "2026-12-27T04:38:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

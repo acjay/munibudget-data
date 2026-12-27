@@ -1,0 +1,22 @@
+{
+  "id": "midland-park-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Midland Park Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Midland Park Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0235"
+  },
+  "originalUrl": "https://www.midlandparknj.gov/DocumentCenter/View/259/Adopted-Budget-2024",
+  "foundAt": "https://www.midlandparknj.gov/1271/Finance-Documents",
+  "recipe": "towns/midland-park-borough",
+  "versions": [
+    {
+      "sha256": "dca86a95a5ed43b9718edf8c0fd480b76da41984893399b725c06829a558456f",
+      "bytes": 1209241,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:01Z",
+      "lastModified": "2026-12-27T04:36:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

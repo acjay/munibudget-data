@@ -1,0 +1,21 @@
+{
+  "id": "hasbrouck-heights-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Hasbrouck Heights Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Hasbrouck Heights Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0225"
+  },
+  "originalUrl": "https://cdn.shopify.com/s/files/1/0692/7309/2378/files/0225_adoptbudget_2024.pdf?v=1718883460",
+  "foundAt": "https://hasbrouck-heightsnj.org/pages/budgets-and-financials",
+  "recipe": "towns/hasbrouck-heights-borough",
+  "versions": [
+    {
+      "sha256": "9d5f11b2a721ab7d7db98549536db30d275a6bf3cca16768016883bc47de85c4",
+      "bytes": 334087,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

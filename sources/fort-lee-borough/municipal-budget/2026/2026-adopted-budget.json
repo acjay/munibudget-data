@@ -1,0 +1,21 @@
+{
+  "id": "fort-lee-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Fort Lee Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Fort Lee Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0219"
+  },
+  "originalUrl": "https://www.fortleenj.org/DocumentCenter/View/10404/2026-Adopted-Muncipal-Budget",
+  "foundAt": "https://www.fortleenj.org/DocumentCenter/Index/118",
+  "recipe": "towns/fort-lee-borough",
+  "versions": [
+    {
+      "sha256": "3ce1c56fd1517f539faab5e354e2c8f3d0aef80bf56621f3b5cd214a05638e8d",
+      "bytes": 1260330,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ridgefield-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Ridgefield Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Ridgefield Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0249"
+  },
+  "originalUrl": "https://www.ridgefieldnj.gov/vertical/sites/%7BB4066A45-ED3A-4321-9A1B-3898EDEEE668%7D/uploads/0249_AFS_2025.pdf",
+  "foundAt": "https://www.ridgefieldnj.gov/index.asp?SEC=C2B694E1-C17B-4063-B21C-0E04497F0CB4",
+  "recipe": "towns/ridgefield-borough",
+  "versions": [
+    {
+      "sha256": "0dfe65aa8359752e84b8a9b42a8e8e991915ec2d59eabd89b58036edd3b3d756",
+      "bytes": 443729,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:21Z",
+      "etag": "\"cf12826d219ddc1:0\"",
+      "lastModified": "2026-02-13T19:46:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

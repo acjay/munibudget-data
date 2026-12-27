@@ -1,0 +1,21 @@
+{
+  "id": "little-ferry-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Little Ferry Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Little Ferry Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0230"
+  },
+  "originalUrl": "https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents/86-2025-adopted-budget/file",
+  "foundAt": "https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents",
+  "recipe": "towns/little-ferry-borough",
+  "versions": [
+    {
+      "sha256": "0757bb64b6fa131d90c40c3af19b6edb33d6308017eb664f155775ed83b8c09b",
+      "bytes": 1465051,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/fort-lee",
+  "title": "Fort Lee school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0219"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_1550.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "d672b81e430cd900fb37bec9c16d1e610f4cde9bb26603623d2d2d02d465d5e2",
+      "bytes": 354000,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:14Z",
+      "etag": "\"566d0-68e80b14\"",
+      "lastModified": "2025-10-09T19:20:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

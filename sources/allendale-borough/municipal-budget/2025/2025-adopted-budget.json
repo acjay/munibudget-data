@@ -1,0 +1,22 @@
+{
+  "id": "allendale-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Allendale Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Allendale Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0201"
+  },
+  "originalUrl": "https://www.allendalenj.gov/media/1c5k0btu/2025-adopted-budget.pdf",
+  "foundAt": "https://www.allendalenj.gov/your-government/budget-and-finance/budget/",
+  "recipe": "towns/allendale-borough",
+  "versions": [
+    {
+      "sha256": "7f20b69795c6b6dc2ebbdf57638cdd3df969c90c87dc4661c760556e255d101d",
+      "bytes": 758095,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:03Z",
+      "lastModified": "2026-08-18T08:04:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

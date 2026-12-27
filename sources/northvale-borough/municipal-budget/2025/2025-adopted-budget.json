@@ -1,0 +1,23 @@
+{
+  "id": "northvale-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Northvale Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Northvale Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0240"
+  },
+  "originalUrl": "https://www.boroughofnorthvale.com/_files/ugd/6818fc_38815eb9b4d94e1ea7cf41fd64c1e6ab.pdf",
+  "foundAt": "https://www.boroughofnorthvale.com/financial",
+  "recipe": "towns/northvale-borough",
+  "versions": [
+    {
+      "sha256": "ec7363b8f7553c137a945d85482571ab2dc603f09997dddd9633f8aec6993478",
+      "bytes": 1176107,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:31Z",
+      "etag": "\"43d728fa7f7b541ce192a145f96ff377\"",
+      "lastModified": "2025-08-15T17:55:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

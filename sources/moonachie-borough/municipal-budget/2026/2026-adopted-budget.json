@@ -1,0 +1,22 @@
+{
+  "id": "moonachie-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Moonachie Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Moonachie Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0237"
+  },
+  "originalUrl": "https://www.moonachie.us/DocumentCenter/View/889/2026-Adopted-Budget",
+  "foundAt": "https://www.moonachie.us/222/Forms-Applications",
+  "recipe": "towns/moonachie-borough",
+  "versions": [
+    {
+      "sha256": "199755367f18c20c4f89e53a058bb58b730d3e733118697e600b1855833d22c1",
+      "bytes": 1244593,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:34Z",
+      "lastModified": "2026-12-27T04:36:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

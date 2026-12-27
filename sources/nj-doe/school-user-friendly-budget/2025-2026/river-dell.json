@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/river-dell",
+  "title": "River Dell school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0244,0252"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4405.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "da7a340c11f484654f9b4e0126508cf30afb04394e32f8bf9c7350ea59f9511a",
+      "bytes": 314459,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:23Z",
+      "etag": "\"4cc5b-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

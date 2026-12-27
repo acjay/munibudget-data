@@ -29,7 +29,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0205,Carlstadt Borough,Bergen,text,2,https://www.carlstadtnj.us/,https://www.carlstadtnj.us/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
 0206,Cliffside Park Borough,Bergen,text,2,https://www.cliffsideparknj.gov/mayor_and_council/annual_borough_budgets_financial_statements_audits.php,https://www.cliffsideparknj.gov/0206_Adoptbudget_2025%20(1).pdf?t=202511241823440,
 0207,Closter Borough,Bergen,scan,12,https://boroughofclosternj.sites.thrillshare.com/documents/budgets%2C-audits%2C-and-statements/introduced-budgets/565189,https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4528/Boc/f1643fa3-e47b-4c00-9ad1-0bd660cd452f/Closter_2025_Budget.pdf?disposition=inline,Only an introduced budget was found for 2025
-0208,Cresskill Borough,Bergen,text,2,https://www.cresskillboro.com/index.php/government/budgets/2024-2,https://www.cresskillboro.com/index.php/government/budgets/2025-1/1311-2025-adopted-budget/file,
+0208,Cresskill Borough,Bergen,text,2,https://www.cresskillboro.com/index.php/government/budgets/2024-2,https://www.cresskillboro.com/index.php/government/budgets/2025-1/1311-2025-adopted-budget/file,"Its website shows a bot check, so a person has to save its 2025 budget, debt and surplus"
 0209,Demarest Borough,Bergen,by hand,14,http://www.demarestnj.net/,,Its website was not found or did not answer
 0210,Dumont Borough,Bergen,by hand,14,https://www.dumontnj.gov/,,No recent budget was found on its website
 0211,Elmwood Park Borough,Bergen,text,7,https://www.elmwoodparknj.us/elmwood-park-municipal-budgets,https://www.elmwoodparknj.us/elmwood-park-municipal-budgets?download=2570:2026-municipal-budget-as-introduced,Only an introduced budget was found for 2026
@@ -40,10 +40,10 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0216,Englewood Cliffs Borough,Bergen,by hand,13,https://englewoodcliffsnj.org/departments/finance.php,,No recent budget was found on its website
 0217,Fair Lawn Borough,Bergen,scan,9,https://www.fairlawn.org/index.asp?SEC=C3E1F817-030A-490F-B830-108FCEA4186E,https://www.fairlawn.org/uploads/dm/23469/2025_Budget_in_Full_Adopted_4222025,
 0218,Fairview Borough,Bergen,by hand,14,https://www.fairviewborough.com/,,Its website refuses scripts
-0219,Fort Lee Borough,Bergen,text,2,https://www.fortleenj.org/DocumentCenter/Index/118,https://www.fortleenj.org/DocumentCenter/View/8936/2025-Adopted-Municipal-Budget,
+0219,Fort Lee Borough,Bergen,text,2,https://www.fortleenj.org/DocumentCenter/Index/118,https://www.fortleenj.org/DocumentCenter/View/8936/2025-Adopted-Municipal-Budget,No debt statement was found
 0220,Franklin Lakes Borough,Bergen,scan,8,https://portal.laserfiche.com/Portal/Browse.aspx?id=170977&repo=r-5d2b351c,,Its documents are in a separate document portal
 0221,Garfield City,Bergen,text,2,https://www.garfieldnj.org/,https://www.garfieldnj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
-0222,Glen Rock Borough,Bergen,text,2,https://glenrocknj.net/government/documents/forms-documents/financial-documents/2024,https://glenrocknj.net/government/documents/forms-documents/financial-documents/2025-2/1506-2025-budget-for-adoption/file,
+0222,Glen Rock Borough,Bergen,text,2,https://glenrocknj.net/government/documents/forms-documents/financial-documents/2024,https://glenrocknj.net/government/documents/forms-documents/financial-documents/2025-2/1506-2025-budget-for-adoption/file,No financial statement or audit was found
 0223,Hackensack City,Bergen,scan,9,https://www.hackensack.org/finance/,https://www.hackensack.org/wp-content/uploads/2024/05/2025-Adopted-Budget.pdf,
 0224,Harrington Park Borough,Bergen,by hand,14,https://www.harringtonparknj.gov/government/budgets,,No recent budget was found on its website
 0225,Hasbrouck Heights Borough,Bergen,text,2,https://hasbrouck-heightsnj.org/pages/budgets-and-financials,https://cdn.shopify.com/s/files/1/0692/7309/2378/files/0225_adoptedbudget_2025.pdf?v=1748866488,
@@ -51,7 +51,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0227,Hillsdale Borough,Bergen,scan,9,https://www.hillsdalenj.org/budgetreports,https://www.hillsdalenj.org/vertical/Sites/%7BFE916F8D-CA48-4788-B4B7-6A2BF8501398%7D/uploads/FINAL_WITH_VOTES_2025_Adopted_2025_Budget.pdf,
 0228,Ho-Ho-Kus Borough,Bergen,scan,9,https://www.hhkborough.com/1422/Budgets,https://www.hhkborough.com/DocumentCenter/View/1449/2025-Adopted-Budget,
 0229,Leonia Borough,Bergen,by hand,14,https://www.leonianj.gov/,,Its website refuses scripts
-0230,Little Ferry Borough,Bergen,text,2,https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents,https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents/86-2025-adopted-budget/file,
+0230,Little Ferry Borough,Bergen,text,2,https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents,https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents/86-2025-adopted-budget/file,"Its website shows a bot check, so a person has to save its debt and surplus"
 0231,Lodi Borough,Bergen,reconcile,12,https://www.lodi-nj.org/p/budgets,https://www.lodi-nj.org/Home/DownloadDocument?docId=e032ca5b-b846-42cc-bc98-fc4cde3ac864,"For 2025, the state database has $14,009,290 of property tax for the town, and the levy is $22,314,398"
 0232,Lyndhurst Township,Bergen,text,2,https://www.lyndhurstnj.org/,https://www.lyndhurstnj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
 0233,Mahwah Township,Bergen,text,2,https://www.mahwahtwp.org/177/Budgets-Reports-Statements,https://www.mahwahtwp.org/DocumentCenter/View/8320,
@@ -61,7 +61,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0237,Moonachie Borough,Bergen,text,2,https://www.moonachie.us/222/Forms-Applications,https://www.moonachie.us/DocumentCenter/View/203/0237-Adoptbudget-2025,
 0238,New Milford Borough,Bergen,scan,9,https://www.newmilfordnj.gov/page/budgets-tax-records,https://www.newmilfordnj.gov/file/a69d9cd0-25b9-11f0-a702-e5898a568707,"Its budget page was found, but the file could not be opened automatically"
 0239,North Arlington Borough,Bergen,scan,9,https://www.northarlington.org/,https://www.northarlington.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
-0240,Northvale Borough,Bergen,text,2,https://www.boroughofnorthvale.com/financial,https://www.boroughofnorthvale.com/_files/ugd/6818fc_38815eb9b4d94e1ea7cf41fd64c1e6ab.pdf,
+0240,Northvale Borough,Bergen,text,2,https://www.boroughofnorthvale.com/financial,https://www.boroughofnorthvale.com/_files/ugd/6818fc_38815eb9b4d94e1ea7cf41fd64c1e6ab.pdf,No debt statement was found
 0241,Norwood Borough,Bergen,text,7,https://boroughnorwoodnj.sites.thrillshare.com/documents/departments/finance-and-tax/budgets/25498030,https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5980/Bon/58129667-03f2-441a-bba0-74767ff26d02/0241_certifiedintrobudget_2025.pdf?disposition=inline,Only an introduced budget was found for 2025
 0242,Oakland Borough,Bergen,scan,9,https://www.oakland-nj.gov/1249/Budgets,https://www.oakland-nj.gov/DocumentCenter/View/357/2025-Adopted-Budget,
 0243,Old Tappan Borough,Bergen,by hand,15,https://oldtappan.net/departments/tax,,No recent budget was found on its website
@@ -491,7 +491,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1814,North Plainfield Borough,Somerset,by hand,17,https://northplainfieldnj.gov/government/budgets,,No recent budget was found on its website
 1815,Peapack-Gladstone Borough,Somerset,reconcile,13,https://www.peapackgladstone.org/government/budgets/2025-1,https://www.peapackgladstone.org/government/budgets/2025-1/1934-budget-2025/file,"For 2025, the state database has $0 of property tax for the town, and the levy is $4,678,371"
 1816,Raritan Borough,Somerset,text,6,https://www.raritanboro.org/,https://www.raritanboro.org/_Content/pdf/budgets/2025-adopted-budget.pdf,
-1817,Rocky Hill Borough,Somerset,text,2,https://www.rockyhill-nj.gov/216/Budget,https://www.rockyhill-nj.gov/DocumentCenter/View/566/1817_adoptbudget_2026pdf,"No 2025 budget was found, only 2026"
+1817,Rocky Hill Borough,Somerset,text,2,https://www.rockyhill-nj.gov/216/Budget,https://www.rockyhill-nj.gov/DocumentCenter/View/566/1817_adoptbudget_2026pdf,"No 2025 budget, debt statement or audit was found, only its 2026 budget"
 1818,Somerville Borough,Somerset,by hand,17,https://www.somervillenj.org/,,Its website refuses scripts
 1819,South Bound Brook Borough,Somerset,text,6,https://sbbnj.com/budgets-and-audits/,https://sbbnj.com/wp-content/uploads/Documents/Budgets_Audits/2025Budget/1819_certifiedadoptbudget_2025.pdf,
 1820,Warren Township,Somerset,scan,11,https://warrennj.org/Archive.aspx?AMID=38,https://warrennj.org/Archive.aspx?ADID=126,"Its budget page was found, but the file could not be opened automatically"

@@ -1,0 +1,23 @@
+{
+  "id": "absecon-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Absecon City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Absecon City",
+  "covers": {
+    "year": "2024",
+    "towns": "0101"
+  },
+  "originalUrl": "https://abseconnj.gov/wp-content/uploads/2026/06/2024-Budget.pdf",
+  "foundAt": "https://abseconnj.gov/finance/",
+  "recipe": "towns/absecon-city",
+  "versions": [
+    {
+      "sha256": "78b22f35ed0a5f1062bd4ad906688664878bbee29f45b8d447a7a3b2dff949b0",
+      "bytes": 844748,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:24Z",
+      "etag": "\"6a7c82f2-ce3cc\"",
+      "lastModified": "2026-08-12T14:28:02Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "northfield-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Northfield City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Northfield City",
+  "covers": {
+    "year": "2024",
+    "towns": "0118"
+  },
+  "originalUrl": "https://www.cityofnorthfield.org/pdf_files/City%20of%20Northfield%20CY%202024%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.cityofnorthfield.org/government/budgets.asp",
+  "recipe": "towns/northfield-city",
+  "versions": [
+    {
+      "sha256": "77360246c6fdfacb665b7fd7bada7c222cdf4d0a20719c0f813a03fa0a9eaf11",
+      "bytes": 812404,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:11Z",
+      "etag": "\"c6574-61804d6b0954e\"",
+      "lastModified": "2024-05-09T12:48:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

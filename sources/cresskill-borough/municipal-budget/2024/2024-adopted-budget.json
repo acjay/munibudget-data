@@ -1,0 +1,21 @@
+{
+  "id": "cresskill-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Cresskill Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Cresskill Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0208"
+  },
+  "originalUrl": "https://www.cresskillboro.com/index.php/government/budgets/2024-2/1114-2024-adopted-budget/file",
+  "foundAt": "https://www.cresskillboro.com/index.php/government/budgets/2024-2",
+  "recipe": "towns/cresskill-borough",
+  "versions": [
+    {
+      "sha256": "8cb42e97934fa671a96cc32cfc163dcc8c777ec9ffa584eb37bc5b0accc4de8f",
+      "bytes": 17327971,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "paramus-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Paramus Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Paramus Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0246"
+  },
+  "originalUrl": "https://www.paramusborough.gov/Archive.aspx?ADID=504",
+  "foundAt": "https://www.paramusborough.gov/Archive.aspx?AMID=36",
+  "recipe": "towns/paramus-borough",
+  "versions": [
+    {
+      "sha256": "fb2515913e1e73ed3276ce115b8d9a0f0e699b8ebb558038fa32fe63c73c0ab4",
+      "bytes": 8103674,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

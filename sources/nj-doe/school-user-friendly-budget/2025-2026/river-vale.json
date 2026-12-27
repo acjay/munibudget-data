@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/river-vale",
+  "title": "River Vale school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0253"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4430.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "22983911dda47ccb404545fccd272886f88971681f03c1692c2bc418ef19e1d0",
+      "bytes": 315285,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:27Z",
+      "etag": "\"4cf95-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

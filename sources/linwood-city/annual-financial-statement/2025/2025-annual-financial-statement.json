@@ -1,0 +1,23 @@
+{
+  "id": "linwood-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Linwood City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Linwood City",
+  "covers": {
+    "year": "2025",
+    "towns": "0114"
+  },
+  "originalUrl": "http://www.linwoodcity.org/pdf/2025AnnualFinStatement.pdf",
+  "foundAt": "http://www.linwoodcity.org/government/reports.asp",
+  "recipe": "towns/linwood-city",
+  "versions": [
+    {
+      "sha256": "bfff0544c26c4d9056ea0196127515b3f8c8eff12724a0ab29d439dd7436a392",
+      "bytes": 367449,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:05Z",
+      "etag": "\"59b59-6499cd8ad6ec7\"",
+      "lastModified": "2026-01-30T15:44:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

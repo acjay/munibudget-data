@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/ramsey",
+  "title": "Ramsey school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0248"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4310.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "20a69331de4a38afa3e6ee7e7e4e0911351e1f06f3374a4f2a8acd85b110e0f8",
+      "bytes": 376684,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:44Z",
+      "etag": "\"5bf6c-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

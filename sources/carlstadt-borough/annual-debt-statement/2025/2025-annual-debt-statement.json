@@ -1,0 +1,23 @@
+{
+  "id": "carlstadt-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Carlstadt Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Carlstadt Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0205"
+  },
+  "originalUrl": "https://www.carlstadtnj.us/_Content/pdf/budgets/2025-ADS.pdf",
+  "foundAt": "https://www.carlstadtnj.us/",
+  "recipe": "towns/carlstadt-borough",
+  "versions": [
+    {
+      "sha256": "e7dbfe3ee4b82e8149c34208cf0cc8cc76a675d305d68fb6bfc29347cbc32644",
+      "bytes": 406807,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:04Z",
+      "etag": "\"4c91e03f1d95dc1:0\"",
+      "lastModified": "2026-02-03T14:56:17Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "mahwah-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Mahwah Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Mahwah Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0233"
+  },
+  "originalUrl": "https://www.mahwahtwp.org/DocumentCenter/View/9552/Annual-Debt-Statement-2025",
+  "foundAt": "https://www.mahwahtwp.org/177/Budgets-Reports-Statements",
+  "recipe": "towns/mahwah-township",
+  "versions": [
+    {
+      "sha256": "ba32c9c0b3e9b4c1d921e9821e8e385d382b056cc4551b94b5ef34c9908b4864",
+      "bytes": 618405,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

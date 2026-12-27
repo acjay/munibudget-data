@@ -1,0 +1,21 @@
+{
+  "id": "paramus-borough/annual-financial-statement/2024/2024-annual-financial-statement",
+  "title": "Paramus Borough annual financial statement, 2024 (2024 Annual Financial Statement)",
+  "publisher": "Paramus Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0246"
+  },
+  "originalUrl": "https://www.paramusborough.gov/Archive.aspx?ADID=545",
+  "foundAt": "https://www.paramusborough.gov/Archive.aspx",
+  "recipe": "towns/paramus-borough",
+  "versions": [
+    {
+      "sha256": "f7f114c48825905a6c506927ccbba487ba1b5d5a57d5349cf0bbad20768eddb9",
+      "bytes": 929925,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

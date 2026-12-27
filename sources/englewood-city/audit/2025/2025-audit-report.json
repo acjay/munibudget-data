@@ -1,0 +1,21 @@
+{
+  "id": "englewood-city/audit/2025/2025-audit-report",
+  "title": "Englewood City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Englewood City",
+  "covers": {
+    "year": "2025",
+    "towns": "0215"
+  },
+  "originalUrl": "https://cityofenglewood.org/DocumentCenter/View/6878",
+  "foundAt": "https://cityofenglewood.org/Archive.aspx?AMID=37",
+  "recipe": "towns/englewood-city",
+  "versions": [
+    {
+      "sha256": "9d2fcce0c29234c84cf95a50846353feb75d73542f451aa604944199f69143ac",
+      "bytes": 141012,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

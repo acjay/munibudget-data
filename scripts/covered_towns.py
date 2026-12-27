@@ -20,19 +20,45 @@ COMPLETE_COUNTIES = ('Middlesex',)
 # The covered towns in other counties, by code: towns near Middlesex County, suburbs in South Jersey, the state's 20
 # largest and 20 smallest towns, its 20 with the highest and 20 with the lowest median household income, and shore towns.
 OTHER_TOWN_CODES = (
+    '0101',  # Absecon
     '0102',  # Atlantic City
     '0103',  # Brigantine
     '0106',  # Corbin City
+    '0114',  # Linwood
     '0115',  # Longport
     '0116',  # Margate City
+    '0118',  # Northfield
     '0119',  # Pleasantville
+    '0120',  # Port Republic
+    '0121',  # Somers Point
     '0122',  # Ventnor
+    '0201',  # Allendale
     '0202',  # Alpine
+    '0205',  # Carlstadt
+    '0206',  # Cliffside Park
+    '0208',  # Cresskill
+    '0215',  # Englewood
     '0216',  # Englewood Cliffs
+    '0219',  # Fort Lee
     '0220',  # Franklin Lakes
+    '0221',  # Garfield
+    '0222',  # Glen Rock
+    '0225',  # Hasbrouck Heights
     '0226',  # Haworth
     '0228',  # Ho-Ho-Kus
+    '0230',  # Little Ferry
+    '0232',  # Lyndhurst
+    '0233',  # Mahwah
+    '0235',  # Midland Park
+    '0237',  # Moonachie
+    '0240',  # Northvale
+    '0245',  # Palisades Park
+    '0246',  # Paramus
+    '0248',  # Ramsey
+    '0249',  # Ridgefield
     '0251',  # Ridgewood
+    '0252',  # River Edge
+    '0253',  # River Vale
     '0255',  # Rockleigh
     '0262',  # Teterboro
     '0263',  # Upper Saddle River

@@ -1,0 +1,23 @@
+{
+  "id": "cliffside-park-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Cliffside Park Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Cliffside Park Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0206"
+  },
+  "originalUrl": "https://www.cliffsideparknj.gov/Borough%20of%20Cliffside%20Park%202024%20Adopted%20Budget.pdf?t=202504071437480",
+  "foundAt": "https://www.cliffsideparknj.gov/mayor_and_council/annual_borough_budgets_financial_statements_audits.php",
+  "recipe": "towns/cliffside-park-borough",
+  "versions": [
+    {
+      "sha256": "d1454606b1471807257418690515a5dd959cf6b3d44a2034de8ce4e5063d3d06",
+      "bytes": 870375,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:01Z",
+      "etag": "\"77176d4a8318dd1:0\"",
+      "lastModified": "2026-07-20T20:06:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

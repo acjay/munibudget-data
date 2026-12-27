@@ -1,0 +1,23 @@
+{
+  "id": "river-vale-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "River Vale Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "River Vale Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0253"
+  },
+  "originalUrl": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4491/Trv/90b905f2-06fe-415f-a045-e0f2f9158a48/2025-Annual-Debt-Statement.pdf",
+  "foundAt": "https://www.rivervalenj.org/documents/government/departments/finance-%2F-budget/financial-reports/559027",
+  "recipe": "towns/river-vale-township",
+  "versions": [
+    {
+      "sha256": "cab1941665a44ef3d277e1d5e27cb24460c1e2fd3c3732d3968327df014a8be6",
+      "bytes": 2479403,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:25Z",
+      "etag": "W/\"23aea498f05a59b991bd941cae0e2e64\"",
+      "lastModified": "2026-03-11T13:31:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

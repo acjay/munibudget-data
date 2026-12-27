@@ -25,6 +25,9 @@ class Scan(NamedTuple):
     # Two letter-size budgets that were read and corrected without this do not have it: Ridgewood's and South River's.
     is_reduced: bool = False
 
+    # Pages, counting from 1, that are in the scan a second time by mistake, so their lines would be counted twice.
+    repeated_pages: tuple[int, ...] = ()
+
 
 class CopiedBudget(NamedTuple):
     """A scanned budget that software cannot read, so its lines were copied by eye (copied_budget.py)."""
@@ -1328,6 +1331,388 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: COPIED_BY_EYE,
+        },
+    ),
+    # Absecon
+    '0101': TownDocuments(
+        budgets={
+            2024: 'town_absecon/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_absecon/2025/2025_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_absecon/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_absecon/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Linwood
+    '0114': TownDocuments(
+        budgets={
+            2024: 'town_linwood/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_linwood/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_linwood/2026/2026_Adopted_Budget.pdf', turn=270, is_reduced=True),
+        },
+        surplus={
+            2025: 'town_linwood/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Northfield
+    '0118': TownDocuments(
+        budgets={
+            2024: 'town_northfield/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_northfield/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_northfield/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_northfield/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_northfield/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Port Republic
+    '0120': TownDocuments(
+        budgets={
+            2024: 'town_port_republic/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_port_republic/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_port_republic/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_port_republic/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Somers Point
+    '0121': TownDocuments(
+        budgets={
+            2024: Scan('town_somers_point/2024/2024_Adopted_Budget.pdf', is_shaded=True, is_reduced=True),
+            2025: 'town_somers_point/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_somers_point/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_somers_point/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_somers_point/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Allendale
+    '0201': TownDocuments(
+        budgets={
+            2024: 'town_allendale/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_allendale/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_allendale/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_allendale/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_allendale/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Carlstadt
+    '0205': TownDocuments(
+        budgets={
+            2024: 'town_carlstadt/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_carlstadt/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_carlstadt/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_carlstadt/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_carlstadt/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Cliffside Park
+    '0206': TownDocuments(
+        budgets={
+            2024: 'town_cliffside_park/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_cliffside_park/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_cliffside_park/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_cliffside_park/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Cresskill
+    '0208': TownDocuments(
+        budgets={
+            2024: 'town_cresskill/2024/2024_Adopted_Budget.pdf',
+        },
+    ),
+    # Englewood
+    '0215': TownDocuments(
+        budgets={
+            2024: 'town_englewood/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_englewood/2025/2025_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Fort Lee
+    '0219': TownDocuments(
+        budgets={
+            2024: 'town_fort_lee/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_fort_lee/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_fort_lee/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Garfield
+    '0221': TownDocuments(
+        budgets={
+            2024: 'town_garfield/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_garfield/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_garfield/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_garfield/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_garfield/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Glen Rock
+    '0222': TownDocuments(
+        budgets={
+            2025: CopiedBudget('town_glen_rock/2025/2025_Adopted_Budget.pdf'),
+        },
+        debt_statements={
+            2025: 'town_glen_rock/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Hasbrouck Heights
+    '0225': TownDocuments(
+        budgets={
+            2024: 'town_hasbrouck_heights/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_hasbrouck_heights/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_hasbrouck_heights/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_hasbrouck_heights/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_hasbrouck_heights/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Little Ferry
+    '0230': TownDocuments(
+        budgets={
+            2025: 'town_little_ferry/2025/2025_Adopted_Budget.pdf',
+        },
+    ),
+    # Lyndhurst
+    '0232': TownDocuments(
+        budgets={
+            2024: 'town_lyndhurst/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_lyndhurst/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_lyndhurst/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_lyndhurst/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Mahwah
+    '0233': TownDocuments(
+        budgets={
+            2025: 'town_mahwah/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_mahwah/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_mahwah/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Midland Park
+    '0235': TownDocuments(
+        budgets={
+            2024: 'town_midland_park/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_midland_park/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_midland_park/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_midland_park/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Moonachie
+    '0237': TownDocuments(
+        budgets={
+            2024: 'town_moonachie/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_moonachie/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_moonachie/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Northvale
+    '0240': TownDocuments(
+        budgets={
+            2024: Scan('town_northvale/2024/2024_Adopted_Budget.pdf', repeated_pages=(72,)),
+            2025: 'town_northvale/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_northvale/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Palisades Park
+    '0245': TownDocuments(
+        budgets={
+            2024: Scan('town_palisades_park/2024/2024_Adopted_Budget.pdf', is_shaded=True),
+            2025: 'town_palisades_park/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_palisades_park/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Paramus
+    '0246': TownDocuments(
+        budgets={
+            2024: Scan('town_paramus/2024/2024_Adopted_Budget.pdf'),
+            2025: 'town_paramus/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_paramus/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: 'town_paramus/2024/2024_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2024: 'town_paramus/2024/2024_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Ramsey
+    '0248': TownDocuments(
+        budgets={
+            2024: Introduced(Scan('town_ramsey/2024/2024_Introduced_Budget.pdf', is_shaded=True, is_reduced=True)),
+            2025: 'town_ramsey/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_ramsey/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_ramsey/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Ridgefield
+    '0249': TownDocuments(
+        budgets={
+            2024: Scan('town_ridgefield/2024/2024_Adopted_Budget.pdf'),
+            2025: 'town_ridgefield/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_ridgefield/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_ridgefield/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_ridgefield/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # River Edge
+    '0252': TownDocuments(
+        budgets={
+            2024: 'town_river_edge/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_river_edge/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_river_edge/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_river_edge/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_river_edge/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # River Vale
+    '0253': TownDocuments(
+        budgets={
+            2024: 'town_river_vale/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_river_vale/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_river_vale/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_river_vale/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Seaside Park
+    '1527': TownDocuments(
+        budgets={
+            2024: 'town_seaside_park/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_seaside_park/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_seaside_park/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_seaside_park/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_seaside_park/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Prospect Park
+    '1610': TownDocuments(
+        budgets={
+            2024: 'town_prospect_park/2024/2024_Adopted_Budget.pdf',
+            2025: Introduced('town_prospect_park/2025/2025_Introduced_Budget.pdf'),
+            2026: 'town_prospect_park/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: 'town_prospect_park/2024/2024_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Rocky Hill
+    '1817': TownDocuments(
+        budgets={
+            2026: 'town_rocky_hill/2026/2026_Adopted_Budget.pdf',
+        },
+    ),
+    # Andover Borough
+    '1901': TownDocuments(
+        budgets={
+            2024: 'town_andover_borough/2024/2024_Adopted_Budget.pdf',
+            2025: Introduced('town_andover_borough/2025/2025_Introduced_Budget.pdf'),
+            2026: Introduced('town_andover_borough/2026/2026_Introduced_Budget.pdf'),
+        },
+        surplus={
+            2025: 'town_andover_borough/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
         },
     ),
 }

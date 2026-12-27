@@ -1,0 +1,23 @@
+{
+  "id": "somers-point-city/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Somers Point City annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Somers Point City",
+  "covers": {
+    "year": "2025",
+    "towns": "0121"
+  },
+  "originalUrl": "https://www.somerspointgov.org/pdfs/2025%20Annual%20Debt%20Statement.pdf",
+  "foundAt": "https://www.somerspointgov.org/mainpages/adopted_budgets.asp",
+  "recipe": "towns/somers-point-city",
+  "versions": [
+    {
+      "sha256": "439c5dbe807b46df99a590553b0a7a7a2e437f9ac8f0e25f4b12f4d71afeaa9f",
+      "bytes": 617294,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:29Z",
+      "etag": "\"96b4e-64926eb672ecd\"",
+      "lastModified": "2026-01-24T19:02:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

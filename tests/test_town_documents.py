@@ -8,8 +8,18 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, BudgetStage, Introduced, Scan, TownDocuments, document_name
+from town_documents import (
+    COPIED_BY_EYE,
+    TOWN_DOCUMENTS,
+    BudgetStage,
+    CopiedBudget,
+    Introduced,
+    Scan,
+    TownDocuments,
+    document_name,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,9 +35,21 @@ def test_every_document_has_a_source_record() -> None:
 
     for documents in TOWN_DOCUMENTS.values():
         budgets = [documents.budget_document(year) for year in documents.budgets]
-        budgets = [budget.path if isinstance(budget, Scan) else budget for budget in budgets]
+        budgets = [budget.path if isinstance(budget, Scan | CopiedBudget) else budget for budget in budgets]
         statements = [*documents.surplus.values(), *documents.debt_statements.values()]
         assert {path for path in [*budgets, *statements] if path is not COPIED_BY_EYE} <= recorded
+
+
+def test_every_copied_budget_is_in_data_manual() -> None:
+    towns = read_covered_towns(ROOT)
+    names = {
+        document_name(towns[code].place, year)
+        for code, documents in TOWN_DOCUMENTS.items()
+        for year in documents.budgets
+        if isinstance(documents.budget_document(year), CopiedBudget)
+    }
+
+    assert names == {path.stem for path in COPIED_BUDGETS.glob('*.csv')}
 
 
 def test_every_statement_copied_by_eye_is_in_data_manual() -> None:

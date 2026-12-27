@@ -104,6 +104,7 @@ Section 2.5 reads only totals. To read every line of a scanned budget:
 3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
 4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget). If the scan is of a page printed smaller than the form, add `--reduced`, which enlarges it first.
 5. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work.
+6. If too much is misread to correct, but a person can read the scan, copy its lines by eye into `data/manual/copied_budgets/<town>_<year>.csv` (`scripts/copied_budget.py` describes the columns), and list the budget as a `CopiedBudget` in `scripts/town_documents.py`. Copy every printed total too, so that the same checks are made.
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.
 

@@ -23,6 +23,7 @@ Differences are the database less the document. Grants are the document’s spen
 | Avalon Borough | 2024 | 35,805,409 | 0 | -47,902 | 47,902 |
 | Avalon Borough | 2025 | 36,487,090 | 0 | -248,080 | 248,080 |
 | Avalon Borough | 2026 | 38,708,424 | 0 | -2,469,414 | 1,497,068 |
+| Bayonne City | 2025 | 167,387,015 | 0 | -3,358,650 | 3,358,650 |
 | Belmar Borough | 2025 | 23,940,354 | 0 | -778,969 | 778,969 |
 | Berkeley Heights Township | 2024 | 31,116,236 | 0 | -1,869,611 | 1,869,611 |
 | Berkeley Heights Township | 2025 | 30,535,150 | 0 | -159,840 | 159,840 |
@@ -237,7 +238,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Avon-by-the-Sea Borough | 6,659,519 | 14,223 | 14,223 | 0 |
 | Barnegat Light Borough | 4,207,101 | 112,424 | 112,424 | 0 |
 | Bay Head Borough | 7,245,154 | 1,171 | 0 | 0 |
-| Bayonne City | 167,387,015 | 3,358,650 | 1,560,460 | +5,328,934 |
 | Beach Haven Borough | 16,208,150 | 82,169 | 97,169 | 0 |
 | Bernardsville Borough | 21,282,312 | 46,442 | 46,342 | 0 |
 | Bradley Beach Borough | 3,634,383 | -8,178,926 | 1,708 | -8,563,366 |
@@ -323,20 +323,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 191 of 197 | 0.0% | 70.6% |
-| Revenues | Surplus | 193 of 197 | 0.0% | 5.8% |
-| Revenues | State aid | 194 of 197 | 0.0% | 7.7% |
-| Revenues | Grants | 176 of 197 | 0.0% | 12.4% |
-| Revenues | Local and other revenue, with PILOTs | 172 of 197 | 0.0% | 18.1% |
-| Appropriations | General government | 160 of 197 | 0.2% | 4.6% |
-| Appropriations | Police, fire and EMS | 119 of 197 | 0.6% | 38.9% |
-| Appropriations | Public works | 148 of 197 | 0.0% | 13.6% |
-| Appropriations | Parks and recreation | 189 of 197 | 0.0% | 2.0% |
-| Appropriations | Library | 189 of 197 | 0.0% | 6.5% |
-| Appropriations | Insurance | 189 of 197 | 0.0% | 2.3% |
-| Appropriations | Utilities | 145 of 197 | 0.0% | 14.4% |
-| Appropriations | Pensions | 197 of 197 | 0.0% | 0.8% |
-| Appropriations | Capital | 191 of 197 | 0.0% | 4.3% |
-| Appropriations | Debt service | 190 of 197 | 0.0% | 13.8% |
-| Appropriations | Reserve for uncollected taxes | 191 of 197 | 0.0% | 12.4% |
-| Appropriations | Other | 108 of 197 | 0.9% | 40.1% |
+| Revenues | Property tax | 192 of 198 | 0.0% | 70.6% |
+| Revenues | Surplus | 194 of 198 | 0.0% | 5.8% |
+| Revenues | State aid | 195 of 198 | 0.0% | 7.7% |
+| Revenues | Grants | 177 of 198 | 0.0% | 12.4% |
+| Revenues | Local and other revenue, with PILOTs | 173 of 198 | 0.0% | 18.1% |
+| Appropriations | General government | 161 of 198 | 0.2% | 4.6% |
+| Appropriations | Police, fire and EMS | 120 of 198 | 0.6% | 38.9% |
+| Appropriations | Public works | 149 of 198 | 0.0% | 13.6% |
+| Appropriations | Parks and recreation | 190 of 198 | 0.0% | 2.0% |
+| Appropriations | Library | 190 of 198 | 0.0% | 6.5% |
+| Appropriations | Insurance | 190 of 198 | 0.0% | 2.3% |
+| Appropriations | Utilities | 146 of 198 | 0.0% | 14.4% |
+| Appropriations | Pensions | 198 of 198 | 0.0% | 0.8% |
+| Appropriations | Capital | 192 of 198 | 0.0% | 4.3% |
+| Appropriations | Debt service | 191 of 198 | 0.0% | 13.8% |
+| Appropriations | Reserve for uncollected taxes | 192 of 198 | 0.0% | 12.4% |
+| Appropriations | Other | 109 of 198 | 0.9% | 40.1% |

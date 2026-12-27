@@ -26,6 +26,13 @@ class Scan(NamedTuple):
     is_reduced: bool = False
 
 
+class CopiedBudget(NamedTuple):
+    """A scanned budget that software cannot read, so its lines were copied by eye (copied_budget.py)."""
+
+    # The scan that they were copied from.
+    path: str
+
+
 class BudgetStage(StrEnum):
     """How far a budget had come when its document was made."""
 
@@ -42,7 +49,7 @@ class Introduced(NamedTuple):
     the tax was not changed before adoption, though lines could still have moved. A test checks it.
     """
 
-    document: str | Scan
+    document: str | Scan | CopiedBudget
 
 
 # In place of a path: the document could not be read by a script, so its figures were copied by eye into
@@ -55,7 +62,7 @@ class TownDocuments:
     """One town's documents, by the year that each is for."""
 
     # Adopted budgets, unless marked as Introduced. A plain path is a PDF with text, or the state's form as a workbook.
-    budgets: dict[int, str | Scan | Introduced] = field(default_factory=dict)
+    budgets: dict[int, str | Scan | CopiedBudget | Introduced] = field(default_factory=dict)
 
     # The year-end surplus of the general budget, from an Annual Financial Statement or audit. The first is the one shown.
     surplus: dict[int, str | None] = field(default_factory=dict)
@@ -66,7 +73,7 @@ class TownDocuments:
     def budget_stage(self, year: int) -> BudgetStage:
         return BudgetStage.INTRODUCED if isinstance(self.budgets[year], Introduced) else BudgetStage.ADOPTED
 
-    def budget_document(self, year: int) -> str | Scan:
+    def budget_document(self, year: int) -> str | Scan | CopiedBudget:
         """The document of one year's budget, whatever its stage."""
         budget = self.budgets[year]
 
@@ -804,6 +811,9 @@ TOWN_DOCUMENTS = {
     ),
     # Bayonne
     '0901': TownDocuments(
+        budgets={
+            2025: CopiedBudget('town_bayonne/2025/2025_Adopted_Budget.pdf'),
+        },
         surplus={
             2025: COPIED_BY_EYE,
         },

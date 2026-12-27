@@ -10,7 +10,8 @@ assembler (70_munibudget_assemble.py):
 - `surplus_<town>_<year>.json`, each surplus statement;
 - `ads_<town code>.json`, all of the town's debt statements.
 
-It stops if one of those scripts fails. Documents copied by eye are left to the assembler.
+It stops if one of those scripts fails. Statements copied by eye are left to the assembler, and a budget copied by eye is
+read from data/manual/copied_budgets/.
 """
 
 import subprocess
@@ -18,8 +19,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, Scan, document_name
+from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, Scan, document_name
 
 SCRIPTS = Path(__file__).resolve().parent
 RAW = Path('data/raw')
@@ -35,8 +37,8 @@ def run(script: str, *arguments: str | Path) -> None:
     subprocess.run([sys.executable, '-I', str(SCRIPTS / script), *map(str, arguments)], check=True)
 
 
-def read_budget(name: str, year: int, budget: str | Scan) -> None:
-    """Read one budget into its lines, by way of a text file if it is a scan."""
+def read_budget(name: str, year: int, budget: str | Scan | CopiedBudget) -> None:
+    """Read one budget into its lines, by way of a text file if it is a scan, or from the file they were copied into."""
     if isinstance(budget, Scan):
         path = budget.path
         readable = SCANS / f'{name}.txt'
@@ -44,6 +46,9 @@ def read_budget(name: str, year: int, budget: str | Scan) -> None:
         shaded = ['--shaded'] if budget.is_shaded else []
         reduced = ['--reduced'] if budget.is_reduced else []
         run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded, *reduced)
+    elif isinstance(budget, CopiedBudget):
+        path = budget.path
+        readable = COPIED_BUDGETS / f'{name}.csv'
     else:
         path = budget
         readable = RAW / path

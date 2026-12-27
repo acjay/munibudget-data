@@ -59,6 +59,20 @@ def test_reads_only_the_budgets_column() -> None:
     ]
 
 
+def test_enrollment_counts_every_student_sent_to_another_district() -> None:
+    """A district without schools prints its regular and special education students on separate rows."""
+    lines = [
+        '                                    10-13-2023 10-15-2024 10-15-2025',
+        '  Sent to Other Districts Regular         57.0       49.0       56.0',
+        '  Sent to Other Districts Special Ed       9.5        9.0        5.0',
+    ]
+    rows = {row['category']: row['values'] for row in schools.read_enrollment(lines, 1)}
+    assert rows == {
+        'Sent to Other Districts Regular': [57.0, 49.0, 56.0],
+        'Sent to Other Districts Special Ed': [9.5, 9.0, 5.0],
+    }
+
+
 def test_enrollment_leaves_a_blank_cell_blank() -> None:
     lines = [
         f'{"":40}{"10-15-2023":>14}{"10-15-2024":>14}{"10-15-2025":>14}',

@@ -50,27 +50,47 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
     assert {name for name, share in shares.items() if share} == {
         *('Helmetta', 'Plainsboro', 'Spotswood', 'West-Windsor', 'Bridgewater', 'Scotch-Plains'),
         # Haddonfield's district also serves Tavistock, a golf club that is a borough of its own.
-        *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange', 'Haddonfield'),
+        *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange', 'Haddonfield', 'Tavistock'),
+        *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
+        *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
+        *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
+        *('Mantoloking', 'Point-Pleasant-Beach'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
     assert shares['Helmetta']['value'] + shares['Spotswood']['value'] == pytest.approx(1)
 
-    # So are these pairs.
-    for pair in [
+    # So are these groups.
+    for group in [
         ('Plainsboro', 'West-Windsor'),
         ('Chatham-Borough', 'Chatham-Township'),
         ('Maplewood', 'South-Orange'),
+        ('Haddonfield', 'Tavistock'),
+        ('Mantoloking', 'Point-Pleasant-Beach'),
+        ('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
     ]:
-        assert sum(shares[name]['value'] for name in pair) == pytest.approx(1, abs=1e-5)
+        assert sum(shares[name]['value'] for name in group) == pytest.approx(1, abs=1e-5)
 
 
 def test_a_regional_district_is_shared_and_teaches_the_older_grades() -> None:
     regional = {name: town for name, town in TOWNS.items() if 'regional_school_district' in town}
-    assert regional.keys() == {'Evesham', 'Medford', 'Mount-Laurel', 'Voorhees', 'Harrison'}
-    for town in regional.values():
-        assert 0 < town['regional_school_district']['town_share']['value'] < 1
-        assert 'older_students_note' in town['school_district']
+    assert {'Evesham', 'Medford', 'Mount-Laurel', 'Voorhees', 'Harrison', 'Rumson', 'Seaside-Park'} <= regional.keys()
+    for name, town in regional.items():
+        share = town['regional_school_district']['town_share']['value']
+        # Kittatinny Regional charged Walpack, which has a handful of people, nothing.
+        assert share == 0 if name == 'Walpack' else 0 < share < 1
+        assert {'older_students_note', 'no_schools_note'} & town['school_district'].keys()
+
+
+def test_a_district_without_schools_has_no_grades_or_costs_per_student() -> None:
+    without_schools = {name for name, town in TOWNS.items() if town['school_district']['grades'] is None}
+    assert without_schools == {
+        *('Allenhurst', 'Cape-May-Point', 'Corbin-City', 'Lake-Como', 'Loch-Arbour', 'Longport', 'Rockleigh'),
+        *('Sea-Isle-City', 'Seaside-Park', 'Washington-Township-Burlington-County', 'West-Wildwood'),
+    }
+    for name in without_schools:
+        district = TOWNS[name]['school_district']
+        assert 'no_schools_note' in district and 'cost_per_pupil_tges' not in district
 
 
 @pytest.mark.parametrize('name', TOWNS)

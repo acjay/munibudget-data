@@ -25,6 +25,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).parent))
+from abstract_of_ratables import abstract_path
 from source_records import SOURCES, read_records
 
 DATA = Path.cwd() / 'data'
@@ -43,7 +44,7 @@ Town = dict[str, object]
 
 def abstract(town: Town, year: int) -> str:
     """The path of the Abstract of Ratables for the town's county."""
-    return f'nj_taxation/abstract_of_ratables/{town["town"]["county"]}{year}.xlsx'
+    return abstract_path(town['town']['county'], year)
 
 
 def debt_statements(town: Town, year: int | None = None) -> list[str]:

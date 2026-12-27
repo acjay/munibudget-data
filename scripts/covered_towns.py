@@ -17,38 +17,151 @@ from typing import NamedTuple
 # The counties whose towns are all covered. To add a whole county, add its name here.
 COMPLETE_COUNTIES = ('Middlesex',)
 
-# The covered towns in other counties, by code: towns near Middlesex County, and suburbs in South Jersey.
+# The covered towns in other counties, by code: towns near Middlesex County, suburbs in South Jersey, the state's 20
+# largest and 20 smallest towns, its 20 with the highest and 20 with the lowest median household income, and shore towns.
 OTHER_TOWN_CODES = (
+    '0102',  # Atlantic City
+    '0103',  # Brigantine
+    '0106',  # Corbin City
+    '0115',  # Longport
+    '0116',  # Margate City
+    '0119',  # Pleasantville
+    '0122',  # Ventnor
+    '0202',  # Alpine
+    '0216',  # Englewood Cliffs
+    '0220',  # Franklin Lakes
+    '0226',  # Haworth
+    '0228',  # Ho-Ho-Kus
     '0251',  # Ridgewood
+    '0255',  # Rockleigh
+    '0262',  # Teterboro
+    '0263',  # Upper Saddle River
     '0313',  # Evesham
+    '0314',  # Fieldsboro
     '0320',  # Medford
     '0322',  # Moorestown
     '0324',  # Mount Laurel
+    '0336',  # Washington Township, in Burlington County
+    '0340',  # Wrightstown
+    '0402',  # Audubon Park
+    '0408',  # Camden
     '0409',  # Cherry Hill
     '0412',  # Collingswood
     '0417',  # Haddonfield
     '0418',  # Haddon Heights
+    '0422',  # Lindenwold
+    '0433',  # Tavistock
     '0434',  # Voorhees
+    '0501',  # Avalon
+    '0502',  # Cape May
+    '0503',  # Cape May Point
+    '0505',  # Lower
+    '0507',  # North Wildwood
+    '0508',  # Ocean City
+    '0509',  # Sea Isle City
+    '0510',  # Stone Harbor
+    '0511',  # Upper
+    '0512',  # West Cape May
+    '0513',  # West Wildwood
+    '0514',  # Wildwood
+    '0515',  # Wildwood Crest
+    '0516',  # Woodbine
+    '0601',  # Bridgeton
+    '0602',  # Commercial
+    '0611',  # Shiloh
+    '0705',  # East Orange
+    '0706',  # Essex Fells
     '0708',  # Glen Ridge
     '0710',  # Livingston
     '0711',  # Maplewood
     '0712',  # Millburn
     '0713',  # Montclair
+    '0714',  # Newark
+    '0717',  # Orange
     '0719',  # South Orange
     '0808',  # Harrison Township, in Gloucester County
     '0818',  # Washington Township, in Gloucester County
+    '0901',  # Bayonne
+    '0902',  # East Newark
+    '0906',  # Jersey City
+    '1023',  # Stockton
+    '1103',  # Hamilton Township, in Mercer County
+    '1111',  # Trenton
     '1113',  # West Windsor
     '1114',  # Princeton
+    '1301',  # Allenhurst
+    '1303',  # Asbury Park
+    '1305',  # Avon-by-the-Sea
+    '1306',  # Belmar
+    '1307',  # Bradley Beach
+    '1310',  # Deal
+    '1313',  # Fair Haven
+    '1323',  # Little Silver
+    '1324',  # Loch Arbour
+    '1325',  # Long Branch
+    '1327',  # Manasquan
+    '1331',  # Middletown
+    '1333',  # Monmouth Beach
+    '1334',  # Neptune
+    '1342',  # Rumson
+    '1343',  # Sea Bright
+    '1344',  # Sea Girt
+    '1347',  # Lake Como
+    '1348',  # Spring Lake
     '1404',  # Chatham Borough
     '1405',  # Chatham Township
+    '1407',  # Chester
     '1417',  # Madison
+    '1419',  # Mendham
+    '1425',  # Mountain Lakes
+    '1501',  # Barnegat Light
+    '1502',  # Bay Head
+    '1503',  # Beach Haven
+    '1505',  # Berkeley
+    '1506',  # Brick
+    '1507',  # Toms River
+    '1509',  # Harvey Cedars
+    '1514',  # Lakewood
+    '1515',  # Lavallette
+    '1517',  # Long Beach
+    '1519',  # Mantoloking
+    '1521',  # Ocean Gate
+    '1525',  # Point Pleasant Beach
+    '1526',  # Seaside Heights
+    '1527',  # Seaside Park
+    '1528',  # Ship Bottom
+    '1531',  # Surf City
+    '1602',  # Clifton
+    '1607',  # Passaic
+    '1608',  # Paterson
+    '1610',  # Prospect Park
+    '1707',  # Penns Grove
+    '1712',  # Salem
+    '1803',  # Bernardsville
     '1806',  # Bridgewater
+    '1808',  # Franklin Township, in Somerset County
+    '1812',  # Millstone
+    '1817',  # Rocky Hill
+    '1901',  # Andover
+    '1923',  # Walpack
     '2001',  # Berkeley Heights
     '2003',  # Cranford
+    '2004',  # Elizabeth
     '2011',  # New Providence
     '2016',  # Scotch Plains
     '2018',  # Summit
     '2020',  # Westfield
+)
+
+# The cities whose usual name includes the word, such as Jersey City. In others it only says what kind of town it is:
+# "Newark City" is Newark.
+NAMED_CITY_CODES = (
+    '0102',  # Atlantic City
+    '0106',  # Corbin City
+    '0116',  # Margate City
+    '0508',  # Ocean City
+    '0509',  # Sea Isle City
+    '0906',  # Jersey City
 )
 
 
@@ -62,12 +175,35 @@ class CoveredTown(NamedTuple):
     tax_code: str
 
     # Its name with its kind ("South River Borough"), and without ("South River"). Towns that share a name keep the
-    # kind in both ("Chatham Borough" and "Chatham Township").
+    # kind in both ("Chatham Borough" and "Chatham Township"), and towns of the same kind have their county too
+    # ("Washington Township, Gloucester County").
     full_name: str
     place: str
 
     county: str
     census_geoid: str
+
+
+def name_places(rows: dict[str, dict[str, str]]) -> dict[str, str]:
+    """Each town's `place`, by code: the shortest name that no other covered town has. `rows` has their table rows."""
+    # A name of one word, such as "Princeton", has no kind.
+    short_names = {
+        code: row['name'] if code in NAMED_CITY_CODES else row['name'].rsplit(' ', 1)[0] for code, row in rows.items()
+    }
+    full_names = {code: row['name'] for code, row in rows.items()}
+    times_used = Counter(short_names.values())
+    times_full_name_used = Counter(full_names.values())
+
+    places = {}
+    for code, row in rows.items():
+        if times_used[short_names[code]] == 1:
+            places[code] = short_names[code]
+        elif times_full_name_used[full_names[code]] == 1:
+            places[code] = full_names[code]
+        else:
+            places[code] = f'{full_names[code]}, {row["county"]} County'
+
+    return places
 
 
 def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
@@ -79,9 +215,7 @@ def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
             if row['county'] in COMPLETE_COUNTIES or row['muni_code'] in OTHER_TOWN_CODES
         }
 
-    # A name of one word, such as "Princeton", has no kind.
-    places = {code: row['name'].rsplit(' ', 1)[0] for code, row in rows.items()}
-    times_used = Counter(places.values())
+    places = name_places(rows)
     codes = [*sorted(set(rows) - set(OTHER_TOWN_CODES)), *sorted(OTHER_TOWN_CODES)]
 
     return {
@@ -89,7 +223,7 @@ def read_covered_towns(root: Path | str) -> dict[str, CoveredTown]:
             code=code,
             tax_code=rows[code]['tax_cd_code'],
             full_name=rows[code]['name'],
-            place=places[code] if times_used[places[code]] == 1 else rows[code]['name'],
+            place=places[code],
             county=rows[code]['county'],
             census_geoid=rows[code]['census_geoid'],
         )

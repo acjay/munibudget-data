@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/south-hunterdon",
+  "title": "South Hunterdon school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1017,1023,1026"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/19/UFB26_1376.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "d5a27d71ded4db48f71cb2e0e9d08fb4ba30a2d5a9deb08f9c2bbe00fd370802",
+      "bytes": 300193,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:25Z",
+      "etag": "\"494a1-68e80f54\"",
+      "lastModified": "2025-10-09T19:39:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

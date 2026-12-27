@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/cape-may-point",
+  "title": "Cape May Point school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0503"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/09/UFB26_0730.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "fd8cebd21a0718ad97e7871e0fe6835fa04a4dd46a54d4045a2f17528d90783a",
+      "bytes": 196870,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:02Z",
+      "etag": "\"30106-68e80e1e\"",
+      "lastModified": "2025-10-09T19:33:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/ventnor-city",
+  "title": "Ventnor City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0122"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_5350.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "effbd69a65e69cb6285ba1aa0b3dd233748986ae62bd1c94482af652e95deaa0",
+      "bytes": 279295,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:42Z",
+      "etag": "\"442ff-68e80379\"",
+      "lastModified": "2025-10-09T18:48:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

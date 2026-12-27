@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/hasbrouck-heights",
+  "title": "Hasbrouck Heights school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0225,0262"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_2080.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "bfaa693dd0c29da9baef6350bfbaaa2bc6282d9463b835e3ffb9d7cee3c2ce31",
+      "bytes": 316272,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:39Z",
+      "etag": "\"4d370-68e80b15\"",
+      "lastModified": "2025-10-09T19:20:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

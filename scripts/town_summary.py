@@ -36,14 +36,35 @@ TAXED_CLASSES = {
 # How the tax rate report shortens the kinds of municipality.
 KIND_ABBREVIATIONS = {'Borough': 'BORO', 'Township': 'TWP', 'City': 'CITY', 'Town': 'TOWN', 'Village': 'VILLAGE'}
 
-# Towns that the report names in another way, by code. It calls Glen Ridge, a borough, a township.
+# Towns that the report names in another way, by code. It calls Glen Ridge and Essex Fells, which are boroughs,
+# townships.
 TAX_RATE_NAMES = {
+    '0102': 'ATLANTIC CITY CITY',
+    '0106': 'CORBIN CITY CITY',
+    '0116': 'MARGATE CITY CITY',
+    '0228': 'HOHOKUS BORO',
+    '0263': 'UPPER SADDLE RIV BORO',
     '0324': 'MT LAUREL TWP',
     '0409': 'CHERRY HILL TWNSHP',
+    '0508': 'OCEAN CITY CITY',
+    '0509': 'SEA ISLE CITY CITY',
+    '0706': 'ESSEX FELLS TWP',
     '0708': 'GLEN RIDGE TWP',
+    '0717': 'ORANGE CITY TWP',
     '0719': 'SOUTH ORANGE VILLAGE TWP',
+    '0906': 'JERSEY CITY CITY',
     '1114': 'PRINCETON',
+    '1305': 'AVON BY THE SEA BORO',
+    '1525': 'PT PLEASANT BEACH BORO',
 }
+
+
+# A mutual housing corporation owns all of Audubon Park's homes, and they are taxed together as apartments. The state's list of
+# average bills has zeros for the town.
+TOWNS_WITHOUT_TAXED_HOMES = ('0402',)
+NO_TAXED_HOMES = 'No home in the town is taxed on its own, so there is no average bill, assessment or price.'
+
+BILL_FIGURES = ('avg_tax_bill', 'avg_assessed_value', 'avg_sales_price')
 
 
 def rows_of(root: Path, table: str, code: str, year: int) -> list[dict[str, str]]:
@@ -81,6 +102,16 @@ def tax_rates(root: Path, town: CoveredTown) -> tuple[float, float]:
         raise ValueError(f'{town.full_name}: {len(found)} lines in {TAX_RATES}')
 
     return found[0]
+
+
+def average_bill(root: Path, town: CoveredTown) -> dict[str, int | None]:
+    """The average tax bill, assessed value and sale price of the town's homes. Blank in a town without taxed homes."""
+    if town.code in TOWNS_WITHOUT_TAXED_HOMES:
+        return dict.fromkeys(BILL_FIGURES)
+
+    [bill] = rows_of(root, 'avg_residential_bill', town.code, SUMMARY_YEAR)
+
+    return {figure: round(float(bill[figure])) for figure in BILL_FIGURES}
 
 
 class PropertyBase(NamedTuple):
@@ -125,7 +156,7 @@ def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: i
     }
     taxed = sum(values.get(property_class, 0) for classes in TAXED_CLASSES.values() for property_class in classes)
     figures = {year: levy[str(year)]['figures'] for year in (SUMMARY_YEAR, SUMMARY_YEAR + 1)}
-    [bill] = rows_of(root, 'avg_residential_bill', town.code, SUMMARY_YEAR)
+    bill = average_bill(root, town)
     general_rate, effective_rate = tax_rates(root, town)
 
     bases = {EARLIER_YEAR: earlier_property_bases(root)[town.code]} | {
@@ -169,18 +200,19 @@ def summary_from_tables(root: Path, town: CoveredTown, levy: dict, population: i
         },
         'taxes_for_a_typical_home': {
             'year': SUMMARY_YEAR,
+            **({'note': NO_TAXED_HOMES} if town.code in TOWNS_WITHOUT_TAXED_HOMES else {}),
             'average_residential_tax_bill': {
-                'value': round(float(bill['avg_tax_bill'])),
+                'value': bill['avg_tax_bill'],
                 'unit': 'USD',
                 'source': f'Taxation AvgTax{SUMMARY_YEAR}.pdf',
             },
             'average_assessment': {
-                'value': round(float(bill['avg_assessed_value'])),
+                'value': bill['avg_assessed_value'],
                 'unit': 'USD',
                 'source': f'Taxation average residential report {SUMMARY_YEAR}',
             },
             'average_sales_price': {
-                'value': round(float(bill['avg_sales_price'])),
+                'value': bill['avg_sales_price'],
                 'unit': 'USD',
                 'source': f'Taxation average residential report {SUMMARY_YEAR}',
             },

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/commercial-township",
+  "title": "Commercial Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0602"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/11/UFB26_0950.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "5e921105ab6d08d8538cbd45f83909826e474a23b879df97e70b6c57315e16ce",
+      "bytes": 264940,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:10Z",
+      "etag": "\"40aec-68e80e52\"",
+      "lastModified": "2025-10-09T19:34:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

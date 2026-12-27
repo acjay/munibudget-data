@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/franklin-lakes",
+  "title": "Franklin Lakes school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0220"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_1580.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8e3d04a853439cec0e575e3c4ca3cec59c139708a219a9a15b8df71a6213707a",
+      "bytes": 307170,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:33Z",
+      "etag": "\"4afe2-68e80b14\"",
+      "lastModified": "2025-10-09T19:20:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

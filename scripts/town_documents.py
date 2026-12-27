@@ -4,6 +4,7 @@ Paths are relative to data/raw/. A town that is missing here, or lacks a kind of
 tables give; docs/gaps.md says why.
 """
 
+import re
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import NamedTuple
@@ -775,4 +776,6 @@ TOWN_DOCUMENTS = {
 
 def document_name(place: str, year: int) -> str:
     """The name of a town's document in the files made from it, e.g. "southorange_2025"."""
-    return f'{place.replace(" ", "").lower()}_{year}'
+    letters = re.sub('[^a-z]', '', place.lower())
+
+    return f'{letters}_{year}'

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/belmar-elementary",
+  "title": "Belmar Elementary school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1306"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_0270.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "38f23f9ac2b316c0af361e8642fc0e44c181a345e356595d23f5b07ca153b639",
+      "bytes": 285311,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:15:43Z",
+      "etag": "\"45a7f-68e80ff6\"",
+      "lastModified": "2025-10-09T19:41:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

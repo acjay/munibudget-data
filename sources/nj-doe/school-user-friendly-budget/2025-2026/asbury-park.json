@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/asbury-park",
+  "title": "Asbury Park school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1303"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_0100.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "f3a0453cd11ad037573ac02215974cf31e20e947f90ce3790d59272acef40ed2",
+      "bytes": 442965,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:15:25Z",
+      "etag": "\"6c255-68e80ff6\"",
+      "lastModified": "2025-10-09T19:41:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

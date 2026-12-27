@@ -1,4 +1,27 @@
 county,place,1900,1910,1920,1930
+Atlantic,County total,46402,71894,83914,124823
+Atlantic,Absecon city,530,781,702,2158
+Atlantic,Atlantic City,27838,46150,50707,66198
+Atlantic,Brigantine city,99,67,12,357
+Atlantic,Buena Vista township,1646,2723,3647,4176
+Atlantic,Corbin City,,,,256
+Atlantic,Egg Harbor city,1808,2181,2622,3478
+Atlantic,Egg Harbor township,1863,1110,1360,3024
+Atlantic,Estell Manor city,,,,423
+Atlantic,Folsom borough,,232,217,219
+Atlantic,Galloway township,2469,1976,2115,3416
+Atlantic,Hamilton township,1682,2271,2406,3193
+Atlantic,Hammonton town,3481,5088,6417,7656
+Atlantic,Linwood borough,495,602,638,1514
+Atlantic,Longport borough,80,118,100,228
+Atlantic,Margate City,69,129,249,2913
+Atlantic,Mullica township,880,811,1166,1425
+Atlantic,Northfield city,,866,1127,2804
+Atlantic,Pleasantville city,2182,4390,5887,11580
+Atlantic,Port Republic city,,405,340,373
+Atlantic,Somers Point city,308,604,843,2073
+Atlantic,Ventnor city,,491,2193,6674
+Atlantic,Weymouth township,972,899,1166,685
 Bergen,County total,78441,138002,210703,364977
 Bergen,Allendale borough,694,937,1165,1730
 Bergen,Alpine borough,,377,350,521
@@ -151,6 +174,41 @@ Camden,Voorhees township,969,1174,1305,1405
 Camden,Waterford township,2161,1484,1917,2421
 Camden,Winslow township,2392,2919,3379,4744
 Camden,Woodlynne borough,,500,1515,2878
+Cape May,County total,13201,19745,19460,29486
+Cape May,Avalon borough,93,230,197,343
+Cape May,Cape May city,2257,2471,2999,2637
+Cape May,Cape May Point borough,153,162,121,104
+Cape May,Dennis township,2778,1751,1639,1615
+Cape May,Lower township,1141,1188,1096,1444
+Cape May,Middle township,2191,2974,2760,3430
+Cape May,North Cape May borough,,,,5
+Cape May,North Wildwood city,161,833,807,2049
+Cape May,Ocean City,1307,1950,2512,5525
+Cape May,Sea Isle City,340,551,564,850
+Cape May,South Cape May borough,14,7,10,6
+Cape May,Stone Harbor borough,,,159,363
+Cape May,Upper township,1351,1483,1272,1657
+Cape May,West Cape May borough,696,844,967,1048
+Cape May,West Wildwood borough,,,,178
+Cape May,Wildwood city,719,2799,2790,5330
+Cape May,Wildwood Crest borough,,103,161,738
+Cape May,Woodbine borough,,2399,1406,2164
+Cumberland,County total,51193,55153,61348,69895
+Cumberland,Bridgeton city,13913,14209,14323,15699
+Cumberland,Commercial township,2982,2604,2292,2873
+Cumberland,Deerfield township,3066,3311,3153,1513
+Cumberland,Downe township,1833,1519,1322,1574
+Cumberland,Fairfield township,1911,1629,1514,1848
+Cumberland,Greenwich township,1283,1145,966,979
+Cumberland,Hopewell township,1807,1818,1844,1764
+Cumberland,Landis township,4721,6435,10402,14047
+Cumberland,Lawrence township,1658,1746,1549,1770
+Cumberland,Maurice River township,2132,2124,2016,2319
+Cumberland,Millville city,10583,12451,14691,14705
+Cumberland,Shiloh borough,,,,401
+Cumberland,Stow Creek township,934,880,844,796
+Cumberland,Upper Deerfield township,,,,2051
+Cumberland,Vineland borough,4370,5282,6432,7556
 Essex,County total,359053,512886,652089,833513
 Essex,Belleville town,5907,9891,15660,26974
 Essex,Bloomfield town,9668,15070,22019,38077
@@ -203,6 +261,47 @@ Gloucester,Westville borough,,,2380,3462
 Gloucester,Woodbury city,4087,4642,5801,8172
 Gloucester,Woodbury Heights borough,,,481,997
 Gloucester,Woolwich township,2291,1136,973,1196
+Hudson,County total,386048,537231,629154,690730
+Hudson,Bayonne city,32722,55545,76754,88979
+Hudson,East Newark borough,2500,3163,3057,2686
+Hudson,Guttenberg town,3825,5647,6726,6535
+Hudson,Harrison town,10596,14498,15721,15601
+Hudson,Hoboken city,59364,70324,68166,59261
+Hudson,Jersey City,206433,267779,298103,316715
+Hudson,Kearny town,10896,18659,26724,40716
+Hudson,North Bergen township,9213,15662,23344,40714
+Hudson,Secaucus town,1626,4740,5423,8950
+Hudson,Union City,15187,21023,20651,58659
+Hudson,Weehawken township,5325,11228,14485,14807
+Hudson,West Hoboken town,23094,35403,40074,
+Hudson,West New York town,5267,13560,29926,37107
+Hunterdon,County total,34507,33569,32885,34728
+Hunterdon,Alexandria township,1045,1045,938,1094
+Hunterdon,Bethlehem township,1634,980,798,735
+Hunterdon,Bloomsbury borough,,600,650,639
+Hunterdon,Califon borough,,,513,534
+Hunterdon,Clinton town,816,836,950,932
+Hunterdon,Clinton township,2296,2108,1987,1856
+Hunterdon,Delaware township,1953,1740,1705,1704
+Hunterdon,East Amwell township,1327,1203,1102,1210
+Hunterdon,Flemington borough,2145,2693,2590,2729
+Hunterdon,Franklin township,1258,1099,980,1100
+Hunterdon,Frenchtown borough,1020,984,1104,1189
+Hunterdon,Glen Gardner borough,,,818,554
+Hunterdon,Hampton borough,998,914,916,861
+Hunterdon,High Bridge borough,1377,1545,1795,1860
+Hunterdon,Holland township,1652,1699,911,994
+Hunterdon,Kingwood township,1304,1265,1160,1218
+Hunterdon,Lambertville city,4637,4657,4660,4518
+Hunterdon,Lebanon borough,,,,550
+Hunterdon,Lebanon township,2253,2179,1083,1269
+Hunterdon,Milford borough,,,656,933
+Hunterdon,Raritan township,1892,1310,1677,1823
+Hunterdon,Readington township,2670,2569,2525,2811
+Hunterdon,Stockton borough,590,605,519,556
+Hunterdon,Tewksbury township,1883,1742,1279,1119
+Hunterdon,Union township,918,930,834,1152
+Hunterdon,West Amwell township,839,866,735,788
 Mercer,County total,95365,125657,159881,187143
 Mercer,East Windsor township,894,941,733,922
 Mercer,Ewing township,1333,1889,3475,6942
@@ -243,6 +342,59 @@ Middlesex,South Plainfield borough,,,,5047
 Middlesex,South River borough,2792,4772,6596,10759
 Middlesex,Spotswood borough,,623,704,921
 Middlesex,Woodbridge township,7631,8948,13423,25266
+Monmouth,County total,82057,94734,104925,147209
+Monmouth,Allenhurst borough,165,306,343,573
+Monmouth,Allentown borough,695,634,634,706
+Monmouth,Asbury Park city,4148,10150,12400,14981
+Monmouth,Atlantic township,1410,1205,1074,1241
+Monmouth,Atlantic Highlands borough,1383,1645,1629,2000
+Monmouth,Avon-by-the-Sea borough,,426,647,1220
+Monmouth,Belmar borough,902,1433,1987,3491
+Monmouth,Bradley Beach borough,982,1807,2307,3306
+Monmouth,Brielle borough,,,392,684
+Monmouth,Deal borough,70,273,420,800
+Monmouth,Eatontown borough,,,,1938
+Monmouth,Eatontown township,3021,2076,2682,
+Monmouth,Englishtown borough,410,468,641,797
+Monmouth,Fair Haven borough,,,1295,2260
+Monmouth,Farmingdale borough,,416,474,629
+Monmouth,Freehold borough,2934,3233,4768,6894
+Monmouth,Freehold township,2234,2329,1498,1720
+Monmouth,Highlands borough,1228,1386,1731,1877
+Monmouth,Holmdel township,1190,1058,1100,1191
+Monmouth,Howell township,3103,2703,2549,3146
+Monmouth,Interlaken borough,,,,545
+Monmouth,Keansburg borough,,,1321,2190
+Monmouth,Keyport borough,3413,3554,4415,4940
+Monmouth,Little Silver borough,,,,1109
+Monmouth,Long Branch city,8872,13298,13521,18399
+Monmouth,Manalapan township,1435,1375,1080,1464
+Monmouth,Manasquan borough,1500,1582,1705,2320
+Monmouth,Marlboro township,1747,1754,1710,1992
+Monmouth,Matawan borough,1511,1646,1910,2264
+Monmouth,Matawan township,1310,1472,1856,2496
+Monmouth,Middletown township,5479,6653,5917,9209
+Monmouth,Millstone township,1509,1461,1405,1428
+Monmouth,Monmouth Beach borough,,485,410,457
+Monmouth,Neptune township,7943,5551,6470,10625
+Monmouth,Neptune City borough,1009,488,539,2258
+Monmouth,North Spring Lake borough,361,,,
+Monmouth,Ocean township,4251,1377,1581,2892
+Monmouth,Oceanport borough,,,,1872
+Monmouth,Raritan township,1524,1583,1659,1568
+Monmouth,Red Bank borough,5428,7398,9251,11622
+Monmouth,Rumson borough,,1449,1658,2073
+Monmouth,Sea Bright borough,1198,1220,856,899
+Monmouth,Sea Girt borough,,,110,386
+Monmouth,Shrewsbury borough,,,,857
+Monmouth,Shrewsbury township,3842,3238,1944,1052
+Monmouth,South Belmar borough,,,,886
+Monmouth,Spring Lake borough,526,853,1009,1745
+Monmouth,Spring Lake Heights borough,,,,1221
+Monmouth,Union Beach borough,,,,1893
+Monmouth,Upper Freehold township,2112,2053,1737,1867
+Monmouth,Wall township,3212,3817,3324,3540
+Monmouth,West Long Branch borough,,879,966,1686
 Morris,County total,65156,74704,82694,110445
 Morris,Boonton town,3901,4930,5372,6866
 Morris,Boonton township,809,428,684,623
@@ -281,6 +433,75 @@ Morris,Rockaway township,4528,4835,3506,3178
 Morris,Roxbury township,2185,2414,2976,3879
 Morris,Washington township,2220,1900,1779,1615
 Morris,Wharton borough,2069,2983,2877,3683
+Ocean,County total,19747,21318,22155,33069
+Ocean,Barnegat City borough,,70,69,144
+Ocean,Bay Head borough,247,281,273,429
+Ocean,Beach Haven borough,239,272,329,715
+Ocean,Beachwood borough,,,40,394
+Ocean,Berkeley township,694,597,576,811
+Ocean,Brick township,2130,2177,2084,1172
+Ocean,Dover township,2618,2452,2198,3970
+Ocean,Eagleswood township,563,550,420,483
+Ocean,Harvey Cedars borough,39,33,65,53
+Ocean,Island Heights borough,316,313,194,453
+Ocean,Jackson township,1595,1325,1268,1719
+Ocean,Lacey township,718,602,504,692
+Ocean,Lakehurst borough,,,,947
+Ocean,Lakewood township,3094,5149,6110,7869
+Ocean,Lavallette borough,21,42,117,287
+Ocean,Little Egg Harbor township,1856,388,410,547
+Ocean,Long Beach township,152,107,106,355
+Ocean,Manchester township,1033,1112,1034,1009
+Ocean,Mantoloking borough,,,37,37
+Ocean,Ocean township,436,397,286,387
+Ocean,Ocean Gate borough,,,69,174
+Ocean,Pine Beach borough,,,,72
+Ocean,Plumsted township,1204,1123,1276,1215
+Ocean,Point Pleasant borough,,,,2058
+Ocean,Point Pleasant Beach borough,746,1003,1575,1844
+Ocean,Seaside Heights borough,,,154,399
+Ocean,Seaside Park borough,73,101,179,571
+Ocean,Ship Bottom-Beach Arlington borough,,,,277
+Ocean,South Toms River borough,,,,405
+Ocean,Stafford township,1009,934,830,1039
+Ocean,Surf City borough,9,40,43,76
+Ocean,Tuckerton borough,,1268,1106,1429
+Ocean,Union township,955,982,803,1037
+Passaic,County total,155202,215902,259174,302129
+Passaic,Bloomingdale borough,,,2193,2543
+Passaic,Clifton city,5351,11869,26470,46875
+Passaic,Haledon borough,,2560,3435,4812
+Passaic,Hawthorne borough,2096,3400,5135,11868
+Passaic,Little Falls township,2908,3750,3310,5161
+Passaic,Manchester township,3989,,,
+Passaic,North Haledon borough,,749,887,2157
+Passaic,Passaic city,27777,54773,63841,62959
+Passaic,Paterson city,105171,125600,135875,138513
+Passaic,Pompton township,2404,4044,,
+Passaic,Pompton Lakes borough,847,1060,2008,3104
+Passaic,Prospect Park borough,,2719,4292,5909
+Passaic,Ringwood borough,,,1025,1038
+Passaic,Totowa borough,562,1130,1864,4600
+Passaic,Wanaque borough,,,2916,3119
+Passaic,Wayne township,1985,2281,2302,4469
+Passaic,West Milford township,2112,1967,1763,1901
+Passaic,West Paterson borough,,,1858,3101
+Salem,County total,25530,26999,36572,36834
+Salem,Alloway township,1528,1533,1431,1575
+Salem,Elmer borough,1140,1167,1115,1219
+Salem,Elsinboro township,445,419,374,405
+Salem,Lower Alloways Creek township,1242,1252,1084,1063
+Salem,Lower Penns Neck township,1424,1544,2149,2933
+Salem,Mannington township,1745,1606,1495,1584
+Salem,Oldmans township,1382,1364,1328,1431
+Salem,Penns Grove borough,1826,2118,6060,5895
+Salem,Pilesgrove township,1744,1786,1731,1815
+Salem,Pittsgrove township,2092,2394,1842,2091
+Salem,Quinton township,1280,1091,956,1166
+Salem,Salem city,5811,6614,7435,8047
+Salem,Upper Penns Neck township,775,744,6259,3879
+Salem,Upper Pittsgrove township,1725,1754,1724,1899
+Salem,Woodstown borough,1371,1613,1589,1832
 Somerset,County total,32948,38820,47991,65132
 Somerset,Bedminster township,1925,2375,1088,1374
 Somerset,Bernards township,3066,4608,4243,2293
@@ -304,6 +525,31 @@ Somerset,Somerville borough,4843,5060,6718,8255
 Somerset,South Bound Brook borough,883,1024,1302,1763
 Somerset,Warren township,1008,1036,1083,1399
 Somerset,Watchung borough,,,,906
+Sussex,County total,24134,26781,24905,27830
+Sussex,Andover borough,,884,417,479
+Sussex,Andover township,987,521,473,496
+Sussex,Branchville borough,526,663,588,665
+Sussex,Byram township,1235,1055,409,245
+Sussex,Frankford township,932,1004,936,1074
+Sussex,Franklin borough,,,4075,4176
+Sussex,Fredon township,,457,269,412
+Sussex,Green township,627,888,454,539
+Sussex,Hamburg borough,,,,1160
+Sussex,Hampton township,775,671,592,581
+Sussex,Hardyston township,3425,5210,1928,946
+Sussex,Hopatcong borough,75,146,179,534
+Sussex,Lafayette township,717,683,634,735
+Sussex,Montague township,710,621,534,581
+Sussex,Newton town,4376,4467,4125,5401
+Sussex,Ogdensburg borough,,,939,1138
+Sussex,Sandyston township,939,855,727,610
+Sussex,Sparta township,2070,1579,1017,1316
+Sussex,Stanhope borough,,1031,1031,1089
+Sussex,Stillwater township,1108,796,671,706
+Sussex,Sussex borough,1306,1212,1318,1415
+Sussex,Vernon township,1738,1675,1433,1279
+Sussex,Walpack township,371,286,258,178
+Sussex,Wantage township,2217,2077,1898,2075
 Union,County total,99353,140197,200157,305209
 Union,Clark township,374,469,794,1474
 Union,Cranford township,2854,3641,6001,11126

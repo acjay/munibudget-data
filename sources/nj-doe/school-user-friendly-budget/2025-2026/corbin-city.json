@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/corbin-city",
+  "title": "Corbin City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0106"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_0960.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "5d8fa072ba3cc91f32a06b70117dda8131b3bbf2bac8e3b74111437b84901dc1",
+      "bytes": 213494,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:12Z",
+      "etag": "\"341f6-68e80323\"",
+      "lastModified": "2025-10-09T18:46:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/loch-arbour",
+  "title": "Loch Arbour school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1324"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_5645.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "c0e0be78e66904397f47cce8493adc64f58cd6045a56db178e0c789ca3b6f006",
+      "bytes": 213099,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:48Z",
+      "etag": "\"3406b-68e80ffd\"",
+      "lastModified": "2025-10-09T19:41:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

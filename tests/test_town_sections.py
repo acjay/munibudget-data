@@ -12,14 +12,23 @@ from town_sections.budgets import utility_budget
 from town_sections.condominiums import condominium_problem
 from town_sections.inputs import TownInputs
 from town_sections.levies import check_levy_against_budget
-from town_sections.schools import WHOLE_AMOUNT, abstract_levies, levies_by_school_year, town_levy_in_school_budget
+from town_sections.schools import (
+    WHOLE_AMOUNT,
+    abstract_levies,
+    levies_by_school_year,
+    levy_raised_by_town,
+    notes_on_district,
+    state_aid_for_schools,
+    town_levy_in_school_budget,
+)
 from town_sections.surplus import amount_in_audit, budgeted_surplus
 
 
 def make_inputs(**changes: object) -> TownInputs:
     """A town's inputs, empty but for those given."""
     town = CoveredTown('0719', '0719', 'South Orange Village', 'South Orange', 'Essex', '3401369274')
-    empty = {name: {} for name in ('levies', 'county_shares', 'budgets', 'census', 'condominiums', 'school')}
+    empty = {name: {} for name in ('levies', 'county_shares', 'budgets', 'census', 'condominiums')}
+    empty['school'] = {'levies_by_town': {}}
 
     return TownInputs(
         **{'root': Path(), 'town': town, 'documents': TownDocuments(), 'regional_school': None, **empty, **changes}
@@ -71,6 +80,51 @@ def test_a_town_with_two_districts_has_a_levy_for_each() -> None:
     assert abstract_levies(with_two, own) == {2025: 32.0}
     assert abstract_levies(with_two, regional) == {2025: 20.0}
     assert abstract_levies(make_inputs(levies=levies), own) == {2025: 52.0}
+
+
+def make_school(**changes: object) -> dict:
+    """A district's budget, with the fields that its notes need."""
+    tuition = {'account': '11-000-100-XXX', 'amount_2025_26': 900.0}
+
+    return {
+        'district': 'Seaside Park',
+        'grades': 'PK-12',
+        'source_file': 'budget.pdf (state)',
+        'levies_by_town': {'Seaside Park': 1000.0},
+        'appropriation_lines': [tuition],
+        **changes,
+    }
+
+
+def make_school_levies(**changes: float) -> dict:
+    values = {'school_district': 90.0, 'school_regional_consolidated_joint': 0.0, 'school_local': 0.0, **changes}
+
+    return {2025: {'figures': {name: {'value': value} for name, value in values.items()}}}
+
+
+def test_a_district_without_schools_says_where_its_students_go() -> None:
+    school = make_school(grades=None)
+    alone = make_inputs(levies=make_school_levies(), school=school)
+    note = notes_on_district(alone, school)['no_schools_note']
+    assert 'runs no schools' in note and '900.00' in note
+
+    with_regional = make_inputs(
+        levies=make_school_levies(), school=school, regional_school={'district': 'Central Regional'}
+    )
+    assert 'Central Regional' in notes_on_district(with_regional, school)['no_schools_note']
+
+
+def test_a_shared_districts_levy_is_not_in_the_towns_budget() -> None:
+    # The Abstract has the Long Beach Island district's levy where it has the schools' part of other towns' budgets.
+    levies = make_school_levies(school_local=7.0)
+    shared = make_school(levies_by_town={'Surf City Borough': 7.0, 'Ship Bottom Borough': 5.0})
+    assert levy_raised_by_town(make_inputs(levies=levies, school=shared)) == 0
+    assert levy_raised_by_town(make_inputs(levies=levies, school=make_school())) == 7.0
+
+
+def test_state_aid_can_pay_part_of_the_school_levy() -> None:
+    assert state_aid_for_schools(make_inputs(levies=make_school_levies())) == 0
+    assert state_aid_for_schools(make_inputs(levies=make_school_levies(state_aid_for_schools=10.0))) == 10.0
 
 
 @pytest.mark.parametrize(('used', 'budgeted'), [(5.0, 5.0), (12.0, 12.0), (9.0, 5.0)])

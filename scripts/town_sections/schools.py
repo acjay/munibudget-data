@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from town_sections.checks import DOLLAR, check, format_amount
-from town_sections.inputs import SITE_YEAR, TownInputs, read_table
+from town_sections.inputs import SITE_YEAR, TownInputs
 
 # The school years that the state's budget form for 2025-26 prints, in the order of its columns.
 SCHOOL_YEARS = ('2023-24', '2024-25', '2025-26')
@@ -27,13 +27,17 @@ LAST_GRADE = '12'
 OWN_DISTRICT_LEVIES = ('school_district', 'school_local')
 SHARED_DISTRICT_LEVY = 'school_regional_consolidated_joint'
 
-# How the budget of a shared school district names a town, where that is not its name or the start of it, by code.
-# Medford's is here because Medford Lakes starts the same way.
+# How the budget of a shared school district names a town, or the start of that, where its own name does not tell which
+# one it is, by code. Medford's is here because Medford Lakes starts the same way.
 SCHOOL_BUDGET_NAMES = {
     '0320': 'Medford Twp',
     '0324': 'Mt Laurel',
     '0719': 'So Orange Vil Twp',
     '0808': 'Harrison',
+    '1407': 'Chester T',
+    '1419': 'Mendham T',
+    '1525': 'Pt. Pleasant Beach',
+    '1901': 'Andover B',
 }
 
 # A whole amount, with or without commas, e.g. "45,573,917" or "0". Not part of a longer number.
@@ -85,9 +89,21 @@ def abstract_levies(inputs: TownInputs, school: dict) -> dict[int, float]:
 def levy_raised_by_town(inputs: TownInputs) -> float:
     """The school tax that the town raises in its own budget, not the school district's.
 
-    Summit and Montclair do. The Abstract lists that part apart, as the local school levy.
+    Summit and Montclair do. The Abstract lists that part apart, as the local school levy. For the towns of the Long
+    Beach Island district it has the district's levy there instead: a district that several towns share is not in the
+    budget of any of them.
     """
+    if len(inputs.school['levies_by_town']) > 1:
+        return 0
+
     return inputs.levies[SITE_YEAR]['figures']['school_local']['value']
+
+
+def state_aid_for_schools(inputs: TownInputs) -> float:
+    """The part of the school levy that state aid pays, which the Abstract's levy leaves out. Mostly cities have any."""
+    aid = inputs.levies[SITE_YEAR]['figures'].get('state_aid_for_schools')
+
+    return aid['value'] if aid else 0
 
 
 def town_levy_in_school_budget(inputs: TownInputs, school: dict) -> float:
@@ -102,7 +118,7 @@ def town_levy_in_school_budget(inputs: TownInputs, school: dict) -> float:
     town = inputs.town
     listed_name = SCHOOL_BUDGET_NAMES.get(town.code)
     starts = (listed_name,) if listed_name else (town.full_name, f'{town.place} ')
-    [levy] = [levy for name, levy in levies.items() if name.startswith(starts)]
+    [levy] = [levy for name, levy in levies.items() if name == town.place or name.startswith(starts)]
 
     return levy
 
@@ -115,15 +131,9 @@ def tuition_for_other_districts(school: dict) -> float:
     )
 
 
-def district_row(inputs: TownInputs, school: dict) -> dict[str, str]:
-    """The district's row in the school_districts table."""
-    # The folder of its budget is named for its code within its county, e.g. "njdoe_ufb/3120_Metuchen/". In the table,
-    # the county's two digits come first.
-    code_in_county = school['source_file'].split('/')[1].split('_')[0]
-
-    return next(
-        row for row in read_table(inputs.root, 'school_districts') if row['district_code'][2:] == code_in_county
-    )
+def goes_to_last_grade(school: dict) -> bool:
+    """Whether a district teaches every grade up to the last. One that runs no schools has no grades."""
+    return school['grades'] is not None and school['grades'].endswith(LAST_GRADE)
 
 
 def read_budget_form(inputs: TownInputs, school: dict) -> str:
@@ -134,11 +144,12 @@ def read_budget_form(inputs: TownInputs, school: dict) -> str:
     return subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, text=True, check=True).stdout
 
 
-def notes_on_district(inputs: TownInputs, school: dict, grades: str) -> dict:
+def notes_on_district(inputs: TownInputs, school: dict) -> dict:
     """The fields that only some kinds of district need.
 
     A district that several towns share gets `town_share`, the town's part of its levy. The section's amounts stay the
-    whole district's. A district that stops before the last grade gets a note on where its older students go.
+    whole district's. A district that stops before the last grade gets a note on where its older students go, and one
+    that runs no schools gets a note on where all of them go.
     """
     notes = {}
     raised_by_town = levy_raised_by_town(inputs)
@@ -159,12 +170,23 @@ def notes_on_district(inputs: TownInputs, school: dict, grades: str) -> dict:
         }
         notes['shared_district_note'] = "Every amount in this section is the whole district's, not the town's."
 
-    if not grades.endswith(LAST_GRADE) and inputs.regional_school:
+    grades = school['grades']
+    if grades is None:
+        tuition = format_amount(tuition_for_other_districts(school))
+        notes['no_schools_note'] = (
+            'The district runs no schools. It pays other districts tuition to teach its students, which is in '
+            f'spending_lines ({TUITION_ACCOUNT}-XXX, {tuition}, with tuition for special education).'
+        )
+        if inputs.regional_school:
+            notes['no_schools_note'] += (
+                f' Older students go to the {inputs.regional_school["district"]}, which is in regional_school_district.'
+            )
+    elif not goes_to_last_grade(school) and inputs.regional_school:
         notes['older_students_note'] = (
             f'The district teaches grades {grades}. Older students go to the {inputs.regional_school["district"]}, '
             'which is in regional_school_district.'
         )
-    elif not grades.endswith(LAST_GRADE):
+    elif not goes_to_last_grade(school):
         tuition = format_amount(tuition_for_other_districts(school))
         notes['older_students_note'] = (
             f'The district teaches grades {grades}. It pays other districts tuition for its older students, which is '
@@ -174,17 +196,28 @@ def notes_on_district(inputs: TownInputs, school: dict, grades: str) -> dict:
     return notes
 
 
+def costs_per_student(school: dict) -> dict:
+    """The state's costs per student, with a note on them. It gives none for a district that runs no schools."""
+    if not school['tges_2025_26']:
+        return {}
+
+    return {
+        'cost_per_pupil_tges': school['tges_2025_26'],
+        'tges_note': "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil, compared within "
+        'the group each entry names; 2023-24 and 2024-25 actual, 2025-26 budgeted',
+    }
+
+
 def school_section(inputs: TownInputs, school: dict) -> dict:
     """The section on one of the town's school districts."""
-    district = district_row(inputs, school)
     revenues = school['general_fund_summary']
 
     return {
         'year': '2025-26 school year',
         'source': school['source_file'],
-        'district': district['name'],
-        'district_code': district['district_code'],
-        'grades': district['grades'],
+        'district': school['district'],
+        'district_code': school['district_code'],
+        'grades': school['grades'],
         'revenues_general_fund': {
             'local_tax_levy_base_budget_10-1210': school['local_levy_general_fund'],
             'local_tax_levy_debt_service_40-1210': school['local_levy_debt_service'],
@@ -207,12 +240,10 @@ def school_section(inputs: TownInputs, school: dict) -> dict:
             for row in school['advertised_enrollment_rows']
         },
         'enrollment_note': 'UFB enrollment table: 2023-24 and 2024-25 actual, 2025-26 estimate as printed',
-        'cost_per_pupil_tges': school['tges_2025_26'],
-        'tges_note': "NJDOE Taxpayers' Guide to Education Spending 2026 release: amounts per pupil, compared within "
-        'the group each entry names; 2023-24 and 2024-25 actual, 2025-26 budgeted',
+        **costs_per_student(school),
         'local_levy_by_school_year': levies_by_school_year(read_budget_form(inputs, school)),
         'abstract_school_levy_by_tax_year': abstract_levies(inputs, school),
-        **notes_on_district(inputs, school, district['grades']),
+        **notes_on_district(inputs, school),
     }
 
 
@@ -230,18 +261,22 @@ def checks_of_district(inputs: TownInputs, school: dict, label: str) -> list[dic
     town_levy = town_levy_in_school_budget(inputs, school)
     abstract_levy = abstract_levies(inputs, school)[SITE_YEAR]
     raised_by_town = 0 if is_regional(inputs, school) else levy_raised_by_town(inputs)
+    state_aid = 0 if is_regional(inputs, school) else state_aid_for_schools(inputs)
     detail = f'school budget {format_amount(town_levy)} vs Abstract tax-year {SITE_YEAR} {format_amount(abstract_levy)}'
     if raised_by_town:
         detail += f', without the {format_amount(raised_by_town)} that the town raises in its own budget'
 
+    if state_aid:
+        detail += f', and the {format_amount(state_aid)} of the levy that state aid pays'
+
     checks = [
         check(
             f"{label}: the town's levy printed in the school budget equals the Abstract school levy (item 1)",
-            abs(town_levy - (abstract_levy - raised_by_town)) < DOLLAR,
+            abs(town_levy - (abstract_levy - raised_by_town + state_aid)) < DOLLAR,
             detail,
         )
     ]
-    if inputs.regional_school is None and not district_row(inputs, school)['grades'].endswith(LAST_GRADE):
+    if inputs.regional_school is None and not goes_to_last_grade(school):
         tuition = tuition_for_other_districts(school)
         checks.append(
             check(f'{label}: tuition for older students is in the spending lines', tuition > 0, format_amount(tuition))

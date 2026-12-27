@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/wildwood-city",
+  "title": "Wildwood City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0514"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/09/UFB26_5790.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "bc5a61fccbe580f3637706b9e8049728fac2a6b5b8affe56a20ca503351f080f",
+      "bytes": 299715,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:54Z",
+      "etag": "\"492c3-68e80e1f\"",
+      "lastModified": "2025-10-09T19:33:51Z",
+      "origin": "fetched"
+    }
+  ]
+}

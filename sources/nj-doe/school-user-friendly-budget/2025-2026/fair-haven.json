@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/fair-haven",
+  "title": "Fair Haven school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1313"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_1440.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "0e098e1de038ac19d4df1a49dab08c2f026c7e6d07289f7fcd974b0bc7d40d78",
+      "bytes": 312471,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:31Z",
+      "etag": "\"4c497-68e80ff7\"",
+      "lastModified": "2025-10-09T19:41:43Z",
+      "origin": "fetched"
+    }
+  ]
+}

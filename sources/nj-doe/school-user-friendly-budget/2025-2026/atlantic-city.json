@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/atlantic-city",
+  "title": "Atlantic City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0102"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_0110.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "3f20a21cbf909ef4b5bcbad95f8c01eaf70cc8f91f037de9528d5d851fead78d",
+      "bytes": 346723,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:15:27Z",
+      "etag": "\"54a63-68e8031a\"",
+      "lastModified": "2025-10-09T18:46:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

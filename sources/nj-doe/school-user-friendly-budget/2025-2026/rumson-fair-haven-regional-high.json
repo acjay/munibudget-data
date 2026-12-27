@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/rumson-fair-haven-regional-high",
+  "title": "Rumson-Fair Haven Regional High school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1313,1342"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/25/UFB26_4580.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "845680e354ba5bd1c0f84b770947b52acdcf42ab91befecff6d54edd5e652d6f",
+      "bytes": 328071,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:18:07Z",
+      "etag": "\"50187-68e80ffb\"",
+      "lastModified": "2025-10-09T19:41:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

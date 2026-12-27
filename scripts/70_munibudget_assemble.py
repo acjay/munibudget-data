@@ -119,7 +119,9 @@ def main() -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for code in codes or towns:
         contents = assemble(read_inputs(root, towns[code]))
-        path = folder / f'{towns[code].place.replace(" ", "-")}-latest-finances-munibudget.json'
+        # "Washington Township, Gloucester County" becomes "Washington-Township-Gloucester-County".
+        name = towns[code].place.replace(',', '').replace(' ', '-')
+        path = folder / f'{name}-latest-finances-munibudget.json'
         path.write_text(json.dumps(contents, indent=1, ensure_ascii=False))
 
         results = Counter(result['result'] for result in contents['checks'])

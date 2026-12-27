@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/ramapo-indian-hills-regional-high",
+  "title": "Ramapo Indian Hills Regional High school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0220,0242,0270"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4300.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "c5d2583720f45977aa41441da60c7258a9f9538e6c664c91d55292118b75e255",
+      "bytes": 430142,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:17:59Z",
+      "etag": "\"6903e-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

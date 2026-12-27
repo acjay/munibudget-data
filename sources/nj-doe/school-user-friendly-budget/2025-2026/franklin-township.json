@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/franklin-township",
+  "title": "Franklin Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1808"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/35/UFB26_1610.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "b61aad0e594fb1d67f7b59e5157c1c9c84a4ca661051ac380282a639b2aaa933",
+      "bytes": 506268,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T01:16:35Z",
+      "etag": "\"7b99c-68e81111\"",
+      "lastModified": "2025-10-09T19:46:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

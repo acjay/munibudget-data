@@ -465,12 +465,18 @@ def find_district_town(county: str, listed_name: str, towns: Towns) -> str:
     return code
 
 
+# A district that is listed by its number alone, e.g. "#1".
+BARE_NUMBER = re.compile(r'#\d+')
+
+
 def is_fire_district(name: str) -> bool:
     """Whether a district pays for fire protection, from its name.
 
     Most names start with "Fire" or a code such as "F01". Some lists put a number first, e.g. "01 Fire District".
+    Cumberland County's lists for 2022 to 2025 have only a number, e.g. "#1", for the districts of Downe and Maurice
+    River that the lists before and after call "Fire #1".
     """
-    return name.upper().startswith('F') or 'FIRE' in name.upper()
+    return name.upper().startswith('F') or 'FIRE' in name.upper() or BARE_NUMBER.fullmatch(name) is not None
 
 
 def make_district_row(district: District, year: int, towns: Towns) -> LevyRow:

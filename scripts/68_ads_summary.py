@@ -28,19 +28,20 @@ SUMMARY_PAGES = 3
 
 NET_DEBT_PERCENT = re.compile(r'Net Debt expressed as a percentage[^\n]*?(?P<percent>[\d.]+)%')
 
-# A row of the 2025 form: a number, a label, and three amounts, where "-" is zero.
+# A row of the 2025 form: a number, a label, and three amounts, where "-" is zero. Aberdeen's copy has each amount in
+# parentheses.
 ROW_2025 = re.compile(
     r"""
     ^\s*(?:\d+\s+)?
     (?P<label>\S.*?\S)?\s*
-    \$\s*(?P<gross_debt>-|[\d,]+\.\d\d)\s+
-    \$\s*(?P<deduction>-|[\d,]+\.\d\d)\s+
-    \$\s*(?P<net_debt>-|[\d,]+\.\d\d)\s*$
+    \(?\$\s*(?P<gross_debt>-|[\d,]+\.\d\d)\s*\)?\s*
+    \(?\$\s*(?P<deduction>-|[\d,]+\.\d\d)\s*\)?\s*
+    \(?\$\s*(?P<net_debt>-|[\d,]+\.\d\d)\s*\)?\s*$
     """,
     re.VERBOSE,
 )
 
-VALUATION_2025 = re.compile(r'(?P<year>\d{4}) Property\s+\$\s*(?P<value>[\d,]+\.\d\d)')
+VALUATION_2025 = re.compile(r'(?P<year>\d{4}) Property\s+\(?\$\s*(?P<value>[\d,]+\.\d\d)')
 YEAR_END_2025 = re.compile(r'Budget Year Ending:\s+(?P<month>\w+)\s+(?P<day>\d+)\s+(?P<year>\d{4})')
 
 # The rows of the older form. A row's label and amounts can be spread over several lines.
@@ -90,6 +91,18 @@ def name_row_2025(label: str) -> str:
     return f'utility: {label}'
 
 
+def unused_name(name: str, rows: dict[str, dict]) -> str:
+    """The name, with a number if another row has it already. Manchester has two water utilities with the same label."""
+    if name not in rows:
+        return name
+
+    number = 2
+    while f'{name} ({number})' in rows:
+        number += 1
+
+    return f'{name} ({number})'
+
+
 def check_rows(rows: dict[str, dict]) -> dict:
     """The checks of a summary, for a statement's `checks` field. Without a total, there is nothing to check."""
     total = rows.get('total')
@@ -124,7 +137,7 @@ def read_2025_form(page: str) -> dict | None:
 
         # The form has spare rows for more utilities.
         if label or any(amounts.values()):
-            rows[name_row_2025(label)] = amounts
+            rows[unused_name(name_row_2025(label), rows)] = amounts
 
     if not rows:
         return None

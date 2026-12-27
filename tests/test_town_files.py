@@ -51,11 +51,12 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Helmetta', 'Plainsboro', 'Spotswood', 'West-Windsor', 'Bridgewater', 'Scotch-Plains'),
         # Haddonfield's district also serves Tavistock, a golf club that is a borough of its own.
         *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange', 'Haddonfield', 'Tavistock'),
-        *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
+        *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester-Township', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
         *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
         *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
         *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights', 'New-Hanover', 'Pemberton', 'Westwood'),
         *('Englishtown', 'Lambertville', 'Manalapan', 'Matawan', 'Pennington', 'West-Caldwell'),
+        *('Aberdeen', 'Beachwood', 'Chester-Borough', 'Morris', 'Shrewsbury-Township', 'South-Toms-River'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
@@ -65,6 +66,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
     for group in [
         ('Plainsboro', 'West-Windsor'),
         ('Chatham-Borough', 'Chatham-Township'),
+        ('Chester-Borough', 'Chester-Township'),
         ('Maplewood', 'South-Orange'),
         ('Haddonfield', 'Tavistock'),
         ('Mantoloking', 'Point-Pleasant-Beach'),
@@ -120,3 +122,13 @@ def test_a_statement_with_three_years_of_values_uses_their_average() -> None:
         'equalized_valuations_3yr': {'2023': 100.0, '2024': 200.0, '2025': 300.0},
     }
     assert debt_from_statement(2025, statement)['equalized_valuation_basis_3yr_avg']['value'] == 200
+
+
+@pytest.mark.parametrize('name', TOWNS)
+def test_the_surplus_is_dated_by_its_latest_statement(name: str) -> None:
+    surplus = TOWNS[name]['surplus_detail'] or {}
+
+    # Woodbridge's statement has no year of its own.
+    years = [statement['year'] for statement in surplus.get('statements', []) if 'year' in statement]
+
+    assert not years or surplus['year'] == max(years)

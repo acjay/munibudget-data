@@ -42,8 +42,12 @@ SCHOOL_BUDGET_NAMES = {
     '0808': 'Harrison',
     '0823': 'Woodbury Hts',
     '1019': 'Lebanon Twp',
+    '1345': 'Shrewsbury Boro',
+    '1346': 'Shrewsbury T',
+    '1406': 'Chester Boro',
     '1407': 'Chester T',
     '1419': 'Mendham T',
+    '1438': 'Washington Twp',
     '1525': 'Pt. Pleasant Beach',
     '1901': 'Andover B',
 }

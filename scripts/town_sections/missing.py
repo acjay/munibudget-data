@@ -26,6 +26,7 @@ BUDGET_GAPS = {
     '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
     '0909': "the town's website refuses scripts, so a person has to save its budgets",
     '1001': "the township's website refuses scripts, so a person has to save its budgets",
+    '1406': "the borough's website refuses scripts, so a person has to save its budgets",
     '1017': "the city's website refuses scripts, so a person has to save its budgets",
 }
 

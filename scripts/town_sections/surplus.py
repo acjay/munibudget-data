@@ -102,9 +102,9 @@ def surplus_statements(inputs: TownInputs) -> dict[int, dict]:
 
 
 def surplus_section(statements: dict[int, dict]) -> dict:
-    """The `surplus_detail` section."""
+    """The `surplus_detail` section. Its year is the latest statement's, which can be before SITE_YEAR."""
     return {
-        'year': SITE_YEAR,
+        'year': max(statements, default=SITE_YEAR),
         'source': 'Annual Financial Statement (current fund surplus sheet) or audit',
         'statements': list(statements.values()),
     }

@@ -61,6 +61,15 @@ def test_puts_the_cents_on_an_amount_typed_as_bare_digits() -> None:
         assert reader.repair_line(line) == line
 
 
+def test_puts_the_cents_on_a_bare_amount_before_empty_columns() -> None:
+    line = 'PRESERVATION GRANT               360           -           -           -'
+    assert reader.repair_line(line) == 'PRESERVATION GRANT            360.00           -           -           -'
+
+    # A single digit is the kind of expense, and a number in a label is not an amount.
+    for line in ['Salaries and Wages      1      -      -', 'NEW JERSEY DOT GRANT      2023 Fayson Road    -    -']:
+        assert reader.repair_line(line) == line
+
+
 def budget_page(*rows: tuple[str, str, str, str]) -> str:
     """A page of appropriations. Each row has a label, a code, and amounts for the budget year and the prior year."""
     title = 'CURRENT FUND - APPROPRIATIONS'

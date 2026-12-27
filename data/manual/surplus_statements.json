@@ -522,5 +522,175 @@
     "excess_from_operations": 547214.96,
     "appropriated_in_budget_cash": 400000.0,
     "closing_balance_dec31": 1084097.0
+  },
+  "aberdeen_2025": {
+    "year": 2025,
+    "source_file": "town_aberdeen/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 1508716.27,
+    "excess_from_operations": 1538828.38,
+    "appropriated_in_budget_cash": 1250000.0,
+    "closing_balance_dec31": 1797544.65
+  },
+  "boontontown_2025": {
+    "year": 2025,
+    "source_file": "town_boonton/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 5259308.0,
+    "excess_from_operations": 2806945.0,
+    "appropriated_in_budget_cash": 2653000.0,
+    "closing_balance_dec31": 5413253.0
+  },
+  "butler_2025": {
+    "year": 2025,
+    "source_file": "town_butler/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 2485349.29,
+    "excess_from_operations": 92545.91,
+    "appropriated_in_budget_cash": 1150000.0,
+    "closing_balance_dec31": 1427895.2
+  },
+  "florhampark_2025": {
+    "year": 2025,
+    "source_file": "town_florham_park/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 6232927.74,
+    "excess_from_operations": 2641533.97,
+    "appropriated_in_budget_cash": 3055265.0,
+    "closing_balance_dec31": 5819196.71
+  },
+  "kinnelon_2025": {
+    "year": 2025,
+    "source_file": "town_kinnelon/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 5681459.0,
+    "excess_from_operations": 3104656.0,
+    "appropriated_in_budget_cash": 2490000.0,
+    "closing_balance_dec31": 6296115.0
+  },
+  "longhill_2025": {
+    "year": 2025,
+    "source_file": "town_long_hill/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 2916068.53,
+    "excess_from_operations": 1973452.34,
+    "appropriated_in_budget_cash": 2385000.0,
+    "closing_balance_dec31": 2504520.87
+  },
+  "morris_2025": {
+    "year": 2025,
+    "source_file": "town_morris_township/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 12572800.94,
+    "excess_from_operations": 6748613.42,
+    "appropriated_in_budget_cash": 6500000.0,
+    "closing_balance_dec31": 12821414.36
+  },
+  "ocean_2025": {
+    "year": 2025,
+    "source_file": "town_ocean_ocean/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 2374607.94,
+    "excess_from_operations": 986546.51,
+    "appropriated_in_budget_cash": 1300000.0,
+    "closing_balance_dec31": 2061154.45
+  },
+  "pointpleasant_2025": {
+    "year": 2025,
+    "source_file": "town_point_pleasant/2025/2025_Audit_Report.pdf",
+    "source_page": 19,
+    "read_from": "text",
+    "opening_balance_jan1": 4707405.0,
+    "excess_from_operations": 3704413.0,
+    "appropriated_in_budget_cash": 3375000.0,
+    "closing_balance_dec31": 5036818.0
+  },
+  "shrewsburyborough_2025": {
+    "year": 2025,
+    "source_file": "town_shrewsbury/2025/2025_Audit_Report.pdf",
+    "source_page": 2,
+    "read_from": "text",
+    "opening_balance_jan1": 3501531.94,
+    "excess_from_operations": 421067.86,
+    "appropriated_in_budget_cash": 915000.0,
+    "closing_balance_dec31": 3007599.8
+  },
+  "islandheights_2025": {
+    "year": 2025,
+    "source_file": "town_island_heights/2025/2025_Audit_Report.pdf",
+    "source_page": 19,
+    "read_from": "text",
+    "opening_balance_jan1": 1094535.34,
+    "excess_from_operations": 68197.61,
+    "appropriated_in_budget_cash": 803500.0,
+    "closing_balance_dec31": 359232.95
+  },
+  "littleeggharbor_2025": {
+    "year": 2025,
+    "source_file": "town_little_egg_harbor/2025/2025_Audit_Report.pdf",
+    "source_page": 17,
+    "read_from": "text",
+    "opening_balance_jan1": 2139278.27,
+    "excess_from_operations": 1010666.57,
+    "appropriated_in_budget_cash": 1715000.0,
+    "closing_balance_dec31": 1434944.84
+  },
+  "pequannock_2025": {
+    "year": 2025,
+    "source_file": "town_pequannock/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 8687455.21,
+    "excess_from_operations": 3703711.05,
+    "appropriated_in_budget_cash": 3026000.0,
+    "closing_balance_dec31": 9365166.26
+  },
+  "plumsted_2025": {
+    "year": 2025,
+    "source_file": "town_plumsted/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 1492404.82,
+    "excess_from_operations": 993563.86,
+    "appropriated_in_budget_cash": 800000.0,
+    "closing_balance_dec31": 1685968.68
+  },
+  "redbank_2025": {
+    "year": 2025,
+    "source_file": "town_red_bank/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 4550374.64,
+    "excess_from_operations": 3351536.88,
+    "appropriated_in_budget_cash": 3500000.0,
+    "closing_balance_dec31": 4401911.52
+  },
+  "washingtontownshipmorriscounty_2025": {
+    "year": 2025,
+    "source_file": "town_washington_morris/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 5464410.58,
+    "excess_from_operations": 2087135.31,
+    "appropriated_in_budget_cash": 1995000.0,
+    "closing_balance_dec31": 5556545.89
+  },
+  "shrewsburytownship_2025": {
+    "year": 2025,
+    "source_file": "town_shrewsbury_township/2025/2025_Annual_Financial_Statement.xlsm",
+    "source_page": 21,
+    "read_from": "text",
+    "opening_balance_jan1": 927310.3,
+    "excess_from_operations": 246513.03,
+    "appropriated_in_budget_cash": 150250.44,
+    "closing_balance_dec31": 1023572.89
   }
 }

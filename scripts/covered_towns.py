@@ -186,36 +186,66 @@ OTHER_TOWN_CODES = (
     '1327',  # Manasquan
     '1328',  # Marlboro
     '1329',  # Matawan
+    '1330',  # Aberdeen
     '1331',  # Middletown
     '1333',  # Monmouth Beach
     '1334',  # Neptune
+    '1339',  # Hazlet
+    '1340',  # Red Bank
+    '1341',  # Roosevelt
     '1342',  # Rumson
     '1343',  # Sea Bright
     '1344',  # Sea Girt
+    '1345',  # Shrewsbury Borough
+    '1346',  # Shrewsbury Township
     '1347',  # Lake Como
     '1348',  # Spring Lake
+    '1353',  # West Long Branch
+    '1401',  # Boonton
+    '1402',  # Boonton Township
+    '1403',  # Butler
     '1404',  # Chatham Borough
     '1405',  # Chatham Township
+    '1406',  # Chester Borough
     '1407',  # Chester
+    '1411',  # Florham Park
+    '1415',  # Kinnelon
+    '1416',  # Lincoln Park
     '1417',  # Madison
     '1419',  # Mendham
+    '1421',  # Montville
+    '1422',  # Morris Township
     '1425',  # Mountain Lakes
+    '1430',  # Long Hill
+    '1431',  # Pequannock
+    '1433',  # Riverdale
+    '1436',  # Roxbury
+    '1438',  # Washington Township, in Morris County
     '1501',  # Barnegat Light
     '1502',  # Bay Head
     '1503',  # Beach Haven
+    '1504',  # Beachwood
     '1505',  # Berkeley
     '1506',  # Brick
     '1507',  # Toms River
     '1509',  # Harvey Cedars
+    '1510',  # Island Heights
+    '1511',  # Jackson
     '1514',  # Lakewood
     '1515',  # Lavallette
+    '1516',  # Little Egg Harbor
     '1517',  # Long Beach
+    '1518',  # Manchester
     '1519',  # Mantoloking
+    '1520',  # Ocean Township, in Ocean County
     '1521',  # Ocean Gate
+    '1523',  # Plumsted
+    '1524',  # Point Pleasant
     '1525',  # Point Pleasant Beach
     '1526',  # Seaside Heights
     '1527',  # Seaside Park
     '1528',  # Ship Bottom
+    '1529',  # South Toms River
     '1531',  # Surf City
     '1602',  # Clifton
     '1607',  # Passaic

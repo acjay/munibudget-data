@@ -20,6 +20,8 @@ Differences are the database less the document. Grants are the document’s spen
 
 | Town | Year | Revenue in the document | Revenue difference | Spending difference | Grants |
 | --- | --- | ---: | ---: | ---: | ---: |
+| Aberdeen Township | 2025 | 26,453,579 | 0 | 0 | 960,275 |
+| Aberdeen Township | 2026 | 27,816,124 | +29,840 | +29,840 | 896,133 |
 | Absecon City | 2024 | 12,280,261 | 0 | -323,887 | 323,887 |
 | Absecon City | 2025 | 12,122,569 | 0 | -2,800 | 2,800 |
 | Allendale Borough | 2024 | 16,659,501 | 0 | -52,775 | 52,775 |
@@ -35,6 +37,8 @@ Differences are the database less the document. Grants are the document’s spen
 | Barrington Borough | 2025 | 10,690,195 | 0 | -48,391 | 50,391 |
 | Barrington Borough | 2026 | 11,271,675 | 0 | -13,937 | 13,937 |
 | Bayonne City | 2025 | 167,387,015 | 0 | -3,358,650 | 3,358,650 |
+| Beachwood Borough | 2024 | 12,950,927 | 0 | -323,035 | 323,035 |
+| Beachwood Borough | 2025 | 12,618,040 | 0 | -186,724 | 186,724 |
 | Belmar Borough | 2025 | 23,940,354 | 0 | -778,969 | 778,969 |
 | Berkeley Heights Township | 2024 | 31,116,236 | 0 | -1,869,611 | 1,869,611 |
 | Berkeley Heights Township | 2025 | 30,535,150 | 0 | -159,840 | 159,840 |
@@ -50,6 +54,12 @@ Differences are the database less the document. Grants are the document’s spen
 | Berlin Township | 2026 | 16,152,051 | 0 | -122,736 | 122,736 |
 | Bloomfield Township | 2025 | 104,421,536 | 0 | -3,241,289 | 3,241,289 |
 | Bloomfield Township | 2026 | 114,514,853 | 0 | -4,129,731 | 4,129,731 |
+| Boonton Town | 2024 | 17,182,605 | 0 | 0 | 195,482 |
+| Boonton Town | 2025 | 16,726,438 | 0 | -209,236 | 209,236 |
+| Boonton Town | 2026 | 17,769,364 | 0 | -242,640 | 242,640 |
+| Boonton Township | 2024 | 8,673,649 | +3,000 | -61,104 | 269,608 |
+| Boonton Township | 2025 | 8,542,847 | 0 | -194,960 | 194,960 |
+| Boonton Township | 2026 | 8,641,297 | 0 | -59,606 | 59,606 |
 | Brick Township | 2024 | 117,737,525 | 0 | -235,773 | 235,773 |
 | Brick Township | 2025 | 122,711,490 | 0 | -526,721 | 526,721 |
 | Brick Township | 2026 | 127,101,799 | 0 | -333,476 | 333,476 |
@@ -59,6 +69,8 @@ Differences are the database less the document. Grants are the document’s spen
 | Brielle Borough | 2024 | 13,353,805 | 0 | -266,141 | 266,141 |
 | Brielle Borough | 2025 | 14,140,698 | 0 | -39,978 | 39,978 |
 | Brielle Borough | 2026 | 14,167,912 | 0 | -17,559 | 17,559 |
+| Butler Borough | 2025 | 14,123,624 | -470,887 | +52,016 | 34,926 |
+| Butler Borough | 2026 | 14,903,865 | 0 | -48,115 | 48,115 |
 | Camden City | 2025 | 234,836,130 | 0 | 0 | 4,051,477 |
 | Camden City | 2026 | 249,446,944 | 0 | -4,932,964 | 4,932,964 |
 | Cape May City | 2024 | 26,906,960 | -178,484 | -82,893 | 82,893 |
@@ -142,6 +154,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Florence Township | 2024 | 14,807,004 | 0 | 0 | 92,158 |
 | Florence Township | 2025 | 15,456,304 | 0 | -46,936 | 46,936 |
 | Florence Township | 2026 | 16,458,211 | 0 | 0 | 3,068 |
+| Florham Park Borough | 2024 | 25,670,065 | 0 | 0 | 19,864 |
+| Florham Park Borough | 2025 | 25,796,400 | 0 | 0 | 28,471 |
+| Florham Park Borough | 2026 | 27,316,010 | 0 | 0 | 142,746 |
 | Fort Lee Borough | 2024 | 94,601,575 | 0 | -483,125 | 483,125 |
 | Fort Lee Borough | 2025 | 98,433,838 | 0 | -1,853,611 | 1,853,611 |
 | Fort Lee Borough | 2026 | 104,868,800 | 0 | -1,413,453 | 1,413,453 |
@@ -178,6 +193,8 @@ Differences are the database less the document. Grants are the document’s spen
 | Haworth Borough | 2024 | 9,960,144 | -175,000 | -46,105 | 46,105 |
 | Haworth Borough | 2025 | 10,636,065 | 0 | -11,228 | 11,228 |
 | Haworth Borough | 2026 | 11,086,860 | 0 | -15,151 | 15,151 |
+| Hazlet Township | 2024 | 24,214,630 | +357,096 | -87,268 | 87,268 |
+| Hazlet Township | 2025 | 24,666,071 | 0 | +3,014,933 | 83,067 |
 | Helmetta Borough | 2025 | 2,686,255 | +11,410,225 | +11,410,225 | 114,313 |
 | Holland Township | 2024 | 6,438,602 | 0 | -355,025 | 355,025 |
 | Holland Township | 2025 | 6,438,598 | 0 | -280,738 | 280,738 |
@@ -185,12 +202,20 @@ Differences are the database less the document. Grants are the document’s spen
 | Howell Township | 2024 | 61,473,327 | 0 | -529,710 | 529,710 |
 | Howell Township | 2025 | 64,277,160 | 0 | -921,776 | 867,374 |
 | Howell Township | 2026 | 67,409,713 | 0 | -597,248 | 630,748 |
+| Island Heights Borough | 2024 | 3,512,072 | 0 | 0 | 0 |
+| Island Heights Borough | 2025 | 3,621,567 | 0 | 0 | 0 |
+| Island Heights Borough | 2026 | 3,498,711 | 0 | 0 | 0 |
+| Jackson Township | 2025 | 58,762,798 | -105,218 | -1,125,006 | 1,031,788 |
+| Jackson Township | 2026 | 62,950,903 | +1,272,111 | -239,896 | 172,797 |
 | Jamesburg Borough | 2024 | 9,844,741 | -639,333 | +7,685,966 | 1,701,549 |
 | Jamesburg Borough | 2026 | 9,834,607 | +58,921 | +58,921 | 34,297 |
 | Jersey City | 2024 | 734,131,532 | 0 | 0 | 14,024,724 |
 | Jersey City | 2025 | 750,091,449 | 0 | -15,285,447 | 15,285,447 |
 | Kearny Town | 2024 | 90,000,000 | 0 | 0 | 0 |
 | Kearny Town | 2025 | 93,000,000 | 0 | 0 | 0 |
+| Kinnelon Borough | 2024 | 18,053,010 | 0 | -833,598 | 833,598 |
+| Kinnelon Borough | 2025 | 17,946,072 | 0 | -78,801 | 78,801 |
+| Kinnelon Borough | 2026 | 18,360,570 | 0 | -69,382 | 69,382 |
 | Lake Como Borough | 2024 | 4,764,216 | 0 | -156,005 | 156,005 |
 | Lake Como Borough | 2025 | 4,829,473 | 0 | -8,141 | 8,141 |
 | Lake Como Borough | 2026 | 5,125,306 | 0 | -181,103 | 181,103 |
@@ -206,18 +231,27 @@ Differences are the database less the document. Grants are the document’s spen
 | Lebanon Township | 2024 | 7,457,021 | 0 | -47,899 | 47,899 |
 | Lebanon Township | 2025 | 7,572,563 | 0 | 0 | 0 |
 | Lebanon Township | 2026 | 7,983,284 | 0 | -260,543 | 260,543 |
+| Lincoln Park Borough | 2024 | 23,545,057 | 0 | -23,845 | 23,845 |
+| Lincoln Park Borough | 2025 | 24,965,175 | 0 | -59,360 | 59,360 |
+| Lincoln Park Borough | 2026 | 27,000,546 | 0 | -179,809 | 179,809 |
 | Lindenwold Borough | 2024 | 19,731,012 | 0 | -191,025 | 191,025 |
 | Lindenwold Borough | 2025 | 20,272,128 | 0 | -216,047 | 216,047 |
 | Lindenwold Borough | 2026 | 21,271,484 | 0 | -278,902 | 278,902 |
 | Linwood City | 2024 | 14,406,730 | 0 | 0 | 568,148 |
 | Linwood City | 2025 | 14,234,784 | 0 | 0 | 273,303 |
 | Linwood City | 2026 | 15,094,299 | +88,527 | +1,027 | 404,082 |
+| Little Egg Harbor Township | 2024 | 28,673,918 | 0 | -651,070 | 651,070 |
+| Little Egg Harbor Township | 2025 | 33,166,174 | 0 | -4,651,732 | 4,651,732 |
+| Little Egg Harbor Township | 2026 | 28,869,990 | 0 | -177,503 | 177,503 |
 | Little Ferry Borough | 2025 | 20,117,747 | 0 | -112,685 | 112,685 |
 | Little Silver Borough | 2024 | 12,770,000 | 0 | -1,524 | 1,524 |
 | Little Silver Borough | 2025 | 13,425,000 | 0 | -50,000 | 50,000 |
 | Little Silver Borough | 2026 | 14,035,000 | 0 | 0 | 0 |
 | Livingston Township | 2025 | 69,255,671 | 0 | -3,880,366 | 3,880,366 |
 | Livingston Township | 2026 | 68,995,066 | 0 | -144,084 | 144,084 |
+| Long Hill Township | 2024 | 17,012,322 | 0 | 0 | 87,036 |
+| Long Hill Township | 2025 | 17,698,074 | 0 | 0 | 26,044 |
+| Long Hill Township | 2026 | 19,148,569 | 0 | 0 | 537,746 |
 | Lower Township | 2024 | 34,688,496 | 0 | 0 | 865,359 |
 | Lower Township | 2025 | 35,015,826 | 0 | 0 | 92,535 |
 | Lower Township | 2026 | 36,298,794 | 0 | -45,975 | 45,975 |
@@ -231,6 +265,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Manalapan Township | 2024 | 43,078,439 | 0 | -87,516 | 87,516 |
 | Manalapan Township | 2025 | 45,427,534 | 0 | -85,502 | 85,502 |
 | Manalapan Township | 2026 | 46,941,536 | 0 | -27,050 | 27,050 |
+| Manchester Township | 2024 | 47,549,973 | -37,690 | -1,015,422 | 1,571,755 |
+| Manchester Township | 2025 | 49,448,367 | 0 | -904,618 | 737,231 |
+| Manchester Township | 2026 | 53,796,912 | -1,890,241 | -1,890,241 | 1,490,321 |
 | Mansfield Township | 2024 | 11,128,291 | 0 | 0 | 34,564 |
 | Mansfield Township | 2025 | 12,899,600 | 0 | 0 | 650,004 |
 | Mansfield Township | 2026 | 12,536,000 | 0 | 0 | 312,095 |
@@ -272,11 +309,17 @@ Differences are the database less the document. Grants are the document’s spen
 | Monroe Township | 2025 | 76,443,090 | 0 | -317,766 | 317,766 |
 | Montclair Township | 2024 | 104,078,016 | 0 | -1,717,542 | 1,717,542 |
 | Montclair Township | 2025 | 107,236,860 | +779,474 | -3,011,366 | 3,011,366 |
+| Montville Township | 2024 | 34,053,859 | 0 | -116,170 | 116,170 |
+| Montville Township | 2025 | 36,425,175 | 0 | -115,961 | 115,961 |
+| Montville Township | 2026 | 38,915,746 | 0 | -55,586 | 55,586 |
 | Moonachie Borough | 2024 | 14,150,322 | 0 | -20,994 | 20,994 |
 | Moonachie Borough | 2025 | 14,350,187 | 0 | -84,248 | 84,248 |
 | Moonachie Borough | 2026 | 15,925,517 | 0 | -500 | 7,679 |
 | Moorestown Township | 2025 | 30,161,386 | 0 | -116,071 | 122,050 |
 | Moorestown Township | 2026 | 31,499,666 | 0 | -6,645 | 6,645 |
+| Morris Township | 2024 | 42,702,683 | 0 | 0 | 55,097 |
+| Morris Township | 2025 | 42,898,070 | 0 | 0 | 151,495 |
+| Morris Township | 2026 | 45,236,423 | 0 | +10,000 | 29,602 |
 | Mount Laurel Township | 2024 | 49,742,048 | 0 | -555,646 | 555,646 |
 | Mount Laurel Township | 2025 | 52,410,000 | 0 | -507,923 | 507,923 |
 | Mount Laurel Township | 2026 | 55,062,766 | 0 | -338,555 | 338,555 |
@@ -299,6 +342,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Nutley Township | 2026 | 67,904,322 | 0 | 0 | 0 |
 | Ocean City | 2024 | 113,673,503 | 0 | -7,343,211 | 7,343,211 |
 | Ocean City | 2025 | 112,496,147 | 0 | -375,106 | 375,106 |
+| Ocean Township | 2024 | 15,080,216 | 0 | 0 | 155,365 |
+| Ocean Township | 2025 | 16,307,891 | +334,708 | +334,708 | 392,191 |
+| Ocean Township | 2026 | 16,856,903 | 0 | -160,374 | 160,374 |
 | Old Bridge Township | 2025 | 73,382,378 | 0 | -1,215,678 | 1,225,678 |
 | Old Bridge Township | 2026 | 79,446,817 | 0 | -2,046,549 | 2,056,549 |
 | Orange City | 2025 | 96,391,910 | 0 | -6,720,161 | 6,720,161 |
@@ -321,10 +367,19 @@ Differences are the database less the document. Grants are the document’s spen
 | Pennington Borough | 2024 | 4,507,573 | 0 | -948 | 948 |
 | Pennington Borough | 2025 | 4,813,808 | 0 | 0 | 8,229 |
 | Pennington Borough | 2026 | 4,964,294 | 0 | 0 | 7,750 |
+| Pequannock Township | 2024 | 21,804,379 | 0 | -493,445 | 493,445 |
+| Pequannock Township | 2025 | 23,060,967 | 0 | -521,747 | 521,747 |
+| Pequannock Township | 2026 | 24,459,173 | 0 | -485,749 | 485,749 |
 | Perth Amboy City | 2025 | 99,955,544 | 0 | -3,372,905 | 3,372,905 |
 | Piscataway Township | 2026 | 98,666,034 | 0 | -497,542 | 497,542 |
 | Plainsboro Township | 2025 | 39,581,001 | 0 | -446,392 | 446,392 |
 | Pleasantville City | 2024 | 32,592,457 | 0 | +603,231 | 388,500 |
+| Plumsted Township | 2024 | 6,907,284 | 0 | -364,448 | 364,448 |
+| Plumsted Township | 2025 | 8,061,092 | 0 | -635,975 | 638,115 |
+| Plumsted Township | 2026 | 9,676,575 | 0 | -408,510 | 408,510 |
+| Point Pleasant Borough | 2024 | 24,510,456 | 0 | -67,055 | 77,055 |
+| Point Pleasant Borough | 2025 | 26,499,400 | 0 | -1,786,069 | 1,786,069 |
+| Point Pleasant Borough | 2026 | 26,168,743 | 0 | -705,028 | 705,028 |
 | Port Republic City | 2024 | 1,511,295 | 0 | -2,891 | 2,981 |
 | Port Republic City | 2025 | 1,460,869 | 0 | -1,589 | 1,589 |
 | Port Republic City | 2026 | 1,648,156 | 0 | -143,850 | 143,850 |
@@ -335,6 +390,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Ramsey Borough | 2024 | 29,329,678 | 0 | -63,608 | 63,608 |
 | Ramsey Borough | 2025 | 30,377,947 | 0 | -63,608 | 90,737 |
 | Ramsey Borough | 2026 | 32,058,800 | 0 | 0 | 792,048 |
+| Red Bank Borough | 2024 | 30,446,776 | 0 | -3,205,610 | 3,205,610 |
+| Red Bank Borough | 2025 | 30,170,893 | 0 | -998,326 | 998,326 |
+| Red Bank Borough | 2026 | 31,458,857 | 0 | -1,228,298 | 1,228,298 |
 | Ridgefield Borough | 2024 | 26,412,797 | 0 | -90,466 | 90,466 |
 | Ridgefield Borough | 2025 | 27,246,512 | 0 | -86,373 | 86,373 |
 | Ridgefield Borough | 2026 | 28,432,966 | 0 | -6,786 | 6,786 |
@@ -344,6 +402,7 @@ Differences are the database less the document. Grants are the document’s spen
 | River Vale Township | 2024 | 21,879,193 | 0 | -139,221 | 139,221 |
 | River Vale Township | 2025 | 23,833,306 | 0 | -697,101 | 697,101 |
 | River Vale Township | 2026 | 24,898,675 | 0 | -233,604 | 422,275 |
+| Riverdale Borough | 2025 | 8,709,279 | 0 | -16,919 | 16,919 |
 | Rochelle Park Township | 2024 | 15,354,907 | 0 | 0 | 175,636 |
 | Rochelle Park Township | 2025 | 15,848,044 | 0 | 0 | 74,472 |
 | Rochelle Park Township | 2026 | 16,737,612 | 0 | 0 | 86,561 |
@@ -351,6 +410,10 @@ Differences are the database less the document. Grants are the document’s spen
 | Rockleigh Borough | 2025 | 1,442,745 | 0 | 0 | 2,501 |
 | Rockleigh Borough | 2026 | 1,570,537 | 0 | -132,749 | 132,749 |
 | Rocky Hill Borough | 2026 | 1,662,000 | +35,773 | 0 | 281,008 |
+| Roosevelt Borough | 2025 | 1,344,511 | 0 | -4,000 | 4,000 |
+| Roxbury Township | 2024 | 32,843,454 | 0 | 0 | 52,848 |
+| Roxbury Township | 2025 | 36,439,187 | 0 | 0 | 180,371 |
+| Roxbury Township | 2026 | 36,272,874 | 0 | 0 | 103,873 |
 | Rumson Borough | 2024 | 21,415,235 | 0 | -50,878 | 55,878 |
 | Rumson Borough | 2025 | 22,477,124 | 0 | -47,609 | 47,609 |
 | Rumson Borough | 2026 | 23,922,632 | 0 | 0 | 7,074 |
@@ -370,6 +433,12 @@ Differences are the database less the document. Grants are the document’s spen
 | Shamong Township | 2024 | 3,704,595 | 0 | -486,285 | 451,285 |
 | Shamong Township | 2025 | 3,349,527 | 0 | -77,458 | 77,458 |
 | Shamong Township | 2026 | 3,820,255 | 0 | -383,982 | 383,982 |
+| Shrewsbury Borough | 2024 | 10,056,880 | 0 | -147,658 | 147,658 |
+| Shrewsbury Borough | 2025 | 10,434,230 | 0 | -82,111 | 82,111 |
+| Shrewsbury Borough | 2026 | 11,258,185 | 0 | -77,135 | 77,135 |
+| Shrewsbury Township | 2024 | 1,272,563 | 0 | 0 | 0 |
+| Shrewsbury Township | 2025 | 1,682,982 | 0 | 0 | 0 |
+| Shrewsbury Township | 2026 | 1,200,102 | 0 | 0 | 15,190 |
 | Somerdale Borough | 2024 | 8,476,389 | 0 | -393,869 | 394,069 |
 | Somerdale Borough | 2025 | 8,341,960 | 0 | -246,484 | 246,484 |
 | Somers Point City | 2024 | 19,381,816 | -6,036 | -709,818 | 703,783 |
@@ -383,6 +452,9 @@ Differences are the database less the document. Grants are the document’s spen
 | South Plainfield Borough | 2025 | 42,832,191 | 0 | 0 | 374,533 |
 | South Plainfield Borough | 2026 | 44,773,847 | 0 | -209,777 | 209,777 |
 | South River Borough | 2025 | 22,665,711 | 0 | 0 | 168,224 |
+| South Toms River Borough | 2024 | 5,633,269 | -132 | -68,961 | 212,454 |
+| South Toms River Borough | 2025 | 5,858,065 | 0 | 0 | 157,001 |
+| South Toms River Borough | 2026 | 6,182,392 | 0 | -226,345 | 226,345 |
 | Southampton Township | 2024 | 8,153,112 | -8,386 | -8,386 | 68,557 |
 | Southampton Township | 2025 | 7,868,948 | 0 | +95 | 0 |
 | Southampton Township | 2026 | 7,899,908 | +198,850 | 0 | 0 |
@@ -424,9 +496,15 @@ Differences are the database less the document. Grants are the document’s spen
 | Washington Township | 2024 | 51,041,874 | 0 | -671,285 | 554,535 |
 | Washington Township | 2025 | 50,454,069 | 0 | -502,393 | 502,393 |
 | Washington Township | 2026 | 55,003,462 | 0 | -437,677 | 437,677 |
+| Washington Township | 2024 | 21,589,897 | 0 | -967,597 | 1,228,227 |
+| Washington Township | 2025 | 21,303,838 | 0 | -71,579 | 71,579 |
+| Washington Township | 2026 | 22,728,760 | 0 | -710,113 | 710,113 |
 | West Caldwell Township | 2024 | 25,421,148 | 0 | 0 | 426,570 |
 | West Caldwell Township | 2025 | 25,806,686 | 0 | 0 | 167,774 |
 | West Caldwell Township | 2026 | 27,040,312 | -32,619 | -32,619 | 140,551 |
+| West Long Branch Borough | 2024 | 14,248,690 | 0 | -165,610 | 165,610 |
+| West Long Branch Borough | 2025 | 14,779,718 | 0 | -67,685 | 67,685 |
+| West Long Branch Borough | 2026 | 15,235,526 | +18,600 | -88,925 | 56,125 |
 | West Windsor Township | 2025 | 53,465,919 | 0 | -7,356 | 7,356 |
 | Westfield Town | 2025 | 57,991,254 | 0 | -25,507 | 25,507 |
 | Westville Borough | 2024 | 6,639,700 | 0 | -60,899 | 59,899 |
@@ -454,7 +532,7 @@ Differences are the database less the document. Grants are the document’s spen
 | Woodland Township | 2025 | 1,832,044 | 0 | -219,760 | 219,760 |
 | Woodland Township | 2026 | 1,829,926 | 0 | -201,497 | 201,497 |
 
-Not in the database for that year: Bridgeton City 2026, East Brunswick Township 2024, East Orange City 2026, Jamesburg Borough 2025, Jersey City 2026, Lakewood Township 2026, Metuchen Borough 2026, Ocean City 2026, Orange City 2024, Orange City 2026, Paterson City 2024, Paterson City 2025, Pleasantville City 2026, Prospect Park Borough 2026, Ridgewood Village 2025, South Brunswick Township 2025, South Brunswick Township 2026, Spotswood Borough 2025, Trenton City 2026.
+Not in the database for that year: Aberdeen Township 2024, Bridgeton City 2026, East Brunswick Township 2024, East Orange City 2026, Jackson Township 2024, Jamesburg Borough 2025, Jersey City 2026, Lakewood Township 2026, Metuchen Borough 2026, Ocean City 2026, Orange City 2024, Orange City 2026, Paterson City 2024, Paterson City 2025, Pleasantville City 2026, Prospect Park Borough 2026, Ridgewood Village 2025, Roosevelt Borough 2024, Roosevelt Borough 2026, South Brunswick Township 2025, South Brunswick Township 2026, Spotswood Borough 2025, Trenton City 2026.
 
 ## Towns whose 2025 budget was not read
 
@@ -478,6 +556,7 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Brigantine City | 37,178,527 | 27,009 | 1,865,883 | +1,000,000 |
 | Cape May Point Borough | 2,464,615 | 5,525 | 5,525 | 0 |
 | Carteret Borough | 60,499,921 | 1,593,398 | 1,146,786 | 0 |
+| Chester Borough | 6,041,282 | 573,625 | 572,625 | 0 |
 | Chester Township | 17,222,944 | 32,694 | 30,237 | 0 |
 | Collingswood Borough | 22,947,973 | 807,272 | 993,200 | 0 |
 | Corbin City | 495,013 | 3,600 | 4,000 | 0 |
@@ -559,20 +638,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 423 of 431 | 0.0% | 70.6% |
-| Revenues | Surplus | 426 of 431 | 0.0% | 5.8% |
-| Revenues | State aid | 426 of 431 | 0.0% | 44.0% |
-| Revenues | Grants | 391 of 431 | 0.0% | 44.0% |
-| Revenues | Local and other revenue, with PILOTs | 387 of 431 | 0.0% | 18.1% |
-| Appropriations | General government | 347 of 431 | 0.2% | 7.1% |
-| Appropriations | Police, fire and EMS | 287 of 431 | 0.4% | 38.9% |
-| Appropriations | Public works | 285 of 431 | 0.1% | 20.5% |
-| Appropriations | Parks and recreation | 418 of 431 | 0.0% | 3.6% |
-| Appropriations | Library | 414 of 431 | 0.0% | 15.2% |
-| Appropriations | Insurance | 411 of 431 | 0.0% | 7.7% |
-| Appropriations | Utilities | 303 of 431 | 0.1% | 14.4% |
-| Appropriations | Pensions | 421 of 431 | 0.0% | 12.2% |
-| Appropriations | Capital | 418 of 431 | 0.0% | 10.3% |
-| Appropriations | Debt service | 416 of 431 | 0.0% | 17.1% |
-| Appropriations | Reserve for uncollected taxes | 422 of 431 | 0.0% | 12.4% |
-| Appropriations | Other | 215 of 431 | 1.0% | 40.1% |
+| Revenues | Property tax | 498 of 509 | 0.0% | 70.6% |
+| Revenues | Surplus | 504 of 509 | 0.0% | 5.8% |
+| Revenues | State aid | 504 of 509 | 0.0% | 44.0% |
+| Revenues | Grants | 464 of 509 | 0.0% | 44.0% |
+| Revenues | Local and other revenue, with PILOTs | 458 of 509 | 0.0% | 18.1% |
+| Appropriations | General government | 415 of 509 | 0.2% | 7.1% |
+| Appropriations | Police, fire and EMS | 341 of 509 | 0.4% | 38.9% |
+| Appropriations | Public works | 349 of 509 | 0.0% | 20.8% |
+| Appropriations | Parks and recreation | 495 of 509 | 0.0% | 3.6% |
+| Appropriations | Library | 492 of 509 | 0.0% | 15.2% |
+| Appropriations | Insurance | 489 of 509 | 0.0% | 7.7% |
+| Appropriations | Utilities | 368 of 509 | 0.0% | 22.1% |
+| Appropriations | Pensions | 497 of 509 | 0.0% | 12.2% |
+| Appropriations | Capital | 491 of 509 | 0.0% | 10.3% |
+| Appropriations | Debt service | 490 of 509 | 0.0% | 17.1% |
+| Appropriations | Reserve for uncollected taxes | 496 of 509 | 0.0% | 12.4% |
+| Appropriations | Other | 265 of 509 | 0.9% | 40.1% |

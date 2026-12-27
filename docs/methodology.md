@@ -98,6 +98,8 @@ Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesserac
 Section 2.5 reads only totals. To read every line of a scanned budget:
 
 1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded] [--reduced]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
+   The text as read is stored, before its corrections, so correcting a figure or running the script again does not read the scan again (`scripts/scan_cache.py`).
+
 2. Scripts 60 and 61 then read `<out.txt>` as they read any other budget.
 3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
 4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget). If the scan is of a page printed smaller than the form, add `--reduced`, which enlarges it first.

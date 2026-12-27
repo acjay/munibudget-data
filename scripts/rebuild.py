@@ -1,15 +1,19 @@
 """Rebuild every derived table and every town's file from the originals stored in R2, and compare them: the tables with
 tables/index.json, and the towns' and county's files with site-files/index.json.
 
-  python3 -I scripts/rebuild.py <folder>
+  python3 -I scripts/rebuild.py <folder> [--reread-scans]
 
 It downloads the originals (about 5 GB) and the text read from scanned documents to the folder, runs the
 scripts in `STEPS` there, and prints how each table and file compares. It exits with an error if any differs, or
 if a step fails. The repository's own data/ is not touched.
 
+The text of scanned budgets that were read before is stored (scan_cache.py), and used again. --reread-scans reads them all
+again, and stops if one gives another text.
+
 A second run with the same folder starts from the originals already there, and builds everything again.
 """
 
+import argparse
 import csv
 import hashlib
 import os
@@ -23,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
 import site_files
 from covered_towns import read_covered_towns
+from scan_cache import REREAD_VARIABLE
 from source_records import SOURCES
 from town_documents import TOWN_DOCUMENTS
 
@@ -239,10 +244,16 @@ def compare_files(folder: Path) -> bool:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--reread-scans', action='store_true')
+    arguments = parser.parse_args()
 
-    folder = Path(sys.argv[1]).resolve()
+    # The scripts that read scans are run by others, so this reaches them through the environment.
+    if arguments.reread_scans:
+        os.environ[REREAD_VARIABLE] = '1'
+
+    folder = arguments.folder.resolve()
     restore(folder)
     run_steps(folder)
     are_tables_same = compare_tables(folder)

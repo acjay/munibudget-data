@@ -234,7 +234,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 - **Newark (0714) and Hamilton (1103):** their websites refuse scripts, so a person has to save the files ([issue 62](https://github.com/acjay/munibudget-data/issues/62)).
 - **Bayonne (0901):** its adopted budgets for 2024 to 2026 are poor scans. Too many amounts were misread, on nearly every page, to correct them reliably, so none is used. Its debt and surplus are from its 2025 audit, which prints the debt tables of 2024 and 2025 under each other's headings. The figures used are those that its text and two other pages give for the end of 2025.
-- **Years without an adopted budget:** Camden's and Lakewood's for 2024 and Paterson's for 2026 were not found on their websites.
+- **Years without an adopted budget:** Camden's and Lakewood's for 2024 and Paterson's for 2026 were not found on their websites. Elizabeth's for 2024 is [on its website](https://www.elizabethnj.org/299/Financials), as a scan with no text, and has not been read.
 - **Paterson (1608) and Trenton (1111):** the latest debt and surplus found are for the end of 2024.
 - **Passaic (1607):** the audit gives net debt as a percentage of the town's property value, but not that value, so it is blank.
 - **Toms River's 2024 budget (1507)** prints $1 for one appropriation, which script 60 does not take for an amount. Its lines are $1 short of the printed total.

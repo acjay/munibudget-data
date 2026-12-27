@@ -2361,5 +2361,37 @@
     "net_debt_pct_of_basis": 0.481,
     "equalized_valuation_basis": 535090299.67,
     "statement_date": "December 31, 2025"
+  },
+  "hamilton_2025": {
+    "source_file": "saved/62/2025 Audit Report (PDF).pdf",
+    "found": true,
+    "source_page": 63,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 44810000.0,
+        "deduction": 44810000.0,
+        "net_debt": 0.0
+      },
+      "sewer_utility": {
+        "gross_debt": 95091006.42,
+        "deduction": 95091006.42,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 143363488.94,
+        "deduction": 3848920.91,
+        "net_debt": 139514568.03
+      },
+      "total": {
+        "gross_debt": 283264495.36,
+        "deduction": 143749927.33,
+        "net_debt": 139514568.03
+      }
+    },
+    "net_debt_pct_of_basis": 1.049,
+    "equalized_valuation_basis": 13303189948.0,
+    "statement_date": "December 31, 2025"
   }
 }

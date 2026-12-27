@@ -31,6 +31,15 @@ APPROPRIATIONS = [
 ]
 
 
+# A page that a town added to the form, with a sum of its own below the footer.
+ADDED_PAGE = [
+    *APPROPRIATIONS[:3],
+    [None, None, 'Animal Shelter', '30-411', 2, 750000, 750000],
+    [None, 'Sheet  17.1'],
+    [None, None, None, None, None, 25662000],
+]
+
+
 def write_workbook(path: Path, *pages: list[list]) -> Path:
     workbook = openpyxl.Workbook()
     for page in pages:
@@ -61,3 +70,10 @@ def test_a_sheet_without_budget_lines_is_an_empty_page(tmp_path: Path) -> None:
     path = write_workbook(tmp_path / 'budget.xlsm', [['Budget Projection'], ['State Aid', 2254149.78]])
 
     assert workbook_text(path).strip('\f') == ''
+
+
+def test_a_sum_below_an_added_page_is_not_a_budget_line(tmp_path: Path) -> None:
+    text = workbook_text(write_workbook(tmp_path / 'budget.xlsm', ADDED_PAGE))
+    budget = read_budget(text, 'budget.xlsm', 2025, is_scan=False)
+
+    assert [(line.label, line.amount) for line in budget.appropriations_raw] == [('Animal Shelter', 750000)]

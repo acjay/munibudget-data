@@ -232,7 +232,11 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-67 The largest towns' own documents: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Newark (0714) and Hamilton (1103):** their websites refuse scripts, so a person has to save the files ([issue 62](https://github.com/acjay/munibudget-data/issues/62)).
+- **Newark (0714) and Hamilton (1103):** their websites refuse scripts, so a person saved their files ([issue 62](https://github.com/acjay/munibudget-data/issues/62)).
+  - Newark's 2025 budget spends $200,000.00 more on grant programs than it lists in grants and matching funds. The form does not say what pays for it.
+  - Newark's 2026 workbook, dated June 8, 2026, has no certification filled in, and appears to be the introduced budget. It is not used, because Essex County's 2026 levies are not published here yet to compare its property tax with.
+  - Hamilton's 2025 Annual Debt Statement gives a net debt of $85,461,571.03, and its audit $139,514,568.03. The statement leaves out a note of $55,000,000.00 for the municipal building, which the audit lists on two pages, so the audit's figures are used.
+  - Hamilton's 2026 budget was not among the files.
 - **Bayonne (0901):** its adopted budgets for 2024 to 2026 are scans whose printed lines touch the digits, so software misread amounts on nearly every page. The 2025 budget was therefore copied by eye (`data/manual/copied_budgets/bayonne_2025.csv`), and adds up to every total that it prints. Those of 2024 and 2026 are not used. It budgets $1,798,189.69 more for grant programs than the grants it lists as revenue: $1,682,165.94 is labelled as matching funds, and the other $116,023.75 is what its two programs for older residents cost beyond their grants. Many of its payments in lieu of taxes are listed by the name of a building or company alone, so they are counted under local revenue, not under PILOTs. Its debt and surplus are from its 2025 audit, which prints the debt tables of 2024 and 2025 under each other's headings. The figures used are those that its text and two other pages give for the end of 2025.
 - **Years without an adopted budget:** Camden's and Lakewood's for 2024 and Paterson's for 2026 were not found on their websites. Elizabeth's for 2024 is [on its website](https://www.elizabethnj.org/299/Financials), as a scan with no text, and has not been read.
 - **Paterson (1608) and Trenton (1111):** the latest debt and surplus found are for the end of 2024.

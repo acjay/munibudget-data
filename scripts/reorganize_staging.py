@@ -260,6 +260,18 @@ SAVED_BY_TOWN = re.compile(
     r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
 )
 
+# The files of issue 62 that keep the names their websites gave them, which do not say whose they are: each one's town,
+# series and year.
+SAVED_FOR_ISSUE_62 = {
+    'saved/62/2024 City of Newark Adopted Budget 09272024 (XLSM).xlsm': ('newark', 'municipal-budget', '2024'),
+    'saved/62/P21957974.pdf': ('newark', 'municipal-budget', '2025'),
+    'saved/62/P22005652.pdf': ('newark', 'annual-debt-statement', '2025'),
+    'saved/62/P21995946.pdf': ('newark', 'annual-financial-statement', '2025'),
+    'saved/62/Hamilton Twp -Mercer - 2024 Budget.pdf': ('hamilton-mercer', 'municipal-budget', '2024'),
+    'saved/62/2025 Adopted Budget (PDF).pdf': ('hamilton-mercer', 'municipal-budget', '2025'),
+    'saved/62/2025 Audit Report (PDF).pdf': ('hamilton-mercer', 'audit', '2025'),
+}
+
 # The words that name each series in the files of saved/36/.
 SAVED_SERIES = {
     'municipal-budget': re.compile(r'budget', re.IGNORECASE),
@@ -277,6 +289,7 @@ SHARED_TOWN_NAMES = {
     'ocean-ocean': ('1520', 'Ocean Township (Ocean)'),
     'washington-morris': ('1438', 'Washington Township (Morris)'),
     'lawrence-mercer': ('1107', 'Lawrence Township (Mercer)'),
+    'hamilton-mercer': ('1103', 'Hamilton Township (Mercer)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
 }
 
@@ -402,6 +415,14 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
 
         return Source(slug(town_name), series, year, slug(match['document']), title, town_name, code)
+
+    if path in SAVED_FOR_ISSUE_62:
+        town, series, year = SAVED_FOR_ISSUE_62[path]
+        code, town_name = towns[town]
+        label = f'{year} {series.replace("-", " ").replace("municipal", "adopted")}'
+        title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
+
+        return Source(slug(town_name), series, year, slug(label), title, town_name, code)
 
     if match := SAVED_BY_TOWN.fullmatch(path):
         # Documents of towns whose websites refuse scripts, each named for its town, year and kind.
@@ -888,7 +909,9 @@ def write_records() -> None:
                 found_at=row['found_on'] or None,
                 original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
                 recipe=f'towns/{source.publisher}'
-                if path.startswith(('town_', 'saved/12/', 'saved/36/', 'saved/54/')) or SAVED_BY_TOWN.fullmatch(path)
+                if path.startswith(('town_', 'saved/12/', 'saved/36/', 'saved/54/'))
+                or SAVED_BY_TOWN.fullmatch(path)
+                or path in SAVED_FOR_ISSUE_62
                 else f'{source.publisher}/{source.series}',
                 versions=versions,
             )

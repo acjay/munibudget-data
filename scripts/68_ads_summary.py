@@ -18,8 +18,9 @@ from pathlib import Path
 
 AMOUNT_COLUMNS = ('gross_debt', 'deduction', 'net_debt')
 
-# The heading of the summary's columns, which both forms have, and what only the 2025 form's page has.
-SUMMARY_HEADING = re.compile(r'Gross Debt\s+Deduction\s+Net Debt')
+# The heading of the summary's columns, which both forms have, and what only the 2025 form's page has. In some PDFs the
+# lines between the columns are read as the letter I.
+SUMMARY_HEADING = re.compile(r'Gross Debt\s+(?:I\s+)?Deduction\s+(?:I\s+)?Net Debt')
 FORM_2025 = re.compile(r'Muni Code:')
 
 # The summary is on one of the first pages.

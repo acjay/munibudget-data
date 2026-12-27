@@ -140,9 +140,9 @@
     },
     {
       "path": "data/munibudget/Maplewood-latest-finances-munibudget.json",
-      "sha256": "6818d9e2eddfe34c514d55086359d80413f7e0ab86fd5dae153e2c23448e8760",
-      "bytes": 18301,
-      "jsonSha256": "cc1b4ab7f8bd7626eff6b56b9cf0acee8d0a3a48f881b4f17c60fb67d2ed6202"
+      "sha256": "8ee078e5727c19c3145696daa8cccee5ad3df830dd0bc08531b2d28a296fe39f",
+      "bytes": 33453,
+      "jsonSha256": "86ac62d9b1bdf2dc9e296f0018d956a469bfbc47f659858bdee41823d1a5dd35"
     },
     {
       "path": "data/munibudget/Medford-latest-finances-munibudget.json",
@@ -164,9 +164,9 @@
     },
     {
       "path": "data/munibudget/Millburn-latest-finances-munibudget.json",
-      "sha256": "0eecd92f4ed21a1357cf21594c07bc3197c544797b188a19c666cba8828fcc35",
-      "bytes": 17655,
-      "jsonSha256": "20692fe5037b0153ec68f51cdf602d77871f62a08efbbb52a5998f67f6e3a313"
+      "sha256": "6cf0e18aec3a64e0378835a74eef751841d543aa31cd40b027fec24add1bf071",
+      "bytes": 24232,
+      "jsonSha256": "f6347ab76cd21d8f76c3d53c114641c4a04b0f445dc2c9902b760d40b1f86db7"
     },
     {
       "path": "data/munibudget/Milltown-latest-finances-munibudget.json",
@@ -182,9 +182,9 @@
     },
     {
       "path": "data/munibudget/Montclair-latest-finances-munibudget.json",
-      "sha256": "e4232dd6f7c5667fa2ef3c83e66f60cd6bc9881212f157e28c40dbf49dadbd1f",
-      "bytes": 18472,
-      "jsonSha256": "11ca621e2cdd4b913bb6fa37a6be8402fcfb974b63edf6bcf7e89631adc64b91"
+      "sha256": "7b9b2e17a05d05109532170151c434f5ddecd39eee3d360dd34ff2b43dae1680",
+      "bytes": 38065,
+      "jsonSha256": "55a5bf1cb7b26bbbd880f39e61705f609e05299df976b64f91a8b793bdb29df2"
     },
     {
       "path": "data/munibudget/Moorestown-latest-finances-munibudget.json",
@@ -260,9 +260,9 @@
     },
     {
       "path": "data/munibudget/Scotch-Plains-latest-finances-munibudget.json",
-      "sha256": "4e3ed7d6536587019480a85af082e3010b7e92217c2a6a9016b3c6e1f24a51cf",
-      "bytes": 18394,
-      "jsonSha256": "8b291843b04166735472990f50c91f492db86351e2734f218070a780798c5e73"
+      "sha256": "3bc616ef59bdb7171533b0254e61bebab66b28edd68e294c8ef09948c6ce02bb",
+      "bytes": 35906,
+      "jsonSha256": "684d21e6c7296c0fac640d1b0f44a6c1de095f85beda7b1471fb608033f6fa72"
     },
     {
       "path": "data/munibudget/South-Amboy-latest-finances-munibudget.json",

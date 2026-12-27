@@ -1,0 +1,20 @@
+{
+  "id": "scotch-plains-township/annual-debt-statement/2025/2025-ads-template",
+  "title": "Scotch Plains Township annual debt statement, 2025 (2025 ADS Template)",
+  "publisher": "Scotch Plains Township",
+  "covers": {
+    "year": "2025",
+    "towns": "2016"
+  },
+  "originalUrl": "https://www.scotchplainsnj.gov/",
+  "recipe": "towns/scotch-plains-township",
+  "versions": [
+    {
+      "sha256": "af6517f9f1e7da60f8d01d8a9d75def5e60b81f295412fed5b398d4f7c40cd29",
+      "bytes": 564126,
+      "mediaType": "application/vnd.ms-excel.sheet.macroEnabled.12",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

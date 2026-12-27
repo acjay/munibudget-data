@@ -1,0 +1,20 @@
+{
+  "id": "millburn-township/annual-financial-statement/2025/0712-afs-2025",
+  "title": "Millburn Township annual financial statement, 2025 (0712 AFS 2025)",
+  "publisher": "Millburn Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0712"
+  },
+  "originalUrl": "https://www.millburn.org/",
+  "recipe": "towns/millburn-township",
+  "versions": [
+    {
+      "sha256": "358d640151bac272c8f19bcf619ad9c6371151af9d6f1f1ce77e6a6f3b3d9bf4",
+      "bytes": 906918,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

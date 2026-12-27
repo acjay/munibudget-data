@@ -26,7 +26,7 @@ COPIED_BY_EYE = None
 class TownDocuments:
     """One town's documents, by the year that each is for."""
 
-    # Adopted budgets. A plain path is a PDF with text.
+    # Adopted budgets. A plain path is a PDF with text, or the state's form as a workbook.
     budgets: dict[int, str | Scan] = field(default_factory=dict)
 
     # The year-end surplus of the general budget, from an Annual Financial Statement or audit. The first is the one shown.
@@ -196,6 +196,44 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: COPIED_BY_EYE,
+        },
+    ),
+    # Maplewood
+    '0711': TownDocuments(
+        budgets={
+            2024: 'saved/36/Maplewood/2024 Municipal Budget.pdf',
+            2025: 'saved/36/Maplewood/2025 Municipal Budget.pdf',
+        },
+        surplus={
+            2025: 'saved/36/Maplewood/2025 Annual Financial Statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/36/Maplewood/2025 Annual Debt Statement.pdf',
+        },
+    ),
+    # Millburn. Its budget has text, but in a font that does not say which letters its shapes are.
+    '0712': TownDocuments(
+        budgets={
+            2025: Scan('saved/36/Millburn/2025 Adopted Budget.pdf'),
+        },
+        surplus={
+            2025: 'saved/36/Millburn/0712_AFS_2025.pdf',
+        },
+        debt_statements={
+            2025: 'saved/36/Millburn/2025 Annual Debt Statement.pdf',
+        },
+    ),
+    # Montclair
+    '0713': TownDocuments(
+        budgets={
+            2024: 'saved/36/Montclair/0713_certifiedadoptbudget_2024.pdf',
+            2025: 'saved/36/Montclair/2025-adopted-budget.pdf',
+        },
+        surplus={
+            2025: 'saved/36/Montclair/2025-afs-montclair.pdf',
+        },
+        debt_statements={
+            2025: 'saved/36/Montclair/2025-annual-debt-statement.pdf',
         },
     ),
     # South Orange
@@ -655,6 +693,20 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: 'town_new_providence/2025/Archive.aspx__2025_Annual_Debt_Statement_PDF.pdf',
+        },
+    ),
+    # Scotch Plains. Its debt and surplus are in workbooks.
+    '2016': TownDocuments(
+        budgets={
+            2024: 'saved/36/Scotch Plains/2016_certifiedadoptbudget_2024.pdf',
+            2025: 'saved/36/Scotch Plains/2025_Municipal_Budget_Template.xlsm',
+            2026: 'saved/36/Scotch Plains/2026_Municipal_Budget_Template.xlsm',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
         },
     ),
     # Summit

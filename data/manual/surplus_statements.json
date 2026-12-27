@@ -139,5 +139,15 @@
     "excess_from_operations": 1045986.8,
     "appropriated_in_budget_cash": 3099248.74,
     "closing_balance_dec31": 2897488.92
+  },
+  "scotchplains_2025": {
+    "year": 2025,
+    "source_file": "saved/36/Scotch Plains/2025 Annual Financial Statement.xlsm",
+    "source_page": 120,
+    "read_from": "workbook, sheet 21",
+    "opening_balance_jan1": 12270597.05,
+    "excess_from_operations": 5142442.62,
+    "appropriated_in_budget_cash": 3850000.0,
+    "closing_balance_dec31": 13563039.67
   }
 }

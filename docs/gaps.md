@@ -169,10 +169,12 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-52 Cranbury's (1202) 2025 audit prints two figures for net debt.** Its debt summary says $19,260,376, and its borrowing power table $19,612,376. The state's User-Friendly Budget database has the second. The town's file uses the first, because the debt's parts add up to it and the printed percent (0.743%) matches it. To settle it: Cranbury's 2025 Annual Debt Statement.
 
-**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** Fourteen have their own budget, debt statement and surplus for 2025.
+**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** All have their own debt figure and surplus for the end of 2025, and all but Westfield their own 2025 budget.
 
-- _2025 budget by line_: missing for 5. The websites of Maplewood, Millburn and Montclair refuse scripts, Scotch Plains keeps its budgets in Google Drive, and Westfield's are as introduced, not as adopted (G-30 and G-32).
-- _Debt and surplus_: missing for the same towns except Westfield, whose audit has both. The rows of the state's User-Friendly Budget database are in `debt_detail`.
+- _2025 budget by line_: missing for Westfield, whose website has it only as introduced, not as adopted. A person saved the documents of Maplewood, Millburn, Montclair and Scotch Plains, under `saved/36/` in staging (G-30 and G-32).
+- _Montclair's 2025 grants_: its adopted budget prints a total of $108,016,334.49 of revenue, but its revenue lines add up to $779,474.31 less, so two checks are marked as failed. The difference is exactly five grants that its spending pages list and its revenue pages leave out: USDA composting ($240,650.00), MCIA ($20,325.26), Safe and Secure 2025 ($27,591.67), FEMA Assistance to Firefighters ($160,789.09) and part of NJDOT's Glen Ridge Avenue cycle track ($330,118.29). The lines are kept as printed. One more line, `Partners For Health` ($7,500.00), is printed over another label, so the file has only part of its name (`Health Grant`).
+- _Scotch Plains' 2025 budget_: no PDF of it as adopted was saved. The file uses the workbook that makes the state's form, whose certification has only the date of introduction. It is taken as the adopted budget because its property tax is the final levy to the cent, and its 2026 budget repeats that figure for 2025. The PDF of the introduced budget has $300.00 more, and so does the state's database.
+- _Maplewood's 2026 budget_: saved, but not used, because it does not say when it was adopted.
 - _2026 budgets not used_: Ridgewood's and West Windsor's were read from scans that do not add up to their printed totals, and Summit's file is not a valid PDF.
 - _2026 tax levy_: missing for the Essex County towns (Glen Ridge, Livingston, Maplewood, Millburn, Montclair and South Orange), as in G-7.
 - _County budgets_: only Middlesex County's was collected, so the files have each town's share of its county's levy but not what the county spends it on.
@@ -180,7 +182,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-54 Special districts without a name.** The Abstract of Ratables names the 2025 special districts of Cranford, New Providence, Summit and Westfield only by the town ("SUMMIT, CITY"). It does not say what they are for. They are probably business improvement districts, like the ones it calls "Special Imp District" in Maplewood and Montclair, but this was not checked.
 
-**G-55 School tax that a town raises in its own budget.** Summit ($4,247,030) and Montclair ($7,744,101) have a "local school" levy for 2025 on top of the school district's, which the school district's budget does not include. The levy section has both, and `school_district.town_school_levy_note` gives the amount. In Summit it helps to pay for school debt: the city's budget has the same $4,247,030 on its own line, and $4,847,658 of payments on school bonds. Montclair's budget has not been collected.
+**G-55 School tax that a town raises in its own budget.** Summit ($4,247,030) and Montclair ($7,744,101) have a "local school" levy for 2025 on top of the school district's, which the school district's budget does not include. The levy section has both, and `school_district.town_school_levy_note` gives the amount. In Summit it helps to pay for school debt: the city's budget has the same $4,247,030 on its own line, and $4,847,658 of payments on school bonds. Montclair's budget has the same $7,744,101 on its own line.
 
 **G-56 Keansburg's (1321) point is in the water.** Its latitude and longitude in `municipalities.csv`, from the Census Gazetteer, are in Raritan Bay: 15.4 of the borough's 16.4 square miles are water. So the point is outside its shape in `data/boundaries/municipalities.geojson`, which stops at the shore. Every other municipality's point is inside its shape, and none lacks a shape.
 

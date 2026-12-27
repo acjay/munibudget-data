@@ -84,6 +84,10 @@ Section 2.5 reads only totals. To read every line of a scanned budget:
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.
 
+Millburn's 2025 budget is read this way too. It has text, but in a font that does not say which letters its shapes are.
+
+**A budget as a workbook** (`scripts/budget_workbook.py`): towns fill in the state's form as an Excel workbook, and make the PDF from it. Script 60 reads the workbook too, by laying its pages out as text. A line's page is then its sheet's place in the workbook. A workbook can be a draft, so use it only if its property tax is the final levy in `tax_levies`.
+
 ### 2.7 Middlesex County's budget (script 73, 2026-12-26)
 
 The county's site refuses scripts, so a person saved the files and uploaded them to `munibudget-staging`, under `saved/13/`. Files under `saved/` are named by their whole key in the manifest, and are never requested from the site.

@@ -2,7 +2,8 @@
 
   python3 -I scripts/60_munibudget_lines.py <budget> <year> <result.json>
 
-The budget is a PDF with text, or the .txt file that 59_read_scanned_budget.py makes from a scan.
+The budget is a PDF with text, the state's form as an Excel workbook (budget_workbook.py), or the .txt file that
+59_read_scanned_budget.py makes from a scan. A line's page is its page of the PDF, or its sheet's place in the workbook.
 
 The form prints amounts for several years side by side, so an amount is the budget year's only if it is under that year's
 heading. A blank cell is never filled from a neighbouring column. Nothing is estimated, and a line without a printed
@@ -22,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_lines import BudgetLine, BudgetLines
+from budget_workbook import workbook_text
 
 # An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)".
 AMOUNT = re.compile(r'(?<![\w.,:/\-])\(?\$?\s?\d{1,3}(?:,\d{3})*\.\d\d(?!\d)\)?')
@@ -342,6 +344,9 @@ def read_text(path: str) -> str:
     """A budget's text, laid out as on its pages. Raises CalledProcessError if pdftotext cannot read it."""
     if path.endswith('.txt'):
         return Path(path).read_text()
+
+    if path.endswith('.xlsm'):
+        return workbook_text(Path(path))
 
     return subprocess.run(
         ['pdftotext', '-layout', path, '-'], capture_output=True, text=True, check=True, timeout=TIME_LIMIT

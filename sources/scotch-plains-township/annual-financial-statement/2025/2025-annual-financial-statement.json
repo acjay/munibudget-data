@@ -1,0 +1,20 @@
+{
+  "id": "scotch-plains-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Scotch Plains Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Scotch Plains Township",
+  "covers": {
+    "year": "2025",
+    "towns": "2016"
+  },
+  "originalUrl": "https://www.scotchplainsnj.gov/",
+  "recipe": "towns/scotch-plains-township",
+  "versions": [
+    {
+      "sha256": "126618b4cf8abbf370d9bcd417595d3b802505319aa0f1dfcb1fae064bda46b5",
+      "bytes": 8745271,
+      "mediaType": "application/vnd.ms-excel.sheet.macroEnabled.12",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

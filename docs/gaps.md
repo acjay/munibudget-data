@@ -236,9 +236,8 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 - **Newark (0714) and Hamilton (1103):** their websites refuse scripts, so a person saved their files ([issue 62](https://github.com/acjay/munibudget-data/issues/62)).
   - Newark's 2025 budget spends $200,000.00 more on grant programs than it lists in grants and matching funds. The form does not say what pays for it.
-  - Newark's 2026 workbook, dated June 8, 2026, has no certification filled in, and appears to be the introduced budget. It is not used, because Essex County's 2026 levies are not published here yet to compare its property tax with.
+  - Newark's 2026 workbook, dated June 8, 2026, has no certification filled in, and appears to be the introduced budget. The city has not posted the adopted one. The introduced one is not used, because Essex County's 2026 levies are not published here yet to compare its property tax with.
   - Hamilton's 2025 Annual Debt Statement gives a net debt of $85,461,571.03, and its audit $139,514,568.03. The statement leaves out a note of $55,000,000.00 for the municipal building, which the audit lists on two pages, so the audit's figures are used.
-  - Hamilton's 2026 budget was not among the files.
 - **Bayonne (0901):** its adopted budgets for 2024 to 2026 are scans whose printed lines touch the digits, so software misread amounts on nearly every page. The 2025 budget was therefore copied by eye (`data/manual/copied_budgets/bayonne_2025.csv`), and adds up to every total that it prints. Those of 2024 and 2026 are not used. It budgets $1,798,189.69 more for grant programs than the grants it lists as revenue: $1,682,165.94 is labelled as matching funds, and the other $116,023.75 is what its two programs for older residents cost beyond their grants. Many of its payments in lieu of taxes are listed by the name of a building or company alone, so they are counted under local revenue, not under PILOTs. Its debt and surplus are from its 2025 audit, which prints the debt tables of 2024 and 2025 under each other's headings. The figures used are those that its text and two other pages give for the end of 2025.
 - **Years without an adopted budget:** Camden's and Lakewood's for 2024 and Paterson's for 2026 were not found on their websites. Elizabeth's for 2024 is [on its website](https://www.elizabethnj.org/299/Financials), as a scan with no text, and has not been read.
 - **Paterson (1608) and Trenton (1111):** the latest debt and surplus found are for the end of 2024.
@@ -258,7 +257,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-68 The first batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Bernardsville (1803) lacks its debt and surplus, Spring Lake (1348) has only its 2024 budget, and Belmar (1306) lacks its 2024 budget. Teterboro (0262) lacks its surplus. A person has to save the rest ([issue 68](https://github.com/acjay/munibudget-data/issues/68)).
+- **Websites that began to show a bot check:** Bernardsville (1803), Spring Lake (1348), Belmar (1306) and Teterboro (0262). A person saved the rest of their documents ([issue 68](https://github.com/acjay/munibudget-data/issues/68)).
 - **Budgets not found on the town's website:** Pleasantville's (0119) and Bridgeton's (0601) for 2025, and Woodbine's (0516) for 2024 and 2025. Bridgeton's for 2024 and Woodbine's for 2026 are as introduced.
 - **Debt or surplus not found:** both for Bridgeton, Woodbine and Stockton (1023), and the debt statements of Haworth (0226) and Tavistock (0433). Tavistock's audit says that it has no long-term debt, but gives no table of it.
 - **Cape May (0502):** its 2026 budget is a scan with dozens of misread amounts, so it is not used.
@@ -270,6 +269,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
+| Belmar (1306) | 2024 | $78,646.70 |
 | Berkeley (1505) | 2024 | −$1,396,258.61 |
 | Berkeley (1505) | 2026 | $3,652.00 |
 | Commercial (0602) | 2025 | $48,697.90 |
@@ -281,7 +281,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-69 The second batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Cresskill (0208) has only its 2024 and 2025 budgets, and Little Ferry (0230) only its 2025 budget. Neither has debt or surplus. A person has to save the rest ([issue 72](https://github.com/acjay/munibudget-data/issues/72)).
+- **Websites that began to show a bot check:** Cresskill (0208) and Little Ferry (0230). A person saved the rest of their documents. Little Ferry's 2024 budget is a scan that software misread, so it was copied by eye (`data/manual/copied_budgets/`), and it adds up to its printed totals ([issue 72](https://github.com/acjay/munibudget-data/issues/72)).
 - **Budgets not found on the town's website:** Rocky Hill's (1817) for 2025, and Englewood's (0215) for 2026. Rocky Hill's 2024 document has no usable budget lines. As introduced only: Andover Borough's (1901) for 2025 and 2026, Prospect Park's (1610) for 2025 and Ramsey's (0248) for 2024.
 - **Debt or surplus not found:** both for Rocky Hill, the debt statements of Fort Lee (0219) and Northvale (0240), and the surplus of Glen Rock (0222). The latest found is for 2024 for the debt of Andover Borough, Englewood, Paramus (0246) and Prospect Park, and for the surplus of Paramus and Prospect Park.
 - **Scans that are not used:** Absecon's (0101) 2026 budget, and Glen Rock's for 2024 and 2026, have too many misread amounts. Glen Rock's 2025 budget was copied by eye.
@@ -306,7 +306,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-70 The third batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** Rutherford (0256) and North Hanover (0326) have their budgets, which a person saved, but no debt or surplus. A person has to save the rest ([issue 74](https://github.com/acjay/munibudget-data/issues/74)).
+- **Websites that began to show a bot check:** Rutherford (0256) and North Hanover (0326). A person saved their documents ([issue 74](https://github.com/acjay/munibudget-data/issues/74)).
 - **Budgets not found on the town's website:** Pemberton Borough's (0328) for 2024 and 2026, and the 2026 ones of Tenafly (0261), Laurel Springs (0420), Somerdale (0431) and Winslow (0436). As introduced only: Chesilhurst's (0410), Gibbsboro's (0413) and Downe's (0604) for 2026.
 - **Debt or surplus not found:** both for Pemberton Borough and Chesilhurst, and the debt of Rochelle Park (0254) and Gibbsboro. The latest found for Winslow and Downe is for 2024.
 - **Bloomfield's (0702) 2024 budget** is not used. Its revenue sheet is split over two pages, with the names on one and the amounts on the other, so the script loses 11 lines.
@@ -331,7 +331,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-71 The fourth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that began to show a bot check:** a person saved the documents of Secaucus (0909), Alexandria (1001) and Lambertville (1017). Secaucus still lacks its 2025 audit, so its debt and surplus are for 2024. Secaucus and Lambertville lack their 2026 budgets ([issue 77](https://github.com/acjay/munibudget-data/issues/77)).
+- **Websites that began to show a bot check:** a person saved the documents of Secaucus (0909), Alexandria (1001) and Lambertville (1017). Only Alexandria's adopted 2026 budget is missing. It is not online: the township has posted only the introduced one ([issue 77](https://github.com/acjay/munibudget-data/issues/77)).
 - **Budgets not found on the town's website:** Verona's (0720) for 2024, and East Amwell's (1008) for 2026 as adopted.
 - **Kearny's (0907) budgets for 2024 and 2026** were found as introduced only. The one for 2024 is used, because its property tax is the final levy. The one for 2026 is not: its tax is $44,550,000, and the final levy is $48,550,000.
 - **Debt or surplus only for 2024:** the debt of Kearny, the surplus of East Amwell, and both for Englishtown (1312).
@@ -410,6 +410,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 - **Secaucus' (0909) budgets for 2024 and 2025 are scans that software misread,** so they were copied by eye (`data/manual/copied_budgets/`). Every section adds up to its printed total.
 - **Secaucus' 2024 audit prints its net debt twice:** $57,056,687.76 in two tables, used here, and $57,876,087.76 in the line that divides it by the property value. Only the first gives the 0.881% that the line prints.
+- **Secaucus' 2026 property tax:** its adopted budget prints $56,818,198.50 for municipal purposes, and the state's list $56,818,195.50. Both are kept as printed.
 - **Grants that differ from the spending they pay for,** as in G-68. The form does not say what pays for the difference:
 
 | Town | Year | Spending above the grants listed as revenue |
@@ -431,7 +432,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-76 The sixth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **Websites that scripts cannot read:** Watchung's (1821) refuses scripts, and Tuckerton's (1532) has an expired security certificate. Neither town has a budget, debt or surplus here until a person saves the files ([issue 84](https://github.com/acjay/munibudget-data/issues/84)).
+- **Websites that scripts cannot read:** Watchung's (1821) refuses scripts, and Tuckerton's (1532) has an expired security certificate. A person saved their documents ([issue 84](https://github.com/acjay/munibudget-data/issues/84)).
 - **Budgets not found:** Mannington's (1705) for 2026, and Branchville's (1903) for 2024 and 2026.
 - **Budgets found as introduced only:** Byram's (1904) for 2025, Raritan Borough's (1816) for 2026, and Stanhope's (1919) for 2024 and 2026. They are used, because their property tax is the final levy.
 - **Debt or surplus only for 2024:** both for Woodstown (1715), and the debt of Wantage (1924).
@@ -462,3 +463,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Kenilworth (2008) | 2024 | $3,367.00 |
 | Kenilworth (2008) | 2025 | $3,417.00 |
 | Kenilworth (2008) | 2026 | $2,205.00 |
+| Watchung (1821) | 2024 | $210,000.00 |
+| Watchung (1821) | 2025 | $215,000.00 |
+
+Watchung's are the borough's own part of a police grant, which its budgets label "Local Share".

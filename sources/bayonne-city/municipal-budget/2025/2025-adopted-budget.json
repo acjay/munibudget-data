@@ -1,0 +1,23 @@
+{
+  "id": "bayonne-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Bayonne City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Bayonne City",
+  "covers": {
+    "year": "2025",
+    "towns": "0901"
+  },
+  "originalUrl": "https://www.bayonnenj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf",
+  "foundAt": "https://www.bayonnenj.org/",
+  "recipe": "towns/bayonne-city",
+  "versions": [
+    {
+      "sha256": "26931052f85a61660674fd4de0bfd78e63b81be76125449f27d96c093ae074bc",
+      "bytes": 2291392,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:12:37Z",
+      "etag": "\"37f0f24f7522dc1:0\"",
+      "lastModified": "2025-09-10T17:06:56Z",
+      "origin": "fetched"
+    }
+  ]
+}

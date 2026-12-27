@@ -1,0 +1,257 @@
+table,page,sheet,section,block,heading,label,code,expense_kind,amount
+revenues,11,4,surplus,,,Surplus Anticipated,08-101,,6750000.00
+revenues,11,4,surplus,,,Surplus Anticipated with Prior Written Consent of Director of Local Government Services,08-102,,1182992.00
+revenues,11,4,surplus,,,Total Surplus Anticipated,08-100,,7932992.00
+revenues,11,4,A,,Licenses:,Alcoholic Beverages,08-103,,74034.00
+revenues,11,4,A,,Licenses:,Other,08-104,,169648.00
+revenues,11,4,A,,,Fees and Permits,08-105,,2996326.00
+revenues,11,4,A,,Fines and Costs:,Municipal Court,08-110,,2750000.00
+revenues,11,4,A,,Fines and Costs:,Other,08-109,,220429.00
+revenues,11,4,A,,,Interest and Costs on Taxes,08-112,,290813.00
+revenues,11,4,A,,,Interest on Investments and Deposits,08-113,,457428.17
+revenues,11,4,A,,,Rents - City Owned Property,08-118,,318027.00
+revenues,12,4a,A,,,Bayonne Housing Authority - PILOT,08-210,,532669.00
+revenues,12,4a,A,,,Senior Horizons of Bayonne - PILOT,08-210,,60000.00
+revenues,12,4a,A,,,Southshore Villiage Corp / Post Road Gardens,08-210,,295940.00
+revenues,12,4a,A,,,Costco - PILOT,08-210,,142500.00
+revenues,12,4a,A,,,Barnabas Bayonne - PILOT,08-210,,285000.00
+revenues,12,4a,A,,,Alexan City View,08-210,,1335879.00
+revenues,12,4a,A,,,Plattykill Manor,08-210,,257500.00
+revenues,12,4a,A,,,Bayonne Community Action - PILOT,08-210,,12311.00
+revenues,12,4a,A,,,Bayonne Energy Center Urban Renewal I,08-210,,1382537.00
+revenues,12,4a,A,,,Bayonne Energy Center Urban Renewal II,08-210,,488940.00
+revenues,12,4a,A,,,Prince Holdings - PILOT,08-210,,410875.00
+revenues,12,4a,A,,,195 East 22nd Street Urban Renewal,08-210,,48577.00
+revenues,12,4a,A,,,Silklofts - PILOT,08-210,,220923.00
+revenues,12,4a,A,,,Tagliarini Building - PILOT,08-210,,26712.00
+revenues,12,4a,A,,,Port Authority,08-210,,98578.00
+revenues,12,4a,A,,,Port Authority / Workbench,08-210,,382128.00
+revenues,12,4a,A,,,Port Authority / Global Auto Marine Terminal,08-210,,1051145.00
+revenues,12,4a,A,,,Port Authority of New York & New Jersey,08-210,,350220.00
+revenues,12,4a,A,,,Bayonne Bay Developer Urban Renewal,08-210,,1925237.00
+revenues,12,4a,A,,,PSIP II,08-210,,136191.00
+revenues,12,4a,A,,,North Street Properties,08-210,,165976.00
+revenues,13,4b,A,,,230-250 Avenue E,08-210,,194197.00
+revenues,13,4b,A,,,19 East 19th Street Urban Renewal,08-210,,307806.00
+revenues,13,4b,A,,,662 Avenue C,08-210,,62673.00
+revenues,13,4b,A,,,160 East 22nd Street,08-210,,106857.00
+revenues,13,4b,A,,,"Citgen Realty UR, LLC",08-210,,749402.00
+revenues,13,4b,A,,,Hobart Housing Urban Renewal Corp,08-210,,11902.00
+revenues,13,4b,A,,,MHP 222 Avenue E Urban Renewal LLC,08-210,,184012.00
+revenues,13,4b,A,,,PSIP 105 Avenue A Urban Renewal LLC,08-210,,147707.00
+revenues,13,4b,A,,,Bayonne Equities Urban Renewal,08-210,,164446.00
+revenues,13,4b,A,,,957-965 Broadway Urban Renewal,08-210,,256950.00
+revenues,13,4b,A,,,KRE Fleet Urban Renewal,08-210,,1011857.00
+revenues,13,4b,A,,,Bayonne Avenue F Owner LLC,08-210,,399528.00
+revenues,13,4b,A,,,Bayonne Redevelopers Block 720,08-210,,162412.00
+revenues,13,4b,A,,,160 East 22nd Street 2-01 Realty LLC,08-210,,36162.00
+revenues,13,4b,A,,,Mahalaxmi Flagship UR,08-210,,177994.00
+revenues,13,4b,A,,,252-268 Avenue E UR,08-210,,455530.00
+revenues,13,4b,A,,,"Lofts on Avenue E, LLC",08-210,,121917.00
+revenues,13,4b,A,,,"Lofts on Avenue E, LLC 2",08-210,,148314.00
+revenues,13,4b,A,,,Pier View Lofts Urban Renewal LLC,08-210,,167434.00
+revenues,14,4c,A,,,"23rd Street Urban Renewal JOF AAI 3, LLC",08-210,,203444.00
+revenues,14,4c,A,,,"South Cove Development IV UR, LLC",08-210,,67500.00
+revenues,14,4c,A,,,"SWL UR, LLC",08-210,,375000.00
+revenues,14,4c,A,,,"425-429 Avenue C Bayonne UR, LLC",08-210,,45338.00
+revenues,14,4c,A,,,"175 West 7th Development UR, LLC",08-210,,82871.00
+revenues,14,4c,A,,,YWCA Senior Residence UR,08-210,,13792.00
+revenues,14,4c,A,,,"345-347 Avenue A UR, LLC",08-210,,79680.00
+revenues,14,4c,A,,,"TFG 115-117 W2nd Street UR, LLC (Condos)",08-210,,41546.00
+revenues,14,4c,A,,,TFG (Unit 302),08-210,,9222.00
+revenues,14,4c,A,,,TFG (Unit 402),08-210,,7082.00
+revenues,14,4c,A,,,"Accurate Builders, LLC",08-210,,463825.00
+revenues,14,4c,A,,,"CE-HB UR, LLC",08-210,,274365.00
+revenues,14,4c,A,,,Five Year PILOTS,08-210,,177145.00
+revenues,14,4c,A,,,Pilot Administration Fee,08-134,,489847.00
+revenues,14,4c,A,,,Total Section A: Local Revenues,08-001,,24084300.17
+revenues,15,5,B,,,"Energy Receipts Tax (P.L. 1997, Chapters 162 & 167)",09-202,,8935091.00
+revenues,15,5,B,,,Total Section B: State Aid Without Offsetting Appropriations,09-001,,8935091.00
+revenues,16,7,D,,,Garbage Removal Contract - Board of Education,11-110,,355453.22
+revenues,16,7,D,,,Bayonne Housing Authority - Garbage/Dumpster,11-116,,72000.00
+revenues,16,7,D,,,Bayonne Housing Authority - Police Services,11-117,,200000.00
+revenues,17,7b,D,,,Total Section D: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Shared Service Agreements,11-001,,627453.22
+revenues,18,9,F,,,Body Armour Replacement Fund,10-505,,13454.51
+revenues,18,9,F,,,Drunk Driving Enforcement,10-510,,10505.15
+revenues,18,9,F,,,NJ Division of Criminal Justice,10-520,,20500.00
+revenues,18,9,F,,,Recycling Tonnage Grant,10-569,,94297.98
+revenues,18,9,F,,,Clean Communities Grant,10-602,,141400.15
+revenues,18,9,F,,,Older American Act of 1965 Title III,10-656,,73984.00
+revenues,19,9a,F,,,Congregate Meals Program,10-657,,390111.00
+revenues,19,9a,F,,,Peer Grouping Grant,10-658,,10000.00
+revenues,19,9a,F,,,Lead Grant Assistance Program (LGAP),10-681,,138400.00
+revenues,19,9a,F,,,Custom Boarder Control,10-718,,8802.36
+revenues,19,9a,F,,,Emergency Management,10-537,,10000.00
+revenues,20,9b,F,,,Justice Assistance Grant,10-691,,20275.00
+revenues,20,9b,F,,,Justice Assistance Grant (2023),10-695,,19424.00
+revenues,20,9b,F,,,Opiod Settlement Funds,12-714,,609305.89
+revenues,21,9i,F,,,Total Section F: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Public and Private Revenues,10-001,,1560460.04
+revenues,22,10,G,,,Uniform Fire Safety,08-106,,139094.00
+revenues,22,10,G,,,PVSC Municipal Rebate Incentive Program,08-240,,14874.50
+revenues,22,10,G,,,Reimbursement of Municipal Debt - Bayonne Board of Education,08-241,,219759.40
+revenues,22,10,G,,,Royal Carribean Cruise Port,08-248,,2600000.00
+revenues,22,10,G,,,Debt Service - Empire Golf,08-242,,425000.00
+revenues,22,10,G,,,Indirect Cost Reimbursement - UCC,08-107,,248576.14
+revenues,22,10,G,,,Uniform Fire Code Inspection Fees,08-108,,277326.00
+revenues,22,10,G,,,Parking Tax,08-243,,1227930.00
+revenues,22,10,G,,,Spectra Energy,08-244,,1700000.00
+revenues,22,10,G,,,Port Authority Land Payment,08-245,,5000000.00
+revenues,22,10,G,,,Reimbursement City Wide Communication System - Board of Education,08-246,,33312.26
+revenues,22,10,G,,,BMUA Expense Reimbursement,08-247,,698962.00
+revenues,22,10,G,,,Cable TV Franchise Fee,08-117,,530425.00
+revenues,22,10,G,,,Sale of Municipal Assets,08-124,,4955000.00
+revenues,22,10,G,,,Reserve for Debt Service,08-250,,500000.00
+revenues,23,10n,G,,,Reserve for Debt Service BMUA,08-250,,208558.04
+revenues,23,10n,G,,,Reserve for Prellimary Expenses,08-250,,3166.80
+revenues,23,10n,G,,,Reserve for Marist High School,08-250,,100000.00
+revenues,23,10n,G,,,Reserve for Debt Retirement,08-250,,50640.71
+revenues,23,10n,G,,,Prepaid School Tax,08-250,,1437218.82
+revenues,23,10n,G,,,Total Section G: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Other Special Items,08-004,,20369843.67
+revenue summary,24,11,,,,"Surplus Anticipated (Sheet 4, #1)",08-101,,6750000.00
+revenue summary,24,11,,,,"Surplus Anticipated with Prior Written Consent of Director of Local Government Services (Sheet 4, #2)",08-102,,1182992.00
+revenue summary,24,11,A,,,Total Section A: Local Revenues,08-001,,24084300.17
+revenue summary,24,11,B,,,Total Section B: State Aid Without Offsetting Appropriations,09-001,,8935091.00
+revenue summary,24,11,D,,,Total Section D: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Shared Service Agreements,11-001,,627453.22
+revenue summary,24,11,F,,,Total Section F: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Public and Private Revenues,10-001,,1560460.04
+revenue summary,24,11,G,,,Total Section G: Special Items of General Revenue Anticipated with Prior Written Consent of Director of Local Government Services - Other Special Items,08-004,,20369843.67
+revenue summary,24,11,,,,Total Miscellaneous Revenues,13-099,,55577148.10
+revenue summary,24,11,,,,Receipts from Delinquent Taxes,15-499,,400000.00
+revenue summary,24,11,,,,"Subtotal General Revenues (Items 1, 2, 3 and 4)",13-199,,63910140.10
+revenue summary,24,11,,,,Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes,07-190,,94534531.87
+revenue summary,24,11,,,,Addition to Local District School Tax,07-191,,5328933.51
+revenue summary,24,11,,,,Minimum Library Tax,07-192,,3613409.69
+revenue summary,24,11,,,,Total Amount to be Raised by Taxes for Support of Municipal Budget,07-199,,103476875.07
+revenue summary,24,11,,,,Total General Revenues,13-299,,167387015.17
+appropriations,25,12,"(A) Operations - within ""CAPS""",,OFFICE OF THE MAYOR,Salaries and Wages,20-110,1,435000.00
+appropriations,25,12,"(A) Operations - within ""CAPS""",,OFFICE OF THE MAYOR,Other Expenses,20-110,2,10000.00
+appropriations,25,12,"(A) Operations - within ""CAPS""",,PLANNING BOARD,Other Expenses,21-180,2,44000.00
+appropriations,25,12,"(A) Operations - within ""CAPS""",,BOARD OF ADJUSTMENT,Other Expenses,21-185,2,33000.00
+appropriations,25,12,"(A) Operations - within ""CAPS""",,RENT CONTROL OFFICE,Salaries and Wages,20-101,1,15000.00
+appropriations,25,12,"(A) Operations - within ""CAPS""",,RENT CONTROL OFFICE,Other Expenses,20-101,2,45000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,"PLANNING, ZONING & ECONOMIC DEVELOPMENT",Salaries and Wages,21-181,1,698000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,"PLANNING, ZONING & ECONOMIC DEVELOPMENT",Other Expenses,21-181,2,290000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,MUNICIPAL COUNCIL,Salaries and Wages,20-110,1,183000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,MUNICIPAL COUNCIL,Other Expenses,20-110,2,4000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,CITY CLERK'S OFFICE,Salaries and Wages,20-120,1,395000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,CITY CLERK'S OFFICE,Other Expenses,20-120,2,45000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,"ELECTIONS (PRIMARY, GENERAL, MUNICIPAL)",Salaries and Wages,20-120,1,45000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,"ELECTIONS (PRIMARY, GENERAL, MUNICIPAL)",Other Expenses,20-120,2,40000.00
+appropriations,26,13,"(A) Operations - within ""CAPS""",,AUDIT SERVICES,Other Expenses,20-135,2,110200.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,BUSINESS ADMINISTRATOR'S OFFICE,Salaries and Wages,20-100,1,625000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,BUSINESS ADMINISTRATOR'S OFFICE,Other Expenses,20-100,2,375000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,FINANCE,Salaries and Wages,20-130,1,1330000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,FINANCE,Other Expenses,20-130,2,112000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,TAX ASSESSOR,Salaries and Wages,20-150,1,345000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,TAX COLLECTION,Salaries and Wages,20-145,1,360000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,POSTAGE,Other Expenses,20-103,2,145000.00
+appropriations,27,14,"(A) Operations - within ""CAPS""",,PERSONNEL,Salaries and Wages,20-105,1,95000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,HISTORICAL COMMISSION,Other Expenses,20-102,2,6000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,LAW DEPARTMENT,Salaries and Wages,20-155,1,712500.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,LAW DEPARTMENT,Other Expenses,20-155,2,45000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,LAW DEPARTMENT,Contracts,20-155,2,350000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,HEALTH DIVISION,Salaries and Wages,27-330,1,360000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,HEALTH DIVISION,Other Expenses,27-330,2,295000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,MUNICIPAL SERVICES,Salaries and Wages,27-331,1,585000.00
+appropriations,28,15,"(A) Operations - within ""CAPS""",,MUNICIPAL SERVICES,Other Expenses,27-331,2,160000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,OFFICE ON AGING,Salaries and Wages,27-365,1,625000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,POLICE - UNIFORM,Salaries and Wages,25-240,1,23495000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,POLICE - UNIFORM,Other Expenses,25-240,2,995000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,POLICE - NON-UNIFORM,Salaries and Wages,25-241,1,4250000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,POLICE - NON-UNIFORM,Other Expenses,25-241,2,2500.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,FIRE - NON-UNIFORM,Salaries and Wages,25-242,1,440000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,FIRE - UNIFORM,Salaries and Wages,25-265,1,20030000.00
+appropriations,29,15a,"(A) Operations - within ""CAPS""",,,FIRE - Other Expenses,25-265,2,455000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,PROSECUTOR'S OFFICE,Other Expenses,25-275,2,155000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,STREETS AND ROAD MAINTENANCE,Salaries and Wages,26-290,1,2545000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,STREETS AND ROAD MAINTENANCE,Other Expenses,26-290,2,115000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,SNOW REMOVAL,Salaries and Wages,26-291,1,150000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,SNOW REMOVAL,Other Expenses,26-291,2,100000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,OTHER PUBLIC WORKS,Salaries and Wages,26-300,1,510000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,OTHER PUBLIC WORKS,Other Expenses,26-300,2,10000.00
+appropriations,30,15b,"(A) Operations - within ""CAPS""",,,SOLID WASTE/RECYCLING COLLECTION,26-305,2,3212233.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,BUILDING & GROUNDS,Salaries and Wages,26-310,1,995000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,BUILDING & GROUNDS,Other Expenses,26-310,2,425000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,VEHICLE MAINTENANCE,Salaries and Wages,26-315,1,850000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,VEHICLE MAINTENANCE,Other Expenses,26-315,2,600000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,SWIMMING POOL,Salaries and Wages,28-371,1,270000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,SWIMMING POOL,Other Expenses,28-371,2,56000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,PARKS & PLAYGROUNDS - RECREATION,Salaries and Wages,28-372,1,1032500.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,PARKS & PLAYGROUNDS - RECREATION,Other Expenses,28-372,2,135000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,MAINTENANCE OF PARKS,Salaries and Wages,28-375,1,2120000.00
+appropriations,31,15c,"(A) Operations - within ""CAPS""",,MAINTENANCE OF PARKS,Other Expenses,28-375,2,100000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,,ENGINEERING SERVICES,20-165,2,725000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,MUNICIPAL COURT,Salaries and Wages,43-490,1,1120000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,MUNICIPAL COURT,Other Expenses,43-490,2,100000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,PUBLIC DEFENDER,Other Expenses,43-495,2,85000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,,GENERAL LIABILITY,23-210,2,3350000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,,WORKERS COMPENSATION,23-215,2,550000.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,,EMPLOYEE GROUP HEALTH,23-220,2,23408980.00
+appropriations,32,15d,"(A) Operations - within ""CAPS""",,,HEALTH BENEFITS WAIVER,23-222,2,150000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Utilities,31-430,2,1600000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Telecommunications,31-440,2,250000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Gasoline,31-447,2,600000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Solid Waste Disposal (Tipping Fees),32-465,2,3900000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Celebration of Public Holidays,30-420,2,55000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Bayonne Economic Opportunity Fund,30-411,2,22500.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Bulk Levy Expenses,30-412,2,20000.00
+appropriations,33,17,"(A) Operations - within ""CAPS""",,,Office Services,31-460,2,440000.00
+appropriations,34,17a,"(A) Operations - within ""CAPS""",,,"Total Operations {Item 8(A)} within ""CAPS""",34-199,,108342413.00
+appropriations,34,17a,"(A) Operations - within ""CAPS""",,,Contingent,35-470,2,1000.00
+appropriations,34,17a,"(A) Operations - within ""CAPS""",,,"Total Operations Including Contingent - within ""CAPS""",34-201,,108343413.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Public Employees' Retirement System,36-471,,2690844.05
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Social Security System (O.A.S.I.),36-472,,2275000.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Police and Firemen's Retirement System of NJ,36-475,,15850343.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Unemployment Compensation Insurance (N.J.S.A. 43:21-3 et seq.),23-225,,24000.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Pensioners & Widow(er)s,36-476,,25000.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,Defined Contribution Retirement Program (DCRP),36-477,,88000.00
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,"Total Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",34-209,,20953187.05
+appropriations,36,19,"(E) Deferred Charges and Statutory Expenditures - Municipal within ""CAPS""",,,"Total General Appropriations for Municipal Purposes within ""CAPS""",34-299,,129296600.05
+appropriations,37,20,"(A) Operations - Excluded from ""CAPS""",,,Maintenance of Free Public Library,29-390,2,3613409.69
+appropriations,37,20,"(A) Operations - Excluded from ""CAPS""",,,Employee Group Health Insurance (Cap Exclusion),23-221,2,2741020.00
+appropriations,38,20a,"(A) Operations - Excluded from ""CAPS""",,,"Total Other Operations - Excluded from ""CAPS""",34-300,,6354429.69
+appropriations,39,22,"(A) Operations - Excluded from ""CAPS""",,,Bayonne Board of Education - Garbage Removal,42-110,2,60000.00
+appropriations,39,22,"(A) Operations - Excluded from ""CAPS""",,,Bayonne Housing Authority - Garbage/Dumpster,42-116,2,72000.00
+appropriations,39,22,"(A) Operations - Excluded from ""CAPS""",,,Bayonne Housing Authority - Police Services,42-116,1,200000.00
+appropriations,40,22b,"(A) Operations - Excluded from ""CAPS""",,,Total Interlocal Municipal Service Agreements,42-999,,332000.00
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,Matching Funds for Grants,41-899,2,95000.00
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,Body Armour Replacement Fund,41-505,2,13454.51
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,Drunk Driving Enforcement Grant,41-510,1,10505.15
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,NJ Division of Criminal Justice,41-520,2,20500.00
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,Emergency Management Grant (EMMA),41-537,1,10000.00
+appropriations,41,24,"(A) Operations - Excluded from ""CAPS""",grants,,Recycling Tonnage Grant,41-569,2,94297.98
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Clean Communities Grant,41-602,2,141400.15
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Title III Older Americans Act,41-656,1,92480.00
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Congregate Meals Program (Senior Nutrition),41-657,2,487638.75
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Peer Grouping Grant,41-658,2,10000.00
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Custom Border Control,41-718,1,8802.36
+appropriations,42,24a,"(A) Operations - Excluded from ""CAPS""",grants,,Opiod Settlement Funds,40-714,2,609305.89
+appropriations,43,24b,"(A) Operations - Excluded from ""CAPS""",grants,,Lead Grant Assistance Program (LGAP),41-681,2,138400.00
+appropriations,43,24b,"(A) Operations - Excluded from ""CAPS""",grants,,Justice Assistance Grant,41-691,2,20275.00
+appropriations,43,24b,"(A) Operations - Excluded from ""CAPS""",grants,,Cops Hiring Grant (2021) Matching Funds,41-692,1,1587165.94
+appropriations,43,24b,"(A) Operations - Excluded from ""CAPS""",grants,,Justice Assistance Grant (2023),41-695,2,19424.00
+appropriations,44,25,"(A) Operations - Excluded from ""CAPS""",grants,,Total Public and Private Programs Offset by Revenues,40-999,,3358649.73
+appropriations,44,25,"(A) Operations - Excluded from ""CAPS""",,,"Total Operations - Excluded from ""CAPS""",34-305,,10045079.42
+appropriations,45,26,"(C) Capital Improvements - Excluded from ""CAPS""",,,Capital Improvement Fund,44-901,,154800.00
+appropriations,46,26a,"(C) Capital Improvements - Excluded from ""CAPS""",,,"Total Capital Improvements Excluded from ""CAPS""",44-999,,154800.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Payment of Bond Principal,45-920,,8205000.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Payment of Bond Anticipation Notes and Capital Notes,45-925,,555000.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Interest on Bonds,45-930,,4560539.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Interest on Notes,45-935,,1285169.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Green Acres Loan Payments - Principal/Interest,45-940,,16852.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,HCIA Lease Payment - Central Garage,45-941,,694983.75
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Police Vehicle Lease,45-942,,51612.26
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Fire Truck Leases,45-943,,100878.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,New Jersey Infrastructure Bank (I-Bank),45-944,,162590.00
+appropriations,47,27,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,Escrow/Service Agreement,45-944,,4994500.00
+appropriations,48,27a,"(D) Municipal Debt Service - Excluded from ""CAPS""",,,"Total Municipal Debt Service Excluded from ""CAPS""",45-999,,20627124.01
+appropriations,49,28,"(E) Deferred Charges - Municipal - Excluded from ""CAPS""",,,Special Emergency Authorization - 5 Years (N.J.S.A. 40A:4-55),46-875,,800000.00
+appropriations,49,28,"(E) Deferred Charges - Municipal - Excluded from ""CAPS""",,,"Total Deferred Charges - Municipal - Excluded from ""CAPS""",46-999,,800000.00
+appropriations,49,28,,,,"Total General Appropriations for Municipal Purposes Excluded from ""CAPS""",34-309,,31627003.43
+appropriations,50,29,(I) Type 1 District School Debt Service,,,Payment of Bond Principal,48-920,,4870000.00
+appropriations,50,29,(I) Type 1 District School Debt Service,,,Interest on Bonds,48-930,,458933.51
+appropriations,50,29,(I) Type 1 District School Debt Service,,,"Total of Type 1 District School Debt Service - Excluded from ""CAPS""",48-999,,5328933.51
+appropriations,50,29,,,,"Total Local District School Purposes - Excluded from ""CAPS""",29-410,,5328933.51
+appropriations,50,29,,,,"Total General Appropriations - Excluded from ""CAPS""",34-399,,36955936.94
+appropriations,50,29,,,,Subtotal General Appropriations,34-400,,166252536.99
+appropriations,50,29,(M) Reserve for Uncollected Taxes,,,Reserve for Uncollected Taxes,50-899,,1134478.18
+appropriations,50,29,,,,Total General Appropriations,34-499,,167387015.17

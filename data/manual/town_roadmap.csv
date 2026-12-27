@@ -244,7 +244,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0822,Woodbury City,Gloucester,text,4,https://woodbury.nj.us/Archive.aspx?AMID=41,https://woodbury.nj.us/Archive.aspx?ADID=176,
 0823,Woodbury Heights Borough,Gloucester,text,4,https://www.bwhnj.com/243/Previous-Years-Financial-Documents,https://www.bwhnj.com/DocumentCenter/View/1988/2025-ADOPTED-BUDGET,
 0824,Woolwich Township,Gloucester,text,8,https://woolwichtwp.org/government/finance/,https://woolwichtwp.org/wp-content/uploads/2025/05/0824_certifiedintrobudget_2025.pdf,Only an introduced budget was found for 2025
-0901,Bayonne City,Hudson,by hand,13,,,Lacks its budget; see docs/gaps.md
+0901,Bayonne City,Hudson,by hand,13,,,Its 2025 budget was copied by eye; those of 2024 and 2026 are not read
 0902,East Newark Borough,Hudson,scan,9,https://www.boroughofeastnewark.com/,https://www.boroughofeastnewark.com/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
 0903,Guttenberg Town,Hudson,reconcile,13,https://www.guttenbergnj.org/,https://www.guttenbergnj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf,"For 2025, the state database has $16,736,802 of property tax for the town, and the levy is $16,486,802"
 0904,Harrison Town,Hudson,reconcile,13,https://townofharrison.com/Archive.aspx?AMID=42,https://townofharrison.com/Archive.aspx?ADID=203,Only an introduced budget was found for 2025; Its own budget raises some school tax

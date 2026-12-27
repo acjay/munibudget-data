@@ -2,8 +2,9 @@
 
   python3 -I scripts/60_munibudget_lines.py <budget> <year> <result.json>
 
-The budget is a PDF with text, the state's form as an Excel workbook (budget_workbook.py), or the .txt file that
-59_read_scanned_budget.py makes from a scan. A line's page is its page of the PDF, or its sheet's place in the workbook.
+The budget is a PDF with text, the state's form as an Excel workbook (budget_workbook.py), the .txt file that
+59_read_scanned_budget.py makes from a scan, or the .csv file of a budget copied by eye (copied_budget.py). A line's page
+is its page of the PDF, or its sheet's place in the workbook.
 
 The form prints amounts for several years side by side, so an amount is the budget year's only if it is under that year's
 heading. A blank cell is never filled from a neighbouring column. Nothing is estimated, and a line without a printed
@@ -25,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_lines import BudgetLine, BudgetLines
 from budget_workbook import workbook_text
+from copied_budget import read_copied_budget
 
 # An amount with cents, e.g. "1,234.56", "$ 1,234.56" or, if negative, "(1,234.56)". A long label can run into an amount
 # of thousands, as in "Program Grant1,500,000.00" (Franklin in Somerset County). Fewer than three letters are not a word,
@@ -379,9 +381,12 @@ def main() -> None:
     parser.add_argument('result', type=Path)
     options = parser.parse_args()
 
-    budget = read_budget(
-        read_text(options.budget), options.budget, options.year, is_scan=options.budget.endswith('.txt')
-    )
+    if options.budget.endswith('.csv'):
+        budget = read_copied_budget(Path(options.budget), options.year)
+    else:
+        is_scan = options.budget.endswith('.txt')
+        budget = read_budget(read_text(options.budget), options.budget, options.year, is_scan)
+
     options.result.write_text(json.dumps(budget.model_dump(exclude_unset=True), indent=1))
     print(
         f'{len(budget.revenues_raw)} revenues, {len(budget.appropriations_raw)} appropriations, '

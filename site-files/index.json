@@ -68,9 +68,9 @@
     },
     {
       "path": "data/munibudget/Bayonne-latest-finances-munibudget.json",
-      "sha256": "99061ae3c96ea07c189188aed7d6f587fbcf9d075664d23b71a0a929b5934565",
-      "bytes": 19335,
-      "jsonSha256": "fa3b0afb1ae5604d727b6dcaf419aadbb6ad69abfe881a3c4ff3fff4b10f0af5"
+      "sha256": "08415d84a5e2b61c86e4aab659de280497daf4a6f5fb34cd91d039413096c981",
+      "bytes": 27906,
+      "jsonSha256": "2042ee3a7c5b875a867421b753f118dada87eaf69857c32585a08e7b916c2cb1"
     },
     {
       "path": "data/munibudget/Beach-Haven-latest-finances-munibudget.json",

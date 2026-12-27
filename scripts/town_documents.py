@@ -1029,6 +1029,9 @@ TOWN_DOCUMENTS = {
             2025: 'town_teterboro/2025/2025_Adopted_Budget.pdf',
             2026: 'town_teterboro/2026/2026_Adopted_Budget.pdf',
         },
+        surplus={
+            2025: 'saved/68/Teterboro - 2025 annual financial statement.pdf',
+        },
         debt_statements={
             2025: 'town_teterboro/2025/2025_Annual_Debt_Statement.pdf',
         },
@@ -1221,6 +1224,7 @@ TOWN_DOCUMENTS = {
     # Belmar
     '1306': TownDocuments(
         budgets={
+            2024: 'saved/68/Belmar - 2024 adopted budget.pdf',
             2025: 'town_belmar/2025/2025_Adopted_Budget.pdf',
             2026: 'saved/68/Belmar - 2026 adopted budget.pdf',
         },
@@ -1291,6 +1295,14 @@ TOWN_DOCUMENTS = {
     '1348': TownDocuments(
         budgets={
             2024: 'town_spring_lake/2024/2024_Adopted_Budget.pdf',
+            2025: 'saved/68/Spring Lake - 2025 adopted budget.pdf',
+            2026: 'saved/68/Spring Lake - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/68/Spring Lake - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/68/Spring Lake - 2025 annual debt statement.pdf',
         },
     ),
     # Mendham
@@ -1465,6 +1477,13 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_cresskill/2024/2024_Adopted_Budget.pdf',
             2025: 'saved/72/Cresskill - 2025 adopted budget.pdf',
+            2026: 'saved/72/Cresskill - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/72/Cresskill - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/72/Cresskill - 2025 annual debt statement.pdf',
         },
     ),
     # Englewood
@@ -1531,7 +1550,15 @@ TOWN_DOCUMENTS = {
     # Little Ferry
     '0230': TownDocuments(
         budgets={
+            2024: CopiedBudget('saved/72/Little Ferry - 2024 adopted budget.pdf'),
             2025: 'town_little_ferry/2025/2025_Adopted_Budget.pdf',
+            2026: 'saved/72/Little Ferry - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/72/Little Ferry - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/72/Little Ferry - 2025 annual debt statement.pdf',
         },
     ),
     # Lyndhurst
@@ -2871,6 +2898,12 @@ TOWN_DOCUMENTS = {
             2025: 'saved/74/Rutherford - 2025 adopted budget.pdf',
             2026: 'saved/74/Rutherford - 2026 adopted budget.pdf',
         },
+        surplus={
+            2025: 'saved/74/Rutherford - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/74/Rutherford - 2025 annual debt statement.pdf',
+        },
     ),
     # North Hanover
     '0326': TownDocuments(
@@ -2879,18 +2912,27 @@ TOWN_DOCUMENTS = {
             2025: 'saved/74/North Hanover - 2025 adopted budget.pdf',
             2026: 'saved/74/North Hanover - 2026 adopted budget.pdf',
         },
+        surplus={
+            2025: 'saved/74/North Hanover - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/74/North Hanover - 2025 annual debt statement.pdf',
+        },
     ),
     # Secaucus
     '0909': TownDocuments(
         budgets={
             2024: CopiedBudget('saved/77/Secaucus - 2024 adopted budget.pdf'),
             2025: CopiedBudget('saved/77/Secaucus - 2025 adopted budget.pdf'),
+            2026: 'saved/77/Secaucus - 2026 adopted budget.pdf',
         },
         surplus={
             2024: COPIED_BY_EYE,
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2024: COPIED_BY_EYE,
+            2025: COPIED_BY_EYE,
         },
     ),
     # Alexandria
@@ -2909,7 +2951,9 @@ TOWN_DOCUMENTS = {
     # Lambertville
     '1017': TownDocuments(
         budgets={
+            2024: 'saved/77/Lambertville - 2024 adopted budget.pdf',
             2025: 'saved/77/Lambertville - 2025 adopted budget.pdf',
+            2026: 'saved/77/Lambertville - 2026 adopted budget.pdf',
         },
         surplus={
             2025: COPIED_BY_EYE,
@@ -2921,7 +2965,9 @@ TOWN_DOCUMENTS = {
     # Chester Borough
     '1406': TownDocuments(
         budgets={
+            2024: 'saved/80/Chester Borough - 2024 adopted budget.pdf',
             2025: 'saved/80/Chester Borough - 2025 adopted budget.pdf',
+            2026: 'saved/80/Chester Borough - 2026 adopted budget.pdf',
         },
         surplus={
             2025: COPIED_BY_EYE,
@@ -2936,6 +2982,12 @@ TOWN_DOCUMENTS = {
             2024: 'saved/68/Bernardsville - 2024 adopted budget.pdf',
             2025: 'saved/68/Bernardsville - 2025 adopted budget.pdf',
             2026: 'saved/68/Bernardsville - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/68/Bernardsville - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2025: 'saved/68/Bernardsville - 2025 annual debt statement.pdf',
         },
     ),
     # Newark
@@ -2956,6 +3008,7 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: Scan('saved/62/Hamilton Twp -Mercer - 2024 Budget.pdf'),
             2025: 'saved/62/2025 Adopted Budget (PDF).pdf',
+            2026: Scan('saved/62/Hamilton - 2026 adopted budget.pdf'),
         },
         surplus={
             2025: COPIED_BY_EYE,
@@ -3351,6 +3404,34 @@ TOWN_DOCUMENTS = {
         },
         debt_statements={
             2025: 'town_kenilworth/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Watchung
+    '1821': TownDocuments(
+        budgets={
+            2024: 'saved/84/Watchung - 2024 adopted budget.pdf',
+            2025: 'saved/84/Watchung - 2025 adopted budget.pdf',
+            2026: 'saved/84/Watchung - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'saved/84/Watchung - 2025 annual debt statement.pdf',
+        },
+    ),
+    # Tuckerton
+    '1532': TownDocuments(
+        budgets={
+            2024: 'saved/84/Tuckerton - 2024 adopted budget.pdf',
+            2025: 'saved/84/Tuckerton - 2025 adopted budget.pdf',
+            2026: 'saved/84/Tuckerton - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'saved/84/Tuckerton - 2025 annual debt statement.pdf',
         },
     ),
 }

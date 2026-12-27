@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, Scan, document_name
+from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, RepeatedPages, Scan, document_name
 
 SCRIPTS = Path(__file__).resolve().parent
 RAW = Path('data/raw')
@@ -37,17 +37,21 @@ def run(script: str, *arguments: str | Path) -> None:
     subprocess.run([sys.executable, '-I', str(SCRIPTS / script), *map(str, arguments)], check=True)
 
 
-def read_budget(name: str, year: int, budget: str | Scan | CopiedBudget) -> None:
+def read_budget(name: str, year: int, budget: str | Scan | RepeatedPages | CopiedBudget) -> None:
     """Read one budget into its lines, by way of a text file if it is a scan, or from the file they were copied into."""
-    repeated_pages = []
+    repeated_pages = ()
     if isinstance(budget, Scan):
         path = budget.path
         readable = SCANS / f'{name}.txt'
         turn = ['--turn', str(budget.turn)] if budget.turn else []
         shaded = ['--shaded'] if budget.is_shaded else []
         reduced = ['--reduced'] if budget.is_reduced else []
-        repeated_pages = [f'--repeated-page={page}' for page in budget.repeated_pages]
+        repeated_pages = budget.repeated_pages
         run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded, *reduced)
+    elif isinstance(budget, RepeatedPages):
+        path = budget.path
+        readable = RAW / path
+        repeated_pages = budget.pages
     elif isinstance(budget, CopiedBudget):
         path = budget.path
         readable = COPIED_BUDGETS / f'{name}.csv'
@@ -55,8 +59,9 @@ def read_budget(name: str, year: int, budget: str | Scan | CopiedBudget) -> None
         path = budget
         readable = RAW / path
 
+    left_out = [f'--repeated-page={page}' for page in repeated_pages]
     unsorted_lines = RESULTS / f'{name}_raw.json'
-    run('60_munibudget_lines.py', readable, str(year), unsorted_lines, *repeated_pages)
+    run('60_munibudget_lines.py', readable, str(year), unsorted_lines, *left_out)
     run('61_munibudget_build.py', unsorted_lines, RESULTS / f'{name}_lines.json', path)
 
 

@@ -272,3 +272,35 @@ def test_a_cash_deficit_with_consent_is_outside_the_cap_and_counted_once() -> No
     ]
     [deficit], _ = builder.sort_appropriations(lines)
     assert deficit['inside_cap'] is False
+
+
+@pytest.mark.parametrize(
+    'total',
+    [
+        ['   TOTAL WATER UTILITY APPROPRIATIONS  55-599  1,000.00  900.00'],
+        ['          55-599', '', '   TOTAL WATER UTILITY APPROPRIATIONS  1,000.00  900.00'],
+        ['   TOTAL WATER UTILITY', '          55-599 APPROPRIATIONS', '                 1,000.00  900.00'],
+    ],
+)
+def test_the_total_of_a_utility_may_be_printed_below_its_code(total: list[str]) -> None:
+    [line] = [line for line in reader.join_utility_total(['Salaries  55-501  400.00', *total]) if '1,000.00' in line]
+    assert reader.ACCOUNT.search(line)['code'] == '55-599'
+    assert line.index('1,000.00') == total[-1].index('1,000.00')
+
+
+def test_a_utility_without_a_total_keeps_its_lines() -> None:
+    lines = ['  55-599  -  -', 'Salaries  55-501  400.00']
+    assert reader.join_utility_total(lines) == lines
+
+
+@pytest.mark.parametrize(
+    ('line', 'amounts'),
+    [
+        ('TOTAL  55-599  1,000.00                        900.00', [1000.0]),
+        ('TOTAL  55-599                                  900.00', []),
+    ],
+)
+def test_a_utility_total_left_of_its_column(line: str, amounts: list[float]) -> None:
+    column = reader.Column(start=30, end=42, edge=40)
+    found = reader.read_page([line], 1, reader.PageKind.UTILITY, column, is_scan=False)
+    assert [row.amount for row in found] == amounts

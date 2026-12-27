@@ -608,9 +608,9 @@
     },
     {
       "path": "data/munibudget/Island-Heights-latest-finances-munibudget.json",
-      "sha256": "ac6967c9da28743a0993e3f31cc9df04abd7002fbb8556b86506ae86aa4f0f4a",
-      "bytes": 34411,
-      "jsonSha256": "5bc82280e55fc1e7892b78aaa4f97652f51b4cb683bfc6c513485e7792f4162a"
+      "sha256": "6bc6ba3373d15f4b80e9be0da2078ef38010c36216aa2cee0453ef836fb73b72",
+      "bytes": 34304,
+      "jsonSha256": "ccafdc06cc35ed8bdf0510098f2b2b9429c28c7c0d1379b48c87c6d5007a48b5"
     },
     {
       "path": "data/munibudget/Jackson-latest-finances-munibudget.json",
@@ -1460,9 +1460,9 @@
     },
     {
       "path": "data/munibudget/Trenton-latest-finances-munibudget.json",
-      "sha256": "d9a1115565a717e1d934adda7fde3bd0d47d910d2968bf897327ae57afdf9b0f",
-      "bytes": 48312,
-      "jsonSha256": "b7141eb91c4cb55ac7c105ae01cce2775572362ed5331f4da3b657d704b4632f"
+      "sha256": "737d79f52b03244ae42c1e2261c51e675591f45c96f380e14b4ccf5b82e8859f",
+      "bytes": 48283,
+      "jsonSha256": "f50a1ead86050f39e610bc74e00312cd2db45e7daa48e13061208b60a0186b81"
     },
     {
       "path": "data/munibudget/Union-City-latest-finances-munibudget.json",

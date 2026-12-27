@@ -1,0 +1,23 @@
+{
+  "id": "river-vale-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "River Vale Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "River Vale Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0253"
+  },
+  "originalUrl": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4491/Trv/238ede1a-c4bf-4883-a36b-335caf8a13e8/2025-AFS.pdf",
+  "foundAt": "https://www.rivervalenj.org/documents/government/departments/finance-%2F-budget/financial-reports/559027",
+  "recipe": "towns/river-vale-township",
+  "versions": [
+    {
+      "sha256": "8a25e91fb455a5cd6de70852e06582057a819c3251c9212c28f98ddc0139328a",
+      "bytes": 933874,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:28Z",
+      "etag": "W/\"fb2c9a72d2c170820935603a5d534299\"",
+      "lastModified": "2026-03-11T13:31:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "port-republic-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Port Republic City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Port Republic City",
+  "covers": {
+    "year": "2024",
+    "towns": "0120"
+  },
+  "originalUrl": "https://www.portrepublicnj.org/wp-content/uploads/2024/05/2024-Adopted-Budget.pdf",
+  "foundAt": "https://www.portrepublicnj.org/government/financial/",
+  "recipe": "towns/port-republic-city",
+  "versions": [
+    {
+      "sha256": "9eb9cc5ce807fd1200938186a732a9b2aafa22e5e379d1847caedbc461b02d8e",
+      "bytes": 1614040,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:11Z",
+      "lastModified": "2024-05-16T16:22:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

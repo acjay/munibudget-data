@@ -1,0 +1,23 @@
+{
+  "id": "carlstadt-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Carlstadt Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Carlstadt Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0205"
+  },
+  "originalUrl": "https://www.carlstadtnj.us/_Content/pdf/budgets/2025-AFS-Unaudited.pdf",
+  "foundAt": "https://www.carlstadtnj.us/",
+  "recipe": "towns/carlstadt-borough",
+  "versions": [
+    {
+      "sha256": "b0e29416223481e320ea75dc7304e7767284da447c526d22147433f0e145070b",
+      "bytes": 923963,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:07Z",
+      "etag": "\"ffa05da8db95dc1:0\"",
+      "lastModified": "2026-02-04T13:39:16Z",
+      "origin": "fetched"
+    }
+  ]
+}

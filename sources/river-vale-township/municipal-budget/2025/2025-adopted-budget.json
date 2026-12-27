@@ -1,0 +1,23 @@
+{
+  "id": "river-vale-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "River Vale Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "River Vale Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0253"
+  },
+  "originalUrl": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4491/Trv/7980cbba-ee55-471b-a241-27184b190108/2025_Adopted_Budget_-_Township_of_River_Vale.pdf?disposition=inline",
+  "foundAt": "https://www.rivervalenj.org/documents/government/departments/finance-%2F-budget/municipal-budgets/559033",
+  "recipe": "towns/river-vale-township",
+  "versions": [
+    {
+      "sha256": "1607aa6cd1b96f22934fed11c074fb6e16e1d82561668e6790f5279c0c8e26eb",
+      "bytes": 728940,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:23Z",
+      "etag": "W/\"a65587e718599e99f378b10d054a4a1d\"",
+      "lastModified": "2025-11-19T01:49:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

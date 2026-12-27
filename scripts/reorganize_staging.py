@@ -69,10 +69,14 @@ SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
 BOT_CHECKED = {
     'belmar.com',
     'bernardsville.gov',
+    'cresskillboro.com',
+    'littleferrynj.org',
     'springlakeboro.org',
     'teterboronj.org',
     'www.belmar.com',
     'www.bernardsville.gov',
+    'www.cresskillboro.com',
+    'www.littleferrynj.org',
     'www.springlakeboro.org',
     'www.teterboronj.org',
 }

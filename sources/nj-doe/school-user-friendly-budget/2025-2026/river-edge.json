@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/river-edge",
+  "title": "River Edge school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0252"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4410.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "bc28480b5120f026a8afe41f2f1d303bf81094f08ac4ce0da8ca4ffc9a89f3f4",
+      "bytes": 311913,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:25Z",
+      "etag": "\"4c269-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

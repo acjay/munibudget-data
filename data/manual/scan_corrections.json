@@ -1542,6 +1542,12 @@
         "line": "37-480",
         "read": "N.J.S.A. 40A:4-45.3cc)",
         "printed": "(N.J.S.A. 40A:4-45.3cc)"
+      },
+      {
+        "page": 38,
+        "line": "Salaries & Wages",
+        "read": "34-204",
+        "printed": "34-201"
       }
     ],
     "town_commercial/2024/2024_Adopted_Budget.pdf": [
@@ -1680,6 +1686,254 @@
         "line": "Other Expenses (including",
         "read": "34-204",
         "printed": "34-201"
+      }
+    ],
+    "town_northvale/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 37,
+        "line": "10-004",
+        "read": "10-004",
+        "printed": "10-001"
+      },
+      {
+        "page": 41,
+        "line": "95,238.50",
+        "read": "400,000.00",
+        "printed": "100,000.00"
+      },
+      {
+        "page": 42,
+        "line": "5,284.27",
+        "read": "42,000.00",
+        "printed": "12,000.00"
+      },
+      {
+        "page": 42,
+        "line": "1,307.08",
+        "read": "4,000.00",
+        "printed": "1,000.00"
+      },
+      {
+        "page": 43,
+        "line": "27,629.35",
+        "read": "36,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 52,
+        "line": "31-446",
+        "read": "36,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 53,
+        "line": "54-204",
+        "read": "54-204",
+        "printed": "34-201"
+      },
+      {
+        "page": 65,
+        "line": "41-735",
+        "read": "561.87",
+        "printed": "11,561.87"
+      },
+      {
+        "page": 66,
+        "line": "                                                            2,120,493.48",
+        "read": "2,120,493.48",
+        "printed": "34-305 2     2,120,493.48"
+      }
+    ],
+    "town_linwood/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 25,
+        "line": "39,617.51",
+        "read": "20-1 $0",
+        "printed": "20-130"
+      },
+      {
+        "page": 26,
+        "line": "2,679.98",
+        "read": "4 50,000.00",
+        "printed": "150,000.00"
+      },
+      {
+        "page": 27,
+        "line": "410,604.00",
+        "read": "40,764.00",
+        "printed": "10,764.00"
+      },
+      {
+        "page": 27,
+        "line": "3,464.96",
+        "read": "85,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 28,
+        "line": "25-266",
+        "read": "25-266",
+        "printed": "25-265"
+      },
+      {
+        "page": 29,
+        "line": "495,241.88",
+        "read": "$33,801.00",
+        "printed": "533,801.00"
+      },
+      {
+        "page": 29,
+        "line": "2,194,298.66",
+        "read": "2.167,840.00",
+        "printed": "2,167,840.00"
+      },
+      {
+        "page": 31,
+        "line": "FUND - APPROPRIATIONS",
+        "read": "FUND - APPROPRIATIONS",
+        "printed": "CURRENT FUND - APPROPRIATIONS"
+      },
+      {
+        "page": 31,
+        "line": "21-365",
+        "read": "21-365",
+        "printed": "27-365"
+      },
+      {
+        "page": 31,
+        "line": "16,757.00",
+        "read": "(28-370",
+        "printed": "28-370"
+      },
+      {
+        "page": 31,
+        "line": "20-175  ",
+        "read": "900.00",
+        "printed": "500.00"
+      },
+      {
+        "page": 41,
+        "line": "492,640.00",
+        "read": "492,640.00",
+        "printed": "492,540.00"
+      },
+      {
+        "page": 41,
+        "line": "93-216",
+        "read": "93-216",
+        "printed": "23-215"
+      },
+      {
+        "page": 41,
+        "line": "178,222.00",
+        "read": "178,222.00",
+        "printed": "175,222.00"
+      },
+      {
+        "page": 41,
+        "line": "Length of Service",
+        "read": "or >",
+        "printed": "25-286"
+      },
+      {
+        "page": 44,
+        "line": "Dispatch",
+        "read": "40-1 1 5 2",
+        "printed": "42-115 2"
+      },
+      {
+        "page": 44,
+        "line": "Sewer System",
+        "read": "20m, 156.00",
+        "printed": "209,756.00"
+      },
+      {
+        "page": 44,
+        "line": "Emergency Medical",
+        "read": "4211s",
+        "printed": "42-115"
+      },
+      {
+        "page": 51,
+        "line": "44-901",
+        "read": "36,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 27,
+        "line": "413,500.00",
+        "read": "480,000.00",
+        "printed": "450,000.00"
+      },
+      {
+        "page": 27,
+        "line": "413,500.00",
+        "read": "ont",
+        "printed": "490,000.00"
+      },
+      {
+        "page": 29,
+        "line": "156,273.83",
+        "read": "178,700.00",
+        "printed": "179,700.00"
+      }
+    ],
+    "town_ramsey/2024/2024_Introduced_Budget.pdf": [
+      {
+        "page": 12,
+        "line": "09-202",
+        "read": "1,484 663.00",
+        "printed": "1,484,663.00"
+      },
+      {
+        "page": 13,
+        "line": "480,000.00",
+        "read": "§50.000.00",
+        "printed": "550,000.00"
+      },
+      {
+        "page": 21,
+        "line": "07-182",
+        "read": "07-182",
+        "printed": "07-192"
+      },
+      {
+        "page": 23,
+        "line": "113,400.00",
+        "read": "20-185",
+        "printed": "20-165"
+      },
+      {
+        "page": 24,
+        "line": "20,564.32",
+        "read": "25-262",
+        "printed": "25-252"
+      },
+      {
+        "page": 26,
+        "line": "603,470.31",
+        "read": "286-305",
+        "printed": "26-305"
+      },
+      {
+        "page": 26,
+        "line": "189,000.00",
+        "read": "180,000.00",
+        "printed": "190,000.00"
+      }
+    ],
+    "town_ridgefield/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 36,
+        "line": "Accumulated Absences",
+        "read": " 0,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 14,
+        "line": "09-202",
+        "read": "5,963,915.00",
+        "printed": "5,563,915.00"
       }
     ]
   }

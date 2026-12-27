@@ -1,0 +1,23 @@
+{
+  "id": "garfield-city/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Garfield City annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Garfield City",
+  "covers": {
+    "year": "2025",
+    "towns": "0221"
+  },
+  "originalUrl": "https://www.garfieldnj.org/_Content/pdf/budgets/2025-Annual-Debt-Statement.pdf",
+  "foundAt": "https://www.garfieldnj.org/",
+  "recipe": "towns/garfield-city",
+  "versions": [
+    {
+      "sha256": "812463485515c108d52d4b0a37c569508dcde8876e2e30ee0aa5146de764f1fc",
+      "bytes": 480405,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:05Z",
+      "etag": "\"31f9e94b2bbdc1:0\"",
+      "lastModified": "2026-03-24T17:16:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

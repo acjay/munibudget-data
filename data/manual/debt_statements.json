@@ -1066,5 +1066,257 @@
     "net_debt_pct_of_basis": 0.0,
     "equalized_valuation_basis": 74750197.33,
     "statement_date": "December 31, 2025"
+  },
+  "cliffsidepark_2025": {
+    "source_file": "town_cliffside_park/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "general": {
+        "gross_debt": 52848804.0,
+        "deduction": 740924.0,
+        "net_debt": 52107880.0
+      },
+      "total": {
+        "gross_debt": 52848804.0,
+        "deduction": 740924.0,
+        "net_debt": 52107880.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.162,
+    "equalized_valuation_basis": 4483743428.33,
+    "statement_date": "December 31, 2025"
+  },
+  "andover_2024": {
+    "source_file": "town_andover_borough/2024/2024_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 211205.0,
+        "deduction": 211205.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 211205.0,
+        "deduction": 211205.0,
+        "net_debt": 0.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.0,
+    "equalized_valuation_basis": 86840136.33,
+    "statement_date": "December 31, 2024"
+  },
+  "rivervale_2025": {
+    "source_file": "town_river_vale/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_local": {
+        "gross_debt": 29430442.0,
+        "deduction": 29430442.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 1757633.71,
+        "deduction": 1757633.71,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 14868225.0,
+        "deduction": 14868225.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 38931950.0,
+        "deduction": 6114.0,
+        "net_debt": 38925836.0
+      },
+      "total": {
+        "gross_debt": 84988250.71,
+        "deduction": 46062414.71,
+        "net_debt": 38925836.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.393,
+    "equalized_valuation_basis": 2793755094.0,
+    "statement_date": "December 31, 2025"
+  },
+  "lyndhurst_2025": {
+    "source_file": "town_lyndhurst/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 67,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 16565000.0,
+        "deduction": 16565000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 21579559.0,
+        "deduction": 21579559.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 77991538.0,
+        "deduction": 476250.0,
+        "net_debt": 77515288.0
+      },
+      "total": {
+        "gross_debt": 116136097.0,
+        "deduction": 38620809.0,
+        "net_debt": 77515288.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.575,
+    "equalized_valuation_basis": 4922569800.0,
+    "statement_date": "December 31, 2025"
+  },
+  "moonachie_2025": {
+    "source_file": "town_moonachie/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 47,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 635000.0,
+        "deduction": 635000.0,
+        "net_debt": 0
+      },
+      "general": {
+        "gross_debt": 6385853.0,
+        "deduction": 718979.0,
+        "net_debt": 5666874
+      },
+      "total": {
+        "gross_debt": 7020853.0,
+        "deduction": 1353979.0,
+        "net_debt": 5666874.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.442,
+    "equalized_valuation_basis": 1281205914.29,
+    "statement_date": "December 31, 2025",
+    "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+  },
+  "palisadespark_2025": {
+    "source_file": "town_palisades_park/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 35,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 1212611.0,
+        "deduction": 1212611.0,
+        "net_debt": 0
+      },
+      "general": {
+        "gross_debt": 23011126.43,
+        "deduction": 0.0,
+        "net_debt": 23011126.43
+      },
+      "total": {
+        "gross_debt": 24223737.43,
+        "deduction": 1212611.0,
+        "net_debt": 23011126.43
+      }
+    },
+    "net_debt_pct_of_basis": 0.518,
+    "equalized_valuation_basis": 4445089949.0,
+    "statement_date": "December 31, 2025"
+  },
+  "linwood_2025": {
+    "source_file": "town_linwood/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 50,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 1350000.0,
+        "deduction": 1350000.0,
+        "net_debt": 0
+      },
+      "school_regional": {
+        "gross_debt": 3887091.12,
+        "deduction": 3887091.12,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 13694520.95,
+        "deduction": 0.0,
+        "net_debt": 13694520.95
+      },
+      "total": {
+        "gross_debt": 18931612.07,
+        "deduction": 5237091.12,
+        "net_debt": 13694520.95
+      }
+    },
+    "net_debt_pct_of_basis": 1.018,
+    "equalized_valuation_basis": 1345294823.0,
+    "statement_date": "December 31, 2025"
+  },
+  "midlandpark_2025": {
+    "source_file": "town_midland_park/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 41,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 4810000.0,
+        "deduction": 4810000.0,
+        "net_debt": 0
+      },
+      "general": {
+        "gross_debt": 2322455.0,
+        "deduction": 0.0,
+        "net_debt": 2322455
+      },
+      "total": {
+        "gross_debt": 7132455.0,
+        "deduction": 4810000.0,
+        "net_debt": 2322455.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.139,
+    "equalized_valuation_basis": 1666281297.0,
+    "statement_date": "December 31, 2025"
+  },
+  "englewood_2024": {
+    "source_file": "town_englewood/2024/2024_Audit_Report.pdf",
+    "found": true,
+    "source_page": 37,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 102844356.0,
+        "deduction": 2526409.0,
+        "net_debt": 100317947.0
+      },
+      "total": {
+        "gross_debt": 102844356.0,
+        "deduction": 2526409.0,
+        "net_debt": 100317947.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.584,
+    "equalized_valuation_basis": 6332027857.14,
+    "statement_date": "December 31, 2024",
+    "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
   }
 }

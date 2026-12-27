@@ -1,0 +1,22 @@
+{
+  "id": "port-republic-city/audit/2025/2025-audit-report",
+  "title": "Port Republic City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Port Republic City",
+  "covers": {
+    "year": "2025",
+    "towns": "0120"
+  },
+  "originalUrl": "https://www.portrepublicnj.org/wp-content/uploads/2026/12/Port-Republic-2025-Audit.pdf",
+  "foundAt": "https://www.portrepublicnj.org/government/financial/",
+  "recipe": "towns/port-republic-city",
+  "versions": [
+    {
+      "sha256": "84561b359e60a4b43009f34a286f6529f76923139d4c3dc2a8f3c3b5a6efc477",
+      "bytes": 1530190,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:17Z",
+      "lastModified": "2026-12-18T17:07:08Z",
+      "origin": "fetched"
+    }
+  ]
+}

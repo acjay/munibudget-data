@@ -1,0 +1,23 @@
+{
+  "id": "garfield-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Garfield City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Garfield City",
+  "covers": {
+    "year": "2025",
+    "towns": "0221"
+  },
+  "originalUrl": "https://www.garfieldnj.org/_Content/pdf/budgets/2025-AFS.pdf",
+  "foundAt": "https://www.garfieldnj.org/",
+  "recipe": "towns/garfield-city",
+  "versions": [
+    {
+      "sha256": "ca71e42a3017b65467a6c1a1acbbdf196c061aa7fe8b02eaed756e91b82480ed",
+      "bytes": 1210818,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:06Z",
+      "etag": "\"58386d4e8fcdc1:0\"",
+      "lastModified": "2026-06-15T17:03:04Z",
+      "origin": "fetched"
+    }
+  ]
+}

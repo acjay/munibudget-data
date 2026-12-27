@@ -262,5 +262,95 @@
     "excess_from_operations": 27624.57,
     "appropriated_in_budget_cash": 17623.25,
     "closing_balance_dec31": 59722.19
+  },
+  "mahwah_2025": {
+    "year": 2025,
+    "source_file": "town_mahwah/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 8130931.0,
+    "excess_from_operations": 4784423.0,
+    "appropriated_in_budget_cash": 5600000.0,
+    "closing_balance_dec31": 7315354.0
+  },
+  "moonachie_2025": {
+    "year": 2025,
+    "source_file": "town_moonachie/2025/2025_Audit_Report.pdf",
+    "source_page": 11,
+    "read_from": "text",
+    "opening_balance_jan1": 10778371.0,
+    "excess_from_operations": 3155265.0,
+    "appropriated_in_budget_cash": 2050000.0,
+    "closing_balance_dec31": 11883636.0
+  },
+  "palisadespark_2025": {
+    "year": 2025,
+    "source_file": "town_palisades_park/2025/2025_Audit_Report.pdf",
+    "source_page": 11,
+    "read_from": "text",
+    "opening_balance_jan1": 4398825.44,
+    "excess_from_operations": 3013453.4,
+    "appropriated_in_budget_cash": 3361044.0,
+    "closing_balance_dec31": 4051234.84
+  },
+  "ramsey_2025": {
+    "year": 2025,
+    "source_file": "town_ramsey/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 4585947.58,
+    "excess_from_operations": 2469779.0,
+    "appropriated_in_budget_cash": 2695000.0,
+    "closing_balance_dec31": 4360726.58
+  },
+  "portrepublic_2025": {
+    "year": 2025,
+    "source_file": "town_port_republic/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 287924.35,
+    "excess_from_operations": 161322.49,
+    "appropriated_in_budget_cash": 125000.0,
+    "closing_balance_dec31": 324246.84
+  },
+  "fortlee_2025": {
+    "year": 2025,
+    "source_file": "town_fort_lee/2025/2025_Annual_Financial_Statement.pdf",
+    "source_page": 44,
+    "read_from": "text",
+    "opening_balance_jan1": 21780468.53,
+    "excess_from_operations": 7123928.98,
+    "appropriated_in_budget_cash": 8500000.0,
+    "closing_balance_dec31": 20404397.51
+  },
+  "northvale_2025": {
+    "year": 2025,
+    "source_file": "town_northvale/2025/2025_Annual_Financial_Statement.pdf",
+    "source_page": 91,
+    "read_from": "text",
+    "opening_balance_jan1": 1650016.72,
+    "excess_from_operations": 0.0,
+    "appropriated_in_budget_cash": 700000.0,
+    "closing_balance_dec31": 950016.72
+  },
+  "englewood_2025": {
+    "year": 2025,
+    "source_file": "town_englewood/2025/2025_Audit_Report.pdf",
+    "source_page": 2,
+    "read_from": "text",
+    "opening_balance_jan1": 13249376.0,
+    "excess_from_operations": 2547229.0,
+    "appropriated_in_budget_cash": 3300000.0,
+    "closing_balance_dec31": 12496605.0
+  },
+  "prospectpark_2024": {
+    "year": 2024,
+    "source_file": "town_prospect_park/2024/2024_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 486708.4,
+    "excess_from_operations": 1511712.61,
+    "appropriated_in_budget_cash": 450000.0,
+    "closing_balance_dec31": 1548421.01
   }
 }

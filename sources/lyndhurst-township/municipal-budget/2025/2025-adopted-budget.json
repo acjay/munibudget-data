@@ -1,0 +1,23 @@
+{
+  "id": "lyndhurst-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Lyndhurst Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Lyndhurst Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0232"
+  },
+  "originalUrl": "https://www.lyndhurstnj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf",
+  "foundAt": "https://www.lyndhurstnj.org/",
+  "recipe": "towns/lyndhurst-township",
+  "versions": [
+    {
+      "sha256": "3007d830791d0efba8893d250eddd8efc1c6977fa0456c4f288e4e829d142970",
+      "bytes": 1271008,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:02Z",
+      "etag": "\"4f5da559f21dc1:0\"",
+      "lastModified": "2025-09-09T15:35:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

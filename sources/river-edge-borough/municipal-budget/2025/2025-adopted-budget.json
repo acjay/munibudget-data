@@ -1,0 +1,23 @@
+{
+  "id": "river-edge-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "River Edge Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "River Edge Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0252"
+  },
+  "originalUrl": "https://www.riveredgenj.org/media/BUDGETS/2025%20Budget%20-%20Adopt.pdf",
+  "foundAt": "https://www.riveredgenj.org/departments/Finance/Budgets",
+  "recipe": "towns/river-edge-borough",
+  "versions": [
+    {
+      "sha256": "7516618d156fbefa0b9613f5dde3e5440beee1bc667dff770bd90ac22d42efc9",
+      "bytes": 1686096,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:23Z",
+      "etag": "W/\"1fed38c48aa975288ec172e51b6392d4\"",
+      "lastModified": "2025-07-30T12:05:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

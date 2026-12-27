@@ -1,0 +1,23 @@
+{
+  "id": "seaside-park-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Seaside Park Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Seaside Park Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1527"
+  },
+  "originalUrl": "https://www.seasideparknj.org/Documents/Departments/Finance/Annual%20Debt%20Statement/2025%20Annual%20Debt%20Statement.pdf",
+  "foundAt": "https://www.seasideparknj.org/departments/finance.php",
+  "recipe": "towns/seaside-park-borough",
+  "versions": [
+    {
+      "sha256": "fe074409598da221ac42d04de5429729146c2ac0c136941f363338f7abea3efe",
+      "bytes": 623912,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:20Z",
+      "etag": "\"80bcb18d80b1dc1:0\"",
+      "lastModified": "2026-03-11T17:57:40Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/midland-park",
+  "title": "Midland Park school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0235"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_3170.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "278a95b03d4ffa55ab418ef3cf49031796b9b0c554754f87885f978af15216c5",
+      "bytes": 304935,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:30Z",
+      "etag": "\"4a727-68e80b16\"",
+      "lastModified": "2025-10-09T19:20:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

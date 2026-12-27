@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/palisades-park",
+  "title": "Palisades Park school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0245"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_3910.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "a832cdeb7a5f1b7cdc04f31afe16d09779b80ed9caad9e2b38ad2cf4b83744db",
+      "bytes": 283900,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:38Z",
+      "etag": "\"454fc-68e80b18\"",
+      "lastModified": "2025-10-09T19:20:56Z",
+      "origin": "fetched"
+    }
+  ]
+}

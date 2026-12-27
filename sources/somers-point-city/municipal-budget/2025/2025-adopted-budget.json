@@ -1,0 +1,23 @@
+{
+  "id": "somers-point-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Somers Point City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Somers Point City",
+  "covers": {
+    "year": "2025",
+    "towns": "0121"
+  },
+  "originalUrl": "https://www.somerspointgov.org/pdfs/2025%20ADOPTED%20BUDGET.pdf",
+  "foundAt": "https://www.somerspointgov.org/mainpages/adopted_budgets.asp",
+  "recipe": "towns/somers-point-city",
+  "versions": [
+    {
+      "sha256": "acffe6e2dfbb70354c876ab3dab58bf5c83be079180a81e13cc08afba9190d6d",
+      "bytes": 785560,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:26Z",
+      "etag": "\"bfc98-631a61f6cab47\"",
+      "lastModified": "2025-03-31T16:43:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -272,3 +272,28 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Ocean City (0508) | 2024 to 2026 | $2,834.10 |
 | Pleasantville (0119) | 2024 | $7,500.00 |
 | Teterboro (0262) | 2024 | −$7,117.46 |
+
+**G-69 The second batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **Websites that began to show a bot check:** Cresskill (0208) has only its 2024 budget, and Little Ferry (0230) only its 2025 budget. Neither has debt or surplus. A person has to save the rest ([issue 72](https://github.com/acjay/munibudget-data/issues/72)).
+- **Budgets not found on the town's website:** Rocky Hill's (1817) for 2025, and Englewood's (0215) for 2026. Rocky Hill's 2024 document has no usable budget lines. As introduced only: Andover Borough's (1901) for 2025 and 2026, Prospect Park's (1610) for 2025 and Ramsey's (0248) for 2024.
+- **Debt or surplus not found:** both for Rocky Hill, the debt statements of Fort Lee (0219) and Northvale (0240), and the surplus of Glen Rock (0222). The latest found is for 2024 for the debt of Andover Borough, Englewood, Paramus (0246) and Prospect Park, and for the surplus of Paramus and Prospect Park.
+- **Scans that are not used:** Absecon's (0101) 2026 budget, and Glen Rock's for 2024 and 2026, have too many misread amounts. Glen Rock's 2025 budget was copied by eye.
+- **Linwood's (0114) audit and its filed statements differ:** the audit says that its own table of debt, used here, does not agree with the Annual Debt Statement that was filed. Its 2025 closing surplus is $1,120,421.11, and the Annual Financial Statement, used here, has $1,121,781.11.
+- **Prospect Park's 2024 debt:** its audit gives net debt as 1.923% of property value, and its Annual Debt Statement, used here, as 1.885%.
+- **Cliffside Park's 2025 levy:** the published municipal and library levies add up to $1 less than the budget's property tax.
+- **Grants that differ from the spending they pay for,** as in G-68:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Linwood (0114) | 2024 to 2026 | $1,870.27 |
+| Northfield (0118) | 2026 | −$30.00 |
+| Somers Point (0121) | 2024 | $178,200.00 |
+| Somers Point (0121) | 2025 and 2026 | $182,000.00 |
+| Cresskill (0208) | 2024 | $226.00 |
+| River Vale (0253) | 2025 | $100.00 |
+| Seaside Park (1527) | 2025 | $1,667.00 |
+| Seaside Park (1527) | 2026 | $1,730.25 |
+| Prospect Park (1610) | 2024 | $112,960.00 |
+| Prospect Park (1610) | 2025 | $75,577.00 |
+| Andover Borough (1901) | 2024 and 2025 | $500.00 |

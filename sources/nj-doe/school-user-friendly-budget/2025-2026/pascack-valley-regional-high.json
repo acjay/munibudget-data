@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/pascack-valley-regional-high",
+  "title": "Pascack Valley Regional High school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0227,0236,0253,0268"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_3960.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "e2e983d758a115f789b604a03fc0f9e8a846fc6d423191f708a4fdde59802a8e",
+      "bytes": 442236,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:21Z",
+      "etag": "\"6bf7c-68e80b19\"",
+      "lastModified": "2025-10-09T19:20:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "englewood-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Englewood City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Englewood City",
+  "covers": {
+    "year": "2025",
+    "towns": "0215"
+  },
+  "originalUrl": "https://cityofenglewood.org/Archive.aspx?ADID=225",
+  "foundAt": "https://cityofenglewood.org/Archive.aspx?AMID=37",
+  "recipe": "towns/englewood-city",
+  "versions": [
+    {
+      "sha256": "a5c7541b55eb77aada6480134e6d28d4728dde6714e84de38def7a9d9a57efee",
+      "bytes": 1256424,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

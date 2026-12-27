@@ -1,0 +1,23 @@
+{
+  "id": "ridgefield-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Ridgefield Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Ridgefield Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0249"
+  },
+  "originalUrl": "https://www.ridgefieldnj.gov/vertical/sites/%7BB4066A45-ED3A-4321-9A1B-3898EDEEE668%7D/uploads/CY2024_Budget_Adopted.pdf",
+  "foundAt": "https://www.ridgefieldnj.gov/index.asp?SEC=C2B694E1-C17B-4063-B21C-0E04497F0CB4",
+  "recipe": "towns/ridgefield-borough",
+  "versions": [
+    {
+      "sha256": "7747a64d12e0035827c129da28aa1afe401ffd4bd9e7c292a09c1a9339e74535",
+      "bytes": 6165987,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:14Z",
+      "etag": "\"6731557ae7c4da1:0\"",
+      "lastModified": "2024-06-22T21:02:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

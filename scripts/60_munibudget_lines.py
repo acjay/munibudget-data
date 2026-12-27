@@ -18,7 +18,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -56,6 +56,10 @@ SURPLUS_NUMBER = re.compile(r'^\d\.?\s+(?=Surplus Anticipated)')
 
 # Where a scan ran two words together, as in "TotalSection" or "ofHealth". A name such as "McGinnis" is left whole.
 JOINED_WORDS = re.compile(r'(?<=[a-z])(?<!\bMc)(?=[A-Z])')
+
+
+# An amount in a scan, in which any comma may have been read as a period. The last period is the decimal point.
+SCANNED_AMOUNT = re.compile(r'(?<![\d.,])(?P<whole>\d{1,3}(?:[.,]\d{3})+)\.(?P<cents>\d\d)(?!\d)')
 
 SHEET_NUMBER = re.compile(r'\bSheet\s+(?P<sheet>\d+[a-z]?)\b')
 UTILITY_TITLE = re.compile(r'DEDICATED\s+(?P<name>.+?)\s+UTILITY BUDGET')
@@ -348,11 +352,18 @@ def join_split_sheets(pages: list[list[str]], is_scan: bool) -> list[list[str]]:
     return joined
 
 
-def read_budget(text: str, name: str, year: int, is_scan: bool) -> BudgetLines:
-    """Every line of a budget, from its text with a form feed between pages. `name` is the file it is from."""
+def read_budget(text: str, name: str, year: int, is_scan: bool, repeated_pages: Collection[int] = ()) -> BudgetLines:
+    """Every line of a budget, from its text with a form feed between pages.
+
+    `name` is the file it is from. `repeated_pages` are the pages, counting from 1, to leave out because the file has
+    them twice.
+    """
     found = defaultdict(list)
     pages = [page.split('\n') for page in text.split('\f')]
     for number, lines in enumerate(join_split_sheets(pages, is_scan), start=1):
+        if number in repeated_pages:
+            continue
+
         kind = find_page_kind(lines, is_scan)
         column = find_column(lines, year)
         if kind and column:
@@ -361,10 +372,15 @@ def read_budget(text: str, name: str, year: int, is_scan: bool) -> BudgetLines:
     return BudgetLines(pdf=name, year=year, **{kind.value: found[kind] for kind in PageKind})
 
 
+def restore_commas(text: str) -> str:
+    """A scan's text, with the commas that were read as periods put back: 263.680.00 becomes 263,680.00."""
+    return SCANNED_AMOUNT.sub(lambda amount: f'{amount["whole"].replace(".", ",")}.{amount["cents"]}', text)
+
+
 def read_text(path: str) -> str:
     """A budget's text, laid out as on its pages. Raises CalledProcessError if pdftotext cannot read it."""
     if path.endswith('.txt'):
-        return Path(path).read_text()
+        return restore_commas(Path(path).read_text())
 
     if path.endswith('.xlsm'):
         return workbook_text(Path(path))
@@ -379,13 +395,14 @@ def main() -> None:
     parser.add_argument('budget')
     parser.add_argument('year', type=int)
     parser.add_argument('result', type=Path)
+    parser.add_argument('--repeated-page', type=int, action='append', default=[], help='a page to leave out')
     options = parser.parse_args()
 
     if options.budget.endswith('.csv'):
         budget = read_copied_budget(Path(options.budget), options.year)
     else:
         is_scan = options.budget.endswith('.txt')
-        budget = read_budget(read_text(options.budget), options.budget, options.year, is_scan)
+        budget = read_budget(read_text(options.budget), options.budget, options.year, is_scan, options.repeated_page)
 
     options.result.write_text(json.dumps(budget.model_dump(exclude_unset=True), indent=1))
     print(

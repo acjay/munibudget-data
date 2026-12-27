@@ -1,0 +1,21 @@
+{
+  "id": "englewood-city/audit/2024/2024-audit-report",
+  "title": "Englewood City audit report, 2024 (2024 Audit Report)",
+  "publisher": "Englewood City",
+  "covers": {
+    "year": "2024",
+    "towns": "0215"
+  },
+  "originalUrl": "https://cityofenglewood.org/Archive.aspx?ADID=227",
+  "foundAt": "https://cityofenglewood.org/Archive.aspx",
+  "recipe": "towns/englewood-city",
+  "versions": [
+    {
+      "sha256": "33b356a141538989fccd1445a62bba807bf11f2aee1536c9ddf65e9cff1e7085",
+      "bytes": 10348880,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

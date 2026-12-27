@@ -1,0 +1,23 @@
+{
+  "id": "prospect-park-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Prospect Park Borough annual debt statement, 2024 (2024 Annual Debt Statement)",
+  "publisher": "Prospect Park Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1610"
+  },
+  "originalUrl": "https://www.prospectpark.net/Government/Transparency/1610_ads_2024_filed%20102125.pdf?t=202510221604300",
+  "foundAt": "https://www.prospectpark.net/government/transparency/index.php",
+  "recipe": "towns/prospect-park-borough",
+  "versions": [
+    {
+      "sha256": "1aab1da64d20e787774e929898727a51654de3c509af5c1c4368c9a4311ebe13",
+      "bytes": 129736,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:15Z",
+      "etag": "\"f5cb6a34ef9dc1:0\"",
+      "lastModified": "2026-06-10T19:20:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

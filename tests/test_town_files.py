@@ -54,7 +54,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
         *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
         *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
-        *('Mantoloking', 'Point-Pleasant-Beach'),
+        *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
@@ -67,6 +67,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         ('Maplewood', 'South-Orange'),
         ('Haddonfield', 'Tavistock'),
         ('Mantoloking', 'Point-Pleasant-Beach'),
+        ('Hasbrouck-Heights', 'Teterboro'),
         ('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
     ]:
         assert sum(shares[name]['value'] for name in group) == pytest.approx(1, abs=1e-5)

@@ -1,0 +1,23 @@
+{
+  "id": "garfield-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Garfield City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Garfield City",
+  "covers": {
+    "year": "2025",
+    "towns": "0221"
+  },
+  "originalUrl": "https://www.garfieldnj.org/_Content/pdf/budgets/2025-Adopted-Budget.pdf",
+  "foundAt": "https://www.garfieldnj.org/",
+  "recipe": "towns/garfield-city",
+  "versions": [
+    {
+      "sha256": "aa73d29054f4e090f08be78dc6cc19c306caafedbe1a1867ff04449e68b0fe88",
+      "bytes": 852343,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:02Z",
+      "etag": "\"d8a31ac3f4c4db1:0\"",
+      "lastModified": "2025-05-14T17:22:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

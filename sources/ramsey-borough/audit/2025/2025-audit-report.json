@@ -1,0 +1,21 @@
+{
+  "id": "ramsey-borough/audit/2025/2025-audit-report",
+  "title": "Ramsey Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Ramsey Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0248"
+  },
+  "originalUrl": "https://www.ramseynj.com/Archive.aspx?ADID=279",
+  "foundAt": "https://www.ramseynj.com/Archive.aspx?AMID=41",
+  "recipe": "towns/ramsey-borough",
+  "versions": [
+    {
+      "sha256": "c29f17c7bc58691139daf482d9477b423450952a35e531963c83f557009f344e",
+      "bytes": 1043746,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/linwood-city",
+  "title": "Linwood City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0114"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_2680.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "e6598e9a96f4070241b21cfe73fab2bcd773d546649e37fa70fdd389a2490e9f",
+      "bytes": 279554,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:20Z",
+      "etag": "\"44402-68e80383\"",
+      "lastModified": "2025-10-09T18:48:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

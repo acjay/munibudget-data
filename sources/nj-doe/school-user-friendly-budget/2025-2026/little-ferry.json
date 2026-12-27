@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/little-ferry",
+  "title": "Little Ferry school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0230"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_2710.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "49662ba475412341cbcd7eec4df951e5a4db7a6e58db36d3fa047e699c1c39da",
+      "bytes": 298772,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:22Z",
+      "etag": "\"48f14-68e80b15\"",
+      "lastModified": "2025-10-09T19:20:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

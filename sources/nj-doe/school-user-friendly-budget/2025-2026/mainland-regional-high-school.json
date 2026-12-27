@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/mainland-regional-high-school",
+  "title": "Mainland Regional High School school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0114,0118,0121"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_2910.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "988f9492fccc927d0c130370d3f9536f0bb028fce8bdf60d19147951cb25f315",
+      "bytes": 277856,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:28Z",
+      "etag": "\"43d60-68e803ce\"",
+      "lastModified": "2025-10-09T18:49:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

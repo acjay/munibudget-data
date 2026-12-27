@@ -1,0 +1,22 @@
+{
+  "id": "glen-rock-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Glen Rock Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Glen Rock Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0222"
+  },
+  "originalUrl": "https://glenrocknj.net/government/documents/forms-documents/financial-documents/2025-2/1506-2025-budget-for-adoption/file",
+  "foundAt": "https://glenrocknj.net/government/documents/forms-documents/financial-documents/2024",
+  "recipe": "towns/glen-rock-borough",
+  "versions": [
+    {
+      "sha256": "0e6479d3849c8aa9a595f0a4540cf0e7efba66dae4096b762b13184872aedc12",
+      "bytes": 12441085,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:21Z",
+      "lastModified": "2025-05-09T20:52:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

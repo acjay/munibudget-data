@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/lyndhurst",
+  "title": "Lyndhurst school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0232"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_2860.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "c9157d52f50941bda6b4b26e0b25f064315e87fdbb9a20695314915458407aad",
+      "bytes": 296510,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:23Z",
+      "etag": "\"4863e-68e80b16\"",
+      "lastModified": "2025-10-09T19:20:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

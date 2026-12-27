@@ -39,12 +39,14 @@ def run(script: str, *arguments: str | Path) -> None:
 
 def read_budget(name: str, year: int, budget: str | Scan | CopiedBudget) -> None:
     """Read one budget into its lines, by way of a text file if it is a scan, or from the file they were copied into."""
+    repeated_pages = []
     if isinstance(budget, Scan):
         path = budget.path
         readable = SCANS / f'{name}.txt'
         turn = ['--turn', str(budget.turn)] if budget.turn else []
         shaded = ['--shaded'] if budget.is_shaded else []
         reduced = ['--reduced'] if budget.is_reduced else []
+        repeated_pages = [f'--repeated-page={page}' for page in budget.repeated_pages]
         run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded, *reduced)
     elif isinstance(budget, CopiedBudget):
         path = budget.path
@@ -54,7 +56,7 @@ def read_budget(name: str, year: int, budget: str | Scan | CopiedBudget) -> None
         readable = RAW / path
 
     unsorted_lines = RESULTS / f'{name}_raw.json'
-    run('60_munibudget_lines.py', readable, str(year), unsorted_lines)
+    run('60_munibudget_lines.py', readable, str(year), unsorted_lines, *repeated_pages)
     run('61_munibudget_build.py', unsorted_lines, RESULTS / f'{name}_lines.json', path)
 
 

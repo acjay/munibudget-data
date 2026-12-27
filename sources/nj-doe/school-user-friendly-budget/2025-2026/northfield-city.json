@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/northfield-city",
+  "title": "Northfield City school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0118"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/01/UFB26_3720.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "d4a1a73f9c7cee6b61cd8ca8c2b6398028ff7f83ff95854a4576f0b3e855fe68",
+      "bytes": 283878,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:34Z",
+      "etag": "\"454e6-68e80373\"",
+      "lastModified": "2025-10-09T18:48:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

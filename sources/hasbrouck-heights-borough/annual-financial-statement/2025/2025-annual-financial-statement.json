@@ -1,0 +1,21 @@
+{
+  "id": "hasbrouck-heights-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Hasbrouck Heights Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Hasbrouck Heights Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0225"
+  },
+  "originalUrl": "https://cdn.shopify.com/s/files/1/0692/7309/2378/files/0225_afs_2025_filed.pdf",
+  "foundAt": "https://hasbrouck-heightsnj.org/pages/budgets-and-financials",
+  "recipe": "towns/hasbrouck-heights-borough",
+  "versions": [
+    {
+      "sha256": "84c78140a45cf78313f19e1800c939ad042cdf77a2fa54b3ed3d87ee2f14647f",
+      "bytes": 1072772,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

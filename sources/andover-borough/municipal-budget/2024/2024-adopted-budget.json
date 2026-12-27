@@ -1,0 +1,22 @@
+{
+  "id": "andover-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Andover Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Andover Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1901"
+  },
+  "originalUrl": "https://www.andoverboroughnj.org/DocumentCenter/View/479/2024_budgetpdf-",
+  "foundAt": "https://www.andoverboroughnj.org/1198/Annual-Municipal-Budgets",
+  "recipe": "towns/andover-borough",
+  "versions": [
+    {
+      "sha256": "15f80692d399284c72975920b13941c1ebd0a891d1e6ee40a64273aab3ea01c6",
+      "bytes": 1214528,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:21Z",
+      "lastModified": "2026-12-27T04:38:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

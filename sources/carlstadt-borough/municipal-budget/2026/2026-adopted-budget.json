@@ -1,0 +1,23 @@
+{
+  "id": "carlstadt-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Carlstadt Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Carlstadt Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0205"
+  },
+  "originalUrl": "https://www.carlstadtnj.us/_Content/pdf/budgets/2026-Adopted-Budget.pdf",
+  "foundAt": "https://www.carlstadtnj.us/",
+  "recipe": "towns/carlstadt-borough",
+  "versions": [
+    {
+      "sha256": "09633cb26e19eb2add77b09d90e1dda64e482e5207fa942021138fbc73d9f0bd",
+      "bytes": 776940,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:09Z",
+      "etag": "\"1921d5e596dcdc1:0\"",
+      "lastModified": "2026-05-05T13:55:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

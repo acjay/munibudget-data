@@ -1,0 +1,23 @@
+{
+  "id": "palisades-park-borough/audit/2025/2025-audit-report",
+  "title": "Palisades Park Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Palisades Park Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0245"
+  },
+  "originalUrl": "https://palisadesparknj.org/wp-content/uploads/2026/08/Palisades-Park-Audit-12.31.25.pdf",
+  "foundAt": "https://palisadesparknj.org/government/municipal-budgets/",
+  "recipe": "towns/palisades-park-borough",
+  "versions": [
+    {
+      "sha256": "1599790f95c5d14fb44eb0f34e212ce20d71f04e5a649e31d6b6a48f63412321",
+      "bytes": 2258672,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:38Z",
+      "etag": "\"6a877cdd-2276f0\"",
+      "lastModified": "2026-08-20T22:17:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "seaside-park-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Seaside Park Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Seaside Park Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1527"
+  },
+  "originalUrl": "https://www.seasideparknj.org/Documents/Departments/Finance/2025%20Annual%20Financial%20Statement.pdf",
+  "foundAt": "https://www.seasideparknj.org/departments/finance.php",
+  "recipe": "towns/seaside-park-borough",
+  "versions": [
+    {
+      "sha256": "7706b023037a37060c091c28e5d768d2cdf5b2a02af7df9d29a3ae4aa0820e6f",
+      "bytes": 1317021,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:36:22Z",
+      "etag": "\"f9d98fb180b1dc1:0\"",
+      "lastModified": "2026-03-11T17:58:40Z",
+      "origin": "fetched"
+    }
+  ]
+}

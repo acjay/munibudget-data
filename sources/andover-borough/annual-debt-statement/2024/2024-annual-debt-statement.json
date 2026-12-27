@@ -1,0 +1,22 @@
+{
+  "id": "andover-borough/annual-debt-statement/2024/2024-annual-debt-statement",
+  "title": "Andover Borough annual debt statement, 2024 (2024 Annual Debt Statement)",
+  "publisher": "Andover Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1901"
+  },
+  "originalUrl": "https://www.andoverboroughnj.org/DocumentCenter/View/266/2025_annual_debt_statementpdf-284-MB",
+  "foundAt": "https://www.andoverboroughnj.org/1195/Annual-Debt-Statements",
+  "recipe": "towns/andover-borough",
+  "versions": [
+    {
+      "sha256": "09701433bb0b1cb2818db871a6993bb93543133735cee73435992d30880c8e1b",
+      "bytes": 2975423,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T04:38:23Z",
+      "lastModified": "2026-12-27T04:38:23Z",
+      "origin": "fetched"
+    }
+  ]
+}

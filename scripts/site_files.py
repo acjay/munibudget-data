@@ -10,30 +10,25 @@ copies the changed ones to the repository's `data/` too. A file whose only chang
 was. It fails, storing nothing, if a file in the index is missing from the folder. `fetch` and `diff` check each download
 against the index.
 
-A file is stored gzipped at tables/site_files/<name>/<sha256>.json.gz. Old versions stay there, so an older index still
-gives the files it was committed with.
+stored_files.py says where a file is stored.
 """
 
 import argparse
-import gzip
 import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
-import tempfile
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Iterator
 from pathlib import Path, PurePosixPath
 from typing import Annotated, NamedTuple
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
-from pydantic.alias_generators import to_camel
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
+from stored_files import StoredFile, describe, download_all, git, store_all
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = 'site-files/index.json'
@@ -53,27 +48,12 @@ LONGEST_VALUE = 80
 # What a place in a file is compared with when the other version has nothing there. JSON has its own null.
 ABSENT = object()
 
-TRANSFERS_AT_ONCE = 8
 
-Sha256 = Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
-
-
-class FileVersion(BaseModel):
+class FileVersion(StoredFile):
     """The current version of one file."""
-
-    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True, extra='forbid')
 
     # Where the file belongs in the repository, e.g. "data/counties/middlesex.json".
     path: Annotated[str, StringConstraints(pattern=r'^data/(?:munibudget|counties)/[\w-]+\.json$')]
-
-    # The hash and size of the stored, compressed file, then the hash of the JSON inside it.
-    sha256: Sha256
-    bytes: int = Field(ge=0)
-    json_sha256: Sha256
-
-    @property
-    def key(self) -> str:
-        return f'tables/site_files/{PurePosixPath(self.path).stem}/{self.sha256}.json.gz'
 
 
 class Index(BaseModel):
@@ -113,42 +93,6 @@ def files_in(folder: Path) -> dict[str, bytes]:
     return {
         f'{name}/{path.name}': path.read_bytes() for name in FOLDERS for path in sorted((folder / name).glob('*.json'))
     }
-
-
-def describe(path: str, content: bytes) -> tuple[FileVersion, bytes]:
-    """A file's index entry, and its compressed content."""
-    # Without a time in the header, the same file compresses to the same bytes.
-    compressed = gzip.compress(content, mtime=0)
-    version = FileVersion(
-        path=path,
-        sha256=hashlib.sha256(compressed).hexdigest(),
-        bytes=len(compressed),
-        json_sha256=hashlib.sha256(content).hexdigest(),
-    )
-
-    return version, compressed
-
-
-def download(version: FileVersion) -> bytes:
-    """A stored version's content. Raises ValueError if it is not the one in the index."""
-    with tempfile.NamedTemporaryFile() as file:
-        sha256 = r2.get('data', version.key, file.name)
-        if sha256 != version.sha256:
-            raise ValueError(f'{version.key} does not match the index')
-
-        content = gzip.decompress(Path(file.name).read_bytes())
-
-    if hashlib.sha256(content).hexdigest() != version.json_sha256:
-        raise ValueError(f'{version.key} does not match the index')
-
-    return content
-
-
-def download_all(versions: Iterable[FileVersion]) -> dict[str, bytes]:
-    """The contents of several stored versions, by path."""
-    versions = list(versions)
-    with ThreadPoolExecutor(TRANSFERS_AT_ONCE) as pool:
-        return dict(zip([version.path for version in versions], pool.map(download, versions), strict=True))
 
 
 def find_changes(old: object, new: object, place: str = '') -> Iterator[Change]:
@@ -197,20 +141,12 @@ def publish(folder: Path) -> None:
     }
     stored = download_all(current[path] for path in differing if path in current)
     changed = [
-        describe(path, content)
+        describe(FileVersion, path, content)
         for path, content in differing.items()
         if path not in stored or changes_between(stored[path], content)
     ]
 
-    def store(item: tuple[FileVersion, bytes]) -> None:
-        version, compressed = item
-        with tempfile.NamedTemporaryFile() as file:
-            file.write(compressed)
-            file.flush()
-            print(f'{r2.put(file.name, version.key, "application/gzip")} {version.key}')
-
-    with ThreadPoolExecutor(TRANSFERS_AT_ONCE) as pool:
-        list(pool.map(store, changed))
+    store_all(changed)
 
     for version, _ in changed:
         destination = ROOT / version.path
@@ -238,11 +174,6 @@ def fetch() -> None:
         destination.write_bytes(content)
 
     print(f'{len(outdated)} files fetched')
-
-
-def git(*words: str) -> bytes:
-    """What a git command prints. Raises CalledProcessError if it fails."""
-    return subprocess.run(['git', *words], cwd=ROOT, check=True, capture_output=True).stdout
 
 
 def files_at(ref: str) -> dict[str, bytes]:

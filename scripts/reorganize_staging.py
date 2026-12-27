@@ -6,6 +6,8 @@ It follows "Reorganizing staging" in the plan (docs/data-pipeline.md in acjay/mu
   python3 -I scripts/reorganize_staging.py run      check, fetch again and upload each one
   python3 -I scripts/reorganize_staging.py records  write the source records from the results
 
+Then run `scripts/source_files.py publish`, which stores sources/ in R2.
+
 `run` appends each result to data/interim/reorganize/results.jsonl and skips files already there, so it
 can be stopped and started again. It holds at most one file per website on disk at a time.
 It reads the tables in data/tidy/, so run `scripts/tables.py fetch` first.

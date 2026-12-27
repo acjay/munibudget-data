@@ -442,7 +442,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1529,South Toms River Borough,Ocean,text,5,https://www.southtomsriver.org/municipalfinancialinformation,https://www.southtomsriver.org/uploads/docs/17525164382025_Adopted_Budget.pdf,
 1530,Stafford Township,Ocean,text,6,https://www.staffordnj.gov/Archive.aspx?AMID=38,https://www.staffordnj.gov/DocumentCenter/View/7655,
 1531,Surf City Borough,Ocean,reconcile,12,https://surfcitynj.org/finance-department/,https://surfcitynj.org/wp-content/uploads/2025/04/1531_introbudget_2025.pdf,Only an introduced budget was found for 2025; Its own budget raises some school tax
-1532,Tuckerton Borough,Ocean,text,6,https://tuckertonborough.com/government/departments/finance/,https://tuckertonborough.com/wp-content/uploads/2026/10/2025-ADOPTED-BUDGET.pdf,
+1532,Tuckerton Borough,Ocean,text,6,https://tuckertonborough.com/government/departments/finance/,https://tuckertonborough.com/wp-content/uploads/2026/10/2025-ADOPTED-BUDGET.pdf,"Its website has an expired security certificate, so a person has to save its documents (issue 84)"
 1533,Barnegat Township,Ocean,text,8,https://www.barnegat.net/finance-office/budgets/,https://www.barnegat.net/wp-content/uploads/2026/01/1533_certifiedintrobudget_2025.pdf,Only an introduced budget was found for 2025
 1601,Bloomingdale Borough,Passaic,text,6,https://www.bloomingdalenj.net/cn/webpage.cfm?tpid=13072,https://www.bloomingdalenj.net/uppages/1601_certifiedadoptbudget_2025.pdf,
 1602,Clifton City,Passaic,,,,,
@@ -495,7 +495,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1818,Somerville Borough,Somerset,by hand,17,https://www.somervillenj.org/,,Its website refuses scripts
 1819,South Bound Brook Borough,Somerset,text,6,https://sbbnj.com/budgets-and-audits/,https://sbbnj.com/wp-content/uploads/Documents/Budgets_Audits/2025Budget/1819_certifiedadoptbudget_2025.pdf,
 1820,Warren Township,Somerset,scan,11,https://warrennj.org/Archive.aspx?AMID=38,https://warrennj.org/Archive.aspx?ADID=126,"Its budget page was found, but the file could not be opened automatically"
-1821,Watchung Borough,Somerset,text,6,https://watchungnj.gov/government/budgets/2024-1,https://watchungnj.gov/government/budgets/2025-2/2008-2025-adopted-budget/file,
+1821,Watchung Borough,Somerset,text,6,https://watchungnj.gov/government/budgets/2024-1,https://watchungnj.gov/government/budgets/2025-2/2008-2025-adopted-budget/file,"Its website refuses scripts, so a person has to save its documents (issue 84)"
 1901,Andover Borough,Sussex,text,2,https://www.andoverboroughnj.org/1198/Annual-Municipal-Budgets,https://www.andoverboroughnj.org/DocumentCenter/View/480/2025_budget_intropdf-,Only an introduced budget was found for 2025
 1902,Andover Township,Sussex,scan,11,https://www.ecode360.com/documents/pub/AN2011/Budgets/,,Its documents are in a separate document portal
 1903,Branchville Borough,Sussex,text,6,https://branchvilleborough.org/municipal/financial_statements/,https://branchvilleborough.org/municipal/financial_statements/Budgets/2025Budget.pdf,

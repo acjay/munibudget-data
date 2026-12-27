@@ -2964,6 +2964,395 @@ TOWN_DOCUMENTS = {
             2025: COPIED_BY_EYE,
         },
     ),
+    # Stafford
+    '1530': TownDocuments(
+        budgets={
+            2024: Scan('town_stafford/2024/2024_Adopted_Budget.pdf'),
+            2025: 'town_stafford/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_stafford/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_stafford/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Bloomingdale
+    '1601': TownDocuments(
+        budgets={
+            2024: 'town_bloomingdale/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_bloomingdale/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_bloomingdale/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_bloomingdale/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # North Haledon
+    '1606': TownDocuments(
+        budgets={
+            2024: 'town_north_haledon/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_north_haledon/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_north_haledon/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Pompton Lakes
+    '1609': TownDocuments(
+        budgets={
+            2024: 'town_pompton_lakes/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_pompton_lakes/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_pompton_lakes/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_pompton_lakes/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # West Milford
+    '1615': TownDocuments(
+        budgets={
+            2024: 'town_west_milford/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_west_milford/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_west_milford/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Mannington
+    '1705': TownDocuments(
+        budgets={
+            2024: 'town_mannington/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_mannington/2025/2025_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_mannington/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_mannington/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Pilesgrove
+    '1709': TownDocuments(
+        budgets={
+            2024: 'town_pilesgrove/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_pilesgrove/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_pilesgrove/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Pittsgrove
+    '1710': TownDocuments(
+        budgets={
+            2024: 'town_pittsgrove/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_pittsgrove/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_pittsgrove/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Woodstown
+    '1715': TownDocuments(
+        budgets={
+            2024: 'town_woodstown/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_woodstown/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_woodstown/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2024: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Manville
+    '1811': TownDocuments(
+        budgets={
+            2024: 'town_manville/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_manville/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_manville/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_manville/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Raritan Borough
+    '1816': TownDocuments(
+        budgets={
+            2024: 'town_raritan_borough/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_raritan_borough/2025/2025_Adopted_Budget.pdf',
+            2026: Introduced('town_raritan_borough/2026/2026_Introduced_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_raritan_borough/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # South Bound Brook
+    '1819': TownDocuments(
+        budgets={
+            2024: 'town_south_bound_brook/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_south_bound_brook/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_south_bound_brook/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_south_bound_brook/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Branchville
+    '1903': TownDocuments(
+        budgets={
+            2025: Scan('town_branchville/2025/2025_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Byram
+    '1904': TownDocuments(
+        budgets={
+            2024: 'town_byram/2024/2024_Adopted_Budget.pdf',
+            2025: Introduced('town_byram/2025/2025_Introduced_Budget.pdf'),
+            2026: 'town_byram/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_byram/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_byram/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Frankford
+    '1905': TownDocuments(
+        budgets={
+            2024: 'town_frankford/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_frankford/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_frankford/2026/2026_Adopted_Budget.xlsm',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Franklin Borough
+    '1906': TownDocuments(
+        budgets={
+            2024: 'town_franklin_borough/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_franklin_borough/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_franklin_borough/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Hamburg
+    '1909': TownDocuments(
+        budgets={
+            2024: Scan('town_hamburg/2024/2024_Adopted_Budget.pdf', turn=90),
+            2025: 'town_hamburg/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_hamburg/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Hardyston
+    '1911': TownDocuments(
+        budgets={
+            2024: 'town_hardyston/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_hardyston/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_hardyston/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Newton
+    '1915': TownDocuments(
+        budgets={
+            2024: Scan('town_newton/2024/2024_Adopted_Budget.pdf'),
+            2025: 'town_newton/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_newton/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_newton/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Ogdensburg
+    '1916': TownDocuments(
+        budgets={
+            2024: 'town_ogdensburg/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_ogdensburg/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_ogdensburg/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_ogdensburg/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Sparta
+    '1918': TownDocuments(
+        budgets={
+            2024: 'town_sparta/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_sparta/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_sparta/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_sparta/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_sparta/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Stanhope
+    '1919': TownDocuments(
+        budgets={
+            2024: Introduced('town_stanhope/2024/2024_Introduced_Budget.pdf'),
+            2025: 'town_stanhope/2025/2025_Adopted_Budget.pdf',
+            2026: Introduced('town_stanhope/2026/2026_Introduced_Budget.pdf'),
+        },
+        surplus={
+            2025: 'town_stanhope/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_stanhope/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Sussex
+    '1921': TownDocuments(
+        budgets={
+            2024: 'town_sussex/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_sussex/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_sussex/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'town_sussex/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Vernon
+    '1922': TownDocuments(
+        budgets={
+            2024: 'town_vernon/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_vernon/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_vernon/2026/2026_Adopted_Budget.pdf'),
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Wantage
+    '1924': TownDocuments(
+        budgets={
+            2024: 'town_wantage/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_wantage/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_wantage/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_wantage/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2024: COPIED_BY_EYE,
+        },
+    ),
+    # Clark
+    '2002': TownDocuments(
+        budgets={
+            2024: 'town_clark/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_clark/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_clark/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: 'town_clark/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_clark/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
+    # Fanwood
+    '2005': TownDocuments(
+        budgets={
+            2024: Scan('town_fanwood/2024/2024_Adopted_Budget.pdf'),
+            2025: 'town_fanwood/2025/2025_Adopted_Budget.pdf',
+            2026: 'town_fanwood/2026/2026_Adopted_Budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: COPIED_BY_EYE,
+        },
+    ),
+    # Kenilworth
+    '2008': TownDocuments(
+        budgets={
+            2024: 'town_kenilworth/2024/2024_Adopted_Budget.pdf',
+            2025: 'town_kenilworth/2025/2025_Adopted_Budget.pdf',
+            2026: Scan('town_kenilworth/2026/2026_Adopted_Budget.pdf', is_shaded=True),
+        },
+        surplus={
+            2025: 'town_kenilworth/2025/2025_Annual_Financial_Statement.pdf',
+        },
+        debt_statements={
+            2025: 'town_kenilworth/2025/2025_Annual_Debt_Statement.pdf',
+        },
+    ),
 }
 
 

@@ -50,6 +50,7 @@ SCHOOL_BUDGET_NAMES = {
     '1438': 'Washington Twp',
     '1525': 'Pt. Pleasant Beach',
     '1901': 'Andover B',
+    '1906': 'Franklin Boro',
 }
 
 # A whole amount, with or without commas, e.g. "45,573,917" or "0". Not part of a longer number.

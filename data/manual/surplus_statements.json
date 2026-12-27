@@ -732,5 +732,215 @@
     "excess_from_operations": 5387665.04,
     "appropriated_in_budget_cash": 9200000.0,
     "closing_balance_dec31": 12291821.57
+  },
+  "stafford_2025": {
+    "year": 2025,
+    "source_file": "town_stafford/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 28886476.88,
+    "excess_from_operations": 9232877.11,
+    "appropriated_in_budget_cash": 8475000.0,
+    "closing_balance_dec31": 29644353.99
+  },
+  "bloomingdale_2025": {
+    "year": 2025,
+    "source_file": "town_bloomingdale/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "page image",
+    "opening_balance_jan1": 715067.34,
+    "excess_from_operations": 82831.23,
+    "appropriated_in_budget_cash": 650000.0,
+    "closing_balance_dec31": 147898.57
+  },
+  "northhaledon_2025": {
+    "year": 2025,
+    "source_file": "town_north_haledon/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "page image",
+    "opening_balance_jan1": 1160722.63,
+    "excess_from_operations": 2651683.45,
+    "appropriated_in_budget_cash": 1160000.0,
+    "closing_balance_dec31": 2652406.08
+  },
+  "pomptonlakes_2025": {
+    "year": 2025,
+    "source_file": "town_pompton_lakes/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 4956862.99,
+    "excess_from_operations": 383133.87,
+    "appropriated_in_budget_cash": 1950000.0,
+    "closing_balance_dec31": 3389996.86
+  },
+  "westmilford_2025": {
+    "year": 2025,
+    "source_file": "town_west_milford/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "page image",
+    "opening_balance_jan1": 10886064.32,
+    "excess_from_operations": 4155308.84,
+    "appropriated_in_budget_cash": 5900000.0,
+    "closing_balance_dec31": 9141373.16
+  },
+  "pilesgrove_2025": {
+    "year": 2025,
+    "source_file": "town_pilesgrove/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 4703418.82,
+    "excess_from_operations": 2414490.64,
+    "appropriated_in_budget_cash": 1041548.0,
+    "closing_balance_dec31": 6076361.46
+  },
+  "pittsgrove_2025": {
+    "year": 2025,
+    "source_file": "town_pittsgrove/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 3744107.34,
+    "excess_from_operations": 1380541.61,
+    "appropriated_in_budget_cash": 1129000.0,
+    "closing_balance_dec31": 3995648.95
+  },
+  "woodstown_2024": {
+    "year": 2024,
+    "source_file": "town_woodstown/2024/2024_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 1229975.43,
+    "excess_from_operations": 473124.32,
+    "appropriated_in_budget_cash": 580000.0,
+    "closing_balance_dec31": 1123099.75
+  },
+  "manville_2025": {
+    "year": 2025,
+    "source_file": "town_manville/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 3322703.71,
+    "excess_from_operations": 1749049.12,
+    "appropriated_in_budget_cash": 2310000.0,
+    "closing_balance_dec31": 2761752.83
+  },
+  "raritan_2025": {
+    "year": 2025,
+    "source_file": "town_raritan_borough/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 6377524.66,
+    "excess_from_operations": 1571833.93,
+    "appropriated_in_budget_cash": 2700000.0,
+    "closing_balance_dec31": 5249358.59
+  },
+  "southboundbrook_2025": {
+    "year": 2025,
+    "source_file": "town_south_bound_brook/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 700006.52,
+    "excess_from_operations": 1054085.78,
+    "appropriated_in_budget_cash": 465000.0,
+    "closing_balance_dec31": 1289092.3
+  },
+  "branchville_2025": {
+    "year": 2025,
+    "source_file": "town_branchville/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 419823.02,
+    "excess_from_operations": 260118.87,
+    "appropriated_in_budget_cash": 175000.0,
+    "closing_balance_dec31": 504941.89
+  },
+  "frankford_2025": {
+    "year": 2025,
+    "source_file": "town_frankford/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "page image",
+    "opening_balance_jan1": 1613446.34,
+    "excess_from_operations": 1415312.11,
+    "appropriated_in_budget_cash": 925000.0,
+    "closing_balance_dec31": 2103758.45
+  },
+  "franklinborough_2025": {
+    "year": 2025,
+    "source_file": "town_franklin_borough/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 4789137.73,
+    "excess_from_operations": 853622.55,
+    "appropriated_in_budget_cash": 910000.0,
+    "closing_balance_dec31": 4732760.28
+  },
+  "hamburg_2025": {
+    "year": 2025,
+    "source_file": "town_hamburg/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 2103983.72,
+    "excess_from_operations": 336815.02,
+    "appropriated_in_budget_cash": 434666.0,
+    "closing_balance_dec31": 2006132.74
+  },
+  "hardyston_2025": {
+    "year": 2025,
+    "source_file": "town_hardyston/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "page image",
+    "opening_balance_jan1": 3618299.0,
+    "excess_from_operations": 1120118.0,
+    "appropriated_in_budget_cash": 1392000.0,
+    "closing_balance_dec31": 3346417.0
+  },
+  "newton_2025": {
+    "year": 2025,
+    "source_file": "town_newton/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 4273231.96,
+    "excess_from_operations": 2266187.37,
+    "appropriated_in_budget_cash": 2140560.0,
+    "closing_balance_dec31": 4398859.33
+  },
+  "ogdensburg_2025": {
+    "year": 2025,
+    "source_file": "town_ogdensburg/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "page image",
+    "opening_balance_jan1": 936074.29,
+    "excess_from_operations": 339532.78,
+    "appropriated_in_budget_cash": 407714.0,
+    "closing_balance_dec31": 867893.07
+  },
+  "sussex_2025": {
+    "year": 2025,
+    "source_file": "town_sussex/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "page image",
+    "opening_balance_jan1": 1761656.0,
+    "excess_from_operations": 470029.0,
+    "appropriated_in_budget_cash": 178500.0,
+    "closing_balance_dec31": 2053185.0
+  },
+  "vernon_2025": {
+    "year": 2025,
+    "source_file": "town_vernon/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 6777193.62,
+    "excess_from_operations": 897530.02,
+    "appropriated_in_budget_cash": 1650000.0,
+    "closing_balance_dec31": 6024723.64
+  },
+  "fanwood_2025": {
+    "year": 2025,
+    "source_file": "town_fanwood/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "page image",
+    "opening_balance_jan1": 1520805.08,
+    "excess_from_operations": 1439456.47,
+    "appropriated_in_budget_cash": 740000.0,
+    "closing_balance_dec31": 2220261.55
   }
 }

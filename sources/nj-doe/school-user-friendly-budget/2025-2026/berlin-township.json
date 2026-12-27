@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/berlin-township",
+  "title": "Berlin Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0406"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_0340.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "5c08bc1efbbaa8114ba5e5f8debf0dc361dbec97472f17f561bdc3499cfe9f0b",
+      "bytes": 278098,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:12Z",
+      "etag": "\"43e52-68e80dcb\"",
+      "lastModified": "2025-10-09T19:32:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

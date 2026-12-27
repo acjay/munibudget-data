@@ -1,0 +1,21 @@
+{
+  "id": "tenafly-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Tenafly Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Tenafly Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0261"
+  },
+  "originalUrl": "https://www.tenaflynj.gov/Archive.aspx?ADID=180",
+  "foundAt": "https://www.tenaflynj.gov/Archive.aspx?AMID=36",
+  "recipe": "towns/tenafly-borough",
+  "versions": [
+    {
+      "sha256": "9cae275ccd9c1c9cb522235338db5402919613327e8c873910ff636da3c8d5ab",
+      "bytes": 1263491,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

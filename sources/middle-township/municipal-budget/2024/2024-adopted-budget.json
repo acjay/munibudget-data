@@ -1,0 +1,22 @@
+{
+  "id": "middle-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Middle Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Middle Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0506"
+  },
+  "originalUrl": "https://middletownship.com/wp-content/uploads/2024/05/MIDDLE-0506-Adopted-Budget-2024.pdf",
+  "foundAt": "https://middletownship.com/departments/finance/budget/",
+  "recipe": "towns/middle-township",
+  "versions": [
+    {
+      "sha256": "b03e7b108748f4ff7ced739edc75d2af7fde9ec72393333beced51f84c2af038",
+      "bytes": 843248,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:19Z",
+      "lastModified": "2024-05-30T19:07:14Z",
+      "origin": "fetched"
+    }
+  ]
+}

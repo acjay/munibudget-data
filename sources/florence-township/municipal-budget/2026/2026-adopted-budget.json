@@ -1,0 +1,23 @@
+{
+  "id": "florence-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Florence Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Florence Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0315"
+  },
+  "originalUrl": "https://florence-nj.gov/wp-content/uploads/filr/23247/2026%20Budget.pdf",
+  "foundAt": "https://florence-nj.gov/departments/finance/budgets/",
+  "recipe": "towns/florence-township",
+  "versions": [
+    {
+      "sha256": "2449afaf4875a50e61f6651b9543847209ec7e7cd95968f1921bcf428ca16319",
+      "bytes": 1120254,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:47Z",
+      "etag": "\"3080f0e-1117fe-653ea815935aa\"",
+      "lastModified": "2026-06-10T18:35:17Z",
+      "origin": "fetched"
+    }
+  ]
+}

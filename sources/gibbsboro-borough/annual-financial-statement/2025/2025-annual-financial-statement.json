@@ -1,0 +1,23 @@
+{
+  "id": "gibbsboro-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Gibbsboro Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Gibbsboro Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0413"
+  },
+  "originalUrl": "https://gibbsborotownhall.com/wp-content/uploads/2026/06/0413_afs_-2025.pdf",
+  "foundAt": "https://gibbsborotownhall.com/budget/",
+  "recipe": "towns/gibbsboro-borough",
+  "versions": [
+    {
+      "sha256": "07ea2b6e8b541b2b8ad7fed04f196b190d720069663d2111ae206fb9d72d1950",
+      "bytes": 933554,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:38Z",
+      "etag": "\"6a8217a0-e3eb2\"",
+      "lastModified": "2026-08-16T20:03:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

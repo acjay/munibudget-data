@@ -1,0 +1,22 @@
+{
+  "id": "middle-township/audit/2025/2025-audit-report",
+  "title": "Middle Township audit report, 2025 (2025 Audit Report)",
+  "publisher": "Middle Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0506"
+  },
+  "originalUrl": "https://middletownship.com/wp-content/uploads/2026/10/Audit-Report-2025-Middle-Township.pdf",
+  "foundAt": "https://middletownship.com/departments/finance/budget/",
+  "recipe": "towns/middle-township",
+  "versions": [
+    {
+      "sha256": "c02b8cdbb077d9ecaf6c925eddc1cedf88c5676d5485f7e89a7752c1d2c9ad7d",
+      "bytes": 4732942,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:26Z",
+      "lastModified": "2026-10-23T17:35:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

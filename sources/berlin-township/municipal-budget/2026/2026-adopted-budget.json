@@ -1,0 +1,23 @@
+{
+  "id": "berlin-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Berlin Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Berlin Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0406"
+  },
+  "originalUrl": "https://berlintwp.com/wp-content/uploads/2026/04/Berlin-Township-2026-Adopted-Budget.pdf",
+  "foundAt": "https://berlintwp.com/finance-department/",
+  "recipe": "towns/berlin-township",
+  "versions": [
+    {
+      "sha256": "14303813eebf6ba071231d1445b8c4bc7750ab8722d5db1bf68db42979863a6d",
+      "bytes": 340891,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:19Z",
+      "etag": "\"69e7729a-5339b\"",
+      "lastModified": "2026-04-21T12:50:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

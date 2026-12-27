@@ -1,0 +1,22 @@
+{
+  "id": "mansfield-township-burlington/municipal-budget/2024/2024-adopted-budget",
+  "title": "Mansfield Township (Burlington) municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Mansfield Township (Burlington)",
+  "covers": {
+    "year": "2024",
+    "towns": "0318"
+  },
+  "originalUrl": "https://www.mansfieldtwp.com/DocumentCenter/View/511/2024-Adopted-Budget",
+  "foundAt": "https://www.mansfieldtwp.com/227/Budgets",
+  "recipe": "towns/mansfield-township-burlington",
+  "versions": [
+    {
+      "sha256": "ae4a32b8077aa6d73c641dbe1f79c0bada2c55b778799df2f6f5d665a5e02f05",
+      "bytes": 834301,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:08Z",
+      "lastModified": "2026-12-27T06:47:08Z",
+      "origin": "fetched"
+    }
+  ]
+}

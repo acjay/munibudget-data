@@ -1,0 +1,23 @@
+{
+  "id": "winslow-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Winslow Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Winslow Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0436"
+  },
+  "originalUrl": "https://www.winslowtownship.com/filestorage/3298/3505/2025_Adopted_Budget.pdf",
+  "foundAt": "https://www.winslowtownship.com/content/3298/3505/default.aspx",
+  "recipe": "towns/winslow-township",
+  "versions": [
+    {
+      "sha256": "bdb20d2972523fa55f59fabc4b17d36527a7a1461ad6125db5ccfdd87e77cb1e",
+      "bytes": 1707420,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:48Z",
+      "etag": "\"c9d129819cd0db1:0\"",
+      "lastModified": "2025-05-29T13:20:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

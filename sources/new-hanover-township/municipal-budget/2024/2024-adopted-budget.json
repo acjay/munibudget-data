@@ -1,0 +1,23 @@
+{
+  "id": "new-hanover-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "New Hanover Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "New Hanover Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0325"
+  },
+  "originalUrl": "https://www.newhanovertwp.com/_files/ugd/3cbae8_7fd5e8a6727b48cdbf660f9ce49859ee.pdf",
+  "foundAt": "https://www.newhanovertwp.com/finance",
+  "recipe": "towns/new-hanover-township",
+  "versions": [
+    {
+      "sha256": "114e08787fa4347f25085b7dd5431070bf6b38387c1904fc904d3b51ed95d70c",
+      "bytes": 1206858,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:20Z",
+      "etag": "\"dd75f13ae2acc3ee44be409de9fcde02\"",
+      "lastModified": "2026-08-24T19:54:37Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -71,12 +71,16 @@ BOT_CHECKED = {
     'bernardsville.gov',
     'cresskillboro.com',
     'littleferrynj.org',
+    'northhanovertwp.com',
+    'rutherfordboronj.com',
     'springlakeboro.org',
     'teterboronj.org',
     'www.belmar.com',
     'www.bernardsville.gov',
     'www.cresskillboro.com',
     'www.littleferrynj.org',
+    'www.northhanovertwp.com',
+    'www.rutherfordboronj.com',
     'www.springlakeboro.org',
     'www.teterboronj.org',
 }
@@ -250,6 +254,7 @@ SAVED_SERIES = {
 
 # The folders of towns whose whole name another town has too, with the town's code and a name that tells them apart.
 SHARED_TOWN_NAMES = {
+    'mansfield-burlington': ('0318', 'Mansfield Township (Burlington)'),
     'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
 }

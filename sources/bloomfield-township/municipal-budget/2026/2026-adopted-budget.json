@@ -1,0 +1,21 @@
+{
+  "id": "bloomfield-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Bloomfield Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Bloomfield Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0702"
+  },
+  "originalUrl": "https://www.bloomfieldtwpnj.com/Archive.aspx?ADID=333",
+  "foundAt": "https://www.bloomfieldtwpnj.com/Archive.aspx?AMID=49",
+  "recipe": "towns/bloomfield-township",
+  "versions": [
+    {
+      "sha256": "540348291b47d25c1a11363b6708139ea3768322d38e7fa5d595c8f4557cd7d8",
+      "bytes": 1329206,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:19Z",
+      "origin": "fetched"
+    }
+  ]
+}

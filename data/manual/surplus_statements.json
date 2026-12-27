@@ -352,5 +352,75 @@
     "excess_from_operations": 1511712.61,
     "appropriated_in_budget_cash": 450000.0,
     "closing_balance_dec31": 1548421.01
+  },
+  "barrington_2025": {
+    "year": 2025,
+    "source_file": "town_barrington/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 3641798.04,
+    "excess_from_operations": 2331394.58,
+    "appropriated_in_budget_cash": 1970000.0,
+    "closing_balance_dec31": 4003192.62
+  },
+  "palmyra_2025": {
+    "year": 2025,
+    "source_file": "town_palmyra/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 6245293.9,
+    "excess_from_operations": 1681914.07,
+    "appropriated_in_budget_cash": 1911700.0,
+    "closing_balance_dec31": 6015507.97
+  },
+  "dennis_2025": {
+    "year": 2025,
+    "source_file": "town_dennis/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 2263459.08,
+    "excess_from_operations": 922617.06,
+    "appropriated_in_budget_cash": 1115000.0,
+    "closing_balance_dec31": 2071076.14
+  },
+  "westwood_2025": {
+    "year": 2025,
+    "source_file": "town_westwood/2025/2025_Audit_Report.pdf",
+    "source_page": 10,
+    "read_from": "text",
+    "opening_balance_jan1": 7956050.0,
+    "excess_from_operations": 1510748.0,
+    "appropriated_in_budget_cash": 2010000.0,
+    "closing_balance_dec31": 7456798.0
+  },
+  "somerdale_2025": {
+    "year": 2025,
+    "source_file": "town_somerdale/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 822343.5,
+    "excess_from_operations": 1177733.69,
+    "appropriated_in_budget_cash": 600000.0,
+    "closing_balance_dec31": 1400077.19
+  },
+  "winslow_2024": {
+    "year": 2024,
+    "source_file": "town_winslow/2024/2024_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 3561415.87,
+    "excess_from_operations": 1133546.97,
+    "appropriated_in_budget_cash": 1967885.0,
+    "closing_balance_dec31": 2727077.84
+  },
+  "downe_2024": {
+    "year": 2024,
+    "source_file": "town_downe/2024/2024_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 668336.17,
+    "excess_from_operations": 0.0,
+    "appropriated_in_budget_cash": 295000.0,
+    "closing_balance_dec31": 373336.17
   }
 }

@@ -1,7 +1,7 @@
 """Each covered town's population at every census since 1900, and in the latest yearly estimate.
 
 `read_population_history` gives the list that 70_munibudget_assemble.py puts in a town's file. Every figure is
-printed in one of five official documents, and none is worked out:
+printed in one of five official documents, and none is worked out, except that Vineland's before 1940 add up two places:
 
 - 1900 to 1920: the 1920 census, volume 1, table 53.
 - 1930: the 1930 census, volume 1, table 4 of New Jersey.
@@ -44,7 +44,9 @@ SCANNED_NAMES = {
     '0251': 'Ridgewood village',
     '0252': 'Riverside borough',
     '0253': 'Rivervale township',
+    '0319': 'Chester township',
     '0409': 'Delaware township',
+    '0702': 'Bloomfield town',
     '0713': 'Montclair town',
     '0719': 'South Orange village',
     '1205': 'Raritan township',
@@ -55,6 +57,9 @@ SCANNED_NAMES = {
     '1528': 'Ship Bottom-Beach Arlington borough',
     '2001': 'New Providence township',
 }
+
+# Towns made from two that the scans count apart. The state's report adds them up in the same way for 1940.
+MERGED_PLACES = {'0614': ('Landis township', 'Vineland borough')}
 
 # Towns that are newer than the scans.
 FORMED_AFTER_SCANS = (
@@ -90,6 +95,8 @@ RENAMED = {
     '0233': ('Hohokus Township', (1900, 1910, 1920, 1930, 1940)),
     '0240': ('Harrington Township', (1900, 1910)),
     '0252': ('Riverside Borough', (1900, 1910, 1920, 1930)),
+    '0254': ('Midland Township', (1900, 1910, 1920)),
+    '0319': ('Chester Township', (1900, 1910, 1920, 1930, 1940)),
     '0409': ('Delaware Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '0507': ('Anglesea', (1900,)),
     '0711': ('South Orange Township', (1900, 1910, 1920)),
@@ -105,8 +112,8 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
-    ('0101', 1930): 'Part of Egg Harbor Township joined the city in 1926.',
     ('0102', 1920): 'Parts of Egg Harbor and Galloway townships joined the city after 1910.',
+    ('0101', 1930): 'Part of Egg Harbor Township joined the city in 1926.',
     ('0103', 1930): 'The city was called East Atlantic City until 1924, when part of Galloway Township joined it.',
     ('0106', 1930): 'Formed from part of Weymouth Township in 1922.',
     ('0118', 1910): 'Formed from part of Egg Harbor Township in 1905.',
@@ -115,40 +122,67 @@ BOUNDARY_NOTES = {
     ('0202', 1910): 'Formed from part of Harrington Township in 1903.',
     ('0205', 1910): 'Bergen Township joined the borough after 1900.',
     ('0219', 1910): 'Formed from Ridgefield Township in 1904.',
-    ('0220', 1930): 'Formed from part of Franklin Township in 1922.',
     ('0226', 1910): 'Formed from part of Harrington Township in 1904.',
     ('0228', 1910): 'Formed from part of Orvil Township in 1908.',
-    ('0230', 1920): 'Part of the borough became part of Teterboro after 1910.',
+    ('0220', 1930): 'Formed from part of Franklin Township in 1922.',
     ('0233', 1910): 'Ramsey was formed from part of the town in 1908.',
-    ('0235', 1930): 'Part of Franklin Township, now Wyckoff, joined the borough in 1920.',
     ('0237', 1910): 'Formed from part of Lodi Township in 1910.',
+    ('0230', 1920): 'Part of the borough became part of Teterboro after 1910.',
     ('0237', 1920): 'Part of the borough became part of Teterboro after 1910.',
+    ('0235', 1930): 'Part of Franklin Township, now Wyckoff, joined the borough in 1920.',
     ('0240', 1910): 'Several boroughs, including Alpine and Haworth, were formed from the township after 1900.',
+    ('0248', 1910): 'Formed from part of Hohokus Township in 1908.',
     ('0240', 1920): 'Formed from what was left of Harrington Township after 1910.',
     ('0240', 1930): 'Rockleigh was formed from part of the borough in 1923.',
     ('0246', 1930): 'Formed from part of Midland Township, now Rochelle Park, in 1922.',
-    ('0248', 1910): 'Formed from part of Hohokus Township in 1908.',
     ('0248', 1930): 'Part of the borough joined Saddle River in 1925.',
     ('0253', 1910): 'Formed from part of Washington Township in 1906.',
     ('0255', 1930): 'Formed from part of Northvale in 1923.',
+    ('0254', 1930): 'Paramus was formed from part of the town in 1922.',
+    ('0258', 1930): 'Parts of Ramsey and Waldwick joined the borough in 1925.',
     ('0262', 1920): 'Formed from parts of Little Ferry, Moonachie and Lodi Township after 1910.',
+    ('0312', 1930): 'Formed in 1924 from part of Beverly Township, now Delanco.',
+    ('0319', 1930): 'Moorestown was formed from part of the town in 1922.',
+    ('0325', 1910): 'North Hanover was formed from part of the town in 1905.',
+    ('0326', 1910): 'Formed from part of New Hanover Township in 1905.',
+    ('0325', 1920): 'Includes 5,018 people at Camp Dix. Part of Wrightstown was formed from the town after 1910.',
+    ('0326', 1920): 'Part of Wrightstown was formed from the town after 1910.',
     ('0322', 1930): 'Formed from part of Chester Township in 1922.',
+    ('0332', 1910): 'Part of Tabernacle was formed from the town in 1901.',
+    ('0333', 1910): 'Part of Tabernacle was formed from the town in 1901.',
+    ('0339', 1910): 'Part of Tabernacle was formed from the town in 1901.',
+    ('0406', 1910): 'Formed from part of Waterford Township in 1910.',
+    ('0403', 1920): 'Formed from part of Centre Township after 1910.',
+    ('0405', 1930): 'Formed from part of Berlin Township in 1927.',
+    ('0406', 1930): 'Berlin Borough was formed from part of the town in 1927.',
     ('0402', 1950): 'Formed from part of Audubon in 1947.',
+    ('0418', 1910): 'Formed from part of Haddon Township in 1904.',
     ('0412', 1930): 'Part of the borough joined Haddon Township in 1924.',
     ('0417', 1930): 'Part of Centre Township joined the borough in 1926.',
-    ('0418', 1910): 'Formed from part of Haddon Township in 1904.',
     ('0418', 1930): 'Part of Centre Township joined the borough in 1925.',
+    ('0413', 1930): 'Formed from part of Voorhees Township in 1924.',
+    ('0420', 1920): 'Formed from part of Clementon Township after 1910.',
     ('0434', 1930): 'Gibbsboro was formed from part of the town in 1924.',
+    ('0431', 1930): 'Formed from part of Clementon Township in 1929.',
     ('0505', 1910): 'Wildwood Crest was formed from part of the town in 1910.',
+    ('0504', 1910): 'Woodbine was formed from part of the town in 1903.',
+    ('0506', 1920): 'Stone Harbor was formed from part of the town after 1910.',
     ('0508', 1930): 'Part of Upper Township joined the city in 1929.',
-    ('0510', 1920): 'Formed from part of Middle Township after 1910.',
-    ('0511', 1930): 'Part of the town joined Ocean City in 1929.',
-    ('0513', 1930): 'Formed from part of Middle Township in 1920.',
+    ('0506', 1930): 'West Wildwood was formed from part of the town in 1920, and more of the town joined it in 1926.',
     ('0514', 1900): 'The counts of Holly Beach and Wildwood boroughs, which became the city after 1910.',
     ('0514', 1910): 'The counts of Holly Beach and Wildwood boroughs, which became the city after 1910.',
     ('0515', 1910): 'Formed from part of Lower Township in 1910.',
     ('0516', 1910): 'Formed from part of Dennis Township in 1903.',
+    ('0510', 1920): 'Formed from part of Middle Township after 1910.',
+    ('0511', 1930): 'Part of the town joined Ocean City in 1929.',
+    ('0513', 1930): 'Formed from part of Middle Township in 1920.',
+    ('0614', 1900): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
+    ('0614', 1910): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
+    ('0614', 1920): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
     ('0611', 1930): 'Formed from parts of Hopewell and Stow Creek townships after 1920.',
+    ('0614', 1930): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
+    ('0614', 1940): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
+    ('0614', 1950): 'The counts of Vineland Borough and Landis Township, which merged into the city in 1952.',
     ('0706', 1910): 'Formed from part of Caldwell Township in 1902.',
     ('0710', 1910): 'Roseland was formed from part of the town in 1908.',
     ('0714', 1910): 'Part of Clinton Township joined the city in 1902, and Vailsburg in 1905.',
@@ -158,43 +192,43 @@ BOUNDARY_NOTES = {
     ('1114', 2020): 'Princeton Borough and Princeton Township merged in 2013, so earlier censuses did not count the '
     'town as a whole.',
     ('1201', 1910): 'Formed from part of Woodbridge in 1906.',
-    ('1202', 1920): 'Plainsboro was formed partly from the town after 1910.',
     ('1204', 1910): 'Spotswood was formed from part of the town in 1908, and part joined Milltown in 1902.',
     ('1205', 1910): 'Highland Park was formed from part of the town in 1905.',
     ('1207', 1910): 'Formed from part of what is now Edison in 1905.',
+    ('1202', 1920): 'Plainsboro was formed partly from the town after 1910.',
     ('1211', 1920): 'Formed from part of Piscataway after 1910.',
     ('1217', 1920): 'Middlesex Borough was formed from part of the town after 1910.',
-    ('1217', 1930): 'South Plainfield was formed from part of the town in 1926.',
     ('1218', 1920): 'Formed from parts of Cranbury and South Brunswick after 1910.',
-    ('1221', 1920): 'Plainsboro was formed partly from the town after 1910.',
-    ('1222', 1930): 'Formed from part of Piscataway in 1926.',
+    ('1217', 1930): 'South Plainfield was formed from part of the town in 1926.',
     ('1224', 1910): 'Formed from part of East Brunswick in 1908.',
     ('1225', 1910): 'Carteret, then called Roosevelt, was formed from part of the town in 1906.',
+    ('1221', 1920): 'Plainsboro was formed partly from the town after 1910.',
+    ('1222', 1930): 'Formed from part of Piscataway in 1926.',
     ('1303', 1910): 'Part of Neptune Township joined the city in 1907.',
     ('1305', 1910): 'Formed from part of Neptune Township in 1900.',
     ('1313', 1920): 'Formed from part of Shrewsbury Township after 1910.',
+    ('1325', 1910): 'Part of Ocean Township joined the city in 1904.',
     ('1323', 1930): 'Formed from part of Shrewsbury Township in 1923.',
     ('1324', 1960): 'Formed from part of Ocean Township in 1958.',
-    ('1325', 1910): 'Part of Ocean Township joined the city in 1904.',
     ('1333', 1910): 'Formed from part of Ocean Township in 1906.',
     ('1334', 1910): 'Avon was formed from part of the town in 1900, and part joined Asbury Park in 1907.',
     ('1342', 1910): 'Formed from part of Shrewsbury Township in 1907.',
+    ('1348', 1910): 'North Spring Lake joined the borough in 1903.',
     ('1344', 1920): 'Formed from part of Wall Township after 1910.',
     ('1347', 1930): 'Formed from part of Wall Township in 1924.',
-    ('1348', 1910): 'North Spring Lake joined the borough in 1903.',
     ('1407', 1940): 'Chester Borough was formed from part of the town in 1930.',
     ('1419', 1910): 'Mendham Borough was formed from part of the town in 1906.',
     ('1425', 1930): 'Formed from parts of Boonton and Hanover townships in 1924.',
     ('1501', 1910): 'Formed from part of Long Beach Township in 1904.',
     ('1505', 1920): 'Beachwood, Ocean Gate and part of Seaside Heights were formed from the town after 1910.',
-    ('1505', 1930): 'Pine Beach was formed from part of the town in 1925, and South Toms River in 1927.',
-    ('1505', 1970): 'Includes the former Island Beach Borough, which earlier censuses counted on its own.',
     ('1506', 1920): 'Mantoloking was formed from part of the town after 1910.',
-    ('1506', 1930): 'Point Pleasant was formed from part of the town in 1920.',
     ('1507', 1920): 'Part of Seaside Heights was formed from the town after 1910.',
+    ('1505', 1930): 'Pine Beach was formed from part of the town in 1925, and South Toms River in 1927.',
+    ('1506', 1930): 'Point Pleasant was formed from part of the town in 1920.',
+    ('1505', 1970): 'Includes the former Island Beach Borough, which earlier censuses counted on its own.',
     ('1517', 1910): 'Barnegat City, now Barnegat Light, was formed from part of the town in 1904.',
-    ('1517', 1930): 'Ship Bottom was formed from part of the town in 1925.',
     ('1519', 1920): 'Formed from part of Brick Township after 1910.',
+    ('1517', 1930): 'Ship Bottom was formed from part of the town in 1925.',
     ('1521', 1920): 'Formed from part of Berkeley Township after 1910.',
     ('1526', 1920): 'Formed from parts of Berkeley and Dover townships after 1910.',
     ('1528', 1930): 'Formed from part of Long Beach Township in 1925.',
@@ -214,11 +248,17 @@ def read_scanned_counts(town: CoveredTown) -> dict[int, int]:
     if town.code in FORMED_AFTER_SCANS:
         return {}
 
-    name = SCANNED_NAMES.get(town.code, town.full_name).lower()
+    names = MERGED_PLACES.get(town.code, (SCANNED_NAMES.get(town.code, town.full_name),))
     with SCANNED_COUNTS.open(newline='') as file:
-        [row] = [row for row in csv.DictReader(file) if row['county'] == town.county and row['place'].lower() == name]
+        counts = {row['place'].lower(): row for row in csv.DictReader(file) if row['county'] == town.county}
 
-    return {year: int(row[str(year)]) for year in (1900, 1910, 1920, 1930) if row[str(year)]}
+    places = [counts[name.lower()] for name in names]
+
+    return {
+        year: sum(int(place[str(year)]) for place in places)
+        for year in (1900, 1910, 1920, 1930)
+        if all(place[str(year)] for place in places)
+    }
 
 
 def read_trends_counts(pages: str, town: CoveredTown) -> dict[int, int]:

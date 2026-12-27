@@ -1,0 +1,23 @@
+{
+  "id": "palmyra-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Palmyra Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Palmyra Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0327"
+  },
+  "originalUrl": "https://boroughofpalmyra.com/Documents/Departments/Finance/Finance%20Documents/Annual%20Budgets/2024-adopted-budget.pdf?t=202502101113540",
+  "foundAt": "https://boroughofpalmyra.com/departments/finance/finance_documents.php",
+  "recipe": "towns/palmyra-borough",
+  "versions": [
+    {
+      "sha256": "999f1b0b9c1ece2264e48fe0aab2129c1638634cd18fc1a695f4095d808e1466",
+      "bytes": 859122,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:21Z",
+      "etag": "\"306cad6d97bdb1:0\"",
+      "lastModified": "2025-02-10T16:29:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

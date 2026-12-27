@@ -1,0 +1,23 @@
+{
+  "id": "rochelle-park-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Rochelle Park Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Rochelle Park Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0254"
+  },
+  "originalUrl": "https://www.rochelleparknj.gov/media/Imported%20-%20rochelleparknj.gov%20-%202026-09-30/Finance/0254_afs_2025.pdf",
+  "foundAt": "https://www.rochelleparknj.gov/departments/Finance",
+  "recipe": "towns/rochelle-park-township",
+  "versions": [
+    {
+      "sha256": "c750201d041ffda47500aed7af62bd8f6e4a589c0a9c89b55ac0319057db4e77",
+      "bytes": 509495,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:48Z",
+      "etag": "W/\"06bdac8e40cbce8d849c6aea3db461cf\"",
+      "lastModified": "2026-09-30T21:52:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "chesilhurst-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Chesilhurst Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Chesilhurst Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0410"
+  },
+  "originalUrl": "https://chesilhurstboro.org/wp-content/uploads/2024/07/0410_certifiedadoptbudget_2024.pdf",
+  "foundAt": "https://chesilhurstboro.org/public-records/",
+  "recipe": "towns/chesilhurst-borough",
+  "versions": [
+    {
+      "sha256": "c703c4825ab841ecbe18b09ab1a1c5b222ed95ace10d5e1c1f2c5ca80596d6c7",
+      "bytes": 675190,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:41Z",
+      "etag": "\"66a25574-a4d76\"",
+      "lastModified": "2024-07-25T13:39:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

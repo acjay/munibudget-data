@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/berlin-borough",
+  "title": "Berlin Borough school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0405"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_0330.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "091e8e3b33f633d8af348b6e258ae282f5791ff46aa9e0ec79244872ccfdda53",
+      "bytes": 299239,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:10Z",
+      "etag": "\"490e7-68e80dcb\"",
+      "lastModified": "2025-10-09T19:32:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

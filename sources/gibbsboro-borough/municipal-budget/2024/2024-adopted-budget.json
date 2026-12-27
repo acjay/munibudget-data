@@ -1,0 +1,23 @@
+{
+  "id": "gibbsboro-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Gibbsboro Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Gibbsboro Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0413"
+  },
+  "originalUrl": "https://gibbsborotownhall.com/wp-content/uploads/2024/10/0413_adoptBudget_2024.pdf",
+  "foundAt": "https://gibbsborotownhall.com/budget/",
+  "recipe": "towns/gibbsboro-borough",
+  "versions": [
+    {
+      "sha256": "bd276bac55d3ac3875273bc22c2219d51c8d04a4533dc5cb13eb1033fb94e9a3",
+      "bytes": 347027,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:35Z",
+      "etag": "\"6a821665-54b93\"",
+      "lastModified": "2026-08-16T19:58:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "downe-township/municipal-budget/2026/2026-introduced-budget",
+  "title": "Downe Township municipal budget, 2026 (2026 Introduced Budget)",
+  "publisher": "Downe Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0604"
+  },
+  "originalUrl": "https://downetwpnj.org/wp-content/uploads/docs/finance/Township-Budgets/BUDGET-2026-INTRODUCED.pdf",
+  "foundAt": "https://downetwpnj.org/departments/finance/?eeFolder=finance/Township-Budgets&eeFront=1&eeListID=1&ee=1",
+  "recipe": "towns/downe-township",
+  "versions": [
+    {
+      "sha256": "34c4c45d76146cc49bf19bb28e429eca494548ad557e83d994e17081e1a98978",
+      "bytes": 1199179,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:40Z",
+      "etag": "\"69fddab0-124c4b\"",
+      "lastModified": "2026-05-08T12:44:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

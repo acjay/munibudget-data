@@ -1,0 +1,23 @@
+{
+  "id": "shamong-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Shamong Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Shamong Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0332"
+  },
+  "originalUrl": "https://www.shamong.net/2024%20Shamong%20Municipal%20Budget_Adopted%207-9-24.pdf?t=202409051456300",
+  "foundAt": "https://www.shamong.net/department_contacts__hours/finance/index.php",
+  "recipe": "towns/shamong-township",
+  "versions": [
+    {
+      "sha256": "fce705210d7b398a1c097993201721bed3cc282aa266f69cf61740b8dab3e52f",
+      "bytes": 1227955,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:22Z",
+      "etag": "\"a873ae894791dc1:0\"",
+      "lastModified": "2026-01-29T17:48:55Z",
+      "origin": "fetched"
+    }
+  ]
+}

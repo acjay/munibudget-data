@@ -1,0 +1,23 @@
+{
+  "id": "edgewater-park-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Edgewater Park Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Edgewater Park Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0312"
+  },
+  "originalUrl": "https://edgewaterpark-nj.com/filestorage/173/360/362/364/2025_Budget_Adopted.pdf",
+  "foundAt": "https://edgewaterpark-nj.com/content/163/336/426.aspx",
+  "recipe": "towns/edgewater-park-township",
+  "versions": [
+    {
+      "sha256": "8cff7d53e263b154293173209939f590102c04f8d9b44a7abe6ec9d736c31cf6",
+      "bytes": 2697719,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:10Z",
+      "etag": "\"ebdf22547c0db1:0\"",
+      "lastModified": "2025-05-08T18:29:34Z",
+      "origin": "fetched"
+    }
+  ]
+}

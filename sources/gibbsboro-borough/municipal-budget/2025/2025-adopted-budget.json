@@ -1,0 +1,23 @@
+{
+  "id": "gibbsboro-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Gibbsboro Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Gibbsboro Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0413"
+  },
+  "originalUrl": "https://gibbsborotownhall.com/wp-content/uploads/2025/06/0413_adoptBudget_2025.pdf",
+  "foundAt": "https://gibbsborotownhall.com/budget/",
+  "recipe": "towns/gibbsboro-borough",
+  "versions": [
+    {
+      "sha256": "e26bf4bd4c14e74cb2aba5b3a9ecdf4606c7789610709963c8babca2eeb411bd",
+      "bytes": 775099,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:37Z",
+      "etag": "\"6a8216de-bd3bb\"",
+      "lastModified": "2026-08-16T20:00:30Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "vineland-city/municipal-budget/2026/2026-adopted-budget",
+  "title": "Vineland City municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Vineland City",
+  "covers": {
+    "year": "2026",
+    "towns": "0614"
+  },
+  "originalUrl": "https://www.vinelandcity.org/wp-content/uploads/2026/07/2026-Municipal-Budget-Adopted.pdf",
+  "foundAt": "https://www.vinelandcity.org/financial-information/",
+  "recipe": "towns/vineland-city",
+  "versions": [
+    {
+      "sha256": "d40440813db22d677610633b5c8eae96f7702cbd5553a441d74d9dcc5a999c1b",
+      "bytes": 1151768,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:20Z",
+      "lastModified": "2026-07-02T17:12:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

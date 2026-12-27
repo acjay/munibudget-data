@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/sterling",
+  "title": "Sterling school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0423,0431,0432"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_5035.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "673bb9bfe76135b3abbf57cf2136b2a4f2decf3190aefce520adb7930419b062",
+      "bytes": 303927,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:59Z",
+      "etag": "\"4a337-68e80dcf\"",
+      "lastModified": "2025-10-09T19:32:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/tenafly",
+  "title": "Tenafly school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0261"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_5160.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "f02c5c5b892fcaaaf51c172f4b0eb5f1d6851548001fb710dee4474921cc8999",
+      "bytes": 411593,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:48:01Z",
+      "etag": "\"647c9-68e80b1b\"",
+      "lastModified": "2025-10-09T19:20:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

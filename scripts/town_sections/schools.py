@@ -19,6 +19,9 @@ LEVY_ACCOUNTS = ('10-1210', '40-1210')
 # The start of the accounts for tuition that the district pays to others.
 TUITION_ACCOUNT = '11-000-100'
 
+# The account for the teaching in the district's own preschool.
+PRESCHOOL_ACCOUNT = '20-218-100-XXX'
+
 # The last grade, in the way that the directory writes the grades of a district, e.g. "PK-12".
 LAST_GRADE = '12'
 
@@ -32,6 +35,8 @@ SHARED_DISTRICT_LEVY = 'school_regional_consolidated_joint'
 SCHOOL_BUDGET_NAMES = {
     '0320': 'Medford Twp',
     '0324': 'Mt Laurel',
+    '0328': 'Pemberton Borough',
+    '0405': 'Berlin Boro',
     '0719': 'So Orange Vil Twp',
     '0808': 'Harrison',
     '1407': 'Chester T',
@@ -177,6 +182,9 @@ def notes_on_district(inputs: TownInputs, school: dict) -> dict:
             'The district runs no schools. It pays other districts tuition to teach its students, which is in '
             f'spending_lines ({TUITION_ACCOUNT}-XXX, {tuition}, with tuition for special education).'
         )
+        if any(line['account'] == PRESCHOOL_ACCOUNT for line in school['appropriation_lines']):
+            notes['no_schools_note'] += f' The only teaching it pays for itself is preschool ({PRESCHOOL_ACCOUNT}).'
+
         if inputs.regional_school:
             notes['no_schools_note'] += (
                 f' Older students go to the {inputs.regional_school["district"]}, which is in regional_school_district.'

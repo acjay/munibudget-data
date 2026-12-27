@@ -1,0 +1,23 @@
+{
+  "id": "somerdale-borough/audit/2025/2025-audit-report",
+  "title": "Somerdale Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Somerdale Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0431"
+  },
+  "originalUrl": "https://somerdale-nj.com/wp-content/uploads/2026/10/Somerdale_2025_Audit.pdf",
+  "foundAt": "https://somerdale-nj.com/departments/finance-department/municipal-budget/",
+  "recipe": "towns/somerdale-borough",
+  "versions": [
+    {
+      "sha256": "53b76f4cf04b6e2729b8ce8b506e39b11c53b0397e73c408c756abb4637055f1",
+      "bytes": 2762649,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:47Z",
+      "etag": "\"6ad7921e-2a2799\"",
+      "lastModified": "2026-10-20T16:09:02Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "berlin-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Berlin Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Berlin Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0406"
+  },
+  "originalUrl": "https://berlintwp.com/wp-content/uploads/2026/02/Berlin-Township-2025-Annual-Financial-Statement.pdf",
+  "foundAt": "https://berlintwp.com/finance-department/",
+  "recipe": "towns/berlin-township",
+  "versions": [
+    {
+      "sha256": "c1f3a94afcc8524e66853db59107208080d28dd116d24541a01dd2c5ce1a2913",
+      "bytes": 437600,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:17Z",
+      "etag": "\"69822e3a-6ad60\"",
+      "lastModified": "2026-02-03T17:19:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

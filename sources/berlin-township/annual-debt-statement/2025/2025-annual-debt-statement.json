@@ -1,0 +1,23 @@
+{
+  "id": "berlin-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Berlin Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Berlin Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0406"
+  },
+  "originalUrl": "https://berlintwp.com/wp-content/uploads/2026/02/Berlin-Township-2025-Annual-Debt-Statement.pdf",
+  "foundAt": "https://berlintwp.com/finance-department/",
+  "recipe": "towns/berlin-township",
+  "versions": [
+    {
+      "sha256": "b400b5ef64087989879254d738f4b91e42b62516a544342307944b3366463d7a",
+      "bytes": 282813,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:14Z",
+      "etag": "\"69822e38-450bd\"",
+      "lastModified": "2026-02-03T17:19:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

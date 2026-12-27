@@ -99,6 +99,15 @@ def test_a_code_on_a_heading_is_kept_for_the_lines_below() -> None:
         ({'label': 'Police Cars', 'section': '(C) Capital Improvements'}, 'capital'),
         ({'label': 'Borough of Metuchen Contract', 'section': 'Excluded from "CAPS"'}, 'other'),
         ({'label': 'Something Else'}, 'other'),
+        # A line's own name comes before the heading above it.
+        ({'fcoa': '31-456', 'label': 'Joint Sewer', 'parent': 'Free Public Library'}, 'publicWorks'),
+        ({'fcoa': '25-265', 'label': 'Fire - Salaries', 'parent': 'Department of Police and Fire'}, 'fireAndEms'),
+        ({'label': 'General Liability', 'parent': 'Free Public Library'}, 'insurance'),
+        ({'fcoa': '29-394', 'label': 'General Liability', 'parent': 'Free Public Library'}, 'library'),
+        ({'fcoa': '42-106', 'label': 'School Resource Officers', 'parent': 'Police'}, 'police'),
+        ({'label': 'CAP Waiver - Communications', 'parent': 'Free Public Library'}, 'other'),
+        ({'fcoa': '25-240', 'label': 'American Rescue Plan', 'parent': 'Police'}, 'police'),
+        ({'fcoa': '29-410', 'label': 'School Purposes, Items (I) and (J)'}, 'other'),
     ],
 )
 def test_appropriation_categories(changes: dict, category: str) -> None:

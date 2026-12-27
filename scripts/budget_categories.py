@@ -16,6 +16,18 @@ GRANT = re.compile(
 
 COURT = re.compile(r'COURT|DEFENDER|PROSECUTOR')
 
+# The start of a label, in capitals, that says only what kind of expense a line is, or ends its heading's text. Whose
+# expense it is, the heading above the line says.
+EXPENSE_KIND = re.compile(
+    r'[\W\d]*(?:SAL\w* *(?:AND|&|/|$)|SALAR|S *[&/] *W\b|WAGES|OTHER EXP|O\.? *[/&]? *E\b|MISC|CONTRACT|\(|$)'
+)
+
+# The group of codes for education and libraries. A library's own insurance and salaries can have one.
+EDUCATION_GROUP = '29'
+
+# Extra spending that the state let a town make. Several towns list it by department below an unrelated line.
+CAP_WAIVER = 'CAP WAIVER'
+
 
 @dataclass(frozen=True)
 class Choice:
@@ -35,7 +47,7 @@ class Rule:
     codes: frozenset[str] = frozenset()
     groups: frozenset[str] = frozenset()
 
-    # Searched for in the line's label and heading, in capitals.
+    # Searched for in the line's label, or its label and heading, in capitals.
     pattern: re.Pattern | None = None
 
     # What keeps the rule from fitting: a pattern in the same text, or not being in this group.
@@ -88,9 +100,13 @@ APPROPRIATION_RULES = (
         'pensions',
         'FCOA 36 statutory pension and social-security contributions',
         groups=('36',),
-        pattern=r'RETIREMENT|PENSION|SOCIAL SECURITY|PFRS|PERS\b',
+        pattern=r'RETIREMENT|PENSION|SOCIAL SECURITY|PFRS|\bPERS\b',
     ),
-    rule('insurance', 'FCOA 23 or insurance heading/label', pattern='INSURANCE'),
+    rule(
+        'insurance',
+        'FCOA 23 or insurance heading/label',
+        pattern=r"INSURANCE|\bINS CLAIM|WORKER'?S'? COMP|GENERAL LIABILITY|HEALTH BENEFIT|GROUP HEALTH",
+    ),
     rule(
         'police',
         'heading names the police department (court and public defender share FCOA 25-240 but are general government)',
@@ -112,7 +128,7 @@ APPROPRIATION_RULES = (
         'fireAndEms',
         'fire, fire safety, first aid, emergency management, length-of-service awards (LOSAP)',
         codes=('25-265', '25-252', '25-260'),
-        pattern=r'FIRE(?!WORKS)|FIRST AID|EMERGENCY MANAGEMENT|EMERGENCY MEDICAL|AMBULANCE|RESCUE|EMS\b|E\.M\.S|LOSAP'
+        pattern=r'FIRE(?!WORKS)|FIRST AID|EMERGENCY MANAGEMENT|EMERGENCY MEDICAL|AMBULANCE|RESCUE(?! PLAN)|\bEMS\b|E\.M\.S|LOSAP'
         '|LENGTH OF SERVICE',
     ),
     rule(
@@ -217,11 +233,19 @@ def is_grant_funded(line: BudgetLine, code: str, text: str) -> bool:
     return is_other_operation and GRANT.search(text) is not None
 
 
+def find_rule(code: str, text: str, section: str) -> Choice | None:
+    """The category that the first fitting rule gives a line with this code and text, if one fits."""
+    fitting = (candidate.choice for candidate in APPROPRIATION_RULES if candidate.fits(code, text, section))
+
+    return next(fitting, None)
+
+
 def categorize_appropriation(line: BudgetLine) -> Choice:
     """The category of an appropriation."""
     code = line.fcoa or line.parent_fcoa or ''
     section = line.section or ''
-    text = (f'{line.label} | {line.parent}' if line.parent else line.label).upper()
+    label = line.label.upper()
+    text = f'{label} | {line.parent.upper()}' if line.parent else label
 
     if is_grant_funded(line, code, text):
         return Choice('grantFundedPrograms', 'public and private programs offset by revenues (FCOA 40-999 block)')
@@ -232,6 +256,10 @@ def categorize_appropriation(line: BudgetLine) -> Choice:
     if section.upper().startswith('(D)'):
         return Choice('debtService', 'listed under (D) Municipal Debt Service on the budget form')
 
-    fitting = (candidate.choice for candidate in APPROPRIATION_RULES if candidate.fits(code, text, section))
+    # A heading can be for a department whose lines have ended, so a line that says what it is for goes by its own name.
+    is_named = not EXPENSE_KIND.match(label) and not code.startswith(EDUCATION_GROUP)
+    choice = find_rule(code, label if is_named else text, section)
+    if choice is None and not label.startswith(CAP_WAIVER):
+        choice = find_rule(code, text, section)
 
-    return next(fitting, Choice('other', 'no rule matched; named line kept'))
+    return choice or Choice('other', 'no rule matched; named line kept')

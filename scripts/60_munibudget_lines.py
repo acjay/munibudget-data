@@ -11,6 +11,7 @@ account code has none.
 """
 
 import argparse
+import itertools
 import json
 import re
 import subprocess
@@ -329,11 +330,27 @@ def read_page(lines: list[str], page: int, kind: PageKind, column: Column, is_sc
         )
 
 
+def join_split_sheets(pages: list[list[str]], is_scan: bool) -> list[list[str]]:
+    """The pages' lines, with the end of a sheet that was printed on two pages moved to the first of them.
+
+    Trenton's 2024 budget is printed so. The first page has the sheet's title but not its number, which every sheet ends
+    with, and the page after it has the number but no title. The lines that move are recorded under the first page.
+    """
+    joined = [list(lines) for lines in pages]
+    for first, second in itertools.pairwise(joined):
+        is_cut_off = find_page_kind(first, is_scan) and not find_sheet(first)
+        if is_cut_off and find_sheet(second) and not find_page_kind(second, is_scan):
+            first += second
+            second.clear()
+
+    return joined
+
+
 def read_budget(text: str, name: str, year: int, is_scan: bool) -> BudgetLines:
     """Every line of a budget, from its text with a form feed between pages. `name` is the file it is from."""
     found = defaultdict(list)
-    for number, page in enumerate(text.split('\f'), start=1):
-        lines = page.split('\n')
+    pages = [page.split('\n') for page in text.split('\f')]
+    for number, lines in enumerate(join_split_sheets(pages, is_scan), start=1):
         kind = find_page_kind(lines, is_scan)
         column = find_column(lines, year)
         if kind and column:

@@ -137,6 +137,27 @@ def test_totals_and_repeated_lines_are_not_appropriations() -> None:
     assert totals == {'34-199': 900.0, '34-499': 1000.0}
 
 
+def test_keeps_a_line_that_a_page_lists_twice() -> None:
+    # Trenton's 2024 budget gives two equal amounts to the same program, and its total counts both.
+    matching = make_line(label='Neighborhood Preservation Program', fcoa='41-899', amount=25000.0)
+    appropriations, _ = builder.sort_appropriations([matching, matching])
+
+    assert len(appropriations) == 2
+
+
+def test_joins_a_sheet_printed_on_two_pages() -> None:
+    title = 'CURRENT FUND - APPROPRIATIONS'
+    whole = [title, 'Legal', 'Sheet 13']
+    pages = [whole, [title, 'Fire'], ['Police', 'Sheet 14'], ['Reserved']]
+
+    assert reader.join_split_sheets(pages, is_scan=False) == [
+        whole,
+        [title, 'Fire', 'Police', 'Sheet 14'],
+        [],
+        ['Reserved'],
+    ]
+
+
 def test_names_cranburys_other_expenses() -> None:
     appropriations, _ = builder.sort_appropriations(
         [make_line(label='POLICE S&W', fcoa='25-240'), make_line(label='OE', fcoa='25-240', amount=7.0)]

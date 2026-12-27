@@ -273,7 +273,6 @@ def name_other_expenses(line: BudgetLine, previous: BudgetLine | None) -> Budget
 def sort_appropriations(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, float]]:
     """The appropriations, and the printed totals by code."""
     appropriations, totals = [], {}
-    seen = set()
     previous = None
     for line in lines:
         if is_appropriation_total(line):
@@ -292,13 +291,7 @@ def sort_appropriations(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[s
             continue
 
         previous = name_other_expenses(line, previous)
-        appropriation = describe_appropriation(previous)
-
-        # A page can print the same line twice.
-        identity = tuple(appropriation[name] for name in ('fcoa', 'label_in_source', 'amount', 'source_page'))
-        if identity not in seen:
-            seen.add(identity)
-            appropriations.append(appropriation)
+        appropriations.append(describe_appropriation(previous))
 
     return appropriations, totals
 

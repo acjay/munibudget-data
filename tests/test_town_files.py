@@ -14,6 +14,11 @@ from town_summary import debt_from_statement
 TOWNS = {path.name.split('-latest-')[0]: json.loads(path.read_text()) for path in ROOT.glob('data/munibudget/*.json')}
 
 
+# How much less than its printed total a budget's lines add up to, by town, section and year, where the budget itself
+# leaves lines out. Montclair's revenue pages leave out five grants that its spending pages list (docs/gaps.md, G-53).
+LINES_NOT_PRINTED = {('Montclair', 'budget_revenues', 2025): 779474.31}
+
+
 def test_every_covered_town_has_a_file() -> None:
     codes = {town['town']['dlgs_code'] for town in TOWNS.values()}
     assert codes == set(read_covered_towns(ROOT))
@@ -35,7 +40,8 @@ def test_every_budget_balances(name: str) -> None:
         budgets = [TOWNS[name][section], *TOWNS[name][section]['other_years'].values()]
         for budget in budgets:
             if budget.get('lines'):
-                total = sum(line['amount'] for line in budget['lines'])
+                not_printed = LINES_NOT_PRINTED.get((name, section, budget['year']), 0)
+                total = sum(line['amount'] for line in budget['lines']) + not_printed
                 assert total == pytest.approx(budget['printed_totals'][printed_total], abs=1)
 
 

@@ -1,0 +1,20 @@
+{
+  "id": "scotch-plains-township/municipal-budget/2026/2026-municipal-budget-template",
+  "title": "Scotch Plains Township municipal budget, 2026 (2026 Municipal Budget Template)",
+  "publisher": "Scotch Plains Township",
+  "covers": {
+    "year": "2026",
+    "towns": "2016"
+  },
+  "originalUrl": "https://www.scotchplainsnj.gov/",
+  "recipe": "towns/scotch-plains-township",
+  "versions": [
+    {
+      "sha256": "3d10cff072605592999eee507106df72be52b9528f8f1cce3263a5623aa957f8",
+      "bytes": 2055757,
+      "mediaType": "application/vnd.ms-excel.sheet.macroEnabled.12",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

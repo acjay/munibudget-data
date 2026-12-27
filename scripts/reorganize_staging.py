@@ -221,6 +221,13 @@ SERIES_TITLES = {
     'user-friendly-budget': 'User-Friendly Budget',
 }
 
+# The words that name each series in the files of saved/36/.
+SAVED_SERIES = {
+    'municipal-budget': re.compile(r'budget', re.IGNORECASE),
+    'annual-debt-statement': re.compile(r'debt.statement|(?<![a-z])ads(?![a-z])', re.IGNORECASE),
+    'annual-financial-statement': re.compile(r'financial.statement|(?<![a-z])afs(?![a-z])', re.IGNORECASE),
+}
+
 # The towns of each collected school district that serves more than one, or whose name does not tell the town, by the state's district code.
 SHARED_DISTRICTS = {
     '0555': '1806,1816',  # Bridgewater-Raritan: Bridgewater and Raritan Borough
@@ -337,6 +344,17 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         is_budget = 'budget' in match['document'].lower()
         series = 'municipal-budget' if is_budget else 'annual-debt-statement'
         year = re.search(r'20\d\d', match['document'])[0]
+        label = match['document'].replace('_', ' ')
+        title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
+
+        return Source(slug(town_name), series, year, slug(match['document']), title, town_name, code)
+
+    if match := re.fullmatch(r'saved/36/(?P<town>[^/]+)/(?P<document>[^/]+)\.(?:pdf|xlsm)', path):
+        # Documents of towns in Essex and Union Counties, in a folder for each town.
+        code, town_name = towns[slug(match['town'])]
+        series = next(series for series, pattern in SAVED_SERIES.items() if pattern.search(match['document']))
+        # A name can start with the town's code, and Scotch Plains' is 2016.
+        year = re.search(r'20(?!16_)\d\d', match['document'])[0]
         label = match['document'].replace('_', ' ')
         title = f'{town_name} {SERIES_TITLES[series]}, {year} ({label})'
 
@@ -774,7 +792,7 @@ def write_records() -> None:
                 found_at=row['found_on'] or None,
                 original_unavailable=result.checked_at.date() if result.outcome == 'gone' else None,
                 recipe=f'towns/{source.publisher}'
-                if path.startswith(('town_', 'saved/12/', 'saved/54/'))
+                if path.startswith(('town_', 'saved/12/', 'saved/36/', 'saved/54/'))
                 else f'{source.publisher}/{source.series}',
                 versions=versions,
             )

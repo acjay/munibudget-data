@@ -674,5 +674,41 @@
     "net_debt_pct_of_basis": 0.802,
     "equalized_valuation_basis": 4932386458.0,
     "statement_date": "December 31, 2025"
+  },
+  "scotchplains_2025": {
+    "source_file": "saved/36/Scotch Plains/2025_ADS_Template.xlsm",
+    "found": true,
+    "source_page": 3,
+    "read_by": "copied from the statement's summary, in a workbook",
+    "rows": {
+      "school_local": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Sewer Utility": {
+        "gross_debt": 2039095.63,
+        "deduction": 2039095.63,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 28343000.0,
+        "deduction": 381529.23,
+        "net_debt": 27961470.77
+      },
+      "total": {
+        "gross_debt": 30382095.63,
+        "deduction": 2420624.86,
+        "net_debt": 27961470.77
+      }
+    },
+    "net_debt_pct_of_basis": 0.464,
+    "equalized_valuation_basis": 6023898646.0,
+    "statement_date": "December 31, 2025"
   }
 }

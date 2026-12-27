@@ -1,0 +1,20 @@
+{
+  "id": "montclair-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Montclair Township municipal budget, 2025 (2025-adopted-budget)",
+  "publisher": "Montclair Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0713"
+  },
+  "originalUrl": "https://www.montclairnjusa.org/",
+  "recipe": "towns/montclair-township",
+  "versions": [
+    {
+      "sha256": "5263ab2b8e56666a89f02bed5884f577832bd356761a307a3975e45b145ed2f0",
+      "bytes": 1379419,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "maplewood-township/municipal-budget/2025/2025-municipal-budget",
+  "title": "Maplewood Township municipal budget, 2025 (2025 Municipal Budget)",
+  "publisher": "Maplewood Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0711"
+  },
+  "originalUrl": "https://www.maplewoodnj.gov/",
+  "recipe": "towns/maplewood-township",
+  "versions": [
+    {
+      "sha256": "cfded84137579f5b075f9270f74c183021172b43e11408f23f4ac8e8a599a190",
+      "bytes": 1308633,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

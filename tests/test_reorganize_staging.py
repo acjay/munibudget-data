@@ -57,6 +57,22 @@ DOCUMENTS = {
         ),
         # The year is the one the table read in the document, not the one in its name.
         ('town_sayreville/2021/2021-ADS.pdf', 'sayreville-borough/annual-debt-statement/2022/2021-ads', '1219'),
+        # The first four digits are the town's code, not a year.
+        (
+            'saved/36/Scotch Plains/2016_certifiedadoptbudget_2024.pdf',
+            'scotch-plains-township/municipal-budget/2024/2016-certifiedadoptbudget-2024',
+            '2016',
+        ),
+        (
+            'saved/36/Scotch Plains/2025_ADS_Template.xlsm',
+            'scotch-plains-township/annual-debt-statement/2025/2025-ads-template',
+            '2016',
+        ),
+        (
+            'saved/36/Montclair/2025-afs-montclair.pdf',
+            'montclair-township/annual-financial-statement/2025/2025-afs-montclair',
+            '0713',
+        ),
         ('saved/54/2025-Voorhees-Audit.pdf', 'voorhees-township/audit/2025/2025-voorhees-audit', '0434'),
     ],
 )

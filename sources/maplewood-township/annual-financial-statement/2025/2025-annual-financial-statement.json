@@ -1,0 +1,20 @@
+{
+  "id": "maplewood-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Maplewood Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Maplewood Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0711"
+  },
+  "originalUrl": "https://www.maplewoodnj.gov/",
+  "recipe": "towns/maplewood-township",
+  "versions": [
+    {
+      "sha256": "e69f759e75690c709f128d5adde3dee00ad9f516c92d6963812cf0fc8e2582ba",
+      "bytes": 1302933,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-26",
+      "origin": "saved"
+    }
+  ]
+}

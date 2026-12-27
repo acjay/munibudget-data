@@ -3178,7 +3178,7 @@ TOWN_DOCUMENTS = {
     # Hamburg
     '1909': TownDocuments(
         budgets={
-            2024: Scan('town_hamburg/2024/2024_Adopted_Budget.pdf'),
+            2024: Scan('town_hamburg/2024/2024_Adopted_Budget.pdf', turn=90),
             2025: 'town_hamburg/2025/2025_Adopted_Budget.pdf',
             2026: 'town_hamburg/2026/2026_Adopted_Budget.pdf',
         },
@@ -3334,7 +3334,7 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: 'town_kenilworth/2024/2024_Adopted_Budget.pdf',
             2025: 'town_kenilworth/2025/2025_Adopted_Budget.pdf',
-            2026: Scan('town_kenilworth/2026/2026_Adopted_Budget.pdf'),
+            2026: Scan('town_kenilworth/2026/2026_Adopted_Budget.pdf', is_shaded=True),
         },
         surplus={
             2025: 'town_kenilworth/2025/2025_Annual_Financial_Statement.pdf',

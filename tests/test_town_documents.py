@@ -5,9 +5,11 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 from covered_towns import read_covered_towns
-from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, Scan, document_name
+from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, BudgetStage, Introduced, Scan, TownDocuments, document_name
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,7 +24,8 @@ def test_every_document_has_a_source_record() -> None:
         recorded = {row['staged_path'] for row in csv.DictReader(file)}
 
     for documents in TOWN_DOCUMENTS.values():
-        budgets = [budget.path if isinstance(budget, Scan) else budget for budget in documents.budgets.values()]
+        budgets = [documents.budget_document(year) for year in documents.budgets]
+        budgets = [budget.path if isinstance(budget, Scan) else budget for budget in budgets]
         statements = [*documents.surplus.values(), *documents.debt_statements.values()]
         assert {path for path in [*budgets, *statements] if path is not COPIED_BY_EYE} <= recorded
 
@@ -34,3 +37,33 @@ def test_every_statement_copied_by_eye_is_in_data_manual() -> None:
         for code, documents in TOWN_DOCUMENTS.items():
             for year, path in getattr(documents, field).items():
                 assert (document_name(towns[code].place, year) in copied) == (path is COPIED_BY_EYE), (code, year)
+
+
+def test_a_budget_is_adopted_unless_marked_as_introduced() -> None:
+    scan = Scan('introduced.pdf', turn=90)
+    documents = TownDocuments(budgets={2024: 'adopted.pdf', 2025: Introduced(scan)})
+
+    assert [documents.budget_stage(year) for year in documents.budgets] == [BudgetStage.ADOPTED, BudgetStage.INTRODUCED]
+    assert [documents.budget_document(year) for year in documents.budgets] == ['adopted.pdf', scan]
+
+
+INTRODUCED_BUDGETS = [
+    (code, year)
+    for code, documents in TOWN_DOCUMENTS.items()
+    for year in documents.budgets
+    if documents.budget_stage(year) is BudgetStage.INTRODUCED
+]
+
+
+@pytest.mark.parametrize(('code', 'year'), INTRODUCED_BUDGETS)
+def test_an_introduced_budget_has_the_final_levy(code: str, year: int) -> None:
+    """An introduced budget stands in for the adopted one only if the tax was not changed in between."""
+    towns = [json.loads(path.read_text()) for path in ROOT.glob('data/munibudget/*.json')]
+    town = next(town for town in towns if town['town']['dlgs_code'] == code)
+    levy_check = next(check for check in town['checks'] if check['name'].startswith(f'levy {year}: municipal purpose'))
+    sections = [town['budget_revenues'], town['budget_appropriations']]
+    budgets = [section if section['year'] == year else section['other_years'][str(year)] for section in sections]
+
+    assert levy_check['result'] == 'passed'
+    assert [budget['stage'] for budget in budgets] == [BudgetStage.INTRODUCED] * 2
+    assert all('not as adopted' in budget['stage_note'] for budget in budgets)

@@ -1,0 +1,21 @@
+{
+  "id": "westfield-town/municipal-budget/2025/2025-introduced-budget",
+  "title": "Westfield Town municipal budget, 2025 (2025 Introduced Budget)",
+  "publisher": "Westfield Town",
+  "covers": {
+    "year": "2025",
+    "towns": "2020"
+  },
+  "originalUrl": "https://www.westfieldnj.gov/DocumentCenter/View/8478/2025-Introduced-Budget",
+  "foundAt": "https://www.westfieldnj.gov/2108/2025-Westfield-Municipal-Budget",
+  "recipe": "towns/westfield-town",
+  "versions": [
+    {
+      "sha256": "25bef551897c94c84e658c216cebe92602f426f82cdf1ff569bedcb7a00c88e0",
+      "bytes": 251867,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T00:34:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

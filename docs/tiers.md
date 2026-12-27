@@ -24,7 +24,7 @@ New Jersey agencies use two different 4-digit municipal codes that agree for som
 
 ## Tiers 2-5 (from the brief; Tier 2 collected 2026-12-22, see report section 10; Tier 3 collected 2026-12-23, see report section 11; Tier 4 collected 2026-12-26; Tiers 5-6 not yet collected)
 
-Tier 3 status (2026-12-26): every town has a file in `data/munibudget/`, and 18 of the 19 have their own 2025 budget in it. `docs/gaps.md`, G-53, says what the others lack.
+Tier 3 status (2026-12-26): every town has a file in `data/munibudget/`, and all 19 have their own 2025 budget in it, Westfield's as introduced. `docs/gaps.md`, G-53, says what the others lack.
 
 Tier 4 status (2026-12-26): every town has a file, and 10 of the 11 have their own 2025 budget in it. `docs/gaps.md`, G-61, says what the others lack. Only the documents that their files use were collected, for 2024 to 2026.
 

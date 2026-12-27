@@ -59,7 +59,7 @@ class TownInputs:
     # The town's part of its county's levy (69_county_share.py).
     county_shares: dict[int, dict]
 
-    # Adopted budgets, line by line (61_munibudget_build.py).
+    # Budgets, line by line (61_munibudget_build.py).
     budgets: dict[int, dict]
 
     # The Census's American Community Survey (63_acs_towns.py).

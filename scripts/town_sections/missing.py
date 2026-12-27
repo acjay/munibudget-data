@@ -1,6 +1,6 @@
 """The `missing_from_this_draft` section: what a town's file lacks, what was tried, and what to try next."""
 
-from town_documents import document_name
+from town_documents import BudgetStage, document_name
 
 from town_sections.condominiums import condominium_problem
 from town_sections.inputs import SITE_YEAR, TownInputs
@@ -9,14 +9,12 @@ from town_sections.surplus import WOODBRIDGE
 
 # Why each town without a budget for SITE_YEAR has none, by code.
 BUDGET_GAPS = {
-    '0412': "the borough's website has only the budget as introduced in February 2025, not as adopted",
-    '2020': 'the budgets collected are as introduced, not as adopted',
+    '0412': "the borough's website has only the budget as introduced in February 2025, and its tax was cut before adoption",
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
     '1207': 'the adopted budgets collected are scanned, and could not be read line by line',
     '1217': "the town's documents for 2025 have only a summary with no budget lines, so its 2026 budget is in "
     'other_years',
     '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
-    '1224': "the borough's website has only the budget as introduced in May 2025, not as adopted",
 }
 
 
@@ -67,6 +65,14 @@ def missing_items(inputs: TownInputs, surplus: dict[int, dict]) -> list[dict]:
                 f'{SITE_YEAR} municipal budget by line',
                 BUDGET_GAPS.get(inputs.town.code, "the town's own documents have not been read yet"),
                 'see docs/gaps.md',
+            )
+        )
+    elif inputs.documents.budget_stage(SITE_YEAR) is BudgetStage.INTRODUCED:
+        items.append(
+            missing_item(
+                f'{SITE_YEAR} municipal budget as adopted',
+                "the town's website has it only as introduced, so that is the one used here",
+                'ask the municipal clerk for the adopted budget',
             )
         )
 

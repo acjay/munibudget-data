@@ -36,12 +36,13 @@ def run(script: str, *arguments: str | Path) -> None:
 
 
 def read_budget(name: str, year: int, budget: str | Scan) -> None:
-    """Read one adopted budget into its lines, by way of a text file if it is a scan."""
+    """Read one budget into its lines, by way of a text file if it is a scan."""
     if isinstance(budget, Scan):
         path = budget.path
         readable = SCANS / f'{name}.txt'
         turn = ['--turn', str(budget.turn)] if budget.turn else []
-        run('59_read_scanned_budget.py', RAW / path, readable, *turn)
+        shaded = ['--shaded'] if budget.is_shaded else []
+        run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded)
     else:
         path = budget
         readable = RAW / path
@@ -61,8 +62,8 @@ def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     SCANS.mkdir(parents=True, exist_ok=True)
 
-    for year, budget in documents.budgets.items():
-        read_budget(document_name(place, year), year, budget)
+    for year in documents.budgets:
+        read_budget(document_name(place, year), year, documents.budget_document(year))
 
     for year, path in documents.surplus.items():
         if path is not COPIED_BY_EYE and code != READ_BY_ASSEMBLER:

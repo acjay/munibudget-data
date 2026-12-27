@@ -30,6 +30,19 @@ def test_grid_lines_are_cleared_and_letters_kept() -> None:
     assert cleared[115, 55] == 0
 
 
+def test_shading_is_cleared_and_letters_kept() -> None:
+    page = np.full((60, 60), 190, dtype=np.uint8)
+    page[20:40, 20:26] = 20
+
+    # A speck of the kind that a scanner makes of grey.
+    page[50, 50] = 40
+
+    cleared = np.asarray(reader.without_shading(reader.Image.fromarray(page)))
+
+    assert cleared[5, 5] == cleared[50, 50] == 255
+    assert cleared[30, 23] == 0
+
+
 def test_amounts_line_up_on_the_right() -> None:
     rows = reader.lay_out(
         [

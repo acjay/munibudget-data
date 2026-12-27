@@ -1,9 +1,10 @@
 """A reader for scanned budgets: turns each page's image into text laid out as `pdftotext -layout` lays it out, so that
 60_munibudget_lines.py can read a scan as it reads other budgets.
 
-  python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90]
+  python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded]
 
---turn gives the degrees to turn each page counterclockwise, for a document scanned sideways.
+--turn gives the degrees to turn each page counterclockwise, for a document scanned sideways. --shaded clears the grey
+behind a table's cells, which a scanner turns into specks that hide the text.
 
 Each page is turned, straightened and cleared of the table's grid lines, then read with Tesseract, which misreads
 amounts that touch a line. A misread digit is still possible, so a budget read this way is used only if its lines add up
@@ -24,7 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 CORRECTIONS = Path(__file__).resolve().parent.parent / 'data' / 'manual' / 'scan_corrections.json'
 
@@ -32,6 +33,10 @@ DOTS_PER_INCH = 300
 
 # Darkness, of 255, above which a pixel counts as ink.
 INK = 110
+
+# On a shaded page, the darkness of 255 (white is 0) up to which a pixel is background, and from which it is full ink.
+SHADE = 105
+FULL_INK = 185
 
 # The shortest run of ink that is a grid line rather than part of a letter, in pixels at 300 dots an inch.
 LINE_LENGTH = 130
@@ -94,6 +99,14 @@ def slant(page: Image.Image) -> float:
 
     angles = np.arange(-STEEPEST_SLANT, STEEPEST_SLANT + SLANT_STEP, SLANT_STEP)
     return float(max(angles, key=sharpness))
+
+
+def without_shading(page: Image.Image) -> Image.Image:
+    """The page with its grey background painted white, and the specks in it smoothed away."""
+    darkness = 255 - np.asarray(page.filter(ImageFilter.MedianFilter(3))).astype(int)
+    ink = np.clip((darkness - SHADE) / (FULL_INK - SHADE), 0, 1)
+
+    return Image.fromarray((255 - ink * 255).astype(np.uint8))
 
 
 def long_runs(ink: np.ndarray) -> np.ndarray:
@@ -219,7 +232,7 @@ def corrections_for(scan: str) -> dict[int, list[dict]]:
     return by_page
 
 
-def read_page(pdf: str, number: int, turn: int) -> str:
+def read_page(pdf: str, number: int, turn: int, is_shaded: bool) -> str:
     """One page of the scan, as laid-out text."""
     # pdftoppm draws a page as an image (https://poppler.freedesktop.org/).
     drawn = subprocess.run(
@@ -228,6 +241,9 @@ def read_page(pdf: str, number: int, turn: int) -> str:
         check=True,
     ).stdout
     page = Image.open(io.BytesIO(drawn)).rotate(turn, expand=True, fillcolor=255)
+    if is_shaded:
+        page = without_shading(page)
+
     page = page.rotate(slant(page), fillcolor=255, resample=Image.Resampling.BICUBIC)
 
     return lay_out(read_words(Image.fromarray(without_grid_lines(np.asarray(page)))))
@@ -238,6 +254,7 @@ def main() -> None:
     parser.add_argument('scan')
     parser.add_argument('out')
     parser.add_argument('--turn', type=int, default=0)
+    parser.add_argument('--shaded', action='store_true')
     arguments = parser.parse_args()
 
     information = subprocess.run(['pdfinfo', arguments.scan], capture_output=True, check=True).stdout
@@ -245,7 +262,13 @@ def main() -> None:
 
     with concurrent.futures.ProcessPoolExecutor() as pool:
         numbers = range(1, page_count + 1)
-        texts = pool.map(read_page, [arguments.scan] * page_count, numbers, [arguments.turn] * page_count)
+        texts = pool.map(
+            read_page,
+            [arguments.scan] * page_count,
+            numbers,
+            [arguments.turn] * page_count,
+            [arguments.shaded] * page_count,
+        )
         corrections = corrections_for(arguments.scan)
         corrected = [correct(text, corrections.get(number, [])) for number, text in enumerate(texts, 1)]
         Path(arguments.out).write_text('\f'.join(corrected))

@@ -153,7 +153,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-47 The other 19 Middlesex County towns' files (Tier 2, 2026-12-26): what each lacks.** Their files in `data/munibudget/` have the same sections as Tier 1's, with `null` where nothing could be read.
 
-- _2025 budget by line_: missing for Carteret and Spotswood (G-24).
+- _2025 budget by line_: missing for Carteret (G-24). Spotswood's is as introduced on May 28, 2025, because the adopted one is not online. Its property tax is the final levy to the cent (`docs/methodology.md` 2.8).
 - _Debt statement_: not found for Cranbury, Monroe and Plainsboro, so their debt comes from the summary in their audits. Monroe's is for 2023, Dunellen's, Helmetta's, Jamesburg's and Spotswood's for 2024, and the others' for 2025. Those of Carteret, Middlesex, Milltown, South Amboy, South River and Spotswood are scans, read by eye into `data/manual/debt_statements.json`.
 - _Surplus at the start and end of 2025_: missing for Carteret, Old Bridge, Perth Amboy, South River and Spotswood, whose 2025 financial statements and audits were not collected. Where the statement is a scan, the figures were copied from the audit, or from the scan by eye, into `data/manual/surplus_statements.json`. North Brunswick's are for its fiscal year, July 2024 to June 2025.
 - _Condominiums_: `null` for Cranbury, North Brunswick, Plainsboro and South Brunswick. Their tax lists do not mark the units, or give each a lot of its own, so a count of none would be wrong.
@@ -169,9 +169,9 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-52 Cranbury's (1202) 2025 audit prints two figures for net debt.** Its debt summary says $19,260,376, and its borrowing power table $19,612,376. The state's User-Friendly Budget database has the second. The town's file uses the first, because the debt's parts add up to it and the printed percent (0.743%) matches it. To settle it: Cranbury's 2025 Annual Debt Statement.
 
-**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** All have their own debt figure and surplus for the end of 2025, and all but Westfield their own 2025 budget.
+**G-53 The 19 Tier 3 towns' files (2026-12-26): what each lacks.** All have their own debt figure and surplus for the end of 2025, and their own 2025 budget.
 
-- _2025 budget by line_: missing for Westfield, whose website has it only as introduced, not as adopted. A person saved the documents of Maplewood, Millburn, Montclair and Scotch Plains, under `saved/36/` in staging (G-30 and G-32).
+- _2025 budget by line_: Westfield's is as introduced, because its website does not have the adopted one. Its property tax is the final levy to the cent, and its total equals the state database's (`docs/methodology.md` 2.8). A person saved the documents of Maplewood, Millburn, Montclair and Scotch Plains, under `saved/36/` in staging (G-30 and G-32).
 - _Montclair's 2025 grants_: its adopted budget prints a total of $108,016,334.49 of revenue, but its revenue lines add up to $779,474.31 less, so two checks are marked as failed. The difference is exactly five grants that its spending pages list and its revenue pages leave out: USDA composting ($240,650.00), MCIA ($20,325.26), Safe and Secure 2025 ($27,591.67), FEMA Assistance to Firefighters ($160,789.09) and part of NJDOT's Glen Ridge Avenue cycle track ($330,118.29). The lines are kept as printed. One more line, `Partners For Health` ($7,500.00), is printed over another label, so the file has only part of its name (`Health Grant`).
 - _Scotch Plains' 2025 budget_: no PDF of it as adopted was saved. The file uses the workbook that makes the state's form, whose certification has only the date of introduction. It is taken as the adopted budget because its property tax is the final levy to the cent, and its 2026 budget repeats that figure for 2025. The PDF of the introduced budget has $300.00 more, and so does the state's database.
 - _Maplewood's 2026 budget_: saved, but not used, because it does not say when it was adopted.

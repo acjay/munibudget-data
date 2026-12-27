@@ -84,6 +84,9 @@ SCHOOL_CODE = re.compile(r'48-9|29-40[5-9]')
 # The law that keeps some judgments outside the cap. The form lists judgments twice, and names it on those.
 JUDGMENTS_OUTSIDE_CAP = '40A:4-45.3cc'
 
+# The operations outside the cap, where Orange lists the cost of its settlements with the code for judgments.
+OPERATIONS_OUTSIDE_CAP = re.compile(r'\(A\) Operations - Excluded')
+
 # The start of a label that is a total, e.g. "Total Operations", or "(A) Total" and "H) Subtotal" on appropriations.
 TOTAL_LABEL = re.compile(r'Total\b')
 
@@ -206,7 +209,9 @@ def is_inside_cap(line: BudgetLine) -> bool | None:
         return False
 
     if line.fcoa == JUDGMENTS:
-        return JUDGMENTS_OUTSIDE_CAP not in line.label
+        is_excluded_operation = OPERATIONS_OUTSIDE_CAP.match(line.section or '') is not None
+
+        return not is_excluded_operation and JUDGMENTS_OUTSIDE_CAP not in line.label
 
     section = (line.section or '').lower()
     if 'within' in section or 'statutory' in section:

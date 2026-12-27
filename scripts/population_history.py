@@ -1,11 +1,12 @@
 """Each covered town's population at every census since 1900, and in the latest yearly estimate.
 
 `read_population_history` gives the list that 70_munibudget_assemble.py puts in a town's file. Every figure is
-printed in one of five official documents, and none is worked out, except that Vineland's before 1940 and Union City's before 1930 add up two places:
+printed in one of six official documents, and none is worked out, except that Vineland's before 1940 and Union City's before 1930 add up two places:
 
 - 1900 to 1920: the 1920 census, volume 1, table 53.
 - 1930: the 1930 census, volume 1, table 4 of New Jersey.
-- 1940 to 2000: the state's "New Jersey Population Trends", table 6.
+- 1940 to 2000: the state's "New Jersey Population Trends", table 6. One count that it misprints comes from the
+  Census Bureau's report on New Jersey's 2000 census, table 5.
 - 2010 and 2020: the state's workbook of municipal estimates, which starts each decade with the census count.
 - The latest year: the Census Bureau's Population Estimates Program.
 
@@ -27,6 +28,7 @@ SCANNED_COUNTS = Path(__file__).parent.parent / 'data' / 'manual' / 'census_1900
 CENSUS_1920 = 'census_decennial/1920/41084484v1ch4.pdf'
 CENSUS_1930 = 'census_decennial/1930/03815512v1ch07.pdf'
 POPULATION_TRENDS = 'nj_labor/population-trends-2000/njsdcp3.pdf'
+CENSUS_2000 = 'census_decennial/2000/phc-3-32.pdf'
 STATE_ESTIMATES = 'nj_labor/municipal-estimates-2025/mcdest.xlsx'
 CENSUS_ESTIMATES = 'census_estimates/2025/sub-est2025_34.csv'
 
@@ -35,6 +37,12 @@ CENSUS_SHEETS = {2010: 'Mcd2020', 2020: 'Mcd2025'}
 
 # The summary level of a county subdivision, which is what a New Jersey municipality is to the Census Bureau.
 COUNTY_SUBDIVISION = '061'
+
+# Counts that the state's report misprints, with the count in table 5 of the Census Bureau's report on the 2000 census.
+# In a comparison of the counts for 2000 of 279 towns in the two reports, only this one differed.
+MISPRINTED_IN_TRENDS = {
+    ('1911', 2000): (6171, CENSUS_2000),
+}
 
 # What the scans call a town that was later renamed, or that is a village or town in them, or how they spell it.
 SCANNED_NAMES = {
@@ -62,6 +70,7 @@ SCANNED_NAMES = {
     '1501': 'Barnegat City borough',
     '1507': 'Dover township',
     '1528': 'Ship Bottom-Beach Arlington borough',
+    '1816': 'Raritan town',
     '2001': 'New Providence township',
 }
 
@@ -128,10 +137,30 @@ RENAMED = {
     '1507': ('Dover Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1528': ('Ship Bottom-Beach Arlington Borough', (1930,)),
     '1602': ('Acquackanonk Township', (1900, 1910)),
+    '1921': ('Deckertown Borough', (1900,)),
     '2001': ('New Providence Township', (1900, 1910, 1920, 1930, 1940)),
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('1532', 1910): 'Formed from part of Little Egg Harbor Township in 1902.',
+    ('1601', 1920): 'Formed from part of Pompton Township after 1910.',
+    ('1606', 1910): 'Formed from part of Manchester Township in 1901.',
+    ('1705', 1920): 'As corrected in 1930, when 39 people at the Salem County Almshouse were moved from Pilesgrove.',
+    ('1709', 1920): 'As corrected in 1930, when 39 people at the Salem County Almshouse were moved to Mannington.',
+    ('1811', 1930): 'Formed from part of Hillsborough Township in 1929.',
+    ('1821', 1930): 'Formed from part of North Plainfield Township in 1926.',
+    ('1904', 1910): 'Stanhope was formed from part of the town in 1904.',
+    ('1904', 1930): 'Part of the town joined Hopatcong in 1922.',
+    ('1906', 1920): 'Formed from part of Hardyston Township after 1910.',
+    ('1909', 1930): 'Formed from part of Hardyston Township in 1920.',
+    ('1911', 1920): 'Franklin was formed from part of the town after 1910.',
+    ('1911', 1930): 'Hamburg was formed from part of the town in 1920.',
+    ('1911', 2000): 'The state report prints 3,171. This is the count in the Census Bureau report.',
+    ('1915', 1930): 'Parts of Fredon and Andover townships joined the town in 1920 and 1927.',
+    ('1916', 1920): 'Formed from part of Sparta Township after 1910.',
+    ('1918', 1920): 'Ogdensburg was formed from part of the town after 1910.',
+    ('1919', 1910): 'Formed from part of Byram Township in 1904.',
+    ('2008', 1910): 'Formed from parts of Cranford and Union townships in 1907.',
     ('1339', 1920): 'Part of the town joined Keansburg, formed after 1910.',
     ('1339', 1930): 'Part of the town joined Keansburg in 1924, and Union Beach was formed from part of it in 1925.',
     ('1341', 1940): 'Formed from part of Millstone Township in 1937.',
@@ -413,6 +442,7 @@ def read_population_history(raw: Path, town: CoveredTown) -> list[Count]:
     counts = {
         **{year: (count, CENSUS_1920 if year <= 1920 else CENSUS_1930) for year, count in scanned.items()},
         **{year: (count, POPULATION_TRENDS) for year, count in printed.items()},
+        **{year: correction for (code, year), correction in MISPRINTED_IN_TRENDS.items() if code == town.code},
         **{year: (count, STATE_ESTIMATES) for year, count in read_workbook_counts(raw / STATE_ESTIMATES, town).items()},
     }
 

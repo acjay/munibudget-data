@@ -79,6 +79,7 @@ BOT_CHECKED = {
     'secaucusnj.gov',
     'springlakeboro.org',
     'teterboronj.org',
+    'watchungnj.gov',
     'www.alexandrianj.gov',
     'www.belmar.com',
     'www.bernardsville.gov',
@@ -91,6 +92,7 @@ BOT_CHECKED = {
     'www.secaucusnj.gov',
     'www.springlakeboro.org',
     'www.teterboronj.org',
+    'www.watchungnj.gov',
 }
 
 # Files a person uploaded after the download session. They are staged under this folder, not under STAGED, and
@@ -290,6 +292,7 @@ SHARED_TOWN_NAMES = {
     'washington-morris': ('1438', 'Washington Township (Morris)'),
     'lawrence-mercer': ('1107', 'Lawrence Township (Mercer)'),
     'hamilton-mercer': ('1103', 'Hamilton Township (Mercer)'),
+    'franklin-borough': ('1906', 'Franklin Borough (Sussex)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
 }
 
@@ -569,6 +572,11 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         title = f'Gazetteer, New Jersey county subdivisions, {match["year"]}'
 
         return statewide('census', CENSUS, 'gazetteer', match['year'], title, 'nj-county-subdivisions')
+
+    if path == 'census_decennial/2000/phc-3-32.pdf':
+        title = 'Census of 2000: population and housing unit counts, New Jersey'
+
+        return statewide('census', CENSUS, 'decennial-census', '2000', title, 'phc-3-32-new-jersey')
 
     if match := re.fullmatch(r'census_decennial/(?P<year>\d{4})/\w+\.pdf', path):
         title = f'Census of {match["year"]}, volume 1: population of counties by minor civil divisions, New Jersey'

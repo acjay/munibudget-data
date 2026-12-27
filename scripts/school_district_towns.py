@@ -26,6 +26,7 @@ OTHER_MEMBERS = {
     '1519': '4220',  # Mantoloking, in Point Pleasant Beach's
     '1812': '2170',  # Millstone, in Hillsborough's
     '1817': '3320',  # Rocky Hill, in Montgomery's
+    '1903': '1560',  # Branchville, in Frankford's
 }
 
 # Districts that run no schools, and pay others to teach all their students, by the town's code: each one's code and

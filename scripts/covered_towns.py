@@ -246,23 +246,53 @@ OTHER_TOWN_CODES = (
     '1527',  # Seaside Park
     '1528',  # Ship Bottom
     '1529',  # South Toms River
+    '1530',  # Stafford
     '1531',  # Surf City
+    '1532',  # Tuckerton
+    '1601',  # Bloomingdale
     '1602',  # Clifton
+    '1606',  # North Haledon
     '1607',  # Passaic
     '1608',  # Paterson
+    '1609',  # Pompton Lakes
     '1610',  # Prospect Park
+    '1615',  # West Milford
+    '1705',  # Mannington
     '1707',  # Penns Grove
+    '1709',  # Pilesgrove
+    '1710',  # Pittsgrove
     '1712',  # Salem
+    '1715',  # Woodstown
     '1803',  # Bernardsville
     '1806',  # Bridgewater
     '1808',  # Franklin Township, in Somerset County
+    '1811',  # Manville
     '1812',  # Millstone
+    '1816',  # Raritan Borough
     '1817',  # Rocky Hill
+    '1819',  # South Bound Brook
+    '1821',  # Watchung
     '1901',  # Andover
+    '1903',  # Branchville
+    '1904',  # Byram
+    '1905',  # Frankford
+    '1906',  # Franklin Borough, in Sussex County
+    '1909',  # Hamburg
+    '1911',  # Hardyston
+    '1915',  # Newton
+    '1916',  # Ogdensburg
+    '1918',  # Sparta
+    '1919',  # Stanhope
+    '1921',  # Sussex Borough
+    '1922',  # Vernon
     '1923',  # Walpack
+    '1924',  # Wantage
     '2001',  # Berkeley Heights
+    '2002',  # Clark
     '2003',  # Cranford
     '2004',  # Elizabeth
+    '2005',  # Fanwood
+    '2008',  # Kenilworth
     '2011',  # New Providence
     '2016',  # Scotch Plains
     '2018',  # Summit

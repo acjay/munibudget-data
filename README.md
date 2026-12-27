@@ -28,6 +28,21 @@ To change or add a town, edit those two lists, rebuild, and publish the rebuilt 
 
 `docs/gaps.md`, G-47, G-53, G-61 and G-65, say what each town lacks.
 
+### Notes for readers (`data_notes`)
+
+Each file has a `data_notes` list for the site to show: what is missing, older than other towns' figures, taken from another document, or odd in the source. `docs/gaps.md` has the same facts for whoever works on the data, with what was tried. Major notes come first. Each note has:
+
+| Field        | What it is                                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `topic`      | The part of the page it belongs to: `budget`, `property_tax`, `schools`, `debt`, `surplus`, `condominiums`, `population` or `income`                                      |
+| `kind`       | `missing`, `older_year`, `substitute` (from another document than usual), `sources_disagree`, `as_printed` (an oddity in the source, kept) or `context` (easy to misread) |
+| `importance` | `major` if a figure that the page leads with is missing, older or from another source, otherwise `minor`                                                                  |
+| `years`      | The years of the figures it is about, if it is about some years only                                                                                                      |
+| `text`       | One to three plain sentences, ready to show                                                                                                                               |
+| `gap`        | The entry of `docs/gaps.md` with the details, if there is one                                                                                                             |
+
+`town_sections/data_notes.py` works most of them out from the rest of the file, so they go away once the figure is found. The others are in `data/manual/town_notes.json`, by town code. **When a new entry in `docs/gaps.md` is something a reader should know, add a note there too.** Text for readers has no file names, account codes or links.
+
 ## The boundaries (`data/boundaries/`)
 
 `74_boundaries.py` writes every municipality's shape to `municipalities.geojson`, from the Census Bureau's boundary file. It needs pyshp (`pip install pyshp`).

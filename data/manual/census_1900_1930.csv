@@ -212,7 +212,7 @@ Cumberland,Vineland borough,4370,5282,6432,7556
 Essex,County total,359053,512886,652089,833513
 Essex,Belleville town,5907,9891,15660,26974
 Essex,Bloomfield town,9668,15070,22019,38077
-Essex,Caldwell borough,1367,2236,3993,5144
+Essex,Caldwell borough,1367,2236,3776,5144
 Essex,Caldwell township,1619,704,717,989
 Essex,Cedar Grove township,,2409,3181,4793
 Essex,East Orange city,21506,34371,50710,68020
@@ -223,7 +223,7 @@ Essex,Livingston township,1412,1025,1126,3476
 Essex,Millburn township,2837,3720,4633,8602
 Essex,Montclair town,13962,21550,28810,42017
 Essex,Newark city,246070,347469,414524,442337
-Essex,North Caldwell borough,297,595,466,1492
+Essex,North Caldwell borough,297,595,683,1492
 Essex,Nutley town,3682,6009,9421,20572
 Essex,Orange city,24141,29630,33268,35399
 Essex,Roseland borough,,486,609,1058
@@ -573,3 +573,27 @@ Union,Summit city,5302,7500,10174,14556
 Union,Union township,4315,3419,3962,16472
 Union,Westfield town,,6420,9063,15801
 Union,Westfield township,4328,,,
+Warren,County total,37781,43187,45057,49319
+Warren,Allamuchy township,588,642,556,684
+Warren,Alpha borough,,,2140,2374
+Warren,Belvidere town,1784,1764,1793,2073
+Warren,Blairstown township,1576,1718,1361,1416
+Warren,Franklin township,1280,1585,1457,1213
+Warren,Frelinghuysen township,797,1074,682,696
+Warren,Greenwich township,909,904,1050,1141
+Warren,Hackettstown town,2474,2715,2936,3038
+Warren,Hardwick township,400,405,352,331
+Warren,Harmony township,1080,1490,1444,1311
+Warren,Hope township,1144,1119,948,553
+Warren,Independence township,805,867,933,964
+Warren,Knowlton township,1210,1556,1073,1049
+Warren,Liberty township,,,,419
+Warren,Lopatcong township,1962,766,1050,1269
+Warren,Mansfield township,1324,1238,1133,1139
+Warren,Oxford township,3095,3444,2035,1723
+Warren,Pahaquarry township,257,205,128,80
+Warren,Phillipsburg town,10052,13903,16923,19255
+Warren,Pohatcong township,2215,3202,1559,1974
+Warren,Washington borough,3580,3567,3341,4410
+Warren,Washington township,1249,1023,1002,1007
+Warren,White township,,,1161,1200

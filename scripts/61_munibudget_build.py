@@ -211,15 +211,18 @@ def is_inside_cap(line: BudgetLine) -> bool | None:
     if line.fcoa == CASH_DEFICIT_OUTSIDE_CAP:
         return False
 
-    if line.fcoa == CASH_DEFICIT_INSIDE_CAP:
-        return True
-
     if line.fcoa == JUDGMENTS:
         is_excluded_operation = OPERATIONS_OUTSIDE_CAP.match(line.section or '') is not None
 
         return not is_excluded_operation and JUDGMENTS_OUTSIDE_CAP not in line.label
 
     section = (line.section or '').lower()
+
+    # Two towns also give this code to the ordinances that they are paying off, in the section outside the cap (Pohatcong
+    # and Shrewsbury Township).
+    if line.fcoa == CASH_DEFICIT_INSIDE_CAP:
+        return 'excluded' not in section
+
     if 'within' in section or 'statutory' in section:
         return True
 

@@ -37,6 +37,7 @@ DISTRICTS_WITHOUT_SCHOOLS = {
     '0255': ('034500', 'Rockleigh School District'),
     '0336': ('055490', 'Washington Township School District'),
     '0410': ('070810', 'Chesilhurst School District'),
+    '0419': ('072130', 'Hi Nella School District'),
     '0503': ('090730', 'Cape May Point School District'),
     '0509': ('094700', 'Sea Isle City School District'),
     '0513': ('095700', 'West Wildwood School District'),

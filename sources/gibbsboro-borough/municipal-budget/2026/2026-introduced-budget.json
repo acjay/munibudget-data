@@ -1,0 +1,23 @@
+{
+  "id": "gibbsboro-borough/municipal-budget/2026/2026-introduced-budget",
+  "title": "Gibbsboro Borough municipal budget, 2026 (2026 Introduced Budget)",
+  "publisher": "Gibbsboro Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0413"
+  },
+  "originalUrl": "https://gibbsborotownhall.com/wp-content/uploads/2026/06/0413_certifiedintrobudget_2026_v2.pdf",
+  "foundAt": "https://gibbsborotownhall.com/budget/",
+  "recipe": "towns/gibbsboro-borough",
+  "versions": [
+    {
+      "sha256": "52dd2b67ae6ceb76a6af366d3e01c96275aa670a479166b9d5b386fa7974c281",
+      "bytes": 1234646,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:40Z",
+      "etag": "\"6a8217a3-12d6d6\"",
+      "lastModified": "2026-08-16T20:03:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

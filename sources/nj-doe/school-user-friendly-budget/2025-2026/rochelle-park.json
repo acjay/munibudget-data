@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/rochelle-park",
+  "title": "Rochelle Park school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0254"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4470.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "9f92996bd999bedf196b4d36f55246a7d223376992e1804d81c8ca925ef50b80",
+      "bytes": 306586,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:46Z",
+      "etag": "\"4ad9a-68e80b1a\"",
+      "lastModified": "2025-10-09T19:20:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

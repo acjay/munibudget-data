@@ -1,0 +1,23 @@
+{
+  "id": "maple-shade-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Maple Shade Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Maple Shade Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0319"
+  },
+  "originalUrl": "https://mapleshade.com/wp-content/uploads/2026/03/2025-Annual-Debt-Statement.pdf",
+  "foundAt": "https://mapleshade.com/finance-office/",
+  "recipe": "towns/maple-shade-township",
+  "versions": [
+    {
+      "sha256": "539d7fbd4ed637d4884a93a2e7afc4121fc49891f647555c40dab1efea48612e",
+      "bytes": 281617,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:22Z",
+      "etag": "\"69c2a169-44c11\"",
+      "lastModified": "2026-03-24T14:36:25Z",
+      "origin": "fetched"
+    }
+  ]
+}

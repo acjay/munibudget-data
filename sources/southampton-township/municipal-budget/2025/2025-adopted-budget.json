@@ -1,0 +1,23 @@
+{
+  "id": "southampton-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Southampton Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Southampton Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0333"
+  },
+  "originalUrl": "https://www.southamptonnj.org/2025%20Municipal%20Budget.pdf?t=202505051122500",
+  "foundAt": "https://www.southamptonnj.org/government/finance.php",
+  "recipe": "towns/southampton-township",
+  "versions": [
+    {
+      "sha256": "30be488f77eb8dbc32ca82586147e6fb7c092affe4bdf8320980335570b9d21c",
+      "bytes": 856087,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:25Z",
+      "etag": "\"d3fd7fd72fdd1:0\"",
+      "lastModified": "2026-08-19T12:34:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/dennis-township",
+  "title": "Dennis Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0504"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/09/UFB26_1080.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8a301a25180b84a7b5962d6a9e8a66952367f0cd27846a7762ffda4aefb3fd79",
+      "bytes": 298816,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:19Z",
+      "etag": "\"48f40-68e80e1e\"",
+      "lastModified": "2025-10-09T19:33:50Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tenafly-borough/audit/2025/2025-audit-report",
+  "title": "Tenafly Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Tenafly Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0261"
+  },
+  "originalUrl": "https://www.tenaflynj.gov/Archive.aspx?ADID=182",
+  "foundAt": "https://www.tenaflynj.gov/Archive.aspx?AMID=36",
+  "recipe": "towns/tenafly-borough",
+  "versions": [
+    {
+      "sha256": "10e7f64a8349bb3bfa93975d19f6242275375f856401f21a78a99c6754da70c8",
+      "bytes": 11357930,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

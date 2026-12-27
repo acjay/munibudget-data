@@ -1,0 +1,23 @@
+{
+  "id": "maple-shade-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Maple Shade Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Maple Shade Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0319"
+  },
+  "originalUrl": "https://mapleshade.com/wp-content/uploads/2026/03/2025-Annual-Financial-Statement-1.pdf",
+  "foundAt": "https://mapleshade.com/finance-office/",
+  "recipe": "towns/maple-shade-township",
+  "versions": [
+    {
+      "sha256": "beb4ce496fbfd289d5eb1b88ad167c19ed9e09b297c8304066a6e6c6a0c62575",
+      "bytes": 1182059,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:24Z",
+      "etag": "\"69c2a477-12096b\"",
+      "lastModified": "2026-03-24T14:49:27Z",
+      "origin": "fetched"
+    }
+  ]
+}

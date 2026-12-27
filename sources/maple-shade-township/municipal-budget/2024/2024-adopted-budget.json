@@ -1,0 +1,23 @@
+{
+  "id": "maple-shade-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Maple Shade Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Maple Shade Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0319"
+  },
+  "originalUrl": "https://mapleshade.com/wp-content/uploads/2024/05/2024-Adopted-Budget.pdf",
+  "foundAt": "https://mapleshade.com/finance-office/",
+  "recipe": "towns/maple-shade-township",
+  "versions": [
+    {
+      "sha256": "dd0087766a2d00c56881969969b33c6178600112d610e2caea9436af237447f8",
+      "bytes": 894707,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:18Z",
+      "etag": "\"663e4cf0-da6f3\"",
+      "lastModified": "2024-05-10T16:36:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

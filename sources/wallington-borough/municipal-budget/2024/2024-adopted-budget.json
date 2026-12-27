@@ -1,0 +1,22 @@
+{
+  "id": "wallington-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Wallington Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Wallington Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0265"
+  },
+  "originalUrl": "https://www.wallingtonnj.org/DocumentCenter/View/1103/2024-Adopted-Budget",
+  "foundAt": "https://www.wallingtonnj.org/1512/Financial-Reports",
+  "recipe": "towns/wallington-borough",
+  "versions": [
+    {
+      "sha256": "4dbb487a320d9ce3b35756f38c97d6b773a183a5b286dc88e5e491e3a02812be",
+      "bytes": 7252142,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:30Z",
+      "lastModified": "2026-12-27T06:47:30Z",
+      "origin": "fetched"
+    }
+  ]
+}

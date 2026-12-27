@@ -1,0 +1,21 @@
+{
+  "id": "westwood-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Westwood Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Westwood Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0267"
+  },
+  "originalUrl": "https://www.westwoodnj.gov/Archive.aspx?ADID=260",
+  "foundAt": "https://www.westwoodnj.gov/Archive.aspx?AMID=41",
+  "recipe": "towns/westwood-borough",
+  "versions": [
+    {
+      "sha256": "e0e150f2b403f81c17c84f24f2cc9fd739be1e6e6421939aa0436c7fef83ec37",
+      "bytes": 1252785,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:31Z",
+      "origin": "fetched"
+    }
+  ]
+}

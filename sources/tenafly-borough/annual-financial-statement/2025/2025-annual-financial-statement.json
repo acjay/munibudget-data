@@ -1,0 +1,21 @@
+{
+  "id": "tenafly-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Tenafly Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Tenafly Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0261"
+  },
+  "originalUrl": "https://www.tenaflynj.gov/Archive.aspx?ADID=183",
+  "foundAt": "https://www.tenaflynj.gov/Archive.aspx?AMID=36",
+  "recipe": "towns/tenafly-borough",
+  "versions": [
+    {
+      "sha256": "815e64147af5232cec134a3e20cc132bc66ae19f8f131e4a01417c3910b21deb",
+      "bytes": 984181,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

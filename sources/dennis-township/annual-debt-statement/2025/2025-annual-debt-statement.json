@@ -1,0 +1,23 @@
+{
+  "id": "dennis-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Dennis Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Dennis Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0504"
+  },
+  "originalUrl": "https://dennistwp.org/wp-content/uploads/2026/01/2025-ADS-min.pdf",
+  "foundAt": "https://dennistwp.org/financial-documents/",
+  "recipe": "towns/dennis-township",
+  "versions": [
+    {
+      "sha256": "78a7a87496f8f239898316352af055dc93a398c4af1ca3bbe06dcfc40e8a0f11",
+      "bytes": 219568,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:13Z",
+      "etag": "\"0696fe481-0;;;\"",
+      "lastModified": "2026-01-20T20:24:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

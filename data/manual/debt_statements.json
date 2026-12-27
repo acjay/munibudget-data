@@ -1318,5 +1318,342 @@
     "equalized_valuation_basis": 6332027857.14,
     "statement_date": "December 31, 2024",
     "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+  },
+  "barrington_2025": {
+    "source_file": "town_barrington/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 59,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 1680000.0,
+        "deduction": 1680000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 2451777.64,
+        "deduction": 2451777.64,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 10546475.0,
+        "deduction": 117725.67,
+        "net_debt": 10428749.33
+      },
+      "total": {
+        "gross_debt": 14678252.64,
+        "deduction": 4249503.31,
+        "net_debt": 10428749.33
+      }
+    },
+    "net_debt_pct_of_basis": 1.285,
+    "equalized_valuation_basis": 811795227.0,
+    "statement_date": "December 31, 2025"
+  },
+  "tenafly_2025": {
+    "source_file": "town_tenafly/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 45,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 90567000.0,
+        "deduction": 90567000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 36261195.0,
+        "deduction": 2779005.0,
+        "net_debt": 33482190.0
+      },
+      "total": {
+        "gross_debt": 126828195.0,
+        "deduction": 93346005.0,
+        "net_debt": 33482190.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.572,
+    "equalized_valuation_basis": 5850291885.71,
+    "statement_date": "December 31, 2025",
+    "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+  },
+  "newhanover_2025": {
+    "source_file": "town_new_hanover/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 45,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 25490.11,
+        "deduction": 0.0,
+        "net_debt": 25490.11
+      },
+      "total": {
+        "gross_debt": 25490.11,
+        "deduction": 0.0,
+        "net_debt": 25490.11
+      }
+    },
+    "net_debt_pct_of_basis": 0.019,
+    "equalized_valuation_basis": 134535130.0,
+    "statement_date": "December 31, 2025"
+  },
+  "palmyra_2025": {
+    "source_file": "town_palmyra/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 44,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 3160000.0,
+        "deduction": 3160000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 8589284.88,
+        "deduction": 8589284.88,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 13787259.93,
+        "deduction": 113850.08,
+        "net_debt": 13673409.85
+      },
+      "total": {
+        "gross_debt": 25536544.81,
+        "deduction": 11863134.96,
+        "net_debt": 13673409.85
+      }
+    },
+    "net_debt_pct_of_basis": 1.713,
+    "equalized_valuation_basis": 798076325.33,
+    "statement_date": "December 31, 2025"
+  },
+  "middle_2025": {
+    "source_file": "town_middle/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 60,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 16775000.0,
+        "deduction": 16775000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 24871967.21,
+        "deduction": 24871967.21,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 14511887.11,
+        "deduction": 191819.17,
+        "net_debt": 14320067.94
+      },
+      "total": {
+        "gross_debt": 56158854.32,
+        "deduction": 41838786.38,
+        "net_debt": 14320067.94
+      }
+    },
+    "net_debt_pct_of_basis": 0.336,
+    "equalized_valuation_basis": 4263073529.33,
+    "statement_date": "December 31, 2025"
+  },
+  "vineland_2025": {
+    "source_file": "town_vineland/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 90,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "water_sewer_utility": {
+        "gross_debt": 2587514.84,
+        "deduction": 2587514.84,
+        "net_debt": 0.0
+      },
+      "electric_utility": {
+        "gross_debt": 97450858.32,
+        "deduction": 97450858.32,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 105519328.93,
+        "deduction": 0.0,
+        "net_debt": 105519328.93
+      },
+      "total": {
+        "gross_debt": 205557702.09,
+        "deduction": 100038373.16,
+        "net_debt": 105519328.93
+      }
+    },
+    "net_debt_pct_of_basis": 1.803,
+    "equalized_valuation_basis": 5851598736.0,
+    "statement_date": "December 31, 2025"
+  },
+  "westwood_2025": {
+    "source_file": "town_westwood/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 4778367.75,
+        "deduction": 4778367.75,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 14183087.0,
+        "deduction": 449463.0,
+        "net_debt": 13733624.0
+      },
+      "total": {
+        "gross_debt": 18961454.75,
+        "deduction": 5227830.75,
+        "net_debt": 13733624.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.513,
+    "equalized_valuation_basis": 2676040553.33,
+    "statement_date": "December 31, 2025"
+  },
+  "somerdale_2025": {
+    "source_file": "town_somerdale/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 64,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 689343.43,
+        "deduction": 689343.43,
+        "net_debt": 0.0
+      },
+      "school_local": {
+        "gross_debt": 2262000.0,
+        "deduction": 2262000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 2848352.52,
+        "deduction": 2848352.52,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 7933330.55,
+        "deduction": 0.0,
+        "net_debt": 7933330.55
+      },
+      "total": {
+        "gross_debt": 13733026.5,
+        "deduction": 5799695.95,
+        "net_debt": 7933330.55
+      }
+    },
+    "net_debt_pct_of_basis": 1.41,
+    "equalized_valuation_basis": 562826344.33,
+    "statement_date": "December 31, 2025"
+  },
+  "winslow_2024": {
+    "source_file": "town_winslow/2024/2024_Audit_Report.pdf",
+    "found": true,
+    "source_page": 72,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 16866264.1,
+        "deduction": 16866264.1,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 13040899.12,
+        "deduction": 0.0,
+        "net_debt": 13040899.12
+      },
+      "total": {
+        "gross_debt": 29907163.22,
+        "deduction": 16866264.1,
+        "net_debt": 13040899.12
+      }
+    },
+    "net_debt_pct_of_basis": 0.332,
+    "equalized_valuation_basis": 3933752625.67,
+    "statement_date": "December 31, 2024"
+  },
+  "downe_2024": {
+    "source_file": "town_downe/2024/2024_Audit_Report.pdf",
+    "found": true,
+    "source_page": 52,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 3750000.0,
+        "deduction": 3750000.0,
+        "net_debt": 0.0
+      },
+      "utility": {
+        "gross_debt": 37000000.0,
+        "deduction": 37000000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 2299710.0,
+        "deduction": 0.0,
+        "net_debt": 2299710.0
+      },
+      "total": {
+        "gross_debt": 43049710.0,
+        "deduction": 40750000.0,
+        "net_debt": 2299710.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.336,
+    "equalized_valuation_basis": 172133634.0,
+    "statement_date": "December 31, 2024"
+  },
+  "bloomfield_2025": {
+    "source_file": "town_bloomfield/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 60,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school": {
+        "gross_debt": 5710000.0,
+        "deduction": 5710000.0,
+        "net_debt": 0.0
+      },
+      "water_utility": {
+        "gross_debt": 31429206.0,
+        "deduction": 31429206.0,
+        "net_debt": 0.0
+      },
+      "parking_utility": {
+        "gross_debt": 24578000.0,
+        "deduction": 24578000.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 93622599.0,
+        "deduction": 3351345.0,
+        "net_debt": 90271254.0
+      },
+      "total": {
+        "gross_debt": 155339805.0,
+        "deduction": 65068551.0,
+        "net_debt": 90271254.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.183,
+    "equalized_valuation_basis": 7633123794.0,
+    "statement_date": "December 31, 2025"
   }
 }

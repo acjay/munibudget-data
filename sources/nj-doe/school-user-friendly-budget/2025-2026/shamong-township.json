@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/shamong-township",
+  "title": "Shamong Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0332"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/05/UFB26_4740.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "00eb8ed860794d9bedea5372ad24b8d78bc8f5a25e4c9ac03c5035dd81729492",
+      "bytes": 289520,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:52Z",
+      "etag": "\"46af0-68e80d97\"",
+      "lastModified": "2025-10-09T19:31:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

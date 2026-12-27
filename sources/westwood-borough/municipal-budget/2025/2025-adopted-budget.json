@@ -1,0 +1,21 @@
+{
+  "id": "westwood-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Westwood Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Westwood Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0267"
+  },
+  "originalUrl": "https://www.westwoodnj.gov/Archive.aspx?ADID=249",
+  "foundAt": "https://www.westwoodnj.gov/Archive.aspx?AMID=41",
+  "recipe": "towns/westwood-borough",
+  "versions": [
+    {
+      "sha256": "70590942b58d2d34129205acb95dc13ff6045432433609f41e23d872e7220377",
+      "bytes": 743005,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:33Z",
+      "origin": "fetched"
+    }
+  ]
+}

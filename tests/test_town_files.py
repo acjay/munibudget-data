@@ -54,7 +54,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
         *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
         *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
-        *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights'),
+        *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights', 'New-Hanover', 'Pemberton', 'Westwood'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
@@ -68,6 +68,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         ('Haddonfield', 'Tavistock'),
         ('Mantoloking', 'Point-Pleasant-Beach'),
         ('Hasbrouck-Heights', 'Teterboro'),
+        ('New-Hanover', 'Wrightstown'),
         ('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
     ]:
         assert sum(shares[name]['value'] for name in group) == pytest.approx(1, abs=1e-5)
@@ -87,7 +88,7 @@ def test_a_district_without_schools_has_no_grades_or_costs_per_student() -> None
     without_schools = {name for name, town in TOWNS.items() if town['school_district']['grades'] is None}
     assert without_schools == {
         *('Allenhurst', 'Cape-May-Point', 'Corbin-City', 'Lake-Como', 'Loch-Arbour', 'Longport', 'Rockleigh'),
-        *('Sea-Isle-City', 'Seaside-Park', 'Washington-Township-Burlington-County', 'West-Wildwood'),
+        *('Chesilhurst', 'Sea-Isle-City', 'Seaside-Park', 'Washington-Township-Burlington-County', 'West-Wildwood'),
     }
     for name in without_schools:
         district = TOWNS[name]['school_district']

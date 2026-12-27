@@ -59,29 +59,56 @@ OTHER_TOWN_CODES = (
     '0251',  # Ridgewood
     '0252',  # River Edge
     '0253',  # River Vale
+    '0254',  # Rochelle Park
     '0255',  # Rockleigh
+    '0256',  # Rutherford
+    '0258',  # Saddle River
+    '0261',  # Tenafly
     '0262',  # Teterboro
     '0263',  # Upper Saddle River
+    '0265',  # Wallington
+    '0267',  # Westwood
+    '0312',  # Edgewater Park
     '0313',  # Evesham
     '0314',  # Fieldsboro
+    '0315',  # Florence
+    '0318',  # Mansfield, in Burlington County
+    '0319',  # Maple Shade
     '0320',  # Medford
     '0322',  # Moorestown
     '0324',  # Mount Laurel
+    '0325',  # New Hanover
+    '0326',  # North Hanover
+    '0327',  # Palmyra
+    '0328',  # Pemberton Borough
+    '0332',  # Shamong
+    '0333',  # Southampton
     '0336',  # Washington Township, in Burlington County
+    '0339',  # Woodland
     '0340',  # Wrightstown
     '0402',  # Audubon Park
+    '0403',  # Barrington
+    '0405',  # Berlin Borough
+    '0406',  # Berlin Township
     '0408',  # Camden
     '0409',  # Cherry Hill
+    '0410',  # Chesilhurst
     '0412',  # Collingswood
+    '0413',  # Gibbsboro
     '0417',  # Haddonfield
     '0418',  # Haddon Heights
+    '0420',  # Laurel Springs
     '0422',  # Lindenwold
+    '0431',  # Somerdale
     '0433',  # Tavistock
     '0434',  # Voorhees
+    '0436',  # Winslow
     '0501',  # Avalon
     '0502',  # Cape May
     '0503',  # Cape May Point
+    '0504',  # Dennis
     '0505',  # Lower
+    '0506',  # Middle
     '0507',  # North Wildwood
     '0508',  # Ocean City
     '0509',  # Sea Isle City
@@ -94,7 +121,10 @@ OTHER_TOWN_CODES = (
     '0516',  # Woodbine
     '0601',  # Bridgeton
     '0602',  # Commercial
+    '0604',  # Downe
     '0611',  # Shiloh
+    '0614',  # Vineland
+    '0702',  # Bloomfield
     '0705',  # East Orange
     '0706',  # Essex Fells
     '0708',  # Glen Ridge

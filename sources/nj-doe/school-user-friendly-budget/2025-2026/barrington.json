@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/barrington",
+  "title": "Barrington school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0403"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_0190.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "97f7b9074620a21a559d316bf3f9210864906370223168497dc29a19d7b530f6",
+      "bytes": 281817,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:08Z",
+      "etag": "\"44cd9-68e80dca\"",
+      "lastModified": "2025-10-09T19:32:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

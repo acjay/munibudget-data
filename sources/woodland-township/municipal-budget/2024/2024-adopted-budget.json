@@ -1,0 +1,23 @@
+{
+  "id": "woodland-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Woodland Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Woodland Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0339"
+  },
+  "originalUrl": "https://www.woodlandtownship.org/vertical/sites/%7B398AF088-65EC-478C-9A50-C859C1E90BF3%7D/uploads/2024_Adopted_Budget.pdf",
+  "foundAt": "https://www.woodlandtownship.org/index.asp?SEC=82B836B7-9FA0-40A4-A281-FD72185AEA17&DE=E746C104-9892-40D5-8505-A99400E8CA28",
+  "recipe": "towns/woodland-township",
+  "versions": [
+    {
+      "sha256": "5075ffe6f7dcad736ef7e11a0d653d802338756383dccf6871b6f6fe94faa174",
+      "bytes": 801812,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:32Z",
+      "etag": "\"5c992b35a5da1:0\"",
+      "lastModified": "2024-05-13T12:57:53Z",
+      "origin": "fetched"
+    }
+  ]
+}

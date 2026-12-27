@@ -75,9 +75,9 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0251,Ridgewood Village,Bergen,,,,,
 0252,River Edge Borough,Bergen,text,2,https://www.riveredgenj.org/departments/Finance/Budgets,https://www.riveredgenj.org/media/BUDGETS/2025%20Budget%20-%20Adopt.pdf,
 0253,River Vale Township,Bergen,text,2,https://www.rivervalenj.org/documents/government/departments/finance-%2F-budget/municipal-budgets/559033,https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4491/Trv/7980cbba-ee55-471b-a241-27184b190108/2025_Adopted_Budget_-_Township_of_River_Vale.pdf?disposition=inline,
-0254,Rochelle Park Township,Bergen,text,3,https://www.rochelleparknj.gov/departments/Finance,https://drive.google.com/file/d/14JyohLWua2eYyCSskd3pqC8P2PjcNXQD/view?usp=sharing,
+0254,Rochelle Park Township,Bergen,text,3,https://www.rochelleparknj.gov/departments/Finance,https://drive.google.com/file/d/14JyohLWua2eYyCSskd3pqC8P2PjcNXQD/view?usp=sharing,No debt statement was found
 0255,Rockleigh Borough,Bergen,text,1,https://www.rockleighnj.org/,https://www.rockleighnj.org/s/Municipal_Budget_2025.pdf,
-0256,Rutherford Borough,Bergen,text,3,https://www.rutherfordboronj.com/government/budgets/2024,https://www.rutherfordboronj.com/government/budgets/2025-2/966-2025-budget/file,
+0256,Rutherford Borough,Bergen,text,3,https://www.rutherfordboronj.com/government/budgets/2024,https://www.rutherfordboronj.com/government/budgets/2025-2/966-2025-budget/file,"Its website shows a bot check, so a person has to save its budgets, debt and surplus"
 0257,Saddle Brook Township,Bergen,by hand,15,,,Its website was not found or did not answer
 0258,Saddle River Borough,Bergen,text,3,https://saddleriver.gov/budget,https://saddleriver.gov/vertical/sites/%7B2E7E07BD-0A79-4A05-9B79-960D47AACDC0%7D/uploads/2025_Saddle_River_Adopted_Budget.pdf,
 0259,South Hackensack Township,Bergen,by hand,15,https://www.southhackensacknj.org/,,No recent budget was found on its website
@@ -117,9 +117,9 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0323,Mount Holly Township,Burlington,by hand,15,https://twp.mountholly.nj.us/,,No recent budget was found on its website
 0324,Mount Laurel Township,Burlington,,,,,
 0325,New Hanover Township,Burlington,text,3,https://www.newhanovertwp.com/finance,https://www.newhanovertwp.com/_files/ugd/3cbae8_b02c3cedb11b4030b4e51d5d367fc445.pdf,
-0326,North Hanover Township,Burlington,text,3,https://northhanovertwp.com/government/budgets-financial-reports/2021-2030-financial-reports/2024-financial-reports,https://northhanovertwp.com/government/budgets-financial-reports/2021-2030-financial-reports/2025-financial-reports/325-2025-budget-adopted/file,
+0326,North Hanover Township,Burlington,text,3,https://northhanovertwp.com/government/budgets-financial-reports/2021-2030-financial-reports/2024-financial-reports,https://northhanovertwp.com/government/budgets-financial-reports/2021-2030-financial-reports/2025-financial-reports/325-2025-budget-adopted/file,"Its website shows a bot check, so a person has to save its budgets, debt and surplus"
 0327,Palmyra Borough,Burlington,text,3,https://boroughofpalmyra.com/departments/finance/finance_documents.php,https://boroughofpalmyra.com/Documents/Departments/Finance/Finance Documents/Annual Budgets/2024-adopted-budget.pdf?t=202502101113540,
-0328,Pemberton Borough,Burlington,text,3,https://www.pembertonborough.us/budgets.html,https://drive.google.com/file/d/12za4duC9sKeVUPrFG2dkb5u4g4i69zKs/view?usp=drive_web,
+0328,Pemberton Borough,Burlington,text,3,https://www.pembertonborough.us/budgets.html,https://drive.google.com/file/d/12za4duC9sKeVUPrFG2dkb5u4g4i69zKs/view?usp=drive_web,No debt statement or audit was found
 0329,Pemberton Township,Burlington,scan,10,https://www.pemberton-twp.com/government/township_financials/index.php,https://www.pemberton-twp.com/0329_certifiedadoptbudget_2026 (1).pdf?t=202608311535340,"Its budget page was found, but the file could not be opened automatically"
 0330,Riverside Township,Burlington,scan,10,https://riversidetwp.org/annual-budgets/,https://riversidetwp.org/wp-content/uploads/2025/09/0330_adoptbudget_2025.pdf,
 0331,Riverton Borough,Burlington,scan,10,https://riverton-nj.com/finance/,https://riverton-nj.com/wp-content/uploads/2026/06/2025-Budget.pdf,
@@ -141,10 +141,10 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0407,Brooklawn Borough,Camden,scan,10,https://brooklawn-nj.com/departments/municipal-clerk-finance/,https://brooklawn-nj.com/wp-content/uploads/2026/05/0407_introducedbudget_2026.xlsx,Its budget is a workbook rather than a PDF
 0408,Camden City,Camden,,,,,
 0409,Cherry Hill Township,Camden,,,,,
-0410,Chesilhurst Borough,Camden,text,3,https://chesilhurstboro.org/public-records/,https://chesilhurstboro.org/wp-content/uploads/2025/07/0410_adoptbudget_2025.pdf,
+0410,Chesilhurst Borough,Camden,text,3,https://chesilhurstboro.org/public-records/,https://chesilhurstboro.org/wp-content/uploads/2025/07/0410_adoptbudget_2025.pdf,No debt statement or audit was found
 0411,Clementon Borough,Camden,text,7,https://clementon-nj.com/finance/,https://clementon-nj.com/wp-content/uploads/2024/07/0411_certifiedadoptbudget_2024.pdf,"No 2025 budget was found, only 2024"
 0412,Collingswood Borough,Camden,,,,,
-0413,Gibbsboro Borough,Camden,text,3,https://gibbsborotownhall.com/budget/,https://gibbsborotownhall.com/wp-content/uploads/2025/06/0413_adoptBudget_2025.pdf,
+0413,Gibbsboro Borough,Camden,text,3,https://gibbsborotownhall.com/budget/,https://gibbsborotownhall.com/wp-content/uploads/2025/06/0413_adoptBudget_2025.pdf,No debt statement was found
 0414,Gloucester City,Camden,reconcile,13,https://www.cityofgloucester.org/departments/finance-department/municipal-budgets-annual-financial-statements-and-audit-reports/,https://www.cityofgloucester.org/wp-content/uploads/2026/03/0414_certifiedadoptbudget_2025.pdf,"For 2025, the state database has $14,833,955 of property tax for the town, and the levy is $15,813,789"
 0415,Gloucester Township,Camden,by hand,15,https://glotwp.com/department/tax-office/,,No recent budget was found on its website
 0416,Haddon Township,Camden,by hand,15,https://www.haddontwp.com/departmets/finance-and-taxes/,,No recent budget was found on its website

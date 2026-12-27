@@ -59,7 +59,8 @@ LEVY_COLUMNS = {
 # State aid that pays part of the county's levy, and of the schools'. Only in the files of the towns that have it. The
 # Abstract prints the county's levy before the aid is taken off, and the schools' after.
 COUNTY_AID = 'state_aid_for_county_general'
-AID_COLUMNS = {COUNTY_AID: STATE_AID_FOR_COUNTY_LEVY, 'state_aid_for_schools': STATE_AID_FOR_SCHOOLS}
+SCHOOL_AID = 'state_aid_for_schools'
+AID_COLUMNS = {COUNTY_AID: STATE_AID_FOR_COUNTY_LEVY, SCHOOL_AID: STATE_AID_FOR_SCHOOLS}
 
 COLUMNS = {**OTHER_COLUMNS, **LEVY_COLUMNS, **TOTAL_COLUMN}
 
@@ -115,6 +116,20 @@ def read_districts(root: Path) -> dict[tuple[str, int], list[dict]]:
     return districts
 
 
+def find_aid_columns(row: tuple) -> dict[str, int]:
+    """The columns of the state aid that a town has.
+
+    Leaves out aid for schools that is more than the town's whole levy, which is a misprint: it only makes up for a tax
+    on business equipment that ended. The Abstract gives Rochelle Park $102,627,882 for 2025, between $102,337 for 2024
+    and $102,456 for 2026 (docs/gaps.md, G-70).
+    """
+    columns = {name: column for name, column in AID_COLUMNS.items() if row[column]}
+    if SCHOOL_AID in columns and row[STATE_AID_FOR_SCHOOLS] > row[TOTAL_COLUMN['total_levy']]:
+        del columns[SCHOOL_AID]
+
+    return columns
+
+
 def check_levy(figures: dict[str, dict], county: str) -> list[dict]:
     """Checks that the levy's parts add up to its total, and that the total is what the tax rate raises."""
     is_rounded_up = county == ROUNDED_UP_COUNTY
@@ -160,7 +175,7 @@ def main() -> None:
         town_rows = find_town_rows(rows)
         for town in towns:
             number, row = town_rows[town.tax_code]
-            columns = {**COLUMNS, **{name: column for name, column in AID_COLUMNS.items() if row[column]}}
+            columns = {**COLUMNS, **find_aid_columns(row)}
             figures = {
                 name: {
                     'value': number_or_none(row[column]),

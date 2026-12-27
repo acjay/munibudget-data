@@ -1,0 +1,23 @@
+{
+  "id": "saddle-river-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Saddle River Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Saddle River Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0258"
+  },
+  "originalUrl": "https://saddleriver.gov/vertical/sites/%7B2E7E07BD-0A79-4A05-9B79-960D47AACDC0%7D/uploads/0258_certifiedadoptbudget_2026.pdf",
+  "foundAt": "https://saddleriver.gov/budget",
+  "recipe": "towns/saddle-river-borough",
+  "versions": [
+    {
+      "sha256": "b270601d60c3e71d54e4b503161e42cb6a146d1b4feb3d19ae7d3dc00cbe6ed9",
+      "bytes": 1249851,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:30Z",
+      "etag": "\"84825ef72ddd1:0\"",
+      "lastModified": "2026-07-06T18:11:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

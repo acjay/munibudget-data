@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/westwood",
+  "title": "Westwood school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0266,0267"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_5755.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "8131f0271d0ddaef87ce05aa8fe2b959422605af3ca1713383ad2524240b7386",
+      "bytes": 386125,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:48:08Z",
+      "etag": "\"5e44d-68e80b1b\"",
+      "lastModified": "2025-10-09T19:20:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

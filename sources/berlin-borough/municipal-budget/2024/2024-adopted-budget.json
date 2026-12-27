@@ -1,0 +1,23 @@
+{
+  "id": "berlin-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Berlin Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Berlin Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0405"
+  },
+  "originalUrl": "https://www.berlinnj.org/wp-content/uploads/2024/09/2024-Borough-of-Berlin-Adopted-Budget.pdf",
+  "foundAt": "https://www.berlinnj.org/financial-reports/",
+  "recipe": "towns/berlin-borough",
+  "versions": [
+    {
+      "sha256": "450afe997277db1afc98b9cc4a89936c44168b2e78822670d23304b707a195d7",
+      "bytes": 573441,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:08Z",
+      "etag": "\"66f18f77-8c001\"",
+      "lastModified": "2024-09-23T15:55:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

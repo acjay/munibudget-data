@@ -1,0 +1,23 @@
+{
+  "id": "somerdale-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Somerdale Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Somerdale Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "0431"
+  },
+  "originalUrl": "https://somerdale-nj.com/wp-content/uploads/2024/10/0431_adoptbudget_2024.pdf",
+  "foundAt": "https://somerdale-nj.com/departments/finance-department/municipal-budget/",
+  "recipe": "towns/somerdale-borough",
+  "versions": [
+    {
+      "sha256": "a6149eb1fdd26e5c9483efa9d5c645c99c921656a4dadab6498f70bbe55ad5eb",
+      "bytes": 1013609,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:43Z",
+      "etag": "\"671914b5-f7769\"",
+      "lastModified": "2024-10-23T15:22:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

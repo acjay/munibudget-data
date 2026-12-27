@@ -1,0 +1,22 @@
+{
+  "id": "wallington-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Wallington Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Wallington Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0265"
+  },
+  "originalUrl": "https://www.wallingtonnj.org/DocumentCenter/View/2124/2025-Annual-Debt-Statement-ADS",
+  "foundAt": "https://www.wallingtonnj.org/1512/Financial-Reports",
+  "recipe": "towns/wallington-borough",
+  "versions": [
+    {
+      "sha256": "99898e2cd8c18e6ccde1a3cbefc4c41036ea575e10b021ce360ce14853aa0a69",
+      "bytes": 244429,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:35Z",
+      "lastModified": "2026-12-27T06:47:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

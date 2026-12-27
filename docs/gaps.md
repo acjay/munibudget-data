@@ -297,3 +297,28 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Prospect Park (1610) | 2024 | $112,960.00 |
 | Prospect Park (1610) | 2025 | $75,577.00 |
 | Andover Borough (1901) | 2024 and 2025 | $500.00 |
+
+**G-70 The third batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **Websites that began to show a bot check:** Rutherford (0256) and North Hanover (0326) have no document at all. A person has to save them ([issue 74](https://github.com/acjay/munibudget-data/issues/74)).
+- **Budgets not found on the town's website:** Pemberton Borough's (0328) for 2024 and 2026, and the 2026 ones of Tenafly (0261), Laurel Springs (0420), Somerdale (0431) and Winslow (0436). As introduced only: Chesilhurst's (0410), Gibbsboro's (0413) and Downe's (0604) for 2026.
+- **Debt or surplus not found:** both for Pemberton Borough and Chesilhurst, and the debt of Rochelle Park (0254) and Gibbsboro. The latest found for Winslow and Downe is for 2024.
+- **Bloomfield's (0702) 2024 budget** is not used. Its revenue sheet is split over two pages, with the names on one and the amounts on the other, so the script loses 11 lines.
+- **Palmyra's (0327) 2025 surplus:** its audit, used here, has $6,015,507.97 at the end of the year, and its Annual Financial Statement has $6,541,008.17.
+- **Westwood's (0267) 2025 debt:** its Annual Debt Statement, used here, has net debt of $13,733,624, and its audit has $13,460,277.
+- **Rochelle Park's state aid for schools in 2025:** the Abstract gives $102,627,882, which is more than the town's whole levy of $28,262,253, and between $102,337 for 2024 and $102,456 for 2026. It is left out as a misprint. The school district's budget has $102,832 more than the Abstract's school levy.
+- **Berlin Borough's (0405) school levies for 2025:** its own district's budget has $28,551 more than the Abstract's levy, or $16,925 less once the Abstract's $45,476 of state aid is added. The Eastern Camden County Regional district's budget has $16,925 more.
+- **Chesilhurst's schools:** its district's budget for 2025-26 counts 171 students as its own, after none in the years before. It still pays for no teaching but preschool, and its tuition for other districts grew. The town's file says that the district runs no schools.
+- **Grants that differ from the spending they pay for,** as in G-68. Rochelle Park's are its lines called "Local Share":
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Rochelle Park (0254) | 2024 | $1,040.00 |
+| Rochelle Park (0254) | 2025 | $735.00 |
+| Rochelle Park (0254) | 2026 | $473.00 |
+| Tenafly (0261) | 2025 | $1,127.00 |
+| Pemberton Borough (0328) | 2025 | $75,235.50 |
+| Berlin Borough (0405) | 2024 | $0.76 |
+| Gibbsboro (0413) | 2024 | $98,993.88 |
+| Gibbsboro (0413) | 2025 | $165,129.00 |
+| Laurel Springs (0420) | 2025 | $131,162.00 |

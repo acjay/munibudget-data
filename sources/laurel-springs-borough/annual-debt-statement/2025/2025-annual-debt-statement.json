@@ -1,0 +1,21 @@
+{
+  "id": "laurel-springs-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Laurel Springs Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Laurel Springs Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0420"
+  },
+  "originalUrl": "https://www.laurelsprings-nj.com/DocumentCenter/View/937/0420_ads_2025_filed",
+  "foundAt": "https://www.laurelsprings-nj.com/1284/Budgets",
+  "recipe": "towns/laurel-springs-borough",
+  "versions": [
+    {
+      "sha256": "4941fc725e68645ff7bd382454bafdc10db30299124c424e97d36ec7ceaf3a4f",
+      "bytes": 623657,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

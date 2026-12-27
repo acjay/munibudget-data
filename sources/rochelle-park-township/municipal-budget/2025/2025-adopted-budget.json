@@ -1,0 +1,22 @@
+{
+  "id": "rochelle-park-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Rochelle Park Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Rochelle Park Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0254"
+  },
+  "originalUrl": "https://drive.google.com/uc?export=download&id=14JyohLWua2eYyCSskd3pqC8P2PjcNXQD",
+  "foundAt": "https://www.rochelleparknj.gov/departments/Finance",
+  "recipe": "towns/rochelle-park-township",
+  "versions": [
+    {
+      "sha256": "387aec2c443f23921b15c194832e58f0d7329cadc8e9ab884d8b608fccfb0b8c",
+      "bytes": 725894,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:50Z",
+      "lastModified": "2025-05-15T23:47:57Z",
+      "origin": "fetched"
+    }
+  ]
+}

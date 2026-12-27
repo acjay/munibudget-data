@@ -1,0 +1,22 @@
+{
+  "id": "vineland-city/audit/2025/2025-audit-report",
+  "title": "Vineland City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Vineland City",
+  "covers": {
+    "year": "2025",
+    "towns": "0614"
+  },
+  "originalUrl": "https://www.vinelandcity.org/wp-content/uploads/2026/09/Vineland-Audit-2025.pdf",
+  "foundAt": "https://www.vinelandcity.org/financial-information/",
+  "recipe": "towns/vineland-city",
+  "versions": [
+    {
+      "sha256": "121ef22f5ee3654302265b4f9cf435d568152d97ea342814737cd35d248e5cae",
+      "bytes": 3011964,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:17Z",
+      "lastModified": "2026-09-14T16:52:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/saddle-river",
+  "title": "Saddle River school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0258"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/03/UFB26_4620.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "165e376bcf0481f06dae445d7d04986034fe6b2b3f41717ca76795b6ab7a506b",
+      "bytes": 262950,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:50Z",
+      "etag": "\"40326-68e80b1a\"",
+      "lastModified": "2025-10-09T19:20:58Z",
+      "origin": "fetched"
+    }
+  ]
+}

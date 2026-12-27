@@ -36,7 +36,7 @@ def test_a_history_has_every_census_since_its_first(town: str) -> None:
 
 
 # Falls of over a fifth that are real: small towns, shore towns whose homes became second homes, and Wrightstown, whose
-# count depends on the military base beside it. The figures were compared with the documents again.
+# count depends on the military base beside it, as New Hanover's and North Hanover's do. The figures were compared with the documents again.
 REAL_FALLS = {
     'Allenhurst': (2010,),
     'Andover': (1920, 1990),
@@ -52,6 +52,8 @@ REAL_FALLS = {
     'Mantoloking': (1990, 2010),
     'Margate-City': (2010,),
     'Millstone': (1910,),
+    'New-Hanover': (1930, 1980, 1990, 2010),
+    'North-Hanover': (2000,),
     'Ocean-City': (2010,),
     'Rockleigh': (1970, 1980, 2020),
     'Rocky-Hill': (1920, 1940, 1980),
@@ -60,6 +62,7 @@ REAL_FALLS = {
     'Sea-Isle-City': (2010,),
     'Seaside-Park': (2010,),
     'Shiloh': (1990,),
+    'Woodland': (2000,),
     'Stone-Harbor': (2010,),
     'Tavistock': (1940, 1960, 1980, 2000, 2010, 2025),
     'Teterboro': (1950, 1960),
@@ -80,3 +83,12 @@ def test_a_large_fall_is_explained(town: str) -> None:
 
 def test_princeton_starts_after_its_merger() -> None:
     assert HISTORIES['Princeton'][0]['year'] == 2020
+
+
+def test_vineland_before_its_merger_is_the_sum_of_both_places() -> None:
+    [history] = [history for town, history in HISTORIES.items() if town == 'Vineland']
+    counts = {row['place']: int(row['1930']) for row in SCANNED if row['county'] == 'Cumberland' and row['1930']}
+
+    [count] = [entry for entry in history if entry['year'] == 1930]
+
+    assert count['population'] == counts['Landis township'] + counts['Vineland borough']

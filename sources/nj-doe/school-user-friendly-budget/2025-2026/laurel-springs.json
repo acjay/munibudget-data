@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/laurel-springs",
+  "title": "Laurel Springs school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0420"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/07/UFB26_2540.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "cf7a8f38f1f699b3435ebe0bba09c543e4145f2509e9acb91b2599c3c9ac6d6b",
+      "bytes": 267459,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:29Z",
+      "etag": "\"414c3-68e80dcd\"",
+      "lastModified": "2025-10-09T19:32:29Z",
+      "origin": "fetched"
+    }
+  ]
+}

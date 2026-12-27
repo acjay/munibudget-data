@@ -1,0 +1,23 @@
+{
+  "id": "florence-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Florence Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Florence Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0315"
+  },
+  "originalUrl": "https://florence-nj.gov/wp-content/uploads/filr/24474/Annual%20Financial%20Statement%202025.pdf",
+  "foundAt": "https://florence-nj.gov/departments/finance/budgets/",
+  "recipe": "towns/florence-township",
+  "versions": [
+    {
+      "sha256": "e5f147a28e5ba6027996e3dfa0be4c73b3d14238ad200fcc400d991da8139e02",
+      "bytes": 592565,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:45Z",
+      "etag": "\"30c0049-90ab5-661070649f5bf\"",
+      "lastModified": "2026-11-24T15:04:18Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "winslow-township/audit/2024/2024-audit-report",
+  "title": "Winslow Township audit report, 2024 (2024 Audit Report)",
+  "publisher": "Winslow Township",
+  "covers": {
+    "year": "2024",
+    "towns": "0436"
+  },
+  "originalUrl": "https://www.winslowtownship.com/filestorage/3298/3505/2024_Audit.pdf",
+  "foundAt": "https://www.winslowtownship.com/content/3298/3505/default.aspx",
+  "recipe": "towns/winslow-township",
+  "versions": [
+    {
+      "sha256": "9ec164a280d48b7f15f3ceb86c81bba29261921ae490970a80f79c9231fe6efe",
+      "bytes": 4347721,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T06:47:46Z",
+      "etag": "\"49644ed09f97dc1:0\"",
+      "lastModified": "2026-02-06T19:35:56Z",
+      "origin": "fetched"
+    }
+  ]
+}

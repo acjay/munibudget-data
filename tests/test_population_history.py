@@ -49,6 +49,7 @@ REAL_FALLS = {
     'Deal': (1990, 2010),
     'Lavallette': (2010,),
     'Loch-Arbour': (2000, 2010),
+    'Manalapan': (1920,),  # Not compared again: its county's places add up to the printed total.
     'Mantoloking': (1990, 2010),
     'Margate-City': (2010,),
     'Millstone': (1910,),
@@ -92,3 +93,13 @@ def test_vineland_before_its_merger_is_the_sum_of_both_places() -> None:
     [count] = [entry for entry in history if entry['year'] == 1930]
 
     assert count['population'] == counts['Landis township'] + counts['Vineland borough']
+
+
+def test_union_city_before_its_merger_is_the_sum_of_both_places() -> None:
+    [history] = [history for town, history in HISTORIES.items() if town == 'Union-City']
+    counts = {row['place']: int(row['1920']) for row in SCANNED if row['county'] == 'Hudson' and row['1920']}
+
+    [count] = [entry for entry in history if entry['year'] == 1920]
+
+    # The scans call the Town of Union by the name of the city that it became part of.
+    assert count['population'] == counts['Union City'] + counts['West Hoboken town']

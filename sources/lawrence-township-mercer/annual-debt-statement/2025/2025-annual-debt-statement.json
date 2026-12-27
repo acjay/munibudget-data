@@ -1,0 +1,23 @@
+{
+  "id": "lawrence-township-mercer/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Lawrence Township (Mercer) annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Lawrence Township (Mercer)",
+  "covers": {
+    "year": "2025",
+    "towns": "1107"
+  },
+  "originalUrl": "https://www.lawrencetwp.com/media/Departments/FinanceOffice/2026BudgetDocuments/2025AnnualDebtStatement.pdf",
+  "foundAt": "https://www.lawrencetwp.com/budget-and-financial-documents",
+  "recipe": "towns/lawrence-township-mercer",
+  "versions": [
+    {
+      "sha256": "3316be0bb456bc6386dee75666d5cdd063abe5a73b0263c7129fdd76f03fc7f3",
+      "bytes": 619706,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:48Z",
+      "etag": "W/\"e52b9a6fe2887fedaef072f756aa6c29\"",
+      "lastModified": "2026-01-23T17:44:14Z",
+      "origin": "fetched"
+    }
+  ]
+}

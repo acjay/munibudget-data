@@ -1,0 +1,22 @@
+{
+  "id": "woodbury-heights-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Woodbury Heights Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Woodbury Heights Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0823"
+  },
+  "originalUrl": "https://www.bwhnj.com/DocumentCenter/View/2165/2025-ANNUAL-DEBT-STATEMENT",
+  "foundAt": "https://www.bwhnj.com/243/Previous-Years-Financial-Documents",
+  "recipe": "towns/woodbury-heights-borough",
+  "versions": [
+    {
+      "sha256": "b9f723ce00fb1b3fa8783c67315c8594ceb6159487ff404253511c419a560ab7",
+      "bytes": 1142541,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:03Z",
+      "lastModified": "2026-12-27T12:39:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

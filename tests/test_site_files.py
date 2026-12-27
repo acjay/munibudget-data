@@ -79,6 +79,19 @@ def test_publish_refuses_a_folder_that_lacks_a_file(tmp_path: Path, stored: dict
     assert len(stored) == 2
 
 
+def test_a_file_can_be_removed_when_asked(tmp_path: Path, stored: dict[str, bytes]) -> None:
+    write(tmp_path / 'whole', METUCHEN, {})
+    write(tmp_path / 'whole', COUNTY, {})
+    site_files.publish(tmp_path / 'whole')
+    write(tmp_path / 'part', COUNTY, {})
+
+    site_files.publish(tmp_path / 'part', can_remove=True)
+
+    assert list(site_files.read_index().by_path()) == [COUNTY]
+    assert not (site_files.ROOT / METUCHEN).exists()
+    assert len(stored) == 2
+
+
 def test_fetch_restores_missing_and_changed_files(tmp_path: Path, stored: dict[str, bytes]) -> None:
     write(site_files.ROOT, METUCHEN, {'debt': 1})
     write(site_files.ROOT, COUNTY, {'levy': 5})

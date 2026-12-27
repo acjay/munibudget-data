@@ -1,0 +1,23 @@
+{
+  "id": "union-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Union City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Union City",
+  "covers": {
+    "year": "2025",
+    "towns": "0910"
+  },
+  "originalUrl": "https://www.ucnj.com/_Content/pdf/budgets/2025-UC-Adopted-Budget.pdf",
+  "foundAt": "https://www.ucnj.com/",
+  "recipe": "towns/union-city",
+  "versions": [
+    {
+      "sha256": "ef79ad291d1b59ede5024a7ad3fe83411b46a5cb871cff800d3637f03fa6234e",
+      "bytes": 1286786,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:58Z",
+      "etag": "\"e8f4c2f4032dc1:0\"",
+      "lastModified": "2025-09-30T19:26:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

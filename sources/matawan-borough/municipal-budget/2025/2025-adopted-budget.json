@@ -1,0 +1,23 @@
+{
+  "id": "matawan-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Matawan Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Matawan Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1329"
+  },
+  "originalUrl": "https://www.matawanborough.com/matawan/Borough%20SERVICES/Finance/Budgets/2025%20Certified%20Adopt%20Budget",
+  "foundAt": "https://www.matawanborough.com/matawan/Borough%20SERVICES/Finance/",
+  "recipe": "towns/matawan-borough",
+  "versions": [
+    {
+      "sha256": "9d40d5d335d14f88ba0bf96e5e85e6085fcd9ebebc1320386ee66f9aaa212c14",
+      "bytes": 1175554,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:49Z",
+      "etag": "\"11f002-63b8aee03b60b\"",
+      "lastModified": "2025-08-04T14:29:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

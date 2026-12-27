@@ -1,0 +1,23 @@
+{
+  "id": "farmingdale-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Farmingdale Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Farmingdale Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1314"
+  },
+  "originalUrl": "https://www.farmingdaleborough.org/finance%20AFS/2025%20Farmingdale%20Borough%20-%20Annual%20Financial%20Statement.pdf?t=202610201337560",
+  "foundAt": "https://www.farmingdaleborough.org/departments/municipal_budgets.php",
+  "recipe": "towns/farmingdale-borough",
+  "versions": [
+    {
+      "sha256": "8b3cf9541b70d7ad66bf880e8f1cae96cbef7ff1a79a75f7b0fb6dea9a6d0109",
+      "bytes": 1818780,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:40Z",
+      "etag": "\"b0f442c455b6dc1:0\"",
+      "lastModified": "2026-03-17T21:33:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

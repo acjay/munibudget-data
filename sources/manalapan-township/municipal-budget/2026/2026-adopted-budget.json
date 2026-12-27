@@ -1,0 +1,23 @@
+{
+  "id": "manalapan-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Manalapan Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Manalapan Township",
+  "covers": {
+    "year": "2026",
+    "towns": "1326"
+  },
+  "originalUrl": "https://mtnj.org/wp-content/uploads/2026/06/2026-Adopted-Budget.pdf",
+  "foundAt": "https://mtnj.org/departments/finance_department/",
+  "recipe": "towns/manalapan-township",
+  "versions": [
+    {
+      "sha256": "ff40f79bd596f5ccc3e94e0cc20233ac4fc0c242382f551a500e1e94eab93cbc",
+      "bytes": 25220516,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:54Z",
+      "etag": "\"6a272584-180d5a4\"",
+      "lastModified": "2026-06-08T20:26:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

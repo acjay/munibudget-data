@@ -1,0 +1,23 @@
+{
+  "id": "matawan-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Matawan Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Matawan Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1329"
+  },
+  "originalUrl": "https://www.matawanborough.com/matawan/Borough%20SERVICES/Finance/Annual%20Debt%20Statements/2025%20Annual%20Debt%20Statement",
+  "foundAt": "https://www.matawanborough.com/matawan/Borough%20SERVICES/Finance/",
+  "recipe": "towns/matawan-borough",
+  "versions": [
+    {
+      "sha256": "f0307ac9f1bbb89005ab58606e0d99e0f808b1322c8bd827f2885f8f1ffcb5f8",
+      "bytes": 330637,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:51Z",
+      "etag": "\"50b8d-65372dc45bf17\"",
+      "lastModified": "2026-06-04T19:50:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

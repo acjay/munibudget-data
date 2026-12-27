@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/kingsway",
+  "title": "Kingsway school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0803,0816,0817,0824"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/15/UFB26_2440.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "c646ba9cb03a75da541c2ebf000d0fede9d03d21f38132b58be9eefa1e297621",
+      "bytes": 376289,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:09Z",
+      "etag": "\"5bde1-68e80f0a\"",
+      "lastModified": "2025-10-09T19:37:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

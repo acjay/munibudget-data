@@ -1,14 +1,15 @@
 """The files that the site is built from, one for each town and county: stored in R2, with an index of the current
 version of each in site-files/index.json.
 
-  python3 -I scripts/site_files.py publish [folder]   store the files that changed, and update the index
-  python3 -I scripts/site_files.py fetch              download the current files to data/
-  python3 -I scripts/site_files.py diff <git ref>     Markdown summary of changed figures since a ref
+  python3 -I scripts/site_files.py publish [folder] [--allow-removals]   store what changed, and update the index
+  python3 -I scripts/site_files.py fetch                                 download the current files to data/
+  python3 -I scripts/site_files.py diff <git ref>                        Markdown summary of changed figures since a ref
 
 `publish` takes the files in the `data/` of a folder made by rebuild.py, or of the repository if none is named. It
 copies the changed ones to the repository's `data/` too. A file whose only change is the date it was made is left as it
-was. It fails, storing nothing, if a file in the index is missing from the folder. `fetch` and `diff` check each download
-against the index.
+was. It fails, storing nothing, if a file in the index is missing from the folder, unless --allow-removals is given: then
+the file leaves the index and `data/`, as when a town's name changes. Its stored versions stay. `fetch` and `diff` check
+each download against the index.
 
 stored_files.py says where a file is stored.
 """
@@ -126,12 +127,13 @@ def changes_between(old: bytes, new: bytes) -> list[Change]:
     return [] if old == new else list(find_changes(json.loads(old), json.loads(new)))
 
 
-def publish(folder: Path) -> None:
-    """Store a folder's files that differ from the index, copy them to the repository's data/, then write the index."""
+def publish(folder: Path, can_remove: bool = False) -> None:
+    """Store a folder's files that differ from the index, copy them to the repository's data/, then write the index.
+    With `can_remove`, the files that the folder lacks leave the index and data/. Without it, they are an error."""
     current = read_index().by_path()
     contents = files_in(folder)
     missing = current.keys() - contents.keys()
-    if missing:
+    if missing and not can_remove:
         raise ValueError(f'not in {folder}: {", ".join(sorted(missing))}')
 
     differing = {
@@ -153,12 +155,16 @@ def publish(folder: Path) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(contents[version.path])
 
+    for path in missing:
+        del current[path]
+        (ROOT / path).unlink(missing_ok=True)
+
     current.update((version.path, version) for version, _ in changed)
     index = Index(files=sorted(current.values(), key=lambda version: version.path))
     index_path = ROOT / INDEX_PATH
     index_path.parent.mkdir(exist_ok=True)
     index_path.write_text(index.model_dump_json(by_alias=True, indent=2) + '\n')
-    print(f'{len(changed)} published; the index has {len(index.files)} files')
+    print(f'{len(changed)} published, {len(missing)} removed; the index has {len(index.files)} files')
 
 
 def fetch() -> None:
@@ -253,13 +259,15 @@ def summarize(old_files: dict[str, bytes], new_files: dict[str, bytes]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('publish').add_argument('folder', nargs='?', type=Path, default=ROOT)
+    publish_command = commands.add_parser('publish')
+    publish_command.add_argument('folder', nargs='?', type=Path, default=ROOT)
+    publish_command.add_argument('--allow-removals', action='store_true')
     commands.add_parser('fetch')
     commands.add_parser('diff').add_argument('ref')
     arguments = parser.parse_args()
 
     if arguments.command == 'publish':
-        publish(arguments.folder.resolve())
+        publish(arguments.folder.resolve(), arguments.allow_removals)
     elif arguments.command == 'fetch':
         fetch()
     else:

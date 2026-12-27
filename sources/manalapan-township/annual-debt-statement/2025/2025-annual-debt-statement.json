@@ -1,0 +1,23 @@
+{
+  "id": "manalapan-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Manalapan Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Manalapan Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1326"
+  },
+  "originalUrl": "https://mtnj.org/wp-content/uploads/2026/01/Manalapan-Annual-Debt-Statement-2025.pdf",
+  "foundAt": "https://mtnj.org/departments/finance_department/",
+  "recipe": "towns/manalapan-township",
+  "versions": [
+    {
+      "sha256": "bce8118d52529e37047e941993669bb5b73b07d84fff4fd41869a6033e7233d6",
+      "bytes": 283502,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:49Z",
+      "etag": "\"6978c07d-4536e\"",
+      "lastModified": "2026-01-27T13:41:17Z",
+      "origin": "fetched"
+    }
+  ]
+}

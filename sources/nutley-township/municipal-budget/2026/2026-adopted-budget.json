@@ -1,0 +1,23 @@
+{
+  "id": "nutley-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Nutley Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Nutley Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0716"
+  },
+  "originalUrl": "https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Budget/2026-adopted-municipal-budget.pdf",
+  "foundAt": "https://www.nutleynj.org/budget-and-financial-documents",
+  "recipe": "towns/nutley-township",
+  "versions": [
+    {
+      "sha256": "f10adeb1f264d32716e2d552ceb921ad1bb90931c5b91ddb38a8d19fcb8c0851",
+      "bytes": 1403896,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:05Z",
+      "etag": "W/\"594d46ee005231da351040c1ce3597f7\"",
+      "lastModified": "2026-07-20T18:35:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

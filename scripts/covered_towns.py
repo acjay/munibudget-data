@@ -133,15 +133,37 @@ OTHER_TOWN_CODES = (
     '0712',  # Millburn
     '0713',  # Montclair
     '0714',  # Newark
+    '0716',  # Nutley
     '0717',  # Orange
     '0719',  # South Orange
+    '0720',  # Verona
+    '0721',  # West Caldwell
+    '0801',  # Clayton
+    '0802',  # Deptford
+    '0803',  # East Greenwich
+    '0805',  # Franklin, in Gloucester County
     '0808',  # Harrison Township, in Gloucester County
+    '0814',  # Paulsboro
     '0818',  # Washington Township, in Gloucester County
+    '0821',  # Westville
+    '0822',  # Woodbury
+    '0823',  # Woodbury Heights
     '0901',  # Bayonne
     '0902',  # East Newark
     '0906',  # Jersey City
+    '0907',  # Kearny
+    '0909',  # Secaucus
+    '0910',  # Union City
+    '1001',  # Alexandria
+    '1008',  # East Amwell
+    '1011',  # Frenchtown
+    '1015',  # Holland
+    '1017',  # Lambertville
+    '1019',  # Lebanon Township
     '1023',  # Stockton
     '1103',  # Hamilton Township, in Mercer County
+    '1107',  # Lawrence, in Mercer County
+    '1108',  # Pennington
     '1111',  # Trenton
     '1113',  # West Windsor
     '1114',  # Princeton
@@ -150,12 +172,20 @@ OTHER_TOWN_CODES = (
     '1305',  # Avon-by-the-Sea
     '1306',  # Belmar
     '1307',  # Bradley Beach
+    '1308',  # Brielle
+    '1309',  # Colts Neck
     '1310',  # Deal
+    '1312',  # Englishtown
     '1313',  # Fair Haven
+    '1314',  # Farmingdale
+    '1319',  # Howell
     '1323',  # Little Silver
     '1324',  # Loch Arbour
     '1325',  # Long Branch
+    '1326',  # Manalapan
     '1327',  # Manasquan
+    '1328',  # Marlboro
+    '1329',  # Matawan
     '1331',  # Middletown
     '1333',  # Monmouth Beach
     '1334',  # Neptune
@@ -218,6 +248,7 @@ NAMED_CITY_CODES = (
     '0508',  # Ocean City
     '0509',  # Sea Isle City
     '0906',  # Jersey City
+    '0910',  # Union City
 )
 
 

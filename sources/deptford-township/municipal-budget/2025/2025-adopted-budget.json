@@ -1,0 +1,23 @@
+{
+  "id": "deptford-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Deptford Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Deptford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0802"
+  },
+  "originalUrl": "https://www.deptford-nj.org/filestorage/15956/15990/16017/16019/2025_Adopted_Budget.pdf",
+  "foundAt": "https://www.deptford-nj.org/government/municipal-budget",
+  "recipe": "towns/deptford-township",
+  "versions": [
+    {
+      "sha256": "0f2ebea96db91ec38d377e564b2225e9f0f71262f36b51e3fab390ed093f530a",
+      "bytes": 4500748,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:35Z",
+      "etag": "\"5b21dfb96abfdb1:0\"",
+      "lastModified": "2025-05-07T16:11:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

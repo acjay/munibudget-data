@@ -1,0 +1,22 @@
+{
+  "id": "clayton-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Clayton Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Clayton Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0801"
+  },
+  "originalUrl": "https://www.claytonnj.com/DocumentCenter/View/4867/2025-Annual-Financial-Statement-PDF",
+  "foundAt": "https://www.claytonnj.com/1268/Financial-Documents",
+  "recipe": "towns/clayton-borough",
+  "versions": [
+    {
+      "sha256": "e37c27f0798749f8b9b5852ff0ce5664de3830d60da75ce0182abb1cd81098bf",
+      "bytes": 1172132,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:37Z",
+      "lastModified": "2026-12-27T12:38:37Z",
+      "origin": "fetched"
+    }
+  ]
+}

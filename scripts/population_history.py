@@ -1,7 +1,7 @@
 """Each covered town's population at every census since 1900, and in the latest yearly estimate.
 
 `read_population_history` gives the list that 70_munibudget_assemble.py puts in a town's file. Every figure is
-printed in one of five official documents, and none is worked out, except that Vineland's before 1940 add up two places:
+printed in one of five official documents, and none is worked out, except that Vineland's before 1940 and Union City's before 1930 add up two places:
 
 - 1900 to 1920: the 1920 census, volume 1, table 53.
 - 1930: the 1930 census, volume 1, table 4 of New Jersey.
@@ -48,9 +48,13 @@ SCANNED_NAMES = {
     '0409': 'Delaware township',
     '0702': 'Bloomfield town',
     '0713': 'Montclair town',
+    '0716': 'Nutley town',
     '0719': 'South Orange village',
+    '0720': 'Verona borough',
+    '0721': 'West Caldwell borough',
     '1205': 'Raritan township',
     '1209': 'Madison township',
+    '1309': 'Atlantic township',
     '1347': 'South Belmar borough',
     '1501': 'Barnegat City borough',
     '1507': 'Dover township',
@@ -58,8 +62,12 @@ SCANNED_NAMES = {
     '2001': 'New Providence township',
 }
 
-# Towns made from two that the scans count apart. The state's report adds them up in the same way for 1940.
-MERGED_PLACES = {'0614': ('Landis township', 'Vineland borough')}
+# Towns made from two that the scans count apart until they merged. The state's report adds up Vineland's in the same way
+# for 1940. The copy of the scans lists Union Town, which merged with West Hoboken in 1925, as Union City in every year.
+MERGED_PLACES = {
+    '0614': ('Landis township', 'Vineland borough'),
+    '0910': ('Union City', 'West Hoboken town'),
+}
 
 # Towns that are newer than the scans.
 FORMED_AFTER_SCANS = (
@@ -78,7 +86,9 @@ TRENDS_NAMES = {
     '0509': 'Sea Isle City city',
     '0717': 'City of Orange township',
     '0719': 'South Orange Village township',
+    '0720': 'Verona Borough township',
     '0906': 'Jersey City city',
+    '0910': 'Union City city',
     '1347': 'South Belmar borough',
     '1507': 'Dover township',
 }
@@ -100,9 +110,11 @@ RENAMED = {
     '0409': ('Delaware Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '0507': ('Anglesea', (1900,)),
     '0711': ('South Orange Township', (1900, 1910, 1920)),
+    '0716': ('Franklin Township', (1900,)),
     '1201': ('Roosevelt Borough', (1910, 1920)),
     '1205': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950)),
     '1209': ('Madison Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
+    '1309': ('Atlantic Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '1347': ('South Belmar Borough', (1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1501': ('Barnegat City Borough', (1910, 1920, 1930)),
     '1507': ('Dover Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
@@ -186,7 +198,24 @@ BOUNDARY_NOTES = {
     ('0706', 1910): 'Formed from part of Caldwell Township in 1902.',
     ('0710', 1910): 'Roseland was formed from part of the town in 1908.',
     ('0714', 1910): 'Part of Clinton Township joined the city in 1902, and Vailsburg in 1905.',
+    ('0720', 1910): 'Formed, like Cedar Grove, from Verona Township after 1900.',
+    ('0721', 1910): 'Formed from part of Caldwell Township in 1904.',
+    ('0801', 1910): 'Clayton Township joined the borough in 1908.',
+    ('0802', 1920): 'Westville and Woodbury Heights were formed partly from the town after 1910.',
+    ('0802', 1930): 'Part of the town joined Wenonah in 1928.',
+    ('0803', 1940): 'Part of West Deptford Township joined the town in 1931.',
+    ('0805', 1930): 'Newfield was formed from part of the town in 1924.',
+    ('0814', 1910): 'Formed from part of Greenwich Township in 1904.',
     ('0818', 1930): 'Part of the town joined Camden County in 1926.',
+    ('0821', 1920): 'Formed from parts of Deptford and West Deptford townships after 1910.',
+    ('0822', 1930): 'Parts of West Deptford Township joined the city in 1923 and 1929.',
+    ('0823', 1920): 'Formed from part of Deptford Township after 1910.',
+    ('0823', 1930): 'The borough and Woodbury exchanged parts in 1925.',
+    ('0910', 1900): 'The counts of Union Town and West Hoboken, which merged into the city in 1925.',
+    ('0910', 1910): 'The counts of Union Town and West Hoboken, which merged into the city in 1925.',
+    ('0910', 1920): 'The counts of Union Town and West Hoboken, which merged into the city in 1925.',
+    ('1015', 1920): 'Milford was formed from part of the town after 1910.',
+    ('1019', 1920): 'Califon and Glen Gardner were formed partly from the town after 1910.',
     ('1103', 1930): 'Part of the town joined Trenton in 1921.',
     ('1111', 1930): 'Part of Hamilton Township joined the city in 1921.',
     ('1114', 2020): 'Princeton Borough and Princeton Township merged in 2013, so earlier censuses did not count the '
@@ -206,10 +235,18 @@ BOUNDARY_NOTES = {
     ('1222', 1930): 'Formed from part of Piscataway in 1926.',
     ('1303', 1910): 'Part of Neptune Township joined the city in 1907.',
     ('1305', 1910): 'Formed from part of Neptune Township in 1900.',
+    ('1308', 1920): 'Formed from part of Wall Township after 1910.',
     ('1313', 1920): 'Formed from part of Shrewsbury Township after 1910.',
+    ('1314', 1910): 'Formed from part of Howell Township in 1903.',
+    ('1319', 1910): 'Farmingdale was formed from part of the town in 1903.',
+    ('1319', 1930): 'Part of the town joined Ocean County in 1928.',
     ('1325', 1910): 'Part of Ocean Township joined the city in 1904.',
     ('1323', 1930): 'Formed from part of Shrewsbury Township in 1923.',
     ('1324', 1960): 'Formed from part of Ocean Township in 1958.',
+    (
+        '1329',
+        1940,
+    ): 'Parts of Matawan Township joined the borough in 1931 and 1933, and part of Madison Township in 1939.',
     ('1333', 1910): 'Formed from part of Ocean Township in 1906.',
     ('1334', 1910): 'Avon was formed from part of the town in 1900, and part joined Asbury Park in 1907.',
     ('1342', 1910): 'Formed from part of Shrewsbury Township in 1907.',
@@ -255,9 +292,9 @@ def read_scanned_counts(town: CoveredTown) -> dict[int, int]:
     places = [counts[name.lower()] for name in names]
 
     return {
-        year: sum(int(place[str(year)]) for place in places)
+        year: sum(int(place[str(year)] or 0) for place in places)
         for year in (1900, 1910, 1920, 1930)
-        if all(place[str(year)] for place in places)
+        if any(place[str(year)] for place in places)
     }
 
 

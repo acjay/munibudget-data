@@ -1,0 +1,21 @@
+{
+  "id": "east-amwell-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "East Amwell Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "East Amwell Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1008"
+  },
+  "originalUrl": "https://www.eastamwelltownship.com/DocumentCenter/View/3437/2024-Adopted-Budget",
+  "foundAt": "https://www.eastamwelltownship.com/155/Financial-Documents",
+  "recipe": "towns/east-amwell-township",
+  "versions": [
+    {
+      "sha256": "a50c91afe1f84bb9c72ba012876d3d977ab37c3f2d4c35f15504e0b8f4935245",
+      "bytes": 1242349,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

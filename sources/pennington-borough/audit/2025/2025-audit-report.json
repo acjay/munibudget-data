@@ -1,0 +1,22 @@
+{
+  "id": "pennington-borough/audit/2025/2025-audit-report",
+  "title": "Pennington Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Pennington Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1108"
+  },
+  "originalUrl": "https://www.penningtonboro.org/DocumentCenter/View/2062/Audit-2025",
+  "foundAt": "https://www.penningtonboro.org/DocumentCenter/Index/61",
+  "recipe": "towns/pennington-borough",
+  "versions": [
+    {
+      "sha256": "e2a6156b96a0c3ae9a82b43f43e119919e8b2e0099f2616ee1e2bd4ad8fcafb4",
+      "bytes": 2416591,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:41:12Z",
+      "lastModified": "2026-12-27T12:39:44Z",
+      "origin": "fetched"
+    }
+  ]
+}

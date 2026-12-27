@@ -1,0 +1,21 @@
+{
+  "id": "brielle-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Brielle Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Brielle Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "1308"
+  },
+  "originalUrl": "https://www.briellenj.gov/DocumentCenter/View/1236/2026-Brielle-Budget-",
+  "foundAt": "https://www.briellenj.gov/230/Budgets",
+  "recipe": "towns/brielle-borough",
+  "versions": [
+    {
+      "sha256": "a2c1c5484564f2255c7d1542fd81ca71df897e44c13615a465a38557d16dbefc",
+      "bytes": 840601,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:15Z",
+      "origin": "fetched"
+    }
+  ]
+}

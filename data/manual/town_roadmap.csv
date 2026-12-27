@@ -252,11 +252,11 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 0906,Jersey City,Hudson,,,,,
 0907,Kearny Town,Hudson,text,4,https://www.kearnynj.org/town-financials-documents/,https://www.kearnynj.org/wp-content/uploads/2025/09/0907_certifiedadoptbudget_2025.pdf,
 0908,North Bergen Township,Hudson,scan,10,https://www.northbergen.org/,https://www.northbergen.org/_Content/pdf/budgets/CY-2025-Adopted-Budget.pdf,
-0909,Secaucus Town,Hudson,text,4,https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2024,https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2025-4/1553-2025-adopted-budget/file,
+0909,Secaucus Town,Hudson,text,4,https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2024,https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2025-4/1553-2025-adopted-budget/file,"Its website shows a bot check, so a person has to save its budgets, debt and surplus"
 0910,Union City,Hudson,text,4,https://www.ucnj.com/,https://www.ucnj.com/_Content/pdf/budgets/2025-UC-Adopted-Budget.pdf,
 0911,Weehawken Township,Hudson,by hand,16,http://www.weehawken-nj.us/,,"Its website refuses scripts; For 2025, the state database has $36,408,239 of property tax for the town, and the levy is $36,958,239"
 0912,West New York Town,Hudson,reconcile,13,https://www.westnewyorknj.org/,https://www.westnewyorknj.org/wp-content/uploads/2025/06/Introduction-of-2025-Budget.pdf,Only an introduced budget was found for 2025; Its own budget raises some school tax
-1001,Alexandria Township,Hunterdon,text,4,https://www.alexandrianj.gov/government/budgets/2024,https://www.alexandrianj.gov/government/budgets/2025/425-2025-alexandria-township-adopted-budget/file,
+1001,Alexandria Township,Hunterdon,text,4,https://www.alexandrianj.gov/government/budgets/2024,https://www.alexandrianj.gov/government/budgets/2025/425-2025-alexandria-township-adopted-budget/file,"Its website shows a bot check, so a person has to save its budgets, debt and surplus"
 1002,Bethlehem Township,Hunterdon,scan,10,https://bethlehemnj.org/municipal-budgets/,https://d369gx05woxg8v.cloudfront.net/wp-content/uploads/2025/05/15104340/AS-ADOPTED__YEAR-2025-Budget__Adopted-04-17-2025.pdf,
 1003,Bloomsbury Borough,Hunterdon,reconcile,13,https://bloomsburyborough.com/chief-finance-officer/,https://bloomsburyborough.com/wp-content/uploads/2026/03/1003_certifiedadoptbudget_2024.pdf,"No 2025 budget was found, only 2026; The state database has no 2025 budget for it"
 1004,Califon Borough,Hunterdon,by hand,16,https://califonborough-nj.org/,,No recent budget was found on its website
@@ -272,7 +272,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1014,High Bridge Borough,Hunterdon,by hand,16,https://highbridge.org/,,No recent budget was found on its website
 1015,Holland Township,Hunterdon,text,4,https://www.hollandtownshipnj.gov/,https://www.hollandtownshipnj.gov/_Content/pdf/budgets/2025-adopted-budget.pdf,
 1016,Kingwood Township,Hunterdon,text,8,https://www.kingwoodtownship.gov/government/budgets/2024,https://www.kingwoodtownship.gov/government/budgets/2026-1/3746-2026-certified-adopted-budget/file,"No 2025 budget was found, only 2026"
-1017,Lambertville City,Hunterdon,text,4,https://www.lambertvillenj.org/forms-documents/forms/financial-documents/2024,https://www.lambertvillenj.org/forms-documents/forms/financial-documents/2025-1/2105-2025-adopted-budget/file,
+1017,Lambertville City,Hunterdon,text,4,https://www.lambertvillenj.org/forms-documents/forms/financial-documents/2024,https://www.lambertvillenj.org/forms-documents/forms/financial-documents/2025-1/2105-2025-adopted-budget/file,"Its website shows a bot check, so a person has to save its budgets, debt and surplus"
 1018,Lebanon Borough,Hunterdon,scan,10,https://www.lebanonboro.com/,https://www.lebanonboro.com/_Content/pdf/budgets/2025-Adopted-Budget.pdf,
 1019,Lebanon Township,Hunterdon,text,4,https://nj-lebanontownship.civicplus.com/211/Finance,https://nj-lebanontownship.civicplus.com/DocumentCenter/View/267/2025-Municipal-Budget-PDF,
 1020,Milford Borough,Hunterdon,scan,12,https://www.milfordnj.gov/finance-department,https://www.milfordnj.gov/_files/ugd/1a7eb3_e793a218450f41dbab4988bfa457120c.pdf,Only an introduced budget was found for 2026

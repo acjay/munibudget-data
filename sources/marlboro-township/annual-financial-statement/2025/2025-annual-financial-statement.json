@@ -1,0 +1,23 @@
+{
+  "id": "marlboro-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Marlboro Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Marlboro Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1328"
+  },
+  "originalUrl": "https://www.marlboro-nj.gov/_Content/pdf/budgets/2025-Annual-Financial-Statement.pdf",
+  "foundAt": "https://www.marlboro-nj.gov/",
+  "recipe": "towns/marlboro-township",
+  "versions": [
+    {
+      "sha256": "314d62806224feb2b1a91863e2eb292a384ddb215c2355c3c21c6eac7e720ce1",
+      "bytes": 517661,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:51Z",
+      "etag": "\"7cf1c7c988b5dc1:0\"",
+      "lastModified": "2026-03-16T21:06:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "frenchtown-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Frenchtown Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Frenchtown Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1011"
+  },
+  "originalUrl": "https://frenchtownboro.com/?wpfb_dl=2928",
+  "foundAt": "https://frenchtownboro.com/local-government/municipal-budget/",
+  "recipe": "towns/frenchtown-borough",
+  "versions": [
+    {
+      "sha256": "523584f14bd569404384cb4a18cfb625e5f7e0faacec3370d095e7cdf87cce4c",
+      "bytes": 866746,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:56Z",
+      "lastModified": "2026-12-27T12:38:47Z",
+      "origin": "fetched"
+    }
+  ]
+}

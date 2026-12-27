@@ -1,0 +1,23 @@
+{
+  "id": "colts-neck-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Colts Neck Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Colts Neck Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1309"
+  },
+  "originalUrl": "https://files.heygov.com/coltsneck.org/file_01kyrnypaewkwfmj92k234tfnm/2024-Adopted-Budget-landscape.pdf",
+  "foundAt": "https://coltsneck.org/budgets/",
+  "recipe": "towns/colts-neck-township",
+  "versions": [
+    {
+      "sha256": "297e24610829d963d93759032c1777ff2273e72279161a68a164000be2cc9277",
+      "bytes": 5953303,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:17Z",
+      "etag": "\"3e34254f7e13ba305825275161a998ca\"",
+      "lastModified": "2026-07-30T04:54:04Z",
+      "origin": "fetched"
+    }
+  ]
+}

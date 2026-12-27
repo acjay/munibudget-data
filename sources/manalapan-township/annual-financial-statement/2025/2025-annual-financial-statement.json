@@ -1,0 +1,23 @@
+{
+  "id": "manalapan-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Manalapan Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Manalapan Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1326"
+  },
+  "originalUrl": "https://mtnj.org/wp-content/uploads/2026/02/Manalapan-Annual-Financial-Statement-2025.pdf",
+  "foundAt": "https://mtnj.org/departments/finance_department/",
+  "recipe": "towns/manalapan-township",
+  "versions": [
+    {
+      "sha256": "1b3feddf7d895ca05feee4eb57c4a99e4017bd62bc017767f8196fa7d120119f",
+      "bytes": 443941,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:51Z",
+      "etag": "\"698cdcb3-6c625\"",
+      "lastModified": "2026-02-11T19:46:59Z",
+      "origin": "fetched"
+    }
+  ]
+}

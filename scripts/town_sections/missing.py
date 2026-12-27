@@ -24,6 +24,9 @@ BUDGET_GAPS = {
     '1217': "the town's documents for 2025 have only a summary with no budget lines, so its 2026 budget is in "
     'other_years',
     '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
+    '0909': "the town's website refuses scripts, so a person has to save its budgets",
+    '1001': "the township's website refuses scripts, so a person has to save its budgets",
+    '1017': "the city's website refuses scripts, so a person has to save its budgets",
 }
 
 

@@ -1,0 +1,23 @@
+{
+  "id": "deptford-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Deptford Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Deptford Township",
+  "covers": {
+    "year": "2026",
+    "towns": "0802"
+  },
+  "originalUrl": "https://www.deptford-nj.org/filestorage/15956/15990/16017/16019/2026_Adopted_Budget.pdf",
+  "foundAt": "https://www.deptford-nj.org/government/municipal-budget",
+  "recipe": "towns/deptford-township",
+  "versions": [
+    {
+      "sha256": "a07fe08f0e84506e713fb1cdee7ba6d90f7ee52c449c68605e4150bd98e02ea9",
+      "bytes": 4910873,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:42Z",
+      "etag": "\"bed1a4c48a35dd1:0\"",
+      "lastModified": "2026-08-26T18:43:21Z",
+      "origin": "fetched"
+    }
+  ]
+}

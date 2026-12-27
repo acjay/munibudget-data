@@ -1,0 +1,21 @@
+{
+  "id": "lebanon-township/audit/2025/2025-audit-report",
+  "title": "Lebanon Township audit report, 2025 (2025 Audit Report)",
+  "publisher": "Lebanon Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1019"
+  },
+  "originalUrl": "https://nj-lebanontownship.civicplus.com/DocumentCenter/View/678/2025-Municipal-Audit",
+  "foundAt": "https://nj-lebanontownship.civicplus.com/211/Finance",
+  "recipe": "towns/lebanon-township",
+  "versions": [
+    {
+      "sha256": "55d2fc167e49d2b38b6e92933fd6a8e048f80a3ab84f0e06449a10a7b1849b8a",
+      "bytes": 1720784,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:52Z",
+      "origin": "fetched"
+    }
+  ]
+}

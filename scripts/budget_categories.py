@@ -14,6 +14,9 @@ GRANT = re.compile(
     r'|PEDESTRIAN|ENHANCEMENT|CLEAN COMMUNITIES'
 )
 
+# The account groups of public and private programs that revenues pay for.
+GRANT_GROUPS = ('40-', '41-')
+
 COURT = re.compile(r'COURT|DEFENDER|PROSECUTOR')
 
 # The start of a label, in capitals, that says only what kind of expense a line is, or ends its heading's text. Whose
@@ -224,7 +227,7 @@ def categorize_revenue(code: str | None, section: str | None, label: str) -> Cho
 
 def is_grant_funded(line: BudgetLine, code: str, text: str) -> bool:
     """Whether a grant pays for an appropriation."""
-    if line.block == 'grants' or code.startswith('41-'):
+    if line.block == 'grants' or code.startswith(GRANT_GROUPS):
         return True
 
     # Group 42 is shared services, some of which have a grant's words in their names.

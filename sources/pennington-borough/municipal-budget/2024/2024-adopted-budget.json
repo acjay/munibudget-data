@@ -1,0 +1,22 @@
+{
+  "id": "pennington-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Pennington Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Pennington Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1108"
+  },
+  "originalUrl": "https://www.penningtonboro.org/DocumentCenter/View/308/Budget-2024-PDF",
+  "foundAt": "https://www.penningtonboro.org/DocumentCenter/Index/61",
+  "recipe": "towns/pennington-borough",
+  "versions": [
+    {
+      "sha256": "f33c7141ff702a10228047c262e261c0c94ec1ec7d8707ee9fb586cdc025abd0",
+      "bytes": 848568,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:41:08Z",
+      "lastModified": "2026-12-27T12:39:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

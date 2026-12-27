@@ -1,0 +1,21 @@
+{
+  "id": "howell-township/municipal-budget/2024/2024-adopted-budget",
+  "title": "Howell Township municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Howell Township",
+  "covers": {
+    "year": "2024",
+    "towns": "1319"
+  },
+  "originalUrl": "https://www.twp.howell.nj.us/Archive.aspx?ADID=647",
+  "foundAt": "https://www.twp.howell.nj.us/Archive.aspx?AMID=59",
+  "recipe": "towns/howell-township",
+  "versions": [
+    {
+      "sha256": "455b3734b0e1573b4ef717451319aa1cfa7d32d567311f7397a42f3fde0d2460",
+      "bytes": 14673476,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:39Z",
+      "origin": "fetched"
+    }
+  ]
+}

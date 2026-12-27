@@ -1,0 +1,23 @@
+{
+  "id": "marlboro-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Marlboro Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Marlboro Township",
+  "covers": {
+    "year": "2026",
+    "towns": "1328"
+  },
+  "originalUrl": "https://www.marlboro-nj.gov/_Content/pdf/budgets/2026-Adopted-Budget.pdf",
+  "foundAt": "https://www.marlboro-nj.gov/",
+  "recipe": "towns/marlboro-township",
+  "versions": [
+    {
+      "sha256": "3ceafbfc1aaba4b50492b56dac5f674cdefaa7635a51576945c89dea15409a36",
+      "bytes": 1214228,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:54Z",
+      "etag": "\"2a6319fa88e1dc1:0\"",
+      "lastModified": "2026-05-11T20:58:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

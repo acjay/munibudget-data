@@ -1,0 +1,21 @@
+{
+  "id": "franklin-township-gloucester/municipal-budget/2025/2025-adopted-budget",
+  "title": "Franklin Township (Gloucester) municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Franklin Township (Gloucester)",
+  "covers": {
+    "year": "2025",
+    "towns": "0805"
+  },
+  "originalUrl": "https://www.franklintownshipnj.org/Archive.aspx?ADID=106",
+  "foundAt": "https://www.franklintownshipnj.org/Archive.aspx?AMID=38",
+  "recipe": "towns/franklin-township-gloucester",
+  "versions": [
+    {
+      "sha256": "44e4a7545c3b87179966ff22afbc796c00d9afa5b75a30154ca82bf27174e813",
+      "bytes": 1179144,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:10Z",
+      "origin": "fetched"
+    }
+  ]
+}

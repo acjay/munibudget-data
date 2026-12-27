@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/paulsboro",
+  "title": "Paulsboro school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "0814"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/15/UFB26_4020.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "2d00b70783d3dad60988cc3212ba5e62b6540521c86f22e3ea5724f10fd6e9c5",
+      "bytes": 288901,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:24Z",
+      "etag": "\"46885-68e80f0a\"",
+      "lastModified": "2025-10-09T19:37:46Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -123,6 +123,7 @@ def test_a_code_on_a_heading_is_kept_for_the_lines_below() -> None:
         ({'label': 'Other Expenses', 'parent': 'Clerk', 'parent_fcoa': '20-120'}, 'generalGovernment'),
         ({'label': 'Police Grant', 'block': 'grants'}, 'grantFundedPrograms'),
         ({'label': 'Clean Communities', 'section': '(A) Operations - Excluded from "CAPS"'}, 'grantFundedPrograms'),
+        ({'label': 'America Rescue Plan Act', 'fcoa': '40-778'}, 'grantFundedPrograms'),
         (
             {'label': 'Grant Writer', 'fcoa': '42-100', 'section': '(A) Operations - Excluded from "CAPS"'},
             'other',
@@ -248,6 +249,11 @@ def test_a_line_can_have_the_code_of_a_sections_total() -> None:
     revenues, totals = builder.sort_revenues(lines)
     assert [revenue['label_in_source'] for revenue in revenues] == ['CAPITAL FUND BALANCE']
     assert totals == {'08-002': 7.0}
+
+
+def test_a_cash_deficit_of_the_year_before_is_inside_the_cap() -> None:
+    [deficit], _ = builder.sort_appropriations([make_line(label='(G) Cash Deficit of Preceding Year', fcoa='46-855')])
+    assert deficit['inside_cap'] is True
 
 
 def test_a_cash_deficit_with_consent_is_outside_the_cap_and_counted_once() -> None:

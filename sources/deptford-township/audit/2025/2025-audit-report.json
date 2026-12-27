@@ -1,0 +1,23 @@
+{
+  "id": "deptford-township/audit/2025/2025-audit-report",
+  "title": "Deptford Township audit report, 2025 (2025 Audit Report)",
+  "publisher": "Deptford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0802"
+  },
+  "originalUrl": "https://www.deptford-nj.org/filestorage/15956/15990/16017/16019/2025_Audit.pdf",
+  "foundAt": "https://www.deptford-nj.org/government/municipal-budget",
+  "recipe": "towns/deptford-township",
+  "versions": [
+    {
+      "sha256": "2e467e5df3f23434e620cee7930b6d82610b091873f627ce510726d826f72d53",
+      "bytes": 3414461,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:40Z",
+      "etag": "\"a358d58fa660dd1:0\"",
+      "lastModified": "2026-10-20T15:20:38Z",
+      "origin": "fetched"
+    }
+  ]
+}

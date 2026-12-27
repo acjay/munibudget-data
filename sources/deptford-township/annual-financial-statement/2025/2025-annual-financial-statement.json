@@ -1,0 +1,23 @@
+{
+  "id": "deptford-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Deptford Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Deptford Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0802"
+  },
+  "originalUrl": "https://www.deptford-nj.org/filestorage/15956/15990/16017/16019/2025_Annual_Financial_Statement_-_Deptford.pdf",
+  "foundAt": "https://www.deptford-nj.org/government/municipal-budget",
+  "recipe": "towns/deptford-township",
+  "versions": [
+    {
+      "sha256": "1c93e3a191f42aa8ee436d85400a932ddd681ff4d64d85b8b39a45139b7eeeb4",
+      "bytes": 958417,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:37Z",
+      "etag": "\"553043f497bbdc1:0\"",
+      "lastModified": "2026-03-24T14:10:22Z",
+      "origin": "fetched"
+    }
+  ]
+}

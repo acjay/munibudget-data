@@ -1,0 +1,23 @@
+{
+  "id": "verona-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Verona Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Verona Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0720"
+  },
+  "originalUrl": "https://www.veronanj.org/media/Finance%20&%20Tax/2025%20Financial%20Information/0720_certifiedadoptbudget_2025.pdf",
+  "foundAt": "https://www.veronanj.org/departments/finance/budgetinfo",
+  "recipe": "towns/verona-township",
+  "versions": [
+    {
+      "sha256": "477b30fd8ba5d85dd124717163170c50bd0fd5ab8c56c89a91985a05089e0254",
+      "bytes": 4505476,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:10Z",
+      "etag": "W/\"df8d607da7b9aacc82bc32371dc282bd\"",
+      "lastModified": "2026-09-18T03:06:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

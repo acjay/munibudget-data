@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/holland-township",
+  "title": "Holland Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1015"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/19/UFB26_2220.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "b138958daf9536b7520139044b9963929de508352c76cd94191780e7c6895253",
+      "bytes": 293232,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:00Z",
+      "etag": "\"47970-68e80f55\"",
+      "lastModified": "2025-10-09T19:39:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

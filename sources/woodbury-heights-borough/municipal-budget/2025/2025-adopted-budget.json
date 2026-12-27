@@ -1,0 +1,22 @@
+{
+  "id": "woodbury-heights-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Woodbury Heights Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Woodbury Heights Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0823"
+  },
+  "originalUrl": "https://www.bwhnj.com/DocumentCenter/View/1988/2025-ADOPTED-BUDGET",
+  "foundAt": "https://www.bwhnj.com/243/Previous-Years-Financial-Documents",
+  "recipe": "towns/woodbury-heights-borough",
+  "versions": [
+    {
+      "sha256": "fb3bb82ac75c71e6a1c0ae9085c41406942c6140dd22aa16d48df530f51e5e93",
+      "bytes": 1249261,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:01Z",
+      "lastModified": "2026-12-27T12:39:01Z",
+      "origin": "fetched"
+    }
+  ]
+}

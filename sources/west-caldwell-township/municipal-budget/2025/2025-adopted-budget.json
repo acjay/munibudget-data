@@ -1,0 +1,23 @@
+{
+  "id": "west-caldwell-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "West Caldwell Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "West Caldwell Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0721"
+  },
+  "originalUrl": "https://www.westcaldwell.com/_Content/pdf/budgets/2025-Adopted-Budget.pdf",
+  "foundAt": "https://www.westcaldwell.com/",
+  "recipe": "towns/west-caldwell-township",
+  "versions": [
+    {
+      "sha256": "e8ae63ea26c995612dead96098630be45cc71d81fd49b6dd3121afb158c8206f",
+      "bytes": 824696,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:58Z",
+      "etag": "\"a539572045d6db1:0\"",
+      "lastModified": "2025-06-05T18:10:32Z",
+      "origin": "fetched"
+    }
+  ]
+}

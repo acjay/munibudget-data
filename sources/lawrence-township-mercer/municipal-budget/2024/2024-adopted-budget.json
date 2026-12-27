@@ -1,0 +1,23 @@
+{
+  "id": "lawrence-township-mercer/municipal-budget/2024/2024-adopted-budget",
+  "title": "Lawrence Township (Mercer) municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Lawrence Township (Mercer)",
+  "covers": {
+    "year": "2024",
+    "towns": "1107"
+  },
+  "originalUrl": "https://www.lawrencetwp.com/media/Departments/FinanceOffice/2024%20Budget%20Documents/2024AdoptedBudget.pdf",
+  "foundAt": "https://www.lawrencetwp.com/budget-and-financial-documents",
+  "recipe": "towns/lawrence-township-mercer",
+  "versions": [
+    {
+      "sha256": "2a038db8e0c2a7899868567d7a0dcdc9cc479dcf0d6fde4244ea73ae769f96a6",
+      "bytes": 1620694,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:43Z",
+      "etag": "W/\"d7d409928c25d2ebce872918f5d24760\"",
+      "lastModified": "2024-04-09T19:22:11Z",
+      "origin": "fetched"
+    }
+  ]
+}

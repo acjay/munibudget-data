@@ -1,0 +1,23 @@
+{
+  "id": "nj-doe/school-user-friendly-budget/2025-2026/east-amwell-township",
+  "title": "East Amwell Township school district user-friendly budget, 2025-2026",
+  "publisher": "New Jersey Department of Education",
+  "covers": {
+    "year": "2025-2026",
+    "towns": "1008"
+  },
+  "originalUrl": "https://www.nj.gov/education/budget/ufb/2526/reports/19/UFB26_1160.pdf",
+  "foundAt": "https://www.nj.gov/education/budget/ufb/",
+  "recipe": "nj-doe/school-user-friendly-budget",
+  "versions": [
+    {
+      "sha256": "5283ccc9d12bf46216996574faeb71743b013e3480303f30d5a52ff199621fcb",
+      "bytes": 285329,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:46Z",
+      "etag": "\"45a91-68e80f54\"",
+      "lastModified": "2025-10-09T19:39:00Z",
+      "origin": "fetched"
+    }
+  ]
+}

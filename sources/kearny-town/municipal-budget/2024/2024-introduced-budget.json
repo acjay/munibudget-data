@@ -1,0 +1,23 @@
+{
+  "id": "kearny-town/municipal-budget/2024/2024-introduced-budget",
+  "title": "Kearny Town municipal budget, 2024 (2024 Introduced Budget)",
+  "publisher": "Kearny Town",
+  "covers": {
+    "year": "2024",
+    "towns": "0907"
+  },
+  "originalUrl": "https://www.kearnynj.org/wp-content/uploads/2024/07/0907_certifiedintrobudget_2024.pdf",
+  "foundAt": "https://www.kearnynj.org/town-financials-documents/",
+  "recipe": "towns/kearny-town",
+  "versions": [
+    {
+      "sha256": "030049effeb33fedbc26990faac4c6c24aa8ff7cef222bbb3985b210202b1194",
+      "bytes": 1003988,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:11Z",
+      "etag": "\"66904459-f51d4\"",
+      "lastModified": "2024-07-11T20:45:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

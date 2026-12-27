@@ -76,7 +76,7 @@ These tables are not in git, so **run `fetch` first in a new clone**: the script
 
 The towns' and the county's files are built from the tables and documents, so they are stored in R2 too, gzipped, at `tables/site_files/<name>/<sha256>.json.gz`. `site-files/index.json` lists the current version of each: where the file belongs, and the hashes of the stored file and of the JSON inside it. `scripts/site_files.py` works with them:
 
-- **Store new versions:** `python3 -I scripts/site_files.py publish <rebuilt folder>` stores the files that changed, copies them to `data/`, and updates the index. A file with only a new date is left as it was.
+- **Store new versions:** `python3 -I scripts/site_files.py publish <rebuilt folder>` stores the files that changed, copies them to `data/`, and updates the index. A file with only a new date is left as it was. Add `--allow-removals` if a town's file has gone, as when its name changes.
 - **Get them:** `python3 -I scripts/site_files.py fetch` downloads the current files to `data/`.
 - **See what changed:** `python3 -I scripts/site_files.py diff origin/main` lists each changed figure, and groups other changes by field, as Markdown. Put its output in the pull request.
 

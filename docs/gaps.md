@@ -322,3 +322,28 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Gibbsboro (0413) | 2024 | $98,993.88 |
 | Gibbsboro (0413) | 2025 | $165,129.00 |
 | Laurel Springs (0420) | 2025 | $131,162.00 |
+
+**G-71 The fourth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **Websites that began to show a bot check:** Secaucus (0909), Alexandria (1001) and Lambertville (1017) have no document at all. A person has to save them ([issue 77](https://github.com/acjay/munibudget-data/issues/77)).
+- **Budgets not found on the town's website:** Verona's (0720) for 2024, and East Amwell's (1008) for 2026 as adopted.
+- **Kearny's (0907) budgets for 2024 and 2026** were found as introduced only. The one for 2024 is used, because its property tax is the final levy. The one for 2026 is not: its tax is $44,550,000, and the final levy is $48,550,000.
+- **Debt or surplus only for 2024:** the debt of Kearny, the surplus of East Amwell, and both for Englishtown (1312).
+- **Englishtown's debt at the end of 2024:** the audit prints a property value of $3,534,516,266.33, about ten times what its percentage, 0.735%, was worked out from. The value is left out.
+- **Verona's surplus at the end of 2025:** its audit, used here, has $6,998,218.96, and its Annual Financial Statement has $6,969,291.25.
+- **Verona's 2025 water and sewer budget** lists $400,000 of surplus, but its totals only count $375,000. The line is kept as printed.
+- **Lebanon Township's (1019) surplus** is in whole dollars, as its audit prints it.
+- **School levies for 2025 that differ from the Abstract's,** for no reason found: the school budgets have more for Englishtown ($3,210 in the Manalapan-Englishtown district and $9,266 in the Freehold Regional one) and Farmingdale (1314; $16,544 in its own district and $4,105 in the regional one).
+- **Grants that differ from the spending they pay for,** as in G-68. Union City's (0910) 2026 budget is left out of the table: it has $724,659.10 of its own money next to grants, but spends only $4,742.50 more than the grants it lists.
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Clayton (0801) | 2024 | $1,500.00 |
+| East Greenwich (0803) | 2024 | $1,000.00 |
+| Westville (0821) | 2024 | $1,875.00 |
+| Woodbury Heights (0823) | 2024 and 2025 | $1,000.00 |
+| East Amwell (1008) | 2024 and 2025 | $1,590.00 |
+| Lawrence (1107) | 2024 to 2026 | $36,000.00 |
+| Englishtown (1312) | 2024 | $444.00 |
+| Howell (1319) | 2025 | $24,103.00 |
+| Howell (1319) | 2026 | $5,000.00 |

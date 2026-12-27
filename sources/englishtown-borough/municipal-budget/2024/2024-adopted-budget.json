@@ -1,0 +1,22 @@
+{
+  "id": "englishtown-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Englishtown Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Englishtown Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1312"
+  },
+  "originalUrl": "https://www.englishtownnj.com/DocumentCenter/View/337/2024-Budget-PDF",
+  "foundAt": "https://www.englishtownnj.com/217/Finance",
+  "recipe": "towns/englishtown-borough",
+  "versions": [
+    {
+      "sha256": "a929125a8998d51ab3b19bd1b25d63412de860b0c7c63bb6c7c2becd96e5e2cc",
+      "bytes": 1305645,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:39:07Z",
+      "lastModified": "2026-12-27T12:39:07Z",
+      "origin": "fetched"
+    }
+  ]
+}

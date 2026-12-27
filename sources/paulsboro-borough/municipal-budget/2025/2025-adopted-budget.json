@@ -1,0 +1,23 @@
+{
+  "id": "paulsboro-borough/municipal-budget/2025/2025-adopted-budget",
+  "title": "Paulsboro Borough municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Paulsboro Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0814"
+  },
+  "originalUrl": "https://paulsboronj.org/wp-content/uploads/2025/05/2025_Budget-Paulsboro_as_Adopted.pdf",
+  "foundAt": "https://paulsboronj.org/departments/finance/budget/",
+  "recipe": "towns/paulsboro-borough",
+  "versions": [
+    {
+      "sha256": "5099940d5ce74c8c9d68b009cd9f4a7de84d56a6361b144dbefc9a3640b389e9",
+      "bytes": 794355,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:58Z",
+      "etag": "\"69175377-c1ef3\"",
+      "lastModified": "2025-11-14T16:06:15Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "union-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Union City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Union City",
+  "covers": {
+    "year": "2024",
+    "towns": "0910"
+  },
+  "originalUrl": "https://www.ucnj.com/_Content/pdf/budgets/2024-UC-Adopted-Budget.pdf",
+  "foundAt": "https://www.ucnj.com/",
+  "recipe": "towns/union-city",
+  "versions": [
+    {
+      "sha256": "1d3dea838fd641177ddff2ce0ff0462c321c744ccdaaf146506c72eaf4f21eed",
+      "bytes": 1299715,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:56Z",
+      "etag": "\"5257a939d71bdb1:0\"",
+      "lastModified": "2024-10-11T12:15:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -78,6 +78,9 @@ TOTAL_APPROPRIATIONS = '34-499'
 # A cash deficit that the state's Local Finance Board let the town leave outside the cap (Paterson).
 CASH_DEFICIT_OUTSIDE_CAP = '46-885'
 
+# A cash deficit of the year before, which the form lists after the sections inside the cap and counts with them.
+CASH_DEFICIT_INSIDE_CAP = '46-855'
+
 # The school lines of a town whose school district is part of the town's government (Type I). They are outside the cap.
 SCHOOL_CODE = re.compile(r'48-9|29-40[5-9]')
 
@@ -207,6 +210,9 @@ def is_inside_cap(line: BudgetLine) -> bool | None:
 
     if line.fcoa == CASH_DEFICIT_OUTSIDE_CAP:
         return False
+
+    if line.fcoa == CASH_DEFICIT_INSIDE_CAP:
+        return True
 
     if line.fcoa == JUDGMENTS:
         is_excluded_operation = OPERATIONS_OUTSIDE_CAP.match(line.section or '') is not None

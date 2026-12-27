@@ -55,6 +55,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
         *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
         *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights', 'New-Hanover', 'Pemberton', 'Westwood'),
+        *('Englishtown', 'Lambertville', 'Manalapan', 'Matawan', 'Pennington', 'West-Caldwell'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.

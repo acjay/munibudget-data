@@ -1,0 +1,21 @@
+{
+  "id": "lebanon-township/municipal-budget/2026/2026-adopted-budget",
+  "title": "Lebanon Township municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Lebanon Township",
+  "covers": {
+    "year": "2026",
+    "towns": "1019"
+  },
+  "originalUrl": "https://nj-lebanontownship.civicplus.com/DocumentCenter/View/266/2026-Municipal-Budget-PDF",
+  "foundAt": "https://nj-lebanontownship.civicplus.com/211/Finance",
+  "recipe": "towns/lebanon-township",
+  "versions": [
+    {
+      "sha256": "cba613dab4eaf0d92187b4498fc6c5e68e11b273614eb5e107186dada33713cc",
+      "bytes": 718266,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

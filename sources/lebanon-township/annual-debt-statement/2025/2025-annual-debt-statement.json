@@ -1,0 +1,21 @@
+{
+  "id": "lebanon-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Lebanon Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Lebanon Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1019"
+  },
+  "originalUrl": "https://nj-lebanontownship.civicplus.com/DocumentCenter/View/291/2025-Annual-Debt-Statement-PDF",
+  "foundAt": "https://nj-lebanontownship.civicplus.com/211/Finance",
+  "recipe": "towns/lebanon-township",
+  "versions": [
+    {
+      "sha256": "c8a6f28f38eaaa4a310f3e83b9a3004044324d287a1e4f5a9e1be36f4ed822f0",
+      "bytes": 635964,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T12:38:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -422,5 +422,105 @@
     "excess_from_operations": 0.0,
     "appropriated_in_budget_cash": 295000.0,
     "closing_balance_dec31": 373336.17
+  },
+  "brielle_2025": {
+    "year": 2025,
+    "source_file": "town_brielle/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 3427669.36,
+    "excess_from_operations": 1676762.79,
+    "appropriated_in_budget_cash": 1850000.0,
+    "closing_balance_dec31": 3254432.15
+  },
+  "coltsneck_2025": {
+    "year": 2025,
+    "source_file": "town_colts_neck/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 5660810.92,
+    "excess_from_operations": 2480109.33,
+    "appropriated_in_budget_cash": 3000000.0,
+    "closing_balance_dec31": 5140920.25
+  },
+  "franklintownshipgloucestercounty_2025": {
+    "year": 2025,
+    "source_file": "town_franklin_gloucester/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 3025651.22,
+    "excess_from_operations": 1669851.88,
+    "appropriated_in_budget_cash": 2500000.0,
+    "closing_balance_dec31": 2195503.1
+  },
+  "verona_2025": {
+    "year": 2025,
+    "source_file": "town_verona/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 7482253.23,
+    "excess_from_operations": 3515965.73,
+    "appropriated_in_budget_cash": 4000000.0,
+    "closing_balance_dec31": 6998218.96
+  },
+  "westville_2025": {
+    "year": 2025,
+    "source_file": "town_westville/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 1421177.58,
+    "excess_from_operations": 572636.61,
+    "appropriated_in_budget_cash": 1000000.0,
+    "closing_balance_dec31": 993814.19
+  },
+  "lebanon_2025": {
+    "year": 2025,
+    "source_file": "town_lebanon_township/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 1370711.0,
+    "excess_from_operations": 1142946.0,
+    "appropriated_in_budget_cash": 631770.0,
+    "closing_balance_dec31": 1881887.0
+  },
+  "howell_2025": {
+    "year": 2025,
+    "source_file": "town_howell/2025/2025_Annual_Financial_Statement.pdf",
+    "source_page": 31,
+    "read_from": "text",
+    "opening_balance_jan1": 16954034.79,
+    "excess_from_operations": 8922891.42,
+    "appropriated_in_budget_cash": 7700000.0,
+    "closing_balance_dec31": 18176926.21
+  },
+  "unioncity_2025": {
+    "year": 2025,
+    "source_file": "town_union_city/2025/2025_Annual_Financial_Statement.pdf",
+    "source_page": 100,
+    "read_from": "text",
+    "opening_balance_jan1": 12026741.03,
+    "excess_from_operations": 1095945.07,
+    "appropriated_in_budget_cash": 4448000.0,
+    "closing_balance_dec31": 8674686.1
+  },
+  "englishtown_2024": {
+    "year": 2024,
+    "source_file": "town_englishtown/2024/2024_Audit_Report.pdf",
+    "source_page": 20,
+    "read_from": "text",
+    "opening_balance_jan1": 1221150.43,
+    "excess_from_operations": 741437.42,
+    "appropriated_in_budget_cash": 221473.16,
+    "closing_balance_dec31": 1741114.69
+  },
+  "eastamwell_2024": {
+    "year": 2024,
+    "source_file": "town_east_amwell/2024/2024_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "image",
+    "opening_balance_jan1": 936882.04,
+    "excess_from_operations": 547214.96,
+    "appropriated_in_budget_cash": 400000.0,
+    "closing_balance_dec31": 1084097.0
   }
 }

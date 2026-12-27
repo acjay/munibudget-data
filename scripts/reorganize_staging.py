@@ -67,20 +67,26 @@ SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
 # These sites began to answer with a bot check after some of their files had been downloaded. Never request them again:
 # `run` stores the earlier download, if it is at its path under data/raw/.
 BOT_CHECKED = {
+    'alexandrianj.gov',
     'belmar.com',
     'bernardsville.gov',
     'cresskillboro.com',
+    'lambertvillenj.org',
     'littleferrynj.org',
     'northhanovertwp.com',
     'rutherfordboronj.com',
+    'secaucusnj.gov',
     'springlakeboro.org',
     'teterboronj.org',
+    'www.alexandrianj.gov',
     'www.belmar.com',
     'www.bernardsville.gov',
     'www.cresskillboro.com',
+    'www.lambertvillenj.org',
     'www.littleferrynj.org',
     'www.northhanovertwp.com',
     'www.rutherfordboronj.com',
+    'www.secaucusnj.gov',
     'www.springlakeboro.org',
     'www.teterboronj.org',
 }
@@ -256,6 +262,8 @@ SAVED_SERIES = {
 SHARED_TOWN_NAMES = {
     'mansfield-burlington': ('0318', 'Mansfield Township (Burlington)'),
     'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)'),
+    'franklin-gloucester': ('0805', 'Franklin Township (Gloucester)'),
+    'lawrence-mercer': ('1107', 'Lawrence Township (Mercer)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
 }
 

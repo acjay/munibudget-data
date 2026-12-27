@@ -195,7 +195,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 **G-59 Which Chester has the water district.** The state's lists of special tax districts put a small water district (levy $12,000 to $13,000) in "Chester Twp" for 2016 to 2019, in "Chester" for 2020 to 2022, and in "1406 Chester" from 2023. The code 1406 is Chester Borough's; the township's is 1407. The property value is about $62 million throughout, so it is one district. `tax_levies.csv` has it under the township in every year. A document from either town would settle it.
 
 **G-60 Special tax districts with odd figures, as the state published them.**
-- **Warren County, 2022:** the state's list has the number of properties where the property value belongs, and the property value where the budget belongs. `tax_levies.csv` has the value in its place and no levy. The county's lists from 2024 have rates only.
+- **Warren County, 2022:** the state's list has the number of properties where the property value belongs, and the property value where the budget belongs. `tax_levies.csv` has the value in its place and no levy. The county's lists from 2024 have rates only. For Allamuchy's (2101) district "G01 - Flat Fee", the list for 2025 has a fee of $223.69 where the rate belongs. `tax_levies.csv` keeps it there, and the town's file gives it as `flat_fee`.
 - **Hopewell Township (1106), 2023:** the levies of its three fire districts are the same as in 2020, to the dollar, but the rates are higher, so the levies are probably left from the older list.
 - **A tenfold slip in 2017:** Gloucester Township's Fire District 1 (0.85) and Pennington's (0.42) have rates ten times what their levies need.
 - **Fees that are not rates:** Allamuchy's G01 charges each property a flat fee. The table has $223.69 as its 2025 rate, and no rate in other years, where the list has words after the number. Stillwater's water district in 2016 has $300.84 for each of 365 units.
@@ -431,3 +431,38 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Woodstown (1715) | 2024 | $378.00 |
 | Woodstown (1715) | 2025 | $500.00 |
 | Newton (1915) | 2024 and 2025 | $400.00 |
+
+**G-77 The seventh batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **A website that began to show a bot check:** Park Ridge's (0247). It has no budget, debt or surplus here until a person saves the files ([issue 88](https://github.com/acjay/munibudget-data/issues/88)).
+- **Budgets not found for 2025:** Elmwood Park's (0211), Delanco's (0309), Medford Lakes' (0321), Clementon's (0411), Hi-Nella's (0419) and National Park's (0812). Each has a budget for another year. Teaneck's (0260) and Winfield's (2021) were not found for 2026.
+- **Budgets found as introduced only.** They are used, because their property tax is the final levy:
+  - for 2024: Weymouth's (0123), Burlington Township's (0306) and Allamuchy's (2101);
+  - for 2025: Folsom's (0110), Mullica's (0117), Weymouth's, Norwood's (0241), Teaneck's, Burlington Township's, Delran's (0310), North Caldwell's (0715), Roseland's (0718) and South Harrison's (0816);
+  - for 2026: Egg Harbor Township's (0108), Elmwood Park's, Clementon's, Hi-Nella's and Pohatcong's (2120).
+- **Debt and surplus not found:** both for Emerson (0214), Hi-Nella, National Park and Winfield, and the surplus of Norwood.
+- **Debt or surplus only for 2024:** both for Elmwood Park, Millville (0610) and Phillipsburg (2119), the debt of Norwood and the surplus of Pohatcong.
+- **Net debt that differs between two documents.** The Annual Debt Statement's is used:
+
+| Town | End of | Annual Debt Statement | Audit |
+| --- | --- | ---: | ---: |
+| Teaneck (0260) | 2025 | $79,216,811.68 | $78,522,445.03 |
+| Delran (0310) | 2025 | $16,891,081.55 | $17,001,097.58 |
+| Phillipsburg (2119) | 2024 | $24,205,390.70 | $24,015,701.45 |
+
+- **Phillipsburg's audit** takes its figure from a revised debt statement, which was not found.
+- **Surplus at the end of 2025 that differs between two documents.** The audit's is used: for Delanco, $3,772,418.90, where its Annual Financial Statement gives $3,827,831.30, and for Delran, $11,118,602.64, where it gives $11,121,905.64.
+- **Phillipsburg's 2025-26 school budget** prints a levy of $13,626,989, and the Abstract $13,626,898. Two digits are swapped in one of them. Both are kept as printed.
+- **Grants that differ from the spending they pay for,** as in G-68. Washington Township's is one body armor grant, with $2,376.57 as revenue and $2,736.57 as spending:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Burlington Township (0306) | 2025 | $5,422.00 |
+| Cinnaminson (0308) | 2024 and 2025 | $5,733.00 |
+| Delanco (0309) | 2026 | $7,500.00 |
+| North Caldwell (0715) | 2024 | $2,085.64 |
+| North Caldwell (0715) | 2025 | $1,930.32 |
+| North Caldwell (0715) | 2026 | $2,225.00 |
+| National Park (0812) | 2024 | $1,125.00 |
+| South Harrison (0816) | 2024 | $275.00 |
+| Washington Township, Warren County (2122) | 2026 | $360.00 |

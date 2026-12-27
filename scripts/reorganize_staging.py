@@ -30,6 +30,7 @@ import sys
 import tempfile
 import threading
 import time
+import zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -710,6 +711,21 @@ def file_key(sha256: str, path: str) -> str:
     return f'files/{sha256}{Path(path).suffix.lower()}'
 
 
+def is_inside_zip(path: str, url: str) -> bool:
+    """Whether the publisher's address gives a zip that holds the file, rather than the file itself."""
+    return urlsplit(url).path.lower().endswith('.zip') and not path.lower().endswith('.zip')
+
+
+def read_only_file(archive: str) -> bytes:
+    """The contents of the one file in a zip. Raises ValueError if the zip has none, or several."""
+    with zipfile.ZipFile(archive) as opened:
+        members = [member for member in opened.infolist() if not member.is_dir()]
+        if len(members) != 1:
+            raise ValueError(f'the zip has {len(members)} files, not one')
+
+        return opened.read(members[0])
+
+
 def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
     """Store a file found after the download session, so it was never staged, straight from its publisher.
 
@@ -722,6 +738,14 @@ def store_new_file(path: str, row: dict[str, str], media_type: str) -> Result:
     with tempfile.TemporaryDirectory() as folder:
         original = f'{folder}/original'
         outcome, detail, fetched = fetch_original(row['url'], original)
+        if fetched and is_inside_zip(path, row['url']):
+            contents = read_only_file(original)
+            Path(original).write_bytes(contents)
+            fetched = fetched.model_copy(
+                update={'sha256': hashlib.sha256(contents).hexdigest(), 'bytes': len(contents), 'etag': None}
+            )
+            detail = 'the only file in the zip at its address'
+
         if fetched is None or fetched.sha256 != row['sha256']:
             raise ValueError(f'{path}: not staged, and its address gave: {outcome}, {detail}')
 

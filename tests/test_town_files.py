@@ -101,7 +101,16 @@ def test_a_regional_district_is_shared_and_teaches_the_older_grades() -> None:
 def test_a_district_without_schools_has_no_grades_or_costs_per_student() -> None:
     without_schools = {name for name, town in TOWNS.items() if town['school_district']['grades'] is None}
     assert without_schools == {
-        *('Allenhurst', 'Cape-May-Point', 'Corbin-City', 'Lake-Como', 'Loch-Arbour', 'Longport', 'Rockleigh'),
+        *(
+            'Allenhurst',
+            'Cape-May-Point',
+            'Corbin-City',
+            'Hi-Nella',
+            'Lake-Como',
+            'Loch-Arbour',
+            'Longport',
+            'Rockleigh',
+        ),
         *('Chesilhurst', 'Sea-Isle-City', 'Seaside-Park', 'Washington-Township-Burlington-County', 'West-Wildwood'),
     }
     for name in without_schools:
@@ -143,3 +152,13 @@ def test_the_surplus_is_dated_by_its_latest_statement(name: str) -> None:
     years = [statement['year'] for statement in surplus.get('statements', []) if 'year' in statement]
 
     assert not years or surplus['year'] == max(years)
+
+
+def test_a_flat_fee_is_not_given_as_a_rate() -> None:
+    [district] = [
+        district
+        for district in TOWNS['Allamuchy']['levy_split']['special_and_fire_districts']
+        if 'Flat Fee' in district['name']
+    ]
+    assert district['flat_fee'] == 223.69
+    assert district['rate_per_100_of_district_ratables'] is None

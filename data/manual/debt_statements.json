@@ -2948,7 +2948,8 @@
       }
     },
     "net_debt_pct_of_basis": 1.015,
-    "equalized_valuation_basis": null,
+    "borrowing_limit": 102204259.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
     "statement_date": "December 31, 2024"
   },
   "hope_2025": {

@@ -147,6 +147,7 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('0108', 1910): 'Ventnor City was formed from part of the town in 1903, and Northfield in 1905.',
     ('0108', 1920): 'Part of the town joined Atlantic City after 1910.',
     ('0108', 1930): 'Parts of the town joined Absecon in 1926 and Pleasantville in 1927.',
     ('0123', 1930): 'Corbin City and Estell Manor were formed from parts of the town in 1922 and 1925.',

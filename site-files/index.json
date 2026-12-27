@@ -290,9 +290,9 @@
     },
     {
       "path": "data/munibudget/Downe-latest-finances-munibudget.json",
-      "sha256": "3f7d81f491fe1dc8487684a2b6310eda345acdc41710b83fa04b30c39b3b82e0",
-      "bytes": 27381,
-      "jsonSha256": "71f414d0af6822e80125d6af1f12a92db16c19a22b060951114d9070c4d0dfa3"
+      "sha256": "1c5e016115b088c5ae95d8c95ac2c3dd6240a5a3d4f771612e8a447afff03f79",
+      "bytes": 27374,
+      "jsonSha256": "b87ec19e15a9ad2891c200bc4172c14d707b2d197942d2318142cddeed82ed83"
     },
     {
       "path": "data/munibudget/Dunellen-latest-finances-munibudget.json",

@@ -52,6 +52,15 @@ def test_repairs_cranfords_codes_and_split_amounts() -> None:
     assert reader.repair_line('Clerk 20.100- 2  1 ,234.56') == 'Clerk 20-100  2  1,234.56'
 
 
+def test_puts_the_cents_on_an_amount_typed_as_bare_digits() -> None:
+    line = 'Other Expenses   25-250               2000          2,000.00'
+    assert reader.repair_line(line) == 'Other Expenses   25-250           2,000.00          2,000.00'
+
+    # The number after a code is the kind of expense, and a year in a label is not an amount.
+    for line in ['Clerk   20-100    2    1,234.00', 'Grant 2024    1,234.00    1,000.00']:
+        assert reader.repair_line(line) == line
+
+
 def budget_page(*rows: tuple[str, str, str, str]) -> str:
     """A page of appropriations. Each row has a label, a code, and amounts for the budget year and the prior year."""
     title = 'CURRENT FUND - APPROPRIATIONS'

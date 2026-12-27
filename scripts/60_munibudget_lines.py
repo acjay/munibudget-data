@@ -45,6 +45,10 @@ DOTTED_CODE = re.compile(r'(?<![\d.,])(?P<group>\d{2})\.(?P<account>\d{3})-(?=\s
 # A space that the PDF puts before a comma of an amount, as in "1 ,234.56".
 SPACE_BEFORE_COMMA = re.compile(r'(?<=\d) ,')
 
+# An amount typed as bare digits between a code and the next amount, as in "25-250    2000    2,000.00" (Westwood). It is
+# rewritten with its cents, ending where it ended before.
+BARE_AMOUNT = re.compile(r'(?<=\d{2}-\d{3})(?P<gap>\s{4,})(?P<whole>\d{4,6})(?=\s{2,}[\d,]+\.\d\d(?!\d))')
+
 # A line that names only the kind of expense, under a department's heading.
 EXPENSE_KIND = re.compile(r'(?:Salaries\s*(?:&|and)\s*Wages|Other Expenses?)', re.IGNORECASE)
 
@@ -143,7 +147,9 @@ def parse_amount(text: str) -> float:
 
 def repair_line(line: str) -> str:
     """The line with codes and amounts written in the usual way."""
-    return DOTTED_CODE.sub(lambda match: f'{match["group"]}-{match["account"]} ', SPACE_BEFORE_COMMA.sub(',', line))
+    line = DOTTED_CODE.sub(lambda match: f'{match["group"]}-{match["account"]} ', SPACE_BEFORE_COMMA.sub(',', line))
+
+    return BARE_AMOUNT.sub(lambda match: f'{int(match["whole"]):,}.00'.rjust(len(match[0])), line)
 
 
 def tidy_label(label: str) -> str:

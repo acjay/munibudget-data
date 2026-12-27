@@ -1,0 +1,23 @@
+{
+  "id": "pleasantville-city/audit/2025/2025-audit-report",
+  "title": "Pleasantville City audit report, 2025 (2025 Audit Report)",
+  "publisher": "Pleasantville City",
+  "covers": {
+    "year": "2025",
+    "towns": "0119"
+  },
+  "originalUrl": "https://www.pleasantville-nj.org/pdf/2025%20Audit%20Report.pdf",
+  "foundAt": "https://www.pleasantville-nj.org/government/budgets-audits.asp",
+  "recipe": "towns/pleasantville-city",
+  "versions": [
+    {
+      "sha256": "a5f9097a16b08c2918f0e9b391ad38084eec70f013d6027824e8d63821300e7f",
+      "bytes": 2051625,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:19Z",
+      "etag": "\"1f4e29-6623a59f2773d\"",
+      "lastModified": "2026-12-09T21:43:36Z",
+      "origin": "fetched"
+    }
+  ]
+}

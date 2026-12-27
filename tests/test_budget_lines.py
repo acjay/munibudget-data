@@ -182,6 +182,7 @@ def test_names_cranburys_other_expenses() -> None:
         ({'section': '(A) Operations - within "CAPS"', 'fcoa': '29-405'}, False),
         ({'fcoa': '37-480', 'label': 'Judgments (N.J.S.A. 40A:4-45.3cc)'}, False),
         ({'fcoa': '37-480', 'label': 'Judgments'}, True),
+        ({'fcoa': '37-480', 'label': 'Legal - Settlement', 'section': '(A) Operations - Excluded from "CAPS"'}, False),
         ({}, None),
     ],
 )

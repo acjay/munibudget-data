@@ -1,0 +1,21 @@
+{
+  "id": "teterboro-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Teterboro Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Teterboro Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0262"
+  },
+  "originalUrl": "https://www.teterboronj.org/government/financial-documents/budgets/214-adopted-budget-2026",
+  "foundAt": "https://www.teterboronj.org/government/financial-documents",
+  "recipe": "towns/teterboro-borough",
+  "versions": [
+    {
+      "sha256": "9ad8b0a5aafcb75df37f57a6c2b303efe911bbff7c45cd6ae2183e0a682590f5",
+      "bytes": 1182138,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27",
+      "origin": "fetched"
+    }
+  ]
+}

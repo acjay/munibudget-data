@@ -1,0 +1,21 @@
+{
+  "id": "berkeley-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Berkeley Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Berkeley Township",
+  "covers": {
+    "year": "2025",
+    "towns": "1505"
+  },
+  "originalUrl": "https://www.berkeleytownship.org/DocumentCenter/View/1210/2025-Annual-Debt-Statement",
+  "foundAt": "https://www.berkeleytownship.org/176/Ordinances-Financial-Documents",
+  "recipe": "towns/berkeley-township",
+  "versions": [
+    {
+      "sha256": "bb991e87532717edbbcf1c7a7a2303f90d2b8d9231ba92ca97f8059c4306c816",
+      "bytes": 267584,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:49Z",
+      "origin": "fetched"
+    }
+  ]
+}

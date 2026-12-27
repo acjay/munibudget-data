@@ -1,0 +1,21 @@
+{
+  "id": "orange-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Orange City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Orange City",
+  "covers": {
+    "year": "2025",
+    "towns": "0717"
+  },
+  "originalUrl": "https://orangenj.gov/DocumentCenter/View/6123/2025-Annual-Financial-Statement",
+  "foundAt": "https://orangenj.gov/302/Financial-Transparency",
+  "recipe": "towns/orange-city",
+  "versions": [
+    {
+      "sha256": "4392e8a42d747a259ffb3220002bf209044318f966828ec916ef34fc7fc1ca8b",
+      "bytes": 1409225,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:03Z",
+      "origin": "fetched"
+    }
+  ]
+}

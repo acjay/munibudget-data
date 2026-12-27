@@ -1,0 +1,23 @@
+{
+  "id": "lower-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Lower Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Lower Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0505"
+  },
+  "originalUrl": "https://townshipoflower.org/uploadfiles/2025%20Annual%20Debt%20Statement.pdf",
+  "foundAt": "https://townshipoflower.org/treasurer",
+  "recipe": "towns/lower-township",
+  "versions": [
+    {
+      "sha256": "ba7bdeab9a10754641099af116e3f671fa538db06b01e5d438f8c45057a46d24",
+      "bytes": 282453,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:58Z",
+      "etag": "\"6ac7d04d-44f55\"",
+      "lastModified": "2026-10-08T17:18:05Z",
+      "origin": "fetched"
+    }
+  ]
+}

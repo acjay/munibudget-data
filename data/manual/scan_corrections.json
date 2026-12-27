@@ -1543,6 +1543,144 @@
         "read": "N.J.S.A. 40A:4-45.3cc)",
         "printed": "(N.J.S.A. 40A:4-45.3cc)"
       }
+    ],
+    "town_commercial/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 22,
+        "line": "American Rescue",
+        "read": "79,475.61",
+        "printed": "75,475.61"
+      },
+      {
+        "page": 26,
+        "line": "Other Expenses - ARP",
+        "read": "10,000-6)",
+        "printed": "10,000.61"
+      },
+      {
+        "page": 51,
+        "line": "Capital Improvement Fund",
+        "read": "ia0go",
+        "printed": "10,000.00"
+      }
+    ],
+    "town_essex_fells/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "CURRENT FUND",
+        "read": "REVENUEa",
+        "printed": "REVENUES"
+      },
+      {
+        "page": 36,
+        "line": "Electricity",
+        "read": "95,000.00",
+        "printed": "55,000.00"
+      },
+      {
+        "page": 37,
+        "line": "Total Operations Item",
+        "read": "4,546.91 7.50",
+        "printed": "4,546,917.50"
+      },
+      {
+        "page": 40,
+        "line": "Purposes within",
+        "read": "34-209",
+        "printed": "34-299"
+      },
+      {
+        "page": 28,
+        "line": "26-292",
+        "read": "1 5,000.00",
+        "printed": "15,000.00"
+      }
+    ],
+    "town_lavallette/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 24,
+        "line": "Total General Revenues",
+        "read": "43-299",
+        "printed": "13-299"
+      },
+      {
+        "page": 26,
+        "line": "21-180",
+        "read": "40,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 27,
+        "line": "General Liability",
+        "read": "2,240,000.00",
+        "printed": "240,000.00"
+      },
+      {
+        "page": 27,
+        "line": "Health Benefit Waiver",
+        "read": "36,000.00",
+        "printed": "35,000.00"
+      },
+      {
+        "page": 36,
+        "line": "LANDFILL",
+        "read": "480,000.00",
+        "printed": "180,000.00"
+      },
+      {
+        "page": 57,
+        "line": "Public & Private",
+        "read": "40.999",
+        "printed": "40-999"
+      },
+      {
+        "page": 57,
+        "line": "Capital Improvements",
+        "read": "44.999",
+        "printed": "44-999"
+      },
+      {
+        "page": 53,
+        "line": "Interest on Notes",
+        "read": "45.935,",
+        "printed": "45-935"
+      },
+      {
+        "page": 28,
+        "line": "CURRE NT FUND",
+        "read": "CURRE NT FUND",
+        "printed": "CURRENT FUND"
+      },
+      {
+        "page": 28,
+        "line": "A Operations",
+        "read": "A Operations",
+        "printed": "(A) Operations"
+      },
+      {
+        "page": 37,
+        "line": "NT FUND",
+        "read": "eoREe NT FUND",
+        "printed": "CURRENT FUND"
+      },
+      {
+        "page": 37,
+        "line": "A) Operations",
+        "read": "A) Operations",
+        "printed": "(A) Operations"
+      },
+      {
+        "page": 57,
+        "line": "9,000.00  ",
+        "read": "Service",
+        "printed": "Shared Service Agreements 42-999"
+      },
+      {
+        "page": 37,
+        "line": "Other Expenses (including",
+        "read": "34-204",
+        "printed": "34-201"
+      }
     ]
   }
 }

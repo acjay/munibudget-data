@@ -1,0 +1,22 @@
+{
+  "id": "commercial-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Commercial Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Commercial Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0602"
+  },
+  "originalUrl": "https://www.commercialtwp.com/DocumentCenter/View/676/2025-Annual-Financial-Statement",
+  "foundAt": "https://www.commercialtwp.com/182/Finance",
+  "recipe": "towns/commercial-township",
+  "versions": [
+    {
+      "sha256": "a6dafb49a7e6f5caefbb15155968c46b6bfa88a9fd93b70fa837dc1671ce35f3",
+      "bytes": 735985,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:13Z",
+      "lastModified": "2026-12-27T03:43:12Z",
+      "origin": "fetched"
+    }
+  ]
+}

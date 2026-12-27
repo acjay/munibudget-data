@@ -1,0 +1,22 @@
+{
+  "id": "commercial-township/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Commercial Township annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Commercial Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0602"
+  },
+  "originalUrl": "https://www.commercialtwp.com/DocumentCenter/View/679/2025-Annual-Debt-Statement",
+  "foundAt": "https://www.commercialtwp.com/182/Finance",
+  "recipe": "towns/commercial-township",
+  "versions": [
+    {
+      "sha256": "05b39725073eb9372be0c1438435d482bc55f8fca2636f06780b0a7a0215e26f",
+      "bytes": 282061,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:10Z",
+      "lastModified": "2026-12-27T03:43:10Z",
+      "origin": "fetched"
+    }
+  ]
+}

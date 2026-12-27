@@ -1,0 +1,22 @@
+{
+  "id": "teterboro-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Teterboro Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Teterboro Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0262"
+  },
+  "originalUrl": "https://www.teterboronj.org/government/financial-documents/annual-debt-statements/235-2025-annual-debt-statement",
+  "foundAt": "https://www.teterboronj.org/government/financial-documents",
+  "recipe": "towns/teterboro-borough",
+  "versions": [
+    {
+      "sha256": "f04406c8340d83df79aa87ef16f975572750311d9e0d182885dd67ecea9ea5c5",
+      "bytes": 473326,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:20Z",
+      "lastModified": "2026-11-02T15:35:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

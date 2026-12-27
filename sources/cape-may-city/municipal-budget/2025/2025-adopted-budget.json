@@ -1,0 +1,23 @@
+{
+  "id": "cape-may-city/municipal-budget/2025/2025-adopted-budget",
+  "title": "Cape May City municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Cape May City",
+  "covers": {
+    "year": "2025",
+    "towns": "0502"
+  },
+  "originalUrl": "https://www.capemaycity.com/media/Finance/2025%20Adopted%20Budget.pdf",
+  "foundAt": "https://www.capemaycity.com/financialreporting",
+  "recipe": "towns/cape-may-city",
+  "versions": [
+    {
+      "sha256": "5c447eb07b3d9bf0be992628161f8122ce8038b45b0307cd6c37576d13738b94",
+      "bytes": 936100,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:10Z",
+      "etag": "W/\"39b2c9bbe3adde2533c47befbe067c8f\"",
+      "lastModified": "2025-07-10T14:16:06Z",
+      "origin": "fetched"
+    }
+  ]
+}

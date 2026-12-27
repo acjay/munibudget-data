@@ -1,5 +1,6 @@
 """Tests of how staged files become sources. Run with: python3 -m pytest tests"""
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -108,3 +109,37 @@ def test_towns_that_share_a_name_need_their_form() -> None:
 )
 def test_town_scope(path: str, scope: str) -> None:
     assert town_scope(path)[0] == scope
+
+
+BOT_CHECKED_URL = 'https://www.teterboronj.org/budget/file'
+
+
+def test_a_bot_checked_website_is_not_requested_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = 'town_teterboro/2025/2025_Adopted_Budget.pdf'
+    download = tmp_path / 'data/raw' / path
+    download.parent.mkdir(parents=True)
+    download.write_bytes(b'%PDF-')
+    sha256 = hashlib.sha256(b'%PDF-').hexdigest()
+    stored = []
+
+    def refuse_request(url: str, destination: str) -> None:
+        raise AssertionError(f'{url} was requested')
+
+    monkeypatch.setattr(reorganize_staging, 'ROOT', tmp_path)
+    monkeypatch.setattr(reorganize_staging, 'fetch_original', refuse_request)
+    monkeypatch.setattr(reorganize_staging.r2, 'put', lambda source, key, media_type: stored.append(key))
+
+    row = {'url': BOT_CHECKED_URL, 'sha256': sha256}
+    result = reorganize_staging.store_new_file(path, row, 'application/pdf')
+    assert stored == [f'files/{sha256}.pdf']
+    assert result.outcome == 'skipped'
+    assert reorganize_staging.copy_origin(row, result) == 'fetched'
+
+    with pytest.raises(ValueError, match='not the hash in the manifest'):
+        reorganize_staging.store_new_file(path, {'url': BOT_CHECKED_URL, 'sha256': 'other'}, 'application/pdf')
+
+
+def test_a_bot_checked_website_needs_an_earlier_download(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(reorganize_staging, 'ROOT', tmp_path)
+    with pytest.raises(ValueError, match='no earlier download'):
+        reorganize_staging.store_new_file('missing.pdf', {'url': BOT_CHECKED_URL, 'sha256': ''}, 'application/pdf')

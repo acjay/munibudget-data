@@ -1,0 +1,23 @@
+{
+  "id": "millstone-borough/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Millstone Borough annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Millstone Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1812"
+  },
+  "originalUrl": "https://www.millstoneboro.org/Document%20Center/Budget%20Documents/2025%20AFS%201812.pdf",
+  "foundAt": "https://www.millstoneboro.org/ordinances_and_documents/budget_audit_documents.php",
+  "recipe": "towns/millstone-borough",
+  "versions": [
+    {
+      "sha256": "d9b331e778c6f709da2a151ab8d9e19e0e19eb91334b3e2bc0df4f8168b91fd4",
+      "bytes": 1646379,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:01Z",
+      "etag": "\"507e7e3ac7bedc1:0\"",
+      "lastModified": "2026-03-28T15:26:20Z",
+      "origin": "fetched"
+    }
+  ]
+}

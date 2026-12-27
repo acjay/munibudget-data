@@ -1,0 +1,23 @@
+{
+  "id": "wildwood-city/municipal-budget/2024/2024-adopted-budget",
+  "title": "Wildwood City municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Wildwood City",
+  "covers": {
+    "year": "2024",
+    "towns": "0514"
+  },
+  "originalUrl": "https://wildwoodnj.gov/uploads/documents/1767360885_2024%20Adopted%20Wildwood%20Budget.pdf",
+  "foundAt": "https://wildwoodnj.gov/documentcenter/25/Budgets/2024",
+  "recipe": "towns/wildwood-city",
+  "versions": [
+    {
+      "sha256": "c954c0d040464e355c9136e1012e3c9f5ae0f5d0cbc71513e92b7dca0f7f89b0",
+      "bytes": 407862,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:07Z",
+      "etag": "\"69803bb0-63936\"",
+      "lastModified": "2026-02-02T05:52:48Z",
+      "origin": "fetched"
+    }
+  ]
+}

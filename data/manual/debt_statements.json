@@ -934,5 +934,137 @@
       "2025": 27414786172.0
     },
     "statement_date": "December 31, 2025"
+  },
+  "pleasantville_2025": {
+    "source_file": "town_pleasantville/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 64,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 7964044.0,
+        "deduction": 7964044.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 14902527.77,
+        "deduction": 0.0,
+        "net_debt": 14902527.77
+      },
+      "total": {
+        "gross_debt": 22866571.77,
+        "deduction": 7964044.0,
+        "net_debt": 14902527.77
+      }
+    },
+    "net_debt_pct_of_basis": 1.175,
+    "equalized_valuation_basis": 1268556060.67,
+    "statement_date": "December 31, 2025"
+  },
+  "wildwood_2025": {
+    "source_file": "town_wildwood/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 82,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 85519961.0,
+        "deduction": 85519961.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 52330691.0,
+        "deduction": 1429750.0,
+        "net_debt": 50900941.0
+      },
+      "total": {
+        "gross_debt": 137850651.0,
+        "deduction": 86949710.0,
+        "net_debt": 50900941.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.831,
+    "equalized_valuation_basis": 2780434799.0,
+    "statement_date": "December 31, 2025",
+    "note": "The parts are rounded to the dollar, so they add up to $1 more than the printed gross debt and deductions."
+  },
+  "littlesilver_2025": {
+    "source_file": "town_little_silver/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 70,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 28910000.0,
+        "deduction": 28910000.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 5161982.82,
+        "deduction": 5161982.82,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 9437662.26,
+        "deduction": 0.0,
+        "net_debt": 9437662.26
+      },
+      "total": {
+        "gross_debt": 43509645.08,
+        "deduction": 34071982.82,
+        "net_debt": 9437662.26
+      }
+    },
+    "net_debt_pct_of_basis": 0.379,
+    "equalized_valuation_basis": 2487738396.33,
+    "statement_date": "December 31, 2025"
+  },
+  "rockleigh_2025": {
+    "source_file": "town_rockleigh/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 53,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement, by eye from a scan",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 331696.0,
+        "deduction": 0.0,
+        "net_debt": 331696.0
+      },
+      "total": {
+        "gross_debt": 331696.0,
+        "deduction": 0.0,
+        "net_debt": 331696.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.15,
+    "equalized_valuation_basis": 221485114.29,
+    "statement_date": "December 31, 2025",
+    "note": "The audit prints the borrowing limit, not the property value it is 3.5% of, so the value here is the limit divided by 0.035."
+  },
+  "millstone_2025": {
+    "source_file": "town_millstone_borough/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 38,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement, by eye from a scan",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.0,
+    "equalized_valuation_basis": 74750197.33,
+    "statement_date": "December 31, 2025"
   }
 }

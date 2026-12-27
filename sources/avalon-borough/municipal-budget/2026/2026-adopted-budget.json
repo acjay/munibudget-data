@@ -1,0 +1,22 @@
+{
+  "id": "avalon-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Avalon Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Avalon Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0501"
+  },
+  "originalUrl": "https://avalonboro.net/wp-content/uploads/2026/10/0501_certifiedintrobudget_2026.pdf",
+  "foundAt": "https://avalonboro.net/government/departments/department-of-revenue-finance/",
+  "recipe": "towns/avalon-borough",
+  "versions": [
+    {
+      "sha256": "4e6e6c2b60784773f57b9b8d472594a6dcd252da8b7ff90f9f2b541a384a5d8d",
+      "bytes": 1353023,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:51Z",
+      "lastModified": "2026-10-06T15:03:42Z",
+      "origin": "fetched"
+    }
+  ]
+}

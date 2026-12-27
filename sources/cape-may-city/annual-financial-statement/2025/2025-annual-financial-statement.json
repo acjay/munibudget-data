@@ -1,0 +1,23 @@
+{
+  "id": "cape-may-city/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Cape May City annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Cape May City",
+  "covers": {
+    "year": "2025",
+    "towns": "0502"
+  },
+  "originalUrl": "https://www.capemaycity.com/media/Finance/2025%20Annual%20Financial%20Statement.pdf",
+  "foundAt": "https://www.capemaycity.com/financialreporting",
+  "recipe": "towns/cape-may-city",
+  "versions": [
+    {
+      "sha256": "99362734c865b8ef2af0ab2c83555143eff59944ed7aee9b7e58104d634c9d19",
+      "bytes": 522019,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:15Z",
+      "etag": "W/\"8edd719768ee328622345d649950691a\"",
+      "lastModified": "2026-02-05T20:31:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

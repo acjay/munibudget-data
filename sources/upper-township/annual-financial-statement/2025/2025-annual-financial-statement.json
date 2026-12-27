@@ -1,0 +1,22 @@
+{
+  "id": "upper-township/annual-financial-statement/2025/2025-annual-financial-statement",
+  "title": "Upper Township annual financial statement, 2025 (2025 Annual Financial Statement)",
+  "publisher": "Upper Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0511"
+  },
+  "originalUrl": "https://uppertownship.com/wp-content/uploads/2026/02/0511_AFS_2025.pdf",
+  "foundAt": "https://uppertownship.com/departments/finance-and-treasurer/financial-debt-statements/",
+  "recipe": "towns/upper-township",
+  "versions": [
+    {
+      "sha256": "46b901963919e84f9efcb6882dd1c32c6c9f7c34c556ce57080766752648a031",
+      "bytes": 944864,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:14Z",
+      "lastModified": "2026-02-05T16:19:13Z",
+      "origin": "fetched"
+    }
+  ]
+}

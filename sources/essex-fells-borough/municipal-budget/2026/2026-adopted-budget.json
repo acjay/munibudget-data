@@ -1,0 +1,23 @@
+{
+  "id": "essex-fells-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Essex Fells Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Essex Fells Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0706"
+  },
+  "originalUrl": "https://www.essexfellsboro.com/_Content/pdf/budgets/2026-Adopted-Budget.pdf",
+  "foundAt": "https://www.essexfellsboro.com/",
+  "recipe": "towns/essex-fells-borough",
+  "versions": [
+    {
+      "sha256": "3db64d789781f9b6a275fa5ef5f33a5606417dec482dd6724eb89604d56e6748",
+      "bytes": 1446326,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:53Z",
+      "etag": "\"a67992c4f6f4dc1:0\"",
+      "lastModified": "2026-06-05T14:22:41Z",
+      "origin": "fetched"
+    }
+  ]
+}

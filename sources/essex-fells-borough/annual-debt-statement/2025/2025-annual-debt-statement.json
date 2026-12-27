@@ -1,0 +1,23 @@
+{
+  "id": "essex-fells-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Essex Fells Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Essex Fells Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0706"
+  },
+  "originalUrl": "https://www.essexfellsboro.com/_Content/pdf/budgets/2025-ADS.pdf",
+  "foundAt": "https://www.essexfellsboro.com/",
+  "recipe": "towns/essex-fells-borough",
+  "versions": [
+    {
+      "sha256": "a4332b143cb2c8374ed5e730951db278e93b92b9c77b99a365da3348c22481d4",
+      "bytes": 396193,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:48Z",
+      "etag": "\"fb6c94a74b7cdd1:0\"",
+      "lastModified": "2026-11-24T19:40:26Z",
+      "origin": "fetched"
+    }
+  ]
+}

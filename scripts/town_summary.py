@@ -235,6 +235,15 @@ DEBT_PRINTED_IN = {
 }
 
 
+def debt_percent(statement: dict, percent_place: str) -> dict:
+    """Net debt as a percentage of property value, with a note on where it is from. The form leaves the percentage
+    blank for a town without any debt, which is the only blank that is filled in here, with zero."""
+    if 'net_debt_pct_of_basis' not in statement and statement['rows']['total']['net_debt'] == 0:
+        return {'value': 0.0, 'note': 'the town has no net debt, so its statement leaves the percent blank'}
+
+    return {'value': statement['net_debt_pct_of_basis'], 'note': f'the percent printed {percent_place}'}
+
+
 def debt_from_statement(year: int, statement: dict) -> dict:
     """The `debt` section, from an Annual Debt Statement that 68_ads_summary.py read, or a summary printed
     elsewhere (data/manual/debt_statements.json)."""
@@ -252,9 +261,6 @@ def debt_from_statement(year: int, statement: dict) -> dict:
         'net_debt': {'value': total['net_debt'], 'unit': 'USD'},
         # Passaic's audit gives only the legal limit on debt, not the property value that it is a part of.
         'equalized_valuation_basis_3yr_avg': {'value': basis and round(basis, 2), 'unit': 'USD'},
-        'net_debt_pct_of_basis': {
-            'value': statement['net_debt_pct_of_basis'],
-            'note': f'the percent printed {percent_place}',
-        },
+        'net_debt_pct_of_basis': debt_percent(statement, percent_place),
         'gross_debt': {'value': total['gross_debt'], 'unit': 'USD'},
     }

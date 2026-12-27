@@ -1,0 +1,23 @@
+{
+  "id": "rumson-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Rumson Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Rumson Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "1342"
+  },
+  "originalUrl": "https://www.rumsonnj.gov/_files/ugd/9497f2_5768aa3454d44fe484e2b990bbc8d21e.pdf",
+  "foundAt": "https://www.rumsonnj.gov/budgets",
+  "recipe": "towns/rumson-borough",
+  "versions": [
+    {
+      "sha256": "7f23be3e3486a9fc3913922b28320644eba9e18a9b312a8777365492bea14b70",
+      "bytes": 610278,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:01Z",
+      "etag": "\"16859bc05527916a5df936593339f17e\"",
+      "lastModified": "2026-03-17T20:48:28Z",
+      "origin": "fetched"
+    }
+  ]
+}

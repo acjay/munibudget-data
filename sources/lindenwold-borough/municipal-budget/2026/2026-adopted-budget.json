@@ -1,0 +1,22 @@
+{
+  "id": "lindenwold-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Lindenwold Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Lindenwold Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0422"
+  },
+  "originalUrl": "https://www.lindenwoldnj.gov/DocumentCenter/View/670/2026-Adopted-Municipal-Budget-PDF",
+  "foundAt": "https://www.lindenwoldnj.gov/189/Budgets",
+  "recipe": "towns/lindenwold-borough",
+  "versions": [
+    {
+      "sha256": "cf0c9bdd749635d1c2bc455ce1b762f56a97adfa0cca4ef43902e0005b94d6df",
+      "bytes": 717902,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:54Z",
+      "lastModified": "2026-12-27T03:42:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

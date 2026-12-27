@@ -1,0 +1,22 @@
+{
+  "id": "tavistock-borough/audit/2025/2025-audit-report",
+  "title": "Tavistock Borough audit report, 2025 (2025 Audit Report)",
+  "publisher": "Tavistock Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0433"
+  },
+  "originalUrl": "https://tavistocknj.org/wp-content/uploads/2026/06/Tavistock_2025_Audit.pdf",
+  "foundAt": "https://tavistocknj.org/finance/",
+  "recipe": "towns/tavistock-borough",
+  "versions": [
+    {
+      "sha256": "d1b8b862b0002ddd2755167a171a3631f0026a617efb0cc6112bd5eafd76234a",
+      "bytes": 1106889,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:14Z",
+      "lastModified": "2026-06-11T17:38:45Z",
+      "origin": "fetched"
+    }
+  ]
+}

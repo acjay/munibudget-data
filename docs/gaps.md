@@ -249,3 +249,26 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Jersey City (0906) | 2025 | $1,039,609.66 |
 | Middletown (1331) | 2024 | $7,858.63 |
 | Toms River (1507) | 2024 to 2026 | $29,995.00 |
+
+**G-68 The first batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
+
+- **Websites that began to show a bot check:** Bernardsville (1803) has no document at all, Spring Lake (1348) only its 2024 budget, and Belmar (1306) only its 2025 budget. Teterboro (0262) lacks its surplus. A person has to save the rest ([issue 68](https://github.com/acjay/munibudget-data/issues/68)).
+- **Budgets not found on the town's website:** Pleasantville's (0119) and Bridgeton's (0601) for 2025, and Woodbine's (0516) for 2024 and 2025. Bridgeton's for 2024 and Woodbine's for 2026 are as introduced.
+- **Debt or surplus not found:** both for Bridgeton, Woodbine and Stockton (1023), and the debt statements of Haworth (0226) and Tavistock (0433). Tavistock's audit says that it has no long-term debt, but gives no table of it.
+- **Cape May (0502):** its 2026 budget is a scan with dozens of misread amounts, so it is not used.
+- **Teterboro's debt:** it has none, so its statement leaves the percentage of property value blank. It is recorded as zero.
+- **Berkeley's 2024 budget (1505):** the state's User-Friendly Budget database has $5,248,912 less revenue than the adopted budget. The document is used, as it adds up and its property tax matches the published levy.
+- **Wildwood's debt (0514):** its audit rounds the parts to the dollar, so they add up to $1 more than the printed total.
+- **Not published yet:** the 2026 levies of the towns in Essex and Monmouth Counties, so those budgets have no levy to compare with.
+- **Grants that differ from the spending they pay for.** Each is as printed. These are the parts that lines labelled as matching funds do not explain. A negative figure means that the grants listed as revenue are larger:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Berkeley (1505) | 2024 | −$1,396,258.61 |
+| Berkeley (1505) | 2026 | $3,652.00 |
+| Commercial (0602) | 2025 | $48,697.90 |
+| Lower (0505) | 2024 | $8,165.00 |
+| Lower (0505) | 2025 and 2026 | $8,164.00 |
+| Ocean City (0508) | 2024 to 2026 | $2,834.10 |
+| Pleasantville (0119) | 2024 | $7,500.00 |
+| Teterboro (0262) | 2024 | −$7,117.46 |

@@ -1,0 +1,23 @@
+{
+  "id": "haworth-borough/municipal-budget/2026/2026-adopted-budget",
+  "title": "Haworth Borough municipal budget, 2026 (2026 Adopted Budget)",
+  "publisher": "Haworth Borough",
+  "covers": {
+    "year": "2026",
+    "towns": "0226"
+  },
+  "originalUrl": "https://haworthnj.org/vertical/sites/%7B3226EF68-541C-456F-8644-AC724E9AC52C%7D/uploads/0226_certifiedadoptbudget_2026.pdf",
+  "foundAt": "https://haworthnj.org/index.asp?SEC=2B879FB4-E441-44D9-B812-4A865F79B426&DE=FE2B255B-2DCE-4D44-9088-CD2598148020",
+  "recipe": "towns/haworth-borough",
+  "versions": [
+    {
+      "sha256": "ad4d19b4d52e044bcf06ac1e5f5bde546921fa142e9cad360501cc93e6817bad",
+      "bytes": 1255764,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:14Z",
+      "etag": "\"74fb0b0363bdd1:0\"",
+      "lastModified": "2026-09-02T23:56:35Z",
+      "origin": "fetched"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "lower-township/municipal-budget/2025/2025-adopted-budget",
+  "title": "Lower Township municipal budget, 2025 (2025 Adopted Budget)",
+  "publisher": "Lower Township",
+  "covers": {
+    "year": "2025",
+    "towns": "0505"
+  },
+  "originalUrl": "https://townshipoflower.org/uploaded_files/2025%20Budget%20-%20Adopted.pdf",
+  "foundAt": "https://townshipoflower.org/treasurer",
+  "recipe": "towns/lower-township",
+  "versions": [
+    {
+      "sha256": "281f032ee7ac1b71c46dc85fb81040e300c459c306689ceb4016b9e2b54076cb",
+      "bytes": 467334,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:56Z",
+      "etag": "\"67f68a12-72186\"",
+      "lastModified": "2025-04-09T14:54:10Z",
+      "origin": "fetched"
+    }
+  ]
+}

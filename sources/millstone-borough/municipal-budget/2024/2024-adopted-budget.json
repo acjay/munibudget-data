@@ -1,0 +1,23 @@
+{
+  "id": "millstone-borough/municipal-budget/2024/2024-adopted-budget",
+  "title": "Millstone Borough municipal budget, 2024 (2024 Adopted Budget)",
+  "publisher": "Millstone Borough",
+  "covers": {
+    "year": "2024",
+    "towns": "1812"
+  },
+  "originalUrl": "https://www.millstoneboro.org/Document%20Center/Budget%20Documents/2024-1812_certifiedadoptbudget-2024.pdf",
+  "foundAt": "https://www.millstoneboro.org/ordinances_and_documents/budget_audit_documents.php",
+  "recipe": "towns/millstone-borough",
+  "versions": [
+    {
+      "sha256": "5e30ea0c10c0c0585586e3f6f5e8050d30225f4f7cabffc7425c908b0ac407cf",
+      "bytes": 1204911,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:42:56Z",
+      "etag": "\"d0d61423bdd7da1:0\"",
+      "lastModified": "2024-07-16T20:17:09Z",
+      "origin": "fetched"
+    }
+  ]
+}

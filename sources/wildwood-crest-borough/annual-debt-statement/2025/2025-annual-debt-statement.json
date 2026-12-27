@@ -1,0 +1,23 @@
+{
+  "id": "wildwood-crest-borough/annual-debt-statement/2025/2025-annual-debt-statement",
+  "title": "Wildwood Crest Borough annual debt statement, 2025 (2025 Annual Debt Statement)",
+  "publisher": "Wildwood Crest Borough",
+  "covers": {
+    "year": "2025",
+    "towns": "0515"
+  },
+  "originalUrl": "https://wildwoodcrest.org/uploadfiles/Wildwood%20Crest%202025%20ADS.pdf",
+  "foundAt": "https://wildwoodcrest.org/budgets.php",
+  "recipe": "towns/wildwood-crest-borough",
+  "versions": [
+    {
+      "sha256": "a92b39e3ff8561c1bd43d65a8cbc1dd8808ef756e89c7de9995609b8ec2b5916",
+      "bytes": 626748,
+      "mediaType": "application/pdf",
+      "retrievedAt": "2026-12-27T03:43:11Z",
+      "etag": "\"697b5af6-9903c\"",
+      "lastModified": "2026-01-29T13:04:54Z",
+      "origin": "fetched"
+    }
+  ]
+}

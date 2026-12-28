@@ -41,7 +41,7 @@ Each file has a `data_notes` list for the site to show: what is missing, older t
 | `text`       | One to three plain sentences, ready to show                                                                                                                               |
 | `gap`        | The entry of `docs/gaps.md` with the details, if there is one                                                                                                             |
 
-`town_sections/data_notes.py` works most of them out from the rest of the file, so they go away once the figure is found. The others are in `data/manual/town_notes.json`, by town code. **When a new entry in `docs/gaps.md` is something a reader should know, add a note there too.** Text for readers has no file names, account codes or links.
+`town_sections/data_notes.py` works most of them out from the rest of the file, so they go away once the figure is found. The others are in `data/manual/town_notes.json`, by town code, with the town's name beside it. **When a new entry in `docs/gaps.md` is something a reader should know, add a note there too.** Text for readers has no file names, account codes or links.
 
 ## The boundaries (`data/boundaries/`)
 

@@ -41,11 +41,13 @@ SCHOOL_BUDGET_NAMES = {
     '0805': 'Franklin Twp',
     '0808': 'Harrison',
     '0823': 'Woodbury Hts',
+    '1016': 'Kingswood',
     '1019': 'Lebanon Twp',
     '1345': 'Shrewsbury Boro',
     '1346': 'Shrewsbury T',
     '1406': 'Chester Boro',
     '1407': 'Chester T',
+    '1418': 'Mendham Boro',
     '1419': 'Mendham T',
     '1438': 'Washington Twp',
     '1525': 'Pt. Pleasant Beach',
@@ -67,8 +69,9 @@ def levies_by_school_year(report: str) -> dict[str, int]:
     """The district's local tax levy in each of SCHOOL_YEARS, from the text of its budget form.
 
     Each levy account has a line that ends with an amount for each year. A district without debt has only the first.
+    A district that is newer than the first year has a blank there, so the earlier years are left out.
     """
-    totals = [0, 0, 0]
+    totals: dict[str, int] = {}
     for account in LEVY_ACCOUNTS:
         lines = (line for line in report.splitlines() if account in line and 'Local Tax Levy' in line)
         line = next(lines, None)
@@ -77,9 +80,12 @@ def levies_by_school_year(report: str) -> dict[str, int]:
 
         _, after_account = line.split(account, 1)
         amounts = [int(amount.replace(',', '')) for amount in WHOLE_AMOUNT.findall(after_account)]
-        totals = [total + amount for total, amount in zip(totals, amounts[-3:], strict=True)]
+        latest_amounts = amounts[-len(SCHOOL_YEARS) :]
+        latest_years = SCHOOL_YEARS[-len(latest_amounts) :] if latest_amounts else ()
+        for school_year, amount in zip(latest_years, latest_amounts, strict=True):
+            totals[school_year] = totals.get(school_year, 0) + amount
 
-    return dict(zip(SCHOOL_YEARS, totals, strict=True))
+    return totals
 
 
 def abstract_levies(inputs: TownInputs, school: dict) -> dict[int, float]:
@@ -118,6 +124,27 @@ def state_aid_for_schools(inputs: TownInputs) -> float:
     aid = inputs.levies[SITE_YEAR]['figures'].get('state_aid_for_schools')
 
     return aid['value'] if aid else 0
+
+
+def state_aid_for_district(inputs: TownInputs, school: dict) -> float:
+    """The part of one district's levy that state aid pays.
+
+    The Abstract has one figure for all of the town's districts. If there are two, and what is missing from both levies
+    adds up to that figure, each district's part is what is missing from its own. Otherwise it all goes to the first.
+    """
+    aid = state_aid_for_schools(inputs)
+    if not aid or inputs.regional_school is None:
+        return aid
+
+    missing = {
+        district['district']: town_levy_in_school_budget(inputs, district)
+        - abstract_levies(inputs, district)[SITE_YEAR]
+        for district in (inputs.school, inputs.regional_school)
+    }
+    if min(missing.values()) >= 0 and abs(sum(missing.values()) - aid) < DOLLAR:
+        return missing[school['district']]
+
+    return 0 if is_regional(inputs, school) else aid
 
 
 def town_levy_in_school_budget(inputs: TownInputs, school: dict) -> float:
@@ -278,7 +305,7 @@ def checks_of_district(inputs: TownInputs, school: dict, label: str) -> list[dic
     town_levy = town_levy_in_school_budget(inputs, school)
     abstract_levy = abstract_levies(inputs, school)[SITE_YEAR]
     raised_by_town = 0 if is_regional(inputs, school) else levy_raised_by_town(inputs)
-    state_aid = 0 if is_regional(inputs, school) else state_aid_for_schools(inputs)
+    state_aid = state_aid_for_district(inputs, school)
     detail = f'school budget {format_amount(town_levy)} vs Abstract tax-year {SITE_YEAR} {format_amount(abstract_levy)}'
     if raised_by_town:
         detail += f', without the {format_amount(raised_by_town)} that the town raises in its own budget'

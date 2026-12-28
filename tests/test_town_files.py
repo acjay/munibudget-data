@@ -135,6 +135,14 @@ def test_a_statement_without_a_property_value_leaves_it_blank() -> None:
     assert debt_from_statement(2025, statement)['equalized_valuation_basis_3yr_avg']['value'] is None
 
 
+def test_a_percentage_that_was_not_printed_says_where_it_is_from() -> None:
+    statement = {'rows': {'total': {'net_debt': 2.0, 'gross_debt': 3.0}}, 'net_debt_pct_of_basis': 1.0}
+    assert debt_from_statement(2025, statement)['net_debt_pct_of_basis']['note'] == 'the percent printed on the form'
+
+    noted = debt_from_statement(2025, {**statement, 'percent_note': 'calculated from the legal limit'})
+    assert noted['net_debt_pct_of_basis']['note'] == 'calculated from the legal limit'
+
+
 def test_a_statement_with_three_years_of_values_uses_their_average() -> None:
     statement = {
         'rows': {'total': {'net_debt': 2.0, 'gross_debt': 3.0}},

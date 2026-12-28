@@ -27,6 +27,7 @@ OTHER_MEMBERS = {
     '1812': '2170',  # Millstone, in Hillsborough's
     '1817': '3320',  # Rocky Hill, in Montgomery's
     '1903': '1560',  # Branchville, in Frankford's
+    '2109': '0400',  # Hardwick, in Blairstown's
 }
 
 # Districts that run no schools, and pay others to teach all their students, by the town's code: each one's code and

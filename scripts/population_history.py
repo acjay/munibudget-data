@@ -46,6 +46,8 @@ MISPRINTED_IN_TRENDS = {
 
 # What the scans call a town that was later renamed, or that is a village or town in them, or how they spell it.
 SCANNED_NAMES = {
+    '1112': 'Washington township',
+    '1533': 'Union township',
     '0211': 'East Paterson borough',
     '0114': 'Linwood borough',
     '0228': 'Hohokus borough',
@@ -106,6 +108,7 @@ TRENDS_NAMES = {
     '0720': 'Verona Borough township',
     '0906': 'Jersey City city',
     '0910': 'Union City city',
+    '1112': 'Washington township',
     '1347': 'South Belmar borough',
     '1507': 'Dover township',
 }
@@ -130,6 +133,7 @@ RENAMED = {
     '0507': ('Anglesea', (1900,)),
     '0711': ('South Orange Township', (1900, 1910, 1920)),
     '0716': ('Franklin Township', (1900,)),
+    '1112': ('Washington Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1201': ('Roosevelt Borough', (1910, 1920)),
     '1205': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950)),
     '1209': ('Madison Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
@@ -138,9 +142,11 @@ RENAMED = {
     '1339': ('Raritan Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '1347': ('South Belmar Borough', (1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1430': ('Passaic Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990)),
+    '1439': ('Port Oram Borough', (1900,)),
     '1501': ('Barnegat City Borough', (1910, 1920, 1930)),
     '1507': ('Dover Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000)),
     '1528': ('Ship Bottom-Beach Arlington Borough', (1930,)),
+    '1533': ('Union Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970)),
     '1602': ('Acquackanonk Township', (1900, 1910)),
     '1921': ('Deckertown Borough', (1900,)),
     '2001': ('New Providence Township', (1900, 1910, 1920, 1930, 1940)),
@@ -364,6 +370,17 @@ BOUNDARY_NOTES = {
     ('1808', 1950): 'East Millstone joined the town in 1949.',
     ('1901', 1910): 'Formed from part of Andover Township in 1904.',
     ('2004', 1910): 'Part of Union Township joined the city in 1908.',
+    ('0824', 1910): 'Swedesboro was formed from part of the town in 1902.',
+    ('1013', 1940): 'Parts of Bethlehem Township and Glen Gardner joined the borough in 1931.',
+    ('1321', 1920): 'Formed from parts of Middletown and Raritan townships after 1910.',
+    ('1321', 1930): 'Parts of Middletown and Raritan townships joined the borough in 1924 and 1925.',
+    ('1409', 1930): 'Part of Rockaway Township joined the town in 1921.',
+    ('1413', 1930): 'Formed from part of Passaic Township, now Long Hill, in 1922.',
+    ('1418', 1910): 'Formed from part of Mendham Township in 1906.',
+    ('1423', 1930): 'Formed from part of Hanover Township in 1926.',
+    ('1603', 1910): 'Formed from part of Manchester Township after 1900.',
+    ('1802', 1930): 'Far Hills was formed from part of the town in 1921, and Bernardsville in 1924.',
+    ('2102', 1920): 'Formed from part of Pohatcong Township after 1910.',
     ('2020', 1910): 'Formed from part of Westfield Township in 1903.',
 }
 

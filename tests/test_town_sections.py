@@ -18,6 +18,7 @@ from town_sections.schools import (
     levies_by_school_year,
     levy_raised_by_town,
     notes_on_district,
+    state_aid_for_district,
     state_aid_for_schools,
     town_levy_in_school_budget,
 )
@@ -60,6 +61,14 @@ def test_school_levies_add_debt_service() -> None:
 def test_school_levies_without_debt_service() -> None:
     report = 'Local Tax Levy-Base Budget    10-1210   100   1,200   1,300'
     assert levies_by_school_year(report) == {'2023-24': 100, '2024-25': 1200, '2025-26': 1300}
+
+
+def test_school_levies_of_a_new_district_leave_out_the_first_year() -> None:
+    report = """
+        Local Tax Levy-Base Budget    10-1210         1,200   1,300
+        Local Tax Levy                40-1210            20      30
+    """
+    assert levies_by_school_year(report) == {'2024-25': 1220, '2025-26': 1330}
 
 
 def test_finds_the_towns_levy_in_a_shared_district() -> None:
@@ -125,6 +134,16 @@ def test_a_shared_districts_levy_is_not_in_the_towns_budget() -> None:
 def test_state_aid_can_pay_part_of_the_school_levy() -> None:
     assert state_aid_for_schools(make_inputs(levies=make_school_levies())) == 0
     assert state_aid_for_schools(make_inputs(levies=make_school_levies(state_aid_for_schools=10.0))) == 10.0
+
+
+@pytest.mark.parametrize(('regional_levy', 'parts'), [(54.0, (6.0, 4.0)), (60.0, (10.0, 0))])
+def test_state_aid_is_split_between_two_districts(regional_levy: float, parts: tuple[float, float]) -> None:
+    levies = make_school_levies(school_regional_consolidated_joint=50.0, state_aid_for_schools=10.0)
+    own = make_school(district='Haledon', levies_by_town={'Haledon Boro': 96.0})
+    regional = make_school(district='Manchester Regional', levies_by_town={'Haledon Boro': regional_levy})
+    inputs = make_inputs(levies=levies, school=own, regional_school=regional)
+
+    assert (state_aid_for_district(inputs, own), state_aid_for_district(inputs, regional)) == parts
 
 
 @pytest.mark.parametrize(('used', 'budgeted'), [(5.0, 5.0), (12.0, 12.0), (9.0, 5.0)])

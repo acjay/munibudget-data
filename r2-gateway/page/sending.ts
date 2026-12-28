@@ -16,6 +16,7 @@ import {
   showSignInIfRefused,
   uploadsBeingCorrected,
   uploadsBeingIdentified,
+  whileUnsettled,
 } from './state'
 
 /** Cloudflare refuses larger requests. */
@@ -23,6 +24,9 @@ const MAX_FILE_BYTES = 100_000_000
 
 /** The Worker refuses longer notes. */
 const MAX_NOTE_LENGTH = 300
+
+/** After this long, the person is asked instead of the model, because the questions about other files are waiting too. */
+const MAX_IDENTIFYING_MS = 60_000
 
 /** How many files are on their way. */
 let sendingCount = 0
@@ -40,6 +44,10 @@ export function isSending(): boolean {
  * Moves on to the next request only if the files were for the one that is still on screen, and all of them arrived.
  */
 export async function sendFiles(files: File[], request: ShownRequest | null): Promise<void> {
+  await whileUnsettled(() => sendEach(files, request))
+}
+
+async function sendEach(files: File[], request: ShownRequest | null): Promise<void> {
   const shownRequestId = shownRequest()?.id
   const sentNames: string[] = []
   const failures: string[] = []
@@ -95,9 +103,11 @@ async function finishSending(request: ShownRequest | null, isDone: boolean): Pro
 /** Has the model guess what a stored file is, after the files before it. If it cannot, the page asks the person. */
 function identifyLater(uploadId: string, file: File): void {
   uploadsBeingIdentified.add(uploadId)
-  lastIdentification = lastIdentification.then(async () => {
+  const previous = lastIdentification
+  lastIdentification = whileUnsettled(async () => {
+    await previous
     try {
-      await showSignInIfRefused(identifyUpload(uploadId, await readExcerpt(file)))
+      await Promise.race([identify(uploadId, file), failAfter(MAX_IDENTIFYING_MS)])
     } catch (error) {
       console.error(error)
     } finally {
@@ -106,6 +116,16 @@ function identifyLater(uploadId: string, file: File): void {
 
     // The guess is already stored, so a failure here only leaves the lists out of date.
     await refresh().catch(console.error)
+  })
+}
+
+async function identify(uploadId: string, file: File): Promise<void> {
+  await showSignInIfRefused(identifyUpload(uploadId, await readExcerpt(file)))
+}
+
+function failAfter(milliseconds: number): Promise<never> {
+  return new Promise((_resolve, reject) => {
+    setTimeout(() => reject(new Error('The model took too long')), milliseconds)
   })
 }
 

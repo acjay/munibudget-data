@@ -211,7 +211,12 @@ def sort_revenues(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, fl
 
 
 def is_inside_cap(line: BudgetLine) -> bool | None:
-    """Whether the line counts toward the state's limit on spending. None if the budget does not say."""
+    """Whether the line counts toward the state's limit on spending. None if the budget does not say.
+
+    This is currently only for cross-checking: the checks below compare the lines inside the limit, and those outside
+    it, with the total that the budget prints for each. It changes no amount, category or total. The answer is also
+    kept on each line of the town's file, as `inside_cap`.
+    """
     if line.fcoa and SCHOOL_CODE.match(line.fcoa):
         return False
 

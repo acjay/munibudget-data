@@ -64,8 +64,8 @@ class Introduced(NamedTuple):
     document: str | Scan | RepeatedPages | CopiedBudget
 
 
-# In place of a path: the document could not be read by a script, so its figures were copied by eye into
-# data/manual/surplus_statements.json or data/manual/debt_statements.json, which also name the document.
+# In place of a path: the document could not be read by a script, so its figures were copied by eye into an extraction
+# (extractions.py) or, for older ones, data/manual/surplus_statements.json or debt_statements.json. They name the document.
 COPIED_BY_EYE = None
 
 

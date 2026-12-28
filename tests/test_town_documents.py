@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
+from extractions import FOLDER, Kind, read_statements
 from town_documents import (
     COPIED_BY_EYE,
     TOWN_DOCUMENTS,
@@ -21,6 +22,7 @@ from town_documents import (
     TownDocuments,
     document_name,
 )
+from town_sections.inputs import read_copied
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -43,7 +45,7 @@ def test_every_document_has_a_source_record() -> None:
         assert {path for path in [*budgets, *statements] if path is not COPIED_BY_EYE} <= recorded
 
 
-def test_every_copied_budget_is_in_data_manual() -> None:
+def test_every_copied_budget_has_its_lines() -> None:
     towns = read_covered_towns(ROOT)
     names = {
         document_name(towns[code].place, year)
@@ -52,13 +54,18 @@ def test_every_copied_budget_is_in_data_manual() -> None:
         if isinstance(documents.budget_document(year), CopiedBudget)
     }
 
-    assert names == {path.stem for path in COPIED_BUDGETS.glob('*.csv')}
+    older = {path.stem for path in COPIED_BUDGETS.glob('*.csv')}
+    extracted = {path.stem.removesuffix('_budget') for path in (ROOT / FOLDER).glob('*_budget.json')}
+    assert names == older | extracted
+    assert not older & extracted
 
 
-def test_every_statement_copied_by_eye_is_in_data_manual() -> None:
+def test_every_statement_copied_by_eye_has_its_figures() -> None:
     towns = read_covered_towns(ROOT)
-    for field, file_name in (('surplus', 'surplus_statements'), ('debt_statements', 'debt_statements')):
-        copied = json.loads((ROOT / f'data/manual/{file_name}.json').read_text())
+    for field, kind in (('surplus', Kind.SURPLUS), ('debt_statements', Kind.DEBT)):
+        older = json.loads((ROOT / f'data/manual/{kind}_statements.json').read_text())
+        copied = read_copied(kind)
+        assert not older.keys() & read_statements(kind).keys()
         for code, documents in TOWN_DOCUMENTS.items():
             for year, path in getattr(documents, field).items():
                 assert (document_name(towns[code].place, year) in copied) == (path is COPIED_BY_EYE), (code, year)

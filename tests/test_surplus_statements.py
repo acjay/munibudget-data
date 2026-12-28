@@ -1,12 +1,15 @@
-"""Checks on the surplus figures that were copied into data/manual/surplus_statements.json."""
+"""Checks on the surplus figures that were copied by eye."""
 
-import json
+import sys
 from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-STATEMENTS = json.loads((ROOT / 'data/manual/surplus_statements.json').read_text())
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from extractions import Kind
+from town_sections.inputs import read_copied
+
+STATEMENTS = read_copied(Kind.SURPLUS)
 
 
 @pytest.mark.parametrize('name', STATEMENTS)

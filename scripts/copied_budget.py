@@ -1,6 +1,7 @@
 """Budgets whose lines were copied by eye, because the scan could not be read by software.
 
-Each is a table in data/manual/copied_budgets/, named for the town and year. It has every line of the current fund's
+Each is an extraction (extractions.py), which has the place of each amount on the page, or, for older ones, a table in
+data/manual/copied_budgets/, named for the town and year. It has every line of the current fund's
 revenues and appropriations that has an amount for the budget's year, in the order printed, and every printed total, so
 that 61_munibudget_build.py makes the same checks of it as of a budget that software read.
 
@@ -13,6 +14,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from budget_lines import BudgetLine, BudgetLines
+from extractions import Extraction
 from pydantic import BaseModel, ConfigDict
 
 COPIED_BUDGETS = Path(__file__).resolve().parent.parent / 'data' / 'manual' / 'copied_budgets'
@@ -68,8 +70,11 @@ class CopiedLine(BaseModel):
 
 def read_copied_budget(path: Path, year: int) -> BudgetLines:
     """The lines of a copied budget. Raises pydantic's ValidationError if a row is not as described above."""
-    with open(path, newline='') as file:
-        rows = [{column: cell or None for column, cell in row.items()} for row in csv.DictReader(file)]
+    if path.suffix == '.json':
+        rows = Extraction.model_validate_json(path.read_text()).values['lines']
+    else:
+        with open(path, newline='') as file:
+            rows = [{column: cell or None for column, cell in row.items()} for row in csv.DictReader(file)]
 
     lines = [CopiedLine.model_validate(row) for row in rows]
 

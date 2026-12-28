@@ -8,6 +8,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from extractions import Kind
 from town_documents import document_name
 
 from town_sections.budgets import SURPLUS_USED, SURPLUS_USED_WITH_CONSENT, sum_of_account
@@ -94,7 +95,7 @@ def surplus_statements(inputs: TownInputs) -> dict[int, dict]:
             return read_woodbridge_surplus(inputs.root / 'data/raw')
 
         name = document_name(inputs.town.place, year)
-        copied = read_copied('surplus_statements').get(name)
+        copied = read_copied(Kind.SURPLUS).get(name)
 
         return describe_copied_statement(name, copied) if copied else read_interim(inputs.root, f'surplus_{name}')
 

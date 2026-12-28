@@ -1133,16 +1133,6 @@
     "appropriated_in_budget_cash": 500000.0,
     "closing_balance_dec31": 484196.74
   },
-  "parkridge_2025": {
-    "year": 2025,
-    "source_file": "saved/88/Park Ridge - 2025 audit.pdf",
-    "source_page": 13,
-    "read_from": "text",
-    "opening_balance_jan1": 3269766.0,
-    "excess_from_operations": 2243730.0,
-    "appropriated_in_budget_cash": 1900000.0,
-    "closing_balance_dec31": 3613496.0
-  },
   "mendhamborough_2025": {
     "year": 2025,
     "source_file": "town_mendham_borough/2025/2025_Audit_Report.pdf",
@@ -1482,15 +1472,5 @@
     "excess_from_operations": 4960604.64,
     "appropriated_in_budget_cash": 3650000.0,
     "closing_balance_dec31": 9358284.31
-  },
-  "newmilford_2025": {
-    "year": 2025,
-    "source_file": "town_new_milford/2025/2025_Audit_Report.pdf",
-    "source_page": 13,
-    "read_from": "scan, by eye",
-    "opening_balance_jan1": 4325304.0,
-    "excess_from_operations": 1827509.0,
-    "appropriated_in_budget_cash": 2125000.0,
-    "closing_balance_dec31": 4027813.0
   }
 }

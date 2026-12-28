@@ -20,3 +20,5 @@ sources/
 node_modules/
 .ruff_cache/
 .pytest_cache/
+# figures copied by eye live in R2 (extractions/index.json)
+data/extractions/

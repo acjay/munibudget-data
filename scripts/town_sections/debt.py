@@ -2,6 +2,7 @@
 statement that was collected and what the state's budget database says.
 """
 
+from extractions import Kind
 from town_documents import document_name
 from town_summary import debt_from_statement
 
@@ -32,7 +33,7 @@ def debt_statements(inputs: TownInputs) -> dict[int, dict]:
     if not inputs.documents.debt_statements:
         return {}
 
-    copied = read_copied('debt_statements')
+    copied = read_copied(Kind.DEBT)
     names = {year: document_name(inputs.town.place, year) for year in inputs.documents.debt_statements}
     has_read_statement = any(name not in copied for name in names.values())
     read = read_interim(inputs.root, f'ads_{inputs.town.code}') if has_read_statement else {}

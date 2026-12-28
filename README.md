@@ -105,6 +105,19 @@ The towns' and the county's files are built from the tables and documents, so th
 
 The files are not in git, so **run `fetch` first in a new clone**, and again after switching to a commit with another index: the tests read them from `data/`, and one fails if they are not the versions in the index. The site reads the index from a commit of this repository, and downloads the files through the gateway's public route (`r2-gateway/README.md`).
 
+## Figures copied by eye, in R2 (2026-12-28)
+
+Some documents cannot be read by software, so an agent copied their figures by eye. A pull request cannot show whether such a figure is right, so they are not in git. Each document's figures are one file, stored as the site's files are, and `extractions/index.json` lists the current versions. A file has:
+
+- the document's path and SHA-256;
+- the figures;
+- **each figure's place:** its page, and its box as parts of the page's width and height. `covers` says whether the box is the figure itself, its row or the whole page;
+- the reason, for a figure that the document does not print.
+
+`scripts/extractions.py` works with them. `place` finds most places by itself, from the PDF file's text or by reading the page with Tesseract, and lists the figures that are not on the page, or are there more than once. `set` gives those a place. `publish` refuses a file that has a figure without one. `fetch` and `diff` work as for the site's files, so **run `fetch` first in a new clone**.
+
+Figures copied before this are still in `data/manual/`: `debt_statements.json`, `surplus_statements.json` and `copied_budgets/`. The scripts read both. Corrections to misread scans stay in `data/manual/scan_corrections.json`, with their page and line. [Issue 101](https://github.com/acjay/munibudget-data/issues/101) has what is left to do.
+
 ## Rebuilding the tables and the towns' files (2026-12-26)
 
 `python3 -I scripts/rebuild.py <folder>` builds every table, every town's file and the county's file from the originals stored in R2, in a separate folder. It compares each table with the index, and each town's or county's file with `site-files/index.json`. It needs about 5 GB of disk and `unzip` and `pdftotext`, and takes a few minutes. Run it after changing a script: only what was meant to change should differ. Its `STEPS` list is the run order for the scripts.

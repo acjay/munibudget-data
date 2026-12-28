@@ -315,6 +315,23 @@ def test_a_cash_deficit_with_consent_is_outside_the_cap_and_counted_once() -> No
 
 
 @pytest.mark.parametrize(
+    ('section', 'is_grant'),
+    [('(A) Operations - within "CAPS"', False), ('(A) Operations - Excluded from "CAPS"', True)],
+)
+def test_a_grants_code_inside_the_cap_is_not_a_grant(section: str, is_grant: bool) -> None:
+    line = make_line(fcoa='40-700', label='Other expenses', parent='LEDC Contribution', section=section)
+    assert (categorize_appropriation(line).category == 'grantFundedPrograms') is is_grant
+
+
+def test_aid_that_is_named_as_a_total_is_a_line() -> None:
+    aid = make_line(label='Total Municipal Relief Fund Aid (2022)', fcoa='09-204', section='B', amount=5.0)
+    total = make_line(label='Total Section B: State Aid', fcoa='09-001', section='B', amount=5.0)
+    revenues, totals = builder.sort_revenues([aid, total])
+    assert [revenue['category'] for revenue in revenues] == ['stateAid']
+    assert totals == {'09-001': 5.0}
+
+
+@pytest.mark.parametrize(
     'total',
     [
         ['   TOTAL WATER UTILITY APPROPRIATIONS  55-599  1,000.00  900.00'],

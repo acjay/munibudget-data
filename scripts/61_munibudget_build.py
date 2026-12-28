@@ -68,6 +68,10 @@ SUMMARY_LINE_CODES = frozenset({'07-190', '07-191', '07-192', '15-499'})
 
 LIBRARY_TAX = '07-192'
 ENERGY_RECEIPTS_TAX = '09-202'
+
+# Aid that some budgets name as a total, though it is one line: "Total Municipal Relief Fund Aid" (Linden).
+MUNICIPAL_RELIEF_FUND = '09-204'
+
 SURPLUS_TOTAL = '08-100'
 UNCOLLECTED_TAX_RESERVE = '50-899'
 TRANSFER_TO_SCHOOLS = '29-405'
@@ -184,6 +188,9 @@ def describe_revenue(line: BudgetLine) -> dict:
 def is_revenue_total(line: BudgetLine) -> bool:
     if line.fcoa in SECTION_TOTAL_CODES and line.label:
         return REVENUE_TOTAL_LABEL.match(line.label) is not None
+
+    if line.fcoa == MUNICIPAL_RELIEF_FUND:
+        return False
 
     return line.fcoa in REVENUE_TOTAL_CODES or line.label.startswith(('Total', 'Subtotal'))
 

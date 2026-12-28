@@ -4962,7 +4962,7 @@ TOWN_DOCUMENTS = {
         budgets={
             2024: Scan('town_hanover/2024/2024_Adopted_Budget.pdf'),
             2025: Scan('town_hanover/2025/2025_Adopted_Budget.pdf'),
-            2026: 'town_hanover/2026/2026_Adopted_Budget.pdf',
+            2026: Scan('town_hanover/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
             2025: 'town_hanover/2025/2025_Annual_Financial_Statement.pdf',

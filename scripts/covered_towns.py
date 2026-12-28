@@ -169,6 +169,7 @@ OTHER_TOWN_CODES = (
     '0821',  # Westville
     '0822',  # Woodbury
     '0823',  # Woodbury Heights
+    '0824',  # Woolwich
     '0901',  # Bayonne
     '0902',  # East Newark
     '0906',  # Jersey City
@@ -177,15 +178,21 @@ OTHER_TOWN_CODES = (
     '0910',  # Union City
     '1001',  # Alexandria
     '1008',  # East Amwell
+    '1009',  # Flemington
     '1011',  # Frenchtown
+    '1013',  # Hampton
     '1015',  # Holland
+    '1016',  # Kingwood
     '1017',  # Lambertville
     '1019',  # Lebanon Township
     '1023',  # Stockton
+    '1025',  # Union Township, in Hunterdon County
+    '1026',  # West Amwell
     '1103',  # Hamilton Township, in Mercer County
     '1107',  # Lawrence, in Mercer County
     '1108',  # Pennington
     '1111',  # Trenton
+    '1112',  # Robbinsville
     '1113',  # West Windsor
     '1114',  # Princeton
     '1301',  # Allenhurst
@@ -199,7 +206,9 @@ OTHER_TOWN_CODES = (
     '1312',  # Englishtown
     '1313',  # Fair Haven
     '1314',  # Farmingdale
+    '1317',  # Highlands
     '1319',  # Howell
+    '1321',  # Keansburg
     '1323',  # Little Silver
     '1324',  # Loch Arbour
     '1325',  # Long Branch
@@ -229,19 +238,24 @@ OTHER_TOWN_CODES = (
     '1405',  # Chatham Township
     '1406',  # Chester Borough
     '1407',  # Chester
+    '1409',  # Dover
     '1411',  # Florham Park
+    '1413',  # Harding
     '1415',  # Kinnelon
     '1416',  # Lincoln Park
     '1417',  # Madison
+    '1418',  # Mendham Borough
     '1419',  # Mendham
     '1421',  # Montville
     '1422',  # Morris Township
+    '1423',  # Morris Plains
     '1425',  # Mountain Lakes
     '1430',  # Long Hill
     '1431',  # Pequannock
     '1433',  # Riverdale
     '1436',  # Roxbury
     '1438',  # Washington Township, in Morris County
+    '1439',  # Wharton
     '1501',  # Barnegat Light
     '1502',  # Bay Head
     '1503',  # Beach Haven
@@ -270,20 +284,26 @@ OTHER_TOWN_CODES = (
     '1530',  # Stafford
     '1531',  # Surf City
     '1532',  # Tuckerton
+    '1533',  # Barnegat
     '1601',  # Bloomingdale
     '1602',  # Clifton
+    '1603',  # Haledon
     '1606',  # North Haledon
     '1607',  # Passaic
     '1608',  # Paterson
     '1609',  # Pompton Lakes
     '1610',  # Prospect Park
+    '1612',  # Totowa
+    '1614',  # Wayne
     '1615',  # West Milford
+    '1703',  # Elsinboro
     '1705',  # Mannington
     '1707',  # Penns Grove
     '1709',  # Pilesgrove
     '1710',  # Pittsgrove
     '1712',  # Salem
     '1715',  # Woodstown
+    '1802',  # Bernards
     '1803',  # Bernardsville
     '1806',  # Bridgewater
     '1808',  # Franklin Township, in Somerset County
@@ -300,10 +320,12 @@ OTHER_TOWN_CODES = (
     '1906',  # Franklin Borough, in Sussex County
     '1909',  # Hamburg
     '1911',  # Hardyston
+    '1913',  # Lafayette
     '1915',  # Newton
     '1916',  # Ogdensburg
     '1918',  # Sparta
     '1919',  # Stanhope
+    '1920',  # Stillwater
     '1921',  # Sussex Borough
     '1922',  # Vernon
     '1923',  # Walpack
@@ -318,11 +340,16 @@ OTHER_TOWN_CODES = (
     '2011',  # New Providence
     '2012',  # Plainfield
     '2016',  # Scotch Plains
+    '2017',  # Springfield, in Union County
     '2018',  # Summit
     '2020',  # Westfield
     '2021',  # Winfield
     '2101',  # Allamuchy
+    '2102',  # Alpha
+    '2109',  # Hardwick
+    '2110',  # Harmony
     '2111',  # Hope
+    '2112',  # Independence
     '2119',  # Phillipsburg
     '2120',  # Pohatcong
     '2122',  # Washington Township, in Warren County

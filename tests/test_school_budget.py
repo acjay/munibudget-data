@@ -128,6 +128,12 @@ def test_costs_per_student() -> None:
     assert 'share_of_budgetary_cost' not in costs
 
 
+def test_costs_leave_out_years_that_a_district_did_not_report() -> None:
+    headings = ('Group', 'County', 'Code', '2023-24 Actual Per Pupil Amount', '2024-25 Actual Per Pupil Amount')
+    rows = [(), (), headings, ('K', 'Monmouth', '2160', 'N.R.', 27495)]
+    assert list(schools.describe_costs(rows, 'CSG1', '2160')['per_pupil']) == ['2024-25']
+
+
 @pytest.mark.parametrize(
     ('line', 'town'),
     [

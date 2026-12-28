@@ -68,6 +68,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
             'Wantage',
             'Woodstown',
         ),
+        *('Dover', 'Flemington', 'Hardwick', 'Highlands', 'Independence', 'West-Amwell', 'Woolwich'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.
@@ -133,6 +134,14 @@ def test_the_printed_debt_percent_is_the_debt_over_its_basis(name: str) -> None:
 def test_a_statement_without_a_property_value_leaves_it_blank() -> None:
     statement = {'rows': {'total': {'net_debt': 2.0, 'gross_debt': 3.0}}, 'net_debt_pct_of_basis': 1.0}
     assert debt_from_statement(2025, statement)['equalized_valuation_basis_3yr_avg']['value'] is None
+
+
+def test_a_percentage_that_was_not_printed_says_where_it_is_from() -> None:
+    statement = {'rows': {'total': {'net_debt': 2.0, 'gross_debt': 3.0}}, 'net_debt_pct_of_basis': 1.0}
+    assert debt_from_statement(2025, statement)['net_debt_pct_of_basis']['note'] == 'the percent printed on the form'
+
+    noted = debt_from_statement(2025, {**statement, 'percent_note': 'calculated from the legal limit'})
+    assert noted['net_debt_pct_of_basis']['note'] == 'calculated from the legal limit'
 
 
 def test_a_statement_with_three_years_of_values_uses_their_average() -> None:

@@ -1132,5 +1132,165 @@
     "excess_from_operations": 472683.38,
     "appropriated_in_budget_cash": 500000.0,
     "closing_balance_dec31": 484196.74
+  },
+  "mendhamborough_2025": {
+    "year": 2025,
+    "source_file": "town_mendham_borough/2025/2025_Audit_Report.pdf",
+    "source_page": 58,
+    "read_from": "text",
+    "opening_balance_jan1": 4102401.0,
+    "excess_from_operations": 2009087.0,
+    "appropriated_in_budget_cash": 1700229.0,
+    "closing_balance_dec31": 4411259.0
+  },
+  "morrisplains_2025": {
+    "year": 2025,
+    "source_file": "town_morris_plains/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 4171929.84,
+    "excess_from_operations": 3812713.72,
+    "appropriated_in_budget_cash": 3294000.0,
+    "closing_balance_dec31": 4690643.56
+  },
+  "barnegat_2025": {
+    "year": 2025,
+    "source_file": "town_barnegat/2025/2025_Audit_Report.pdf",
+    "source_page": 20,
+    "read_from": "text",
+    "opening_balance_jan1": 16940035.61,
+    "excess_from_operations": 3285263.13,
+    "appropriated_in_budget_cash": 3980000.0,
+    "closing_balance_dec31": 16245298.74
+  },
+  "stillwater_2025": {
+    "year": 2025,
+    "source_file": "town_stillwater/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 3942179.67,
+    "excess_from_operations": 812377.48,
+    "appropriated_in_budget_cash": 1070000.0,
+    "closing_balance_dec31": 3684557.15
+  },
+  "westamwell_2025": {
+    "year": 2025,
+    "source_file": "town_west_amwell/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 405193.81,
+    "excess_from_operations": 396351.31,
+    "appropriated_in_budget_cash": 300000.0,
+    "closing_balance_dec31": 501545.12
+  },
+  "woolwich_2025": {
+    "year": 2025,
+    "source_file": "town_woolwich/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 8220126.9,
+    "excess_from_operations": 5772517.76,
+    "appropriated_in_budget_cash": 3811500.0,
+    "closing_balance_dec31": 10181144.66
+  },
+  "wharton_2025": {
+    "year": 2025,
+    "source_file": "town_wharton/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 3450925.71,
+    "excess_from_operations": 3269112.48,
+    "appropriated_in_budget_cash": 2934030.0,
+    "closing_balance_dec31": 3786008.19
+  },
+  "highlands_2025": {
+    "year": 2025,
+    "source_file": "town_highlands/2025/2025_Audit_Report.pdf",
+    "source_page": 20,
+    "read_from": "text",
+    "opening_balance_jan1": 4485982.6,
+    "excess_from_operations": 1225226.4,
+    "appropriated_in_budget_cash": 1900000.0,
+    "closing_balance_dec31": 3811209.0
+  },
+  "keansburg_2025": {
+    "year": 2025,
+    "source_file": "town_keansburg/2025/2025_Audit_Report.pdf",
+    "source_page": 19,
+    "read_from": "text",
+    "opening_balance_jan1": 4305332.57,
+    "excess_from_operations": 1845343.94,
+    "appropriated_in_budget_cash": 1800000.0,
+    "closing_balance_dec31": 4350676.51
+  },
+  "harmony_2025": {
+    "year": 2025,
+    "source_file": "town_harmony/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 3189247.13,
+    "excess_from_operations": 988116.32,
+    "appropriated_in_budget_cash": 1100000.0,
+    "closing_balance_dec31": 3077363.45
+  },
+  "dover_2025": {
+    "year": 2025,
+    "source_file": "town_dover/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 2146022.71,
+    "excess_from_operations": 1708462.01,
+    "appropriated_in_budget_cash": 1700000.0,
+    "closing_balance_dec31": 2154484.72
+  },
+  "totowa_2025": {
+    "year": 2025,
+    "source_file": "town_totowa/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 5383470.0,
+    "excess_from_operations": 3722731.0,
+    "appropriated_in_budget_cash": 3380000.0,
+    "closing_balance_dec31": 5726201.0
+  },
+  "elsinboro_2025": {
+    "year": 2025,
+    "source_file": "town_elsinboro/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 716692.33,
+    "excess_from_operations": 286176.03,
+    "appropriated_in_budget_cash": 252260.92,
+    "closing_balance_dec31": 750607.44
+  },
+  "haledon_2024": {
+    "year": 2024,
+    "source_file": "town_haledon/2024/2024_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 2569913.42,
+    "excess_from_operations": 1434254.66,
+    "appropriated_in_budget_cash": 1185000.0,
+    "closing_balance_dec31": 2819168.08
+  },
+  "union_2025": {
+    "year": 2025,
+    "source_file": "town_union_hunterdon/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 2835191.91,
+    "excess_from_operations": 739097.81,
+    "appropriated_in_budget_cash": 700000.0,
+    "closing_balance_dec31": 2874289.72
+  },
+  "atlanticcity_2025": {
+    "year": 2025,
+    "source_file": "town_atlantic_city/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 73680200.39,
+    "excess_from_operations": 25354003.65,
+    "appropriated_in_budget_cash": 28000000.0,
+    "closing_balance_dec31": 71034204.04
   }
 }

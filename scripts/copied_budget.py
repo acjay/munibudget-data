@@ -41,7 +41,10 @@ class CopiedLine(BaseModel):
     block: str | None
     heading: str | None
     label: str
-    code: str
+
+    # None if the budget prints no account code beside the line.
+    code: str | None
+
     expense_kind: str | None
     amount: float
 

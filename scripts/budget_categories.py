@@ -14,6 +14,10 @@ GRANT = re.compile(
     r'|PEDESTRIAN|ENHANCEMENT|CLEAN COMMUNITIES'
 )
 
+# Headings over money that a town passes on to its schools, in place of a tax on businesses' property that the state
+# ended. Haledon lists it with the accounts of grants, though no grant pays for it.
+SCHOOL_PASS_THROUGH = re.compile(r'\bBPP ADJUSTMENT FOR SCHOOL')
+
 # The account groups of public and private programs that revenues pay for.
 GRANT_GROUPS = ('40-', '41-')
 
@@ -227,6 +231,9 @@ def categorize_revenue(code: str | None, section: str | None, label: str) -> Cho
 
 def is_grant_funded(line: BudgetLine, code: str, text: str) -> bool:
     """Whether a grant pays for an appropriation."""
+    if SCHOOL_PASS_THROUGH.search(text) and line.block != 'grants':
+        return False
+
     if line.block == 'grants' or code.startswith(GRANT_GROUPS):
         return True
 

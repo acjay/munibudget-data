@@ -3457,6 +3457,1044 @@
         "read": "19,000.00",
         "printed": "15,000.00"
       }
+    ],
+    "town_atlantic_city/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 13,
+        "line": "School House Liberty",
+        "read": " 210 ",
+        "printed": " 08-210 "
+      },
+      {
+        "page": 13,
+        "line": "Baltic Plaza",
+        "read": "400,000.00",
+        "printed": "100,000.00"
+      },
+      {
+        "page": 14,
+        "line": "General Government Operations",
+        "read": "/22,900,000.00",
+        "printed": "22,900,000.00"
+      },
+      {
+        "page": 15,
+        "line": "Total Section AL",
+        "read": "08-001,142,303,955.50",
+        "printed": "08-001     142,303,955.50"
+      },
+      {
+        "page": 16,
+        "line": "Transitional Aid",
+        "read": "09.212",
+        "printed": "09-212"
+      },
+      {
+        "page": 16,
+        "line": "Energy Receipts",
+        "read": "09.202",
+        "printed": "09-202"
+      },
+      {
+        "page": 16,
+        "line": "Alliance Funds",
+        "read": "09.204",
+        "printed": "09-204"
+      },
+      {
+        "page": 22,
+        "line": "59,776.00",
+        "read": "59,776.00",
+        "printed": "Justice Assistance Grant (JAG)     10-734     59,776.00"
+      },
+      {
+        "page": 23,
+        "line": "Infrastructure Fund 2025",
+        "read": "40-557",
+        "printed": "10-557"
+      },
+      {
+        "page": 25,
+        "line": "Liberty Hotel",
+        "read": "40-689",
+        "printed": "10-689"
+      },
+      {
+        "page": 25,
+        "line": "Pedestrian Safety",
+        "read": "40-556",
+        "printed": "10-556"
+      },
+      {
+        "page": 31,
+        "line": "Consentof",
+        "read": "10-00%",
+        "printed": "10-001"
+      },
+      {
+        "page": 32,
+        "line": "Cable TV",
+        "read": "08-417",
+        "printed": "08-117"
+      },
+      {
+        "page": 34,
+        "line": "Dedicated Uniform",
+        "read": "4,800,000.00",
+        "printed": "1,800,000.00"
+      },
+      {
+        "page": 48,
+        "line": "366,827.00",
+        "read": "22.200",
+        "printed": "22-200"
+      },
+      {
+        "page": 59,
+        "line": "Public Employees",
+        "read": "36-4771",
+        "printed": "36-471"
+      },
+      {
+        "page": 61,
+        "line": "Total Other Operations",
+        "read": "(343000",
+        "printed": "34-300"
+      },
+      {
+        "page": 69,
+        "line": "County Environmental",
+        "read": "471-882",
+        "printed": "41-882"
+      },
+      {
+        "page": 70,
+        "line": "Justice Assistance",
+        "read": "50,776.00",
+        "printed": "59,776.00"
+      },
+      {
+        "page": 82,
+        "line": "(2)Total",
+        "read": "73,554,923.09",
+        "printed": "34-309     73,554,923.09"
+      },
+      {
+        "page": 83,
+        "line": "34-399",
+        "read": "73,854,923.09",
+        "printed": "73,554,923.09"
+      },
+      {
+        "page": 35,
+        "line": "1,102,661",
+        "read": "1,102,661 00.",
+        "printed": "1,102,661.00"
+      },
+      {
+        "page": 36,
+        "line": "336,085.00",
+        "read": "336,085.00",
+        "printed": "20-150     1     336,085.00"
+      },
+      {
+        "page": 36,
+        "line": "43-495    1",
+        "read": "1 02,795.00",
+        "printed": "102,795.00"
+      },
+      {
+        "page": 37,
+        "line": "20-170",
+        "read": "1 34,456.00",
+        "printed": "134,456.00"
+      },
+      {
+        "page": 40,
+        "line": "461,132.00",
+        "read": "461,132.00",
+        "printed": "20-145     1     461,132.00"
+      },
+      {
+        "page": 43,
+        "line": ",566,682.00",
+        "read": ",566,682.00",
+        "printed": "1,566,682.00"
+      },
+      {
+        "page": 43,
+        "line": ",566,682.00",
+        "read": " a ",
+        "printed": " Salaries and Wages "
+      },
+      {
+        "page": 44,
+        "line": "573,635.00",
+        "read": "573,635.00",
+        "printed": "573,535.00"
+      },
+      {
+        "page": 44,
+        "line": "28-380   1",
+        "read": "4,416,528.00",
+        "printed": "1,416,528.00"
+      },
+      {
+        "page": 46,
+        "line": "542,558.00",
+        "read": "1           542,558.00",
+        "printed": "28-374     1     542,558.00"
+      },
+      {
+        "page": 47,
+        "line": "28-370    1",
+        "read": "2,51 7,635.00",
+        "printed": "2,517,635.00"
+      },
+      {
+        "page": 48,
+        "line": "22-201    1",
+        "read": "1 (090,456.00",
+        "printed": "1,090,456.00"
+      },
+      {
+        "page": 48,
+        "line": "805,907.00",
+        "read": "4             805,907.00",
+        "printed": "Salaries and Wages     22-202     1     805,907.00"
+      },
+      {
+        "page": 56,
+        "line": "re Total",
+        "read": "ee                           174,744,387.00ce",
+        "printed": "34-199     174,744,357.00  "
+      },
+      {
+        "page": 56,
+        "line": "re Total",
+        "read": "re Total",
+        "printed": "Total Operations {Item 8(A)} within \"CAPS\""
+      },
+      {
+        "page": 67,
+        "line": "300,000.00",
+        "read": "2              300,000.00",
+        "printed": "Matching Funds for Grants     41-899     2     300,000.00"
+      },
+      {
+        "page": 68,
+        "line": "NJ Enhancing",
+        "read": "42,500.00",
+        "printed": "12,500.00"
+      },
+      {
+        "page": 84,
+        "line": "Public & Private Programs",
+        "read": "40-399",
+        "printed": "40-999"
+      },
+      {
+        "page": 84,
+        "line": "(H4)",
+        "read": "34-2959",
+        "printed": "34-299"
+      },
+      {
+        "page": 84,
+        "line": "Other Operations",
+        "read": "1,653,179.00",
+        "printed": "1,653,119.00"
+      },
+      {
+        "page": 32,
+        "line": "277,000.00",
+        "read": "city                               Care                                                                                                           277,000.00",
+        "printed": "Atlantic City Medical Center - Acute Care Beds     08-246     277,000.00"
+      },
+      {
+        "page": 12,
+        "line": "Fees and Permits",
+        "read": "08-405",
+        "printed": "08-105"
+      },
+      {
+        "page": 13,
+        "line": "Hail",
+        "read": "Carver Hail",
+        "printed": "Carver Hall"
+      },
+      {
+        "page": 13,
+        "line": "Terrace East",
+        "read": "Terrace East ",
+        "printed": " Terrace East I"
+      },
+      {
+        "page": 14,
+        "line": "Waik",
+        "read": "The Waik",
+        "printed": "The Walk"
+      },
+      {
+        "page": 14,
+        "line": "Phase ill",
+        "read": "Phase ill",
+        "printed": "Phase III"
+      },
+      {
+        "page": 14,
+        "line": "Development Corp",
+        "read": "Atiantic City",
+        "printed": "Atlantic City"
+      },
+      {
+        "page": 14,
+        "line": "4100",
+        "read": "Atiantic Avenue",
+        "printed": "Atlantic Avenue"
+      },
+      {
+        "page": 14,
+        "line": "Debt Service",
+        "read": "investment",
+        "printed": "Investment"
+      },
+      {
+        "page": 24,
+        "line": "Rail Station",
+        "read": "Stationj",
+        "printed": "Station "
+      },
+      {
+        "page": 25,
+        "line": "inlet",
+        "read": "inlet Community",
+        "printed": "Inlet Community"
+      },
+      {
+        "page": 14,
+        "line": "Il ",
+        "read": "PhaseIl",
+        "printed": "Phase II"
+      },
+      {
+        "page": 37,
+        "line": "Group Health",
+        "read": "Employeeein tleat  Group Health",
+        "printed": "Employee Group Health"
+      },
+      {
+        "page": 47,
+        "line": "97-331",
+        "read": "97-331",
+        "printed": "27-331"
+      },
+      {
+        "page": 72,
+        "line": "Rail Station",
+        "read": "Stationj",
+        "printed": "Station "
+      }
+    ],
+    "town_union_hunterdon/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 19,
+        "line": "406,670.91",
+        "read": "08-004",
+        "printed": "08-001"
+      },
+      {
+        "page": 21,
+        "line": "20-140",
+        "read": "48,000.00",
+        "printed": "18,000.00"
+      },
+      {
+        "page": 22,
+        "line": "28,700.00",
+        "read": "1              28,700.00",
+        "printed": "21-180     1     28,700.00"
+      },
+      {
+        "page": 23,
+        "line": "62,490.00",
+        "read": "CONTRIBUTION TO",
+        "printed": "CONTRIBUTION TO FIRST"
+      },
+      {
+        "page": 24,
+        "line": "19,000.00",
+        "read": "19,000.00",
+        "printed": "Miscellaneous     26-305     2     19,000.00"
+      },
+      {
+        "page": 31,
+        "line": "137,176.00",
+        "read": "137,176.00",
+        "printed": "34-209     137,176.00"
+      },
+      {
+        "page": 32,
+        "line": "Tax An",
+        "read": "Tax Anpaais",
+        "printed": "Tax Appeals"
+      },
+      {
+        "page": 42,
+        "line": "420,000.00",
+        "read": "420,000.00",
+        "printed": "Payment of Bond Principal     45-920     420,000.00"
+      }
+    ],
+    "town_highlands/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "4,900,000.00",
+        "read": "08-104",
+        "printed": "08-101"
+      },
+      {
+        "page": 10,
+        "line": "08-101",
+        "read": "4,900,000.00",
+        "printed": "1,900,000.00"
+      },
+      {
+        "page": 26,
+        "line": "403,000.00",
+        "read": "403,000.00",
+        "printed": "103,000.00"
+      },
+      {
+        "page": 26,
+        "line": "48,000.00",
+        "read": "20-180",
+        "printed": "20-150"
+      },
+      {
+        "page": 26,
+        "line": "308,000.00",
+        "read": "20-455",
+        "printed": "20-155"
+      },
+      {
+        "page": 27,
+        "line": "360,000.00",
+        "read": "360,000.00",
+        "printed": "350,000.00"
+      },
+      {
+        "page": 29,
+        "line": "475,000.00",
+        "read": "26-200",
+        "printed": "26-290"
+      },
+      {
+        "page": 29,
+        "line": "10,000.00",
+        "read": "1               10,000.00",
+        "printed": "43-495     1     10,000.00"
+      },
+      {
+        "page": 30,
+        "line": "Salaries and Wages",
+        "read": "45,000.00",
+        "printed": "15,000.00"
+      },
+      {
+        "page": 30,
+        "line": "26-300 2",
+        "read": "  4,000.00",
+        "printed": "1,000.00"
+      },
+      {
+        "page": 40,
+        "line": "168,040.50",
+        "read": "168,040.50",
+        "printed": "36-471     168,040.50"
+      },
+      {
+        "page": 48,
+        "line": "Matching Funds",
+        "read": "15,000.00",
+        "printed": "41-899     15,000.00"
+      },
+      {
+        "page": 24,
+        "line": "11-004",
+        "read": "11-004",
+        "printed": "11-001"
+      },
+      {
+        "page": 53,
+        "line": "45-041",
+        "read": "45-041",
+        "printed": "45-941"
+      },
+      {
+        "page": 26,
+        "line": "45,000.00",
+        "read": "ae 50",
+        "printed": "20-150"
+      },
+      {
+        "page": 27,
+        "line": "General Liability Insurance",
+        "read": "23-21 0",
+        "printed": "23-210"
+      },
+      {
+        "page": 33,
+        "line": "Accumulated Sick",
+        "read": "4               35,000.00",
+        "printed": "31-430     1     35,000.00"
+      }
+    ],
+    "town_keansburg/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "Alcoholic Beverages",
+        "read": "ses",
+        "printed": "08-103"
+      },
+      {
+        "page": 13,
+        "line": "Total Section A",
+        "read": "08.001",
+        "printed": "08-001"
+      },
+      {
+        "page": 20,
+        "line": "Recycling",
+        "read": "11 18.12",
+        "printed": "1,118.12"
+      },
+      {
+        "page": 22,
+        "line": "GENERAL REVENUES",
+        "read": "9024",
+        "printed": "2024"
+      },
+      {
+        "page": 24,
+        "line": "13-099",
+        "read": "4,513 341.14",
+        "printed": "4,513,341.11"
+      },
+      {
+        "page": 24,
+        "line": "Total General Revenues",
+        "read": "20,208310.93",
+        "printed": "20,208,310.93"
+      },
+      {
+        "page": 25,
+        "line": "24,000.00",
+        "read": "cia and Wages",
+        "printed": "Salary and Wages"
+      },
+      {
+        "page": 25,
+        "line": "166,000.00",
+        "read": "20-120",
+        "printed": "20-130"
+      },
+      {
+        "page": 25,
+        "line": "Financia",
+        "read": "Financia!",
+        "printed": "Financial"
+      },
+      {
+        "page": 26,
+        "line": "Other Expenses",
+        "read": "bo 135   fi2Z            77,000.00",
+        "printed": "20-135     2     77,000.00"
+      },
+      {
+        "page": 27,
+        "line": "11,000.00",
+        "read": "lo5-240",
+        "printed": "25-240"
+      },
+      {
+        "page": 28,
+        "line": "44,150.00",
+        "read": "bs-260",
+        "printed": "25-260"
+      },
+      {
+        "page": 28,
+        "line": "26-291",
+        "read": "43,000.00",
+        "printed": "13,000.00"
+      },
+      {
+        "page": 29,
+        "line": "25,300.00",
+        "read": "b5-141",
+        "printed": "25-111"
+      },
+      {
+        "page": 29,
+        "line": "156,000.00",
+        "read": "26-203",
+        "printed": "26-293"
+      },
+      {
+        "page": 30,
+        "line": "307.84",
+        "read": "7-330",
+        "printed": "27-330"
+      },
+      {
+        "page": 30,
+        "line": "Dog",
+        "read": "197-340",
+        "printed": "27-340"
+      },
+      {
+        "page": 31,
+        "line": "36,000.00",
+        "read": "54-180",
+        "printed": "21-180"
+      },
+      {
+        "page": 31,
+        "line": "Public Defender",
+        "read": ">0-170",
+        "printed": "20-170"
+      },
+      {
+        "page": 32,
+        "line": "19,500.00",
+        "read": "bs-252",
+        "printed": "25-252"
+      },
+      {
+        "page": 32,
+        "line": "2,546.55",
+        "read": "lb5-252",
+        "printed": "25-252"
+      },
+      {
+        "page": 32,
+        "line": "Other Expenses",
+        "read": "bes71",
+        "printed": "28-371"
+      },
+      {
+        "page": 34,
+        "line": "298,000.00",
+        "read": "b2-495",
+        "printed": "22-195"
+      },
+      {
+        "page": 41,
+        "line": "Workers",
+        "read": "123-215 ).2",
+        "printed": "23-215   2"
+      },
+      {
+        "page": 41,
+        "line": "Storm Sewer",
+        "read": "b6-298",
+        "printed": "26-298"
+      },
+      {
+        "page": 48,
+        "line": "Stormwater",
+        "read": "15,000.00",
+        "printed": "41-899     2     15,000.00"
+      },
+      {
+        "page": 50,
+        "line": "Total Public",
+        "read": "368,994.03",
+        "printed": "40-999     368,994.03"
+      },
+      {
+        "page": 50,
+        "line": "396,876.83",
+        "read": "\\ 34-3052",
+        "printed": "34-305 2"
+      },
+      {
+        "page": 51,
+        "line": "Various",
+        "read": "44-305",
+        "printed": "44-905"
+      },
+      {
+        "page": 52,
+        "line": "SSS",
+        "read": "50,000.00SSS",
+        "printed": "Total Capital Improvements Excluded from \"CAPS\"     44-999     50,000.00   "
+      },
+      {
+        "page": 53,
+        "line": "Bond Principal",
+        "read": "45-920                                           995,000.00                                      995,000.00              995",
+        "printed": "45-920                  550,000.00               995,000.00                                      995,000.00              995"
+      },
+      {
+        "page": 55,
+        "line": "(H-2)",
+        "read": "2,126,485.13",
+        "printed": "34-309     2,128,485.13"
+      }
+    ],
+    "town_highlands/2025/2025_Introduced_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "49,000.00",
+        "read": "49,000.00",
+        "printed": "Cable TV Franchise Fee     08-118     19,000.00"
+      },
+      {
+        "page": 15,
+        "line": "Construction Code Fees                                                 Appropriations",
+        "read": "415,000.00",
+        "printed": "115,000.00"
+      },
+      {
+        "page": 25,
+        "line": "2,800.00",
+        "read": "“0-1 00",
+        "printed": "20-100"
+      },
+      {
+        "page": 26,
+        "line": "43,000.00",
+        "read": "43,000.00",
+        "printed": "13,000.00"
+      },
+      {
+        "page": 26,
+        "line": "Other Expenses",
+        "read": "  40,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 29,
+        "line": "43-495",
+        "read": "40,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 31,
+        "line": "48,000.00",
+        "read": "48,000.00",
+        "printed": "18,000.00"
+      },
+      {
+        "page": 37,
+        "line": "Including Contingent",
+        "read": "34-204",
+        "printed": "34-201"
+      },
+      {
+        "page": 44,
+        "line": "Dispatch",
+        "read": "405,000.00",
+        "printed": "105,000.00"
+      },
+      {
+        "page": 56,
+        "line": "34-400",
+        "read": "1 3,61 0,663.81",
+        "printed": "13,610,663.81"
+      },
+      {
+        "page": 57,
+        "line": "(H-1)",
+        "read": "34200 10,238,834.00",
+        "printed": "34-299     10,235,834.00"
+      },
+      {
+        "page": 57,
+        "line": "290,000.00",
+        "read": "290,000.00",
+        "printed": "Shared Service Agreements     42-999     290,000.00"
+      },
+      {
+        "page": 40,
+        "line": "36-477",
+        "read": "4,000.00                ",
+        "printed": "1,000.00     "
+      }
+    ],
+    "town_highlands/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 12,
+        "line": "34,043.48",
+        "read": "20,000.00",
+        "printed": "Cable TV Franchise Fee     08-118     20,000.00"
+      },
+      {
+        "page": 27,
+        "line": "100,000.00",
+        "read": "poiee",
+        "printed": "20-120"
+      },
+      {
+        "page": 30,
+        "line": "110,000.00                                       110,000.00             110,000.00",
+        "read": "4 8,000.00",
+        "printed": "118,000.00"
+      },
+      {
+        "page": 42,
+        "line": "Deferred Charges",
+        "read": "1,023,047.00",
+        "printed": "34-209     1,023,047.00"
+      },
+      {
+        "page": 46,
+        "line": "Holmde",
+        "read": "Holmde!l-Construction Offcial",
+        "printed": "Holmdel-Construction Offcial     42-104"
+      },
+      {
+        "page": 52,
+        "line": "40-999",
+        "read": "57,1 79.17",
+        "printed": "57,179.17"
+      },
+      {
+        "page": 59,
+        "line": "15,553,536.17",
+        "read": "15,553,536.17",
+        "printed": "Total General Appropriations     34-499     15,553,536.17"
+      },
+      {
+        "page": 33,
+        "line": "27-340",
+        "read": "49,000.00",
+        "printed": "19,000.00"
+      }
+    ],
+    "town_west_amwell/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 38,
+        "line": "OTHER EXPENSES",
+        "read": "25-275                          300                 300.00",
+        "printed": "25-275                 300.00                 300.00"
+      }
+    ],
+    "town_keansburg/2025/2025_Introduced_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "08-101",
+        "read": "4,800,000.00",
+        "printed": "1,800,000.00"
+      },
+      {
+        "page": 13,
+        "line": "Total Section A",
+        "read": "08.001",
+        "printed": "08-001"
+      },
+      {
+        "page": 25,
+        "line": "Salary and Wages",
+        "read": "476,000.00",
+        "printed": "176,000.00"
+      },
+      {
+        "page": 28,
+        "line": "46,000.00",
+        "read": "25.265",
+        "printed": "25-265"
+      },
+      {
+        "page": 28,
+        "line": "Other Expenses",
+        "read": "26-201",
+        "printed": "26-291"
+      },
+      {
+        "page": 29,
+        "line": "16,250.00",
+        "read": "2-11    21",
+        "printed": "25-111"
+      },
+      {
+        "page": 34,
+        "line": "246,000.00",
+        "read": "20-195",
+        "printed": "22-195"
+      },
+      {
+        "page": 36,
+        "line": "Telephone",
+        "read": "2,140,000.00",
+        "printed": "110,000.00"
+      },
+      {
+        "page": 48,
+        "line": "7,118.34",
+        "read": "A -899",
+        "printed": "41-899"
+      },
+      {
+        "page": 53,
+        "line": "27,700.00",
+        "read": "45-9402",
+        "printed": "45-940"
+      },
+      {
+        "page": 37,
+        "line": "Total Operations Item",
+        "read": "we",
+        "printed": "34-199"
+      },
+      {
+        "page": 40,
+        "line": "17,999,631.80",
+        "read": "17,999,631.80",
+        "printed": "34-299     17,999,631.80"
+      },
+      {
+        "page": 53,
+        "line": "420,000.00",
+        "read": "420,000.00",
+        "printed": "Payment of Bond Principal     45-920     420,000.00"
+      },
+      {
+        "page": 55,
+        "line": "2,260,082.77",
+        "read": "2,260,082.77",
+        "printed": "34-309     2,260,082.77"
+      },
+      {
+        "page": 56,
+        "line": "34-499",
+        "read": "24,259,714.57",
+        "printed": "21,259,714.57"
+      }
+    ],
+    "town_barnegat/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "Total Surplus Anticipated",
+        "read": "08-700",
+        "printed": "08-100"
+      },
+      {
+        "page": 10,
+        "line": "Rentals and Leases",
+        "read": "14,000,003",
+        "printed": "14,000.00"
+      },
+      {
+        "page": 21,
+        "line": "Consent of Director",
+        "read": "10-061",
+        "printed": "10-001"
+      },
+      {
+        "page": 25,
+        "line": "57,050.00",
+        "read": "20-420",
+        "printed": "20-120"
+      },
+      {
+        "page": 28,
+        "line": "13,000.00",
+        "read": "24-185",
+        "printed": "21-185"
+      },
+      {
+        "page": 28,
+        "line": "Salaries and Wages",
+        "read": "29-196",
+        "printed": "22-196"
+      },
+      {
+        "page": 31,
+        "line": "Salaries and Wages",
+        "read": "(26-315             SV760,000.0VU",
+        "printed": "26-315     260,000.00"
+      },
+      {
+        "page": 40,
+        "line": "657,000.00",
+        "read": "36-474",
+        "printed": "36-471"
+      },
+      {
+        "page": 41,
+        "line": "Recycling Tax",
+        "read": "30-4272",
+        "printed": "30-427 2"
+      },
+      {
+        "page": 41,
+        "line": "25-286",
+        "read": "72,290.00",
+        "printed": "72,250.00"
+      },
+      {
+        "page": 48,
+        "line": "Body Armor",
+        "read": "44-505",
+        "printed": "41-505"
+      },
+      {
+        "page": 50,
+        "line": "Total Operations",
+        "read": "1,101 276.20",
+        "printed": "1,101,276.20"
+      },
+      {
+        "page": 51,
+        "line": "450,000.00",
+        "read": "44-004 «2",
+        "printed": "44-904  2"
+      },
+      {
+        "page": 52,
+        "line": "1,917,500.00",
+        "read": "1,917,500.00",
+        "printed": "44-999     1,917,500.00"
+      },
+      {
+        "page": 53,
+        "line": "Bond Principal",
+        "read": "4,240,000.00",
+        "printed": "1,240,000.00"
+      },
+      {
+        "page": 55,
+        "line": "Deferred Charges Unfunded",
+        "read": "Unfunded-a Ord",
+        "printed": "Unfunded- Ord"
+      },
+      {
+        "page": 55,
+        "line": "17-27",
+        "read": "150,nnnVU.n",
+        "printed": "150,000.00"
+      },
+      {
+        "page": 55,
+        "line": "(H-2)",
+        "read": "lola! General Appropriations Tor",
+        "printed": "Total General Appropriations for"
+      },
+      {
+        "page": 55,
+        "line": "(H-2)",
+        "read": "5,029,726.20",
+        "printed": "34-309     5,029,726.20"
+      },
+      {
+        "page": 57,
+        "line": "Shared Service Agreements",
+        "read": "A2.999Tere",
+        "printed": "42-999"
+      }
     ]
   }
 }

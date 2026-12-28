@@ -1,4 +1,26 @@
 {
+  "0102": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's debt statement for 2025, used here, gives a net debt of $221,825,000. Its audit gives $214,140,000.",
+      "gap": "G-78"
+    },
+    {
+      "topic": "surplus",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's audit for 2025, used here, gives a surplus of $71,034,204.04 at the end of the year. Its own financial statement gives $78,561,226.22.",
+      "gap": "G-78"
+    }
+  ],
   "0114": [
     {
       "topic": "debt",
@@ -429,6 +451,30 @@
       "gap": "G-71"
     }
   ],
+  "1317": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's debt statement for 2025, used here, gives a net debt of $21,129,877.05. Its audit gives $21,125,632.55.",
+      "gap": "G-78"
+    }
+  ],
+  "1321": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's debt statement for 2025, used here, gives a net debt of $15,917,108.67. Its audit gives $15,870,858.67.",
+      "gap": "G-78"
+    }
+  ],
   "1330": [
     {
       "topic": "surplus",
@@ -493,6 +539,18 @@
       "importance": "minor",
       "text": "The state's lists put a small water district in Chester Township in some years and Chester Borough in others. It is counted under the township here.",
       "gap": "G-59"
+    }
+  ],
+  "1409": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's debt statement for 2025, used here, gives a net debt of $28,008,535.99. Its audit gives $27,066,822.",
+      "gap": "G-78"
     }
   ],
   "1411": [
@@ -683,6 +741,18 @@
       ],
       "text": "Net debt at the end of 2024 is 1.885% of property value in the borough's debt statement, used here, and 1.923% in its audit.",
       "gap": "G-69"
+    }
+  ],
+  "1612": [
+    {
+      "topic": "surplus",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The town's audit for 2025, used here, gives a surplus of $5,726,201 at the end of the year. Its own financial statement gives $5,710,201.",
+      "gap": "G-78"
     }
   ],
   "1811": [

@@ -22,6 +22,9 @@ export const fileRequestSchema = z.strictObject({
   link: z.url({ protocol: /^https?$/ }),
   is_direct_link: z.boolean(),
 
+  // The page that lists the place's documents, if `link` is not that page itself. It is where to find other years.
+  list_link: z.url({ protocol: /^https?$/ }).optional(),
+
   // Anything that helps to find the file or to recognize it.
   hint: z.string().optional(),
   is_optional: z.boolean().default(false),

@@ -28,7 +28,7 @@ export function drawRequest(request: ShownRequest | undefined): HTMLElement[] {
   ]
 }
 
-/** The link to the closest known page, and the buttons for a person who has no file to send. */
+/** The links to the closest known page and to the list of documents, and the buttons for a person who has no file to send. */
 function drawActions(request: ShownRequest): HTMLElement {
   // An ordinary tab, not a window of a set size: browsers make that a pop-up, and send its links to the main window.
   const link = make('a', {
@@ -39,8 +39,22 @@ function drawActions(request: ShownRequest): HTMLElement {
     textContent: request.is_direct_link ? 'Open the file' : 'Open the page to look on',
   })
 
+  // Files for other years are worth sending too, and this is where they are.
+  const listLink = request.list_link
+    ? [
+        make('a', {
+          className: 'button',
+          href: request.list_link,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          textContent: 'See all its documents',
+        }),
+      ]
+    : []
+
   return make('div', { className: 'actions' }, [
     link,
+    ...listLink,
     make('button', { type: 'button', textContent: 'Skip for now', onclick: () => showNext(request) }),
     make('button', { type: 'button', textContent: 'It is not there', onclick: () => reportMissing(request) }),
   ])

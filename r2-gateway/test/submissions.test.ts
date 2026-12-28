@@ -17,7 +17,12 @@ const REQUEST = {
   is_direct_link: false,
   status: 'wanted',
 }
-const OTHER_REQUEST = { ...REQUEST, id: 'park-ridge-2026-budget', document: '2026 adopted budget' }
+const OTHER_REQUEST = {
+  ...REQUEST,
+  id: 'park-ridge-2026-budget',
+  document: '2026 adopted budget',
+  list_link: 'https://town.test/all',
+}
 
 function send(method: string, path: string, body?: BodyInit, headers: Record<string, string> = {}): Promise<Response> {
   return (exports as any).default.fetch(new Request(`${ORIGIN}${path}`, { method, body, headers }))

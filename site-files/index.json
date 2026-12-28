@@ -8,15 +8,15 @@
     },
     {
       "path": "data/counties/bergen.json",
-      "sha256": "d162c4ac2a55f4432daa7e0d8b41f844317a997d7304dff1df92fdddba51a50b",
-      "bytes": 17181,
-      "jsonSha256": "388ec90d635160a00a9ec2eefbdf45e66fe77ab7e8026bc9a14d00d4d9ad358c"
+      "sha256": "f926dc7284023949a53ebc8703b427a69602727f7695336ce63c8b8e0972cdd2",
+      "bytes": 17535,
+      "jsonSha256": "080e477dc572ddc2ae75f2cdc4f62a1470280e36630505f125c6c54904045539"
     },
     {
       "path": "data/counties/burlington.json",
-      "sha256": "b668f09872d212c72c8344938cc33b9865d476a3e62bf341eb0519393efb0a0d",
-      "bytes": 24888,
-      "jsonSha256": "194c103210c1a867a66162fba804d59ff6d54e70dd86f5747e8d0f7b1b63a93a"
+      "sha256": "0031726a8a44f03323510e935c6dc5993db003096ccc656be11fc72832dcd012",
+      "bytes": 25154,
+      "jsonSha256": "43b5fcbc4b857e48d60b0ef02db5c8fabc54f04fa47942515778f375f4ab0e08"
     },
     {
       "path": "data/counties/camden.json",
@@ -32,33 +32,33 @@
     },
     {
       "path": "data/counties/cumberland.json",
-      "sha256": "698d8280e22527253cff43b83080253bbb283b2a54f346c215e674821247137e",
-      "bytes": 14112,
-      "jsonSha256": "cba8606fed141407371e53c8374305fcdb7943b13add6a03fd2c4a7045295444"
+      "sha256": "fa9d694e9c6bc46deea2f279b5c5421287249c89e904b344ca1fa61709f8ee28",
+      "bytes": 14225,
+      "jsonSha256": "9ce2f042fa1d21632901503d9ab670db1f4061d2b25c1fbbcd5c242688dc02b2"
     },
     {
       "path": "data/counties/essex.json",
-      "sha256": "45bb74666d5eda45f263d87e5d606808055a5ac75dfc2d68d497ff088a7047b5",
-      "bytes": 22334,
-      "jsonSha256": "3cfd650d5920eacc96d4f1e5c0da0d43dad8b68c8cf83ce248766664fecc89e9"
+      "sha256": "5a6014bfdfd2936f308b489b2f099b2df32a5d45ae1ec1a519e8e06923829bed",
+      "bytes": 22565,
+      "jsonSha256": "8ea8d4a2dd2af2bcd2292cf6317b10f3f281db0ae80300189dd561c440e7f502"
     },
     {
       "path": "data/counties/gloucester.json",
-      "sha256": "059b8d744abe2806fa6998e92677ed10127fb41b4ebfcdd86e74a90e125da7f9",
-      "bytes": 21733,
-      "jsonSha256": "247b3f088a0858ddf5510b7138dbb16032dc3a3841261a03a08192a82a9861f5"
+      "sha256": "f3c380372d77816657c3fd5b11b3b405dd96af397f46faaa8fd49896666ec0aa",
+      "bytes": 21954,
+      "jsonSha256": "d5afa02ecb20e245f1797ff1f2a595da2e508f0898c659355cc1dc298c28f4d2"
     },
     {
       "path": "data/counties/hudson.json",
-      "sha256": "c43ce2844728b1dc08c188cf11c7b6968a32e5e48c58c86c99ef042f1db31e78",
-      "bytes": 30747,
-      "jsonSha256": "c28a6ac4ac2ceb10cf649333bce4f9f6535b78ab4d110607814741cc0b06c606"
+      "sha256": "52a57aab38372b38372bca39b5c403036dfcaca928abdc85da0fadfeb4ee3f39",
+      "bytes": 31042,
+      "jsonSha256": "3f674012b9a813c4b899eab94a234c961ab731cbd63322602bc97f4c7c71f02d"
     },
     {
       "path": "data/counties/hunterdon.json",
-      "sha256": "7dbb161c9a93d00c81bbadeb2effe4ca11e9b60910027371f2c94d903febb13f",
-      "bytes": 8295,
-      "jsonSha256": "2d4cb80daa92d59a6be2467be09963400a81701a4dc6079b36a010b5ab27f7ec"
+      "sha256": "8a04d4c1755e137262c7434ecac941d8394a7d582143138e1a03facdede7861f",
+      "bytes": 8487,
+      "jsonSha256": "d4c8b6cdc7db34bcda052439b6cd179241bcc0760015a7d578f87be1cf5285b6"
     },
     {
       "path": "data/counties/mercer.json",
@@ -74,9 +74,9 @@
     },
     {
       "path": "data/counties/monmouth.json",
-      "sha256": "4d2ad1453511ff2a2ac01265609909ad126b1e4d96fb4063ffebd59249731c5a",
-      "bytes": 9860,
-      "jsonSha256": "375b32df073f57e1036cafba310e1484ba23b01e35f4344a8de8e5d7218dad60"
+      "sha256": "578dfe1b4480fd14e27e66c0095801c0b98c3234e80f15f379655b818b05dff8",
+      "bytes": 10193,
+      "jsonSha256": "a34c4eaf14653d65af450bee1003d18c72b9e1259bee56259ab2b505166a34c5"
     },
     {
       "path": "data/counties/morris.json",
@@ -86,9 +86,9 @@
     },
     {
       "path": "data/counties/ocean.json",
-      "sha256": "db224bbb0901694330f499ab9ca915b08a2aeeb2bbbc60c6f0209d0b0523897d",
-      "bytes": 18513,
-      "jsonSha256": "52de5673a371fc7666eecac49f5bf36414193a927c74511010c63077e44e8e7e"
+      "sha256": "1448fc65d4d5a739e9283539cf53a7bd6d02743584867bd405c15c447ebe2a4a",
+      "bytes": 18665,
+      "jsonSha256": "e5d7c65ca72cb714f9d3fb55e298ec86c41e30ebecacdbfc742ad2d49f375593"
     },
     {
       "path": "data/counties/passaic.json",
@@ -98,9 +98,9 @@
     },
     {
       "path": "data/counties/salem.json",
-      "sha256": "a2e62365b3e2dc01d83a59cceea6c8e6fafe6515dc84ad938431214b25194b4b",
-      "bytes": 24372,
-      "jsonSha256": "85caf552bcb4746ff568d29eb9c71f44f0eb6f87b70c6b0b3330cc3dabe9a0e2"
+      "sha256": "dc31618dbc74335ff78ad078e3532e908ea6ce04558f7a790e3c80741e15d6bc",
+      "bytes": 24587,
+      "jsonSha256": "5db143c53dfe0972fc14b52bfc999ec1b97b9f58fc226cf3483cd3b60a80880d"
     },
     {
       "path": "data/counties/somerset.json",
@@ -110,15 +110,15 @@
     },
     {
       "path": "data/counties/sussex.json",
-      "sha256": "613a576e8c4121ac2140ffc3c64bb5ac4a96e827cf039756cdd025567fb7ff52",
-      "bytes": 8308,
-      "jsonSha256": "83bc6a2aa98c24c02d50801003b40087ff65af056350ad5d6b388c328ddaa425"
+      "sha256": "c1a8705c48e1fc2780cdc607ef17728bba487602400e7f1bd371c1aae5f70b56",
+      "bytes": 8667,
+      "jsonSha256": "88febf8d307ebf01a173eeec3407318a43a23eab1ca69246ba6b00f2580c1e70"
     },
     {
       "path": "data/counties/union.json",
-      "sha256": "a7c0841569d45fab80ed124d979776a54b4bed9854c46ae211489854a9ce377b",
-      "bytes": 24917,
-      "jsonSha256": "291638ab0991abc8a022c808b5bd2aceaa7c130dd32c1353728d2065053431cf"
+      "sha256": "a74addcb14754ef8d1e13c902cd6ef5c60a2b758ed82173542a44d59d4dd2e48",
+      "bytes": 25226,
+      "jsonSha256": "63a992770c9d0d64e5c9081a4335aa924c3a3458d9f07c7cc7f39036f468d492"
     },
     {
       "path": "data/counties/warren.json",

@@ -277,9 +277,17 @@ SAVED_BY_TOWN = re.compile(
     r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
 )
 
-# A county's adopted budget, downloaded from its website. It matches `county_cape_may/2026/2026_Adopted_Budget.pdf`:
-# county `cape_may`, year `2026`.
-COUNTY_BUDGET = re.compile(r'county_(?P<county>[a-z_]+)/(?P<year>\d{4})/(?P=year)_Adopted_Budget\.pdf')
+# A document downloaded from a county's website. It matches `county_cape_may/2026/2026_Adopted_Budget.pdf`: county
+# `cape_may`, year `2026`, document `Adopted_Budget`.
+COUNTY_DOCUMENT = re.compile(
+    r'county_(?P<county>[a-z_]+)/(?P<year>\d{4})/(?P=year)_(?P<document>Adopted_Budget|Annual_Debt_Statement|Audit_Report)'
+    r'\.pdf'
+)
+COUNTY_SERIES = {
+    'Adopted_Budget': 'county-budget',
+    'Annual_Debt_Statement': 'annual-debt-statement',
+    'Audit_Report': 'audit',
+}
 
 # The files of issue 62 that keep the names their websites gave them, which do not say whose they are: each one's town,
 # series and year.
@@ -485,21 +493,14 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
 
         return Source('middlesex-county', series, match['year'], scope, title, 'Middlesex County', 'county:12')
 
-    if match := COUNTY_BUDGET.fullmatch(path):
-        county = match['county'].replace('_', ' ').title()
-        title = f'{county} County adopted county budget, {match["year"]}'
-        publisher = f'{slug(county)}-county'
-        scope = f'{match["year"]}-adopted-budget'
+    if match := COUNTY_DOCUMENT.fullmatch(path):
+        county = f'{match["county"].replace("_", " ").title()} County'
+        series = COUNTY_SERIES[match['document']]
+        title = f'{county} {SERIES_TITLES[series]}, {match["year"]}'
+        scope = f'{match["year"]}-{slug(match["document"])}'
+        county_code = counties[slug(county.removesuffix(' County'))]
 
-        return Source(
-            publisher,
-            'county-budget',
-            match['year'],
-            scope,
-            title,
-            f'{county} County',
-            f'county:{counties[slug(county)]}',
-        )
+        return Source(slug(county), series, match['year'], scope, title, county, f'county:{county_code}')
 
     if match := re.fullmatch(r'nj_taxation/abstract_of_ratables/(?P<county>\D+)(?P<year>\d{4})\.xlsx', path):
         county = slug(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', match['county'].replace('_', ' ').replace('%20', ' ')))

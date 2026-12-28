@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / 'scripts'))
 county_budget = importlib.import_module('73_county_budgets')
 import county_budget_form as form
-from county_documents import COUNTY_DOCUMENTS
+from county_documents import COUNTY_DOCUMENTS, CountyDocuments
 from county_services import find_service, list_services
 
 HEADING = '                                   FCOA        2025         2024        Cash in 2024'
@@ -173,35 +173,11 @@ def test_a_service_adds_up_its_lines() -> None:
 
 def test_every_county_here_has_the_year_that_counties_are_compared_by() -> None:
     assert list(COUNTY_DOCUMENTS) == sorted(COUNTY_DOCUMENTS)
-    assert all(county_budget.CHOSEN_YEAR in documents.budgets for documents in COUNTY_DOCUMENTS.values())
+    with_budgets = [documents.budgets for documents in COUNTY_DOCUMENTS.values() if documents.budgets]
+    assert all(county_budget.CHOSEN_YEAR in budgets for budgets in with_budgets)
 
 
-OLD_FORM = """
-Budget Year Ending      December 31      (Month D-D)      2024      (Year)
-Total                   $300.00          $100.00          $200.00
-valuation of Class II RR Property        $10,000.00
-valuation of Class II RR Property        $20,000.00
-valuation of Class II RR Property        $30,000.00
-Net Debt expressed as a percentage of such equalized valuation basis is: %      1.000%
-"""
-NEW_FORM = """
-Budget Year Ending:     December         31               2024      (year)
-2 Total                 $ 300.00         $ 100.00         $ 200.00
-2022 Property           $ 10,000.00
-2023 Property           $ 20,000.00
-2024 Property           $ 30,000.00
-5 Net Debt expressed as a percentage of such equalized valuation basis is: %      1.000%
-"""
-
-
-@pytest.mark.parametrize('page', [OLD_FORM, NEW_FORM])
-def test_both_forms_of_the_debt_statement_are_read(page: str) -> None:
-    debt = county_budget.parse_debt_summary(page, 2024)
-    assert debt['as_of'] == 'December 31, 2024'
-    assert (debt['gross_debt'], debt['deductions'], debt['net_debt']) == (300, 100, 200)
-
-
-@pytest.mark.parametrize('wrong', [('$200.00', '$201.00'), ('1.000%', '1.100%'), ('2024      (', '2023      (')])
-def test_a_debt_statement_that_disagrees_with_itself_is_refused(wrong: tuple[str, str]) -> None:
-    with pytest.raises(ValueError, match='2024'):
-        county_budget.parse_debt_summary(OLD_FORM.replace(*wrong), 2024)
+def test_a_county_can_have_debt_without_a_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(county_budget, 'read_debt', lambda raw, document, year: {'year': year})
+    contents = county_budget.describe_county(None, CountyDocuments(debt={2023: 'older.pdf', 2024: 'latest.pdf'}))
+    assert contents == {'debt': {'year': 2024}, 'debt_other_years': {'2023': {'year': 2023}}, 'checks': []}

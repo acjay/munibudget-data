@@ -544,13 +544,17 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-80 The counties' own budgets and debt.** Written on 2026-12-28.
 
-Every county has a file with its taxes, property, population and Census tables. Eleven have the county's own 2025 budget too: Bergen, Burlington, Camden, Cumberland, Essex, Gloucester, Hudson, Middlesex, Ocean, Salem and Union. Only Middlesex County's has its debt ([issue 97](https://github.com/acjay/munibudget-data/issues/97)). The other files have a note for readers that says what is missing.
+Every county has a file with its taxes, property, population and Census tables. Eleven have the county's own 2025 budget too: Bergen, Burlington, Camden, Cumberland, Essex, Gloucester, Hudson, Middlesex, Ocean, Salem and Union. Thirteen have the county's debt: those eleven except Camden, and Hunterdon, Monmouth and Sussex ([issue 97](https://github.com/acjay/munibudget-data/issues/97)). The other files have a note for readers that says what is missing.
 
 - **No 2025 budget for ten counties.** The websites of Atlantic, Mercer, Morris, Passaic, Somerset and Warren refuse scripts. No adopted 2025 budget was found for Cape May, Hunterdon and Sussex. Monmouth's site links to its introduced budget, whose property tax of $368,672,000 is $1,000,000 less than the final levy, so it is not used (`docs/methodology.md`, 2.8). All ten are on the file submission page.
 - **Union's 2026 budget** has text that cannot be read without its fonts, so its file has only 2024 and 2025.
+- **No debt for eight counties.** Atlantic, Camden, Mercer, Morris, Passaic, Somerset and Warren counties' websites refuse scripts. Cape May's has no debt statement or recent audit. All are on the file submission page.
+- **Essex County's debt is for the end of 2023,** the latest statement on its website. Its file says so.
+- **Salem County's debt may be revised.** Its 2025 audit says that a revised Annual Debt Statement should be filed.
+- **Hunterdon's debt statement for 2024** has text that cannot be read without its fonts, so its file has only 2025's.
 - **Services without a line of their own.** Bergen, Essex, Hudson, Union and others do not show every service: Bergen and Union have no line for roads and bridges, for example. `services` leaves these out rather than divide a line.
 - **Services that cover more in some counties.** In Ocean County, the sheriff's lines include the 911 center.
 
 - **Websites that refuse scripts:** Atlantic, Mercer, Morris, Passaic, Somerset and Warren counties' answered with HTTP 403. A person has to save their documents.
-- **Addresses that no longer work:** Sussex County's 2025 budget and Union County's 2025 Annual Debt Statement answered with HTTP 404.
+- **Addresses that no longer work:** Sussex County's 2025 budget and Union County's 2025 Annual Debt Statement answered with HTTP 404. Union's debt is from its audit instead.
 - **Not found yet:** Hunterdon County's 2025 budget, and Cape May County's, whose website lists 2026 and then nothing between 2018 and 2025.

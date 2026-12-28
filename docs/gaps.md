@@ -243,14 +243,12 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 - **Paterson (1608) and Trenton (1111):** the latest debt and surplus found are for the end of 2024.
 - **Passaic (1607):** the audit gives net debt as a percentage of the town's property value, but not that value, so it is blank.
 - **Toms River's 2024 budget (1507)** prints $1 for one appropriation, which script 60 does not take for an amount. Its lines are $1 short of the printed total.
-- **Grants that differ from the spending they pay for.** Each is as printed. These are the parts that lines labelled as matching funds do not explain:
+- **Grants that differ from the spending they pay for.** Each is as printed. These are the parts that lines labelled as matching funds, or as the town's own share, do not explain:
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
-| East Orange (0705) | 2024 | $1,250,524.04 |
-| East Orange (0705) | 2025 and 2026 | $3,125.00 |
 | Elizabeth (2004) | 2025 | $444,669.20 |
-| Elizabeth (2004) | 2026 | $180,338.00 |
+| Elizabeth (2004) | 2026 | $25,000.00 |
 | Jersey City (0906) | 2025 | $1,039,609.66 |
 | Middletown (1331) | 2024 | $7,858.63 |
 | Toms River (1507) | 2024 to 2026 | $29,995.00 |
@@ -265,17 +263,15 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 - **Berkeley's 2024 budget (1505):** the state's User-Friendly Budget database has $5,248,912 less revenue than the adopted budget. The document is used, as it adds up and its property tax matches the published levy.
 - **Wildwood's debt (0514):** its audit rounds the parts to the dollar, so they add up to $1 more than the printed total.
 - **Not published yet:** the 2026 levies of the towns in Essex and Monmouth Counties, so those budgets have no levy to compare with.
-- **Grants that differ from the spending they pay for.** Each is as printed. These are the parts that lines labelled as matching funds do not explain. A negative figure means that the grants listed as revenue are larger:
+- **Grants that differ from the spending they pay for.** Each is as printed. These are the parts that lines labelled as matching funds, or as the town's own share, do not explain. A negative figure means that the grants listed as revenue are larger:
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
 | Belmar (1306) | 2024 | $78,646.70 |
-| Berkeley (1505) | 2024 | −$1,396,258.61 |
-| Berkeley (1505) | 2026 | $3,652.00 |
-| Commercial (0602) | 2025 | $48,697.90 |
+| Berkeley (1505) | 2024 | −$1,399,847.36 |
+| Commercial (0602) | 2025 | $37,750.00 |
 | Lower (0505) | 2024 | $8,165.00 |
 | Lower (0505) | 2025 and 2026 | $8,164.00 |
-| Ocean City (0508) | 2024 to 2026 | $2,834.10 |
 | Pleasantville (0119) | 2024 | $7,500.00 |
 | Teterboro (0262) | 2024 | −$7,117.46 |
 
@@ -292,17 +288,9 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
-| Linwood (0114) | 2024 to 2026 | $1,870.27 |
 | Northfield (0118) | 2026 | −$30.00 |
-| Somers Point (0121) | 2024 | $178,200.00 |
-| Somers Point (0121) | 2025 and 2026 | $182,000.00 |
-| Cresskill (0208) | 2024 | $226.00 |
 | River Vale (0253) | 2025 | $100.00 |
-| Seaside Park (1527) | 2025 | $1,667.00 |
-| Seaside Park (1527) | 2026 | $1,730.25 |
-| Prospect Park (1610) | 2024 | $112,960.00 |
-| Prospect Park (1610) | 2025 | $75,577.00 |
-| Andover Borough (1901) | 2024 and 2025 | $500.00 |
+| Prospect Park (1610) | 2025 | −$2,500.00 |
 
 **G-70 The third batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
@@ -315,13 +303,10 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 - **Rochelle Park's state aid for schools in 2025:** the Abstract gives $102,627,882, which is more than the town's whole levy of $28,262,253, and between $102,337 for 2024 and $102,456 for 2026. It is left out as a misprint. The school district's budget has $102,832 more than the Abstract's school levy.
 - **Berlin Borough's (0405) school levies for 2025:** its own district's budget has $28,551 more than the Abstract's levy, or $16,925 less once the Abstract's $45,476 of state aid is added. The Eastern Camden County Regional district's budget has $16,925 more.
 - **Chesilhurst's schools:** its district's budget for 2025-26 counts 171 students as its own, after none in the years before. It still pays for no teaching but preschool, and its tuition for other districts grew. The town's file says that the district runs no schools.
-- **Grants that differ from the spending they pay for,** as in G-68. Rochelle Park's are its lines called "Local Share":
+- **Grants that differ from the spending they pay for,** as in G-68:
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
-| Rochelle Park (0254) | 2024 | $1,040.00 |
-| Rochelle Park (0254) | 2025 | $735.00 |
-| Rochelle Park (0254) | 2026 | $473.00 |
 | Tenafly (0261) | 2025 | $1,127.00 |
 | Pemberton Borough (0328) | 2025 | $75,235.50 |
 | Berlin Borough (0405) | 2024 | $0.76 |
@@ -347,7 +332,6 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Clayton (0801) | 2024 | $1,500.00 |
 | East Greenwich (0803) | 2024 | $1,000.00 |
 | Westville (0821) | 2024 | $1,875.00 |
-| Woodbury Heights (0823) | 2024 and 2025 | $1,000.00 |
 | East Amwell (1008) | 2024 and 2025 | $1,590.00 |
 | Lawrence (1107) | 2024 to 2026 | $36,000.00 |
 | Englishtown (1312) | 2024 | $444.00 |
@@ -386,37 +370,25 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 | Town | Year | Spending above the grants listed as revenue |
 | --- | --- | ---: |
-| Hazlet (1339) | 2024 | $3,672.50 |
-| Hazlet (1339) | 2025 | $13,148.50 |
+| Hazlet (1339) | 2025 | $8,601.00 |
 | Red Bank (1340) | 2024 | $175.00 |
 | Red Bank (1340) | 2025 | $30,000.00 |
-| Shrewsbury Borough (1345) | 2024 | $128,172.00 |
-| Shrewsbury Borough (1345) | 2025 | $52,370.00 |
-| Shrewsbury Borough (1345) | 2026 | $55,824.00 |
 | Montville (1421) | 2024 | $10,476.25 |
 | Montville (1421) | 2025 | $10,476.25 |
 | Montville (1421) | 2026 | $10,037.00 |
-| Beachwood (1504) | 2024 | $2,198.25 |
-| Jackson (1511) | 2024 | $28,026.00 |
+| Jackson (1511) | 2024 | $25,026.00 |
 | Jackson (1511) | 2025 | $25,025.70 |
 | Jackson (1511) | 2026 | $12,000.00 |
-| Manchester (1518) | 2025 | $445,001.00 |
-| Manchester (1518) | 2026 | $3,553.75 |
-| Plumsted (1523) | 2024 | $11,888.17 |
-| Plumsted (1523) | 2025 | $9,780.75 |
-| Plumsted (1523) | 2026 | $4,200.00 |
+| Manchester (1518) | 2025 | $440,001.00 |
+| Plumsted (1523) | 2024 | $744.17 |
+| Plumsted (1523) | 2025 | $2,140.00 |
+| Plumsted (1523) | 2026 | $2,140.00 |
 
 **G-73 The files a person saved for nine towns: what does not agree.** Read on 2026-12-27.
 
 - **Secaucus' (0909) budgets for 2024 and 2025 are scans that software misread,** so they were copied by eye (`data/manual/copied_budgets/`). Every section adds up to its printed total.
 - **Secaucus' 2024 audit prints its net debt twice:** $57,056,687.76 in two tables, used here, and $57,876,087.76 in the line that divides it by the property value. Only the first gives the 0.881% that the line prints.
 - **Secaucus' 2026 property tax:** its adopted budget prints $56,818,198.50 for municipal purposes, and the state's list $56,818,195.50. Both are kept as printed.
-- **Grants that differ from the spending they pay for,** as in G-68. The form does not say what pays for the difference:
-
-| Town | Year | Spending above the grants listed as revenue |
-| --- | --- | ---: |
-| North Hanover (0326) | 2024 | $54,045.00 |
-| North Hanover (0326) | 2025 and 2026 | $47,670.00 |
 
 **G-74 Grants in three Middlesex County towns.** Their budgets differ from the spending they pay for, as in G-68. This was found on 2026-12-27, when the notes for readers were written (`data_notes` in each town's file):
 
@@ -458,12 +430,4 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Pilesgrove (1709) | 2024 to 2026 | $765.50 |
 | Woodstown (1715) | 2024 | $378.00 |
 | Woodstown (1715) | 2025 | $500.00 |
-| Frankford (1905) | 2026 | $252.33 |
 | Newton (1915) | 2024 and 2025 | $400.00 |
-| Kenilworth (2008) | 2024 | $3,367.00 |
-| Kenilworth (2008) | 2025 | $3,417.00 |
-| Kenilworth (2008) | 2026 | $2,205.00 |
-| Watchung (1821) | 2024 | $210,000.00 |
-| Watchung (1821) | 2025 | $215,000.00 |
-
-Watchung's are the borough's own part of a police grant, which its budgets label "Local Share".

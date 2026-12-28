@@ -231,6 +231,37 @@ def test_inside_cap(changes: dict, expected: bool | None) -> None:
     assert builder.is_inside_cap(make_line(**changes)) is expected
 
 
+@pytest.mark.parametrize(
+    ('label', 'is_own'),
+    [
+        ('Municipal Alliance - Local Share', True),
+        ('Safe and Secure Communities - Borough Share', True),
+        ("Municipality's Share", True),
+        ('Municipal Alliance Grant - State Share - Other Expenses', False),
+        ('County Share - Miller Ave Bridge', False),
+        ('Grant Share', False),
+        ('Highlands Housing Element & Fair Share Plan', False),
+    ],
+)
+def test_own_share_is_the_part_that_the_town_pays(label: str, is_own: bool) -> None:
+    assert (builder.OWN_SHARE.search(label) is not None) == is_own
+
+
+@pytest.mark.parametrize(
+    ('difference', 'matching', 'own', 'start'),
+    [
+        # A share that a grant covers too is left out if the matching funds are the whole difference.
+        (20.0, 20.0, 25.0, 'difference 20.00 is the local matching-funds line(s)'),
+        (25.0, 20.0, 25.0, "difference 25.00 is the town's own share"),
+        (30.0, 20.0, 25.0, 'difference 30.00; lines labelled as matching funds total 25.00; the rest is not explained'),
+    ],
+)
+def test_grants_difference_is_explained_by_the_towns_own_money(
+    difference: float, matching: float, own: float, start: str
+) -> None:
+    assert builder.explain_grants_difference(difference, matching, own).startswith(start)
+
+
 def test_grants_check_explains_matching_funds() -> None:
     budget = builder.build_budget(
         reader.BudgetLines(

@@ -155,7 +155,7 @@ main {
   gap: 0.75rem;
   align-items: center;
   justify-content: center;
-  min-height: 13rem;
+  min-height: 9rem;
   padding: 1rem;
   text-align: center;
 }
@@ -186,14 +186,72 @@ aside {
   flex: none;
 }
 
-#any-uploads {
-  max-height: 6rem;
-  margin: 0.5rem 0 0;
+#sent-count {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+#sent-count:empty {
+  display: none;
+}
+
+#sent-files {
+  max-height: 24vh;
+  margin: 0.25rem 0 0;
   padding: 0;
   overflow-y: auto;
-  color: var(--muted);
   font-size: 0.875rem;
   list-style: none;
+}
+
+#sent-files li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+}
+
+#sent-files li + li {
+  border-top: 1px solid var(--line);
+}
+
+#sent-files .question {
+  border-radius: 6px;
+  background: var(--tint);
+}
+
+#sent-files .file-name {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#sent-files form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+#sent-files button,
+#sent-files input,
+#sent-files select {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+
+#sent-files input[type='text'] {
+  width: 19rem;
+}
+
+#sent-files input[type='number'] {
+  width: 5rem;
+}
+
+#sent-files li > button {
+  margin-left: auto;
 }
 
 #queue {

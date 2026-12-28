@@ -8,7 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from file_requests import Upload, local_path, read_list
+from file_requests import PLACES_FILE, Upload, local_path, make_places, read_list
 
 
 def upload(key: str) -> Upload:
@@ -25,6 +25,12 @@ def test_the_requests_are_different_and_name_real_towns() -> None:
     for request in requests:
         row = towns[request.town_code]
         assert row['name'].startswith(request.town) and row['county'] == request.county
+
+
+def test_the_page_has_every_town_and_county() -> None:
+    places = PLACES_FILE.read_text()
+    assert places == make_places(), 'Run python3 -I scripts/file_requests.py places'
+    assert places.count('"code"') == 564 + 21
 
 
 def test_optional_requests_come_last() -> None:

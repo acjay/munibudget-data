@@ -11,5 +11,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["submit"]
+  "include": ["submit"],
+  "exclude": ["submit/vendor"]
 }

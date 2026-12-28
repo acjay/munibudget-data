@@ -4,11 +4,18 @@
  * The address's hash holds the ID of the request on screen, so each request has its own address and the Back button
  * works. After a file for the request is stored, the page moves on to the next one. Files dropped on the "Any other
  * files" zone are sent without moving on.
+ *
+ * After a file is stored, a model guesses what it is, so that a file sent as "any other" can still answer a request.
+ * The person is asked about a file only if the model was unsure, or thinks that it is not what it was sent as.
  */
 
-/** @typedef {import('../../src/schemas').FileRequest} FileRequest */
+import { readExcerpt } from './read-document.js'
+
+/** @typedef {import('../../src/schemas').ShownRequest} FileRequest */
 /** @typedef {import('../../src/schemas').Upload} Upload */
 /** @typedef {import('../../src/schemas').PageState} PageState */
+/** @typedef {import('../../src/schemas').DocumentKind} DocumentKind */
+/** @typedef {import('../../src/labels').Place} Place */
 
 /** The size of the window that a town's page opens in, which leaves room to see this page behind it. */
 const TOWN_WINDOW = 'noopener,noreferrer,width=1100,height=850'
@@ -18,6 +25,29 @@ const MAX_FILE_BYTES = 100_000_000
 
 /** @type {PageState} */
 let state = { requests: [], uploads: [] }
+
+/** @type {Record<DocumentKind, string>} */
+const KIND_NAMES = {
+  adopted_budget: 'adopted budget',
+  introduced_budget: 'introduced budget',
+  user_friendly_budget: 'user-friendly budget',
+  debt_statement: 'annual debt statement',
+  financial_statement: 'annual financial statement',
+  audit: 'audit',
+  other: 'other document',
+}
+
+/** Every town and county that a file can be from. @type {Place[]} */
+let places = []
+
+/** The uploads that the model is looking at, or is about to, by ID. @type {Set<string>} */
+const beingIdentified = new Set()
+
+/** The uploads whose label the person has asked to change, by ID. @type {Set<string>} */
+const beingCorrected = new Set()
+
+/** The end of the line of files to identify. They take turns, so that sending does not wait for them. */
+let identifying = Promise.resolve()
 
 /** How many files are on their way, so that closing the page can be questioned. */
 let sendingCount = 0
@@ -100,7 +130,7 @@ function showSignIn() {
 
 /** @param {FileRequest} request */
 function uploadsFor(request) {
-  return state.uploads.filter((upload) => upload.request_id === request.id)
+  return state.uploads.filter((upload) => upload.answers === request.id)
 }
 
 /** The requests that nothing has been sent for, most wanted first. */
@@ -166,8 +196,9 @@ async function sendFiles(files, request) {
       const query = new URLSearchParams({ file_name: file.name, sha256: await hashOf(file) })
       if (request) query.set('request_id', request.id)
       if (shownId) query.set('shown_request_id', shownId)
-      await callApi('PUT', `file?${query}`, file)
+      const stored = await callApi('PUT', `file?${query}`, file)
       sent.push(file.name)
+      identifyLater(stored.id, file)
     } catch (error) {
       failures.push(`${file.name} was not sent: ${error instanceof Error ? error.message : error}.`)
     } finally {
@@ -194,6 +225,48 @@ async function finishSending(request, isDone) {
   await refresh().catch(() => {})
   const current = state.requests.find((candidate) => candidate.id === request?.id)
   if (wasShown && isDone && current) showNext(current)
+}
+
+/**
+ * Has the model guess what a stored file is, after the files before it. If it cannot, the person is asked instead.
+ *
+ * @param {string} uploadId
+ * @param {File} file
+ */
+function identifyLater(uploadId, file) {
+  beingIdentified.add(uploadId)
+  identifying = identifying.then(async () => {
+    try {
+      const body = JSON.stringify({ upload_id: uploadId, excerpt: await readExcerpt(file) })
+      await callApi('POST', 'identify', body)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      beingIdentified.delete(uploadId)
+    }
+
+    // The label is already stored, so a failure here only leaves the lists out of date.
+    await refresh().catch(() => {})
+  })
+}
+
+/**
+ * Stores the person's own answer to what a file is.
+ *
+ * @param {Upload} upload
+ * @param {{ town_code: string | null, kind: DocumentKind, year: number | null }} label
+ */
+async function saveLabel(upload, label) {
+  try {
+    await callApi('POST', 'label', JSON.stringify({ upload_id: upload.id, ...label }))
+    beingCorrected.delete(upload.id)
+
+    // Focus on the form would keep the list from being drawn again.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    await refresh()
+  } catch (error) {
+    showMessage(`That was not saved: ${error instanceof Error ? error.message : error}.`, true)
+  }
 }
 
 /** @param {FileRequest} request */
@@ -244,9 +317,142 @@ function render() {
   byId('request').replaceChildren(...(request ? requestView(request) : [doneView()]))
   byId('queue').replaceChildren(...queueView(request))
 
-  const uploads = state.uploads.filter((upload) => !upload.request_id)
-  const lines = uploads.map((upload) => make('li', { textContent: `${upload.file_name}: waiting for Claude` }))
-  byId('any-uploads').replaceChildren(...lines)
+  renderSentFiles()
+}
+
+/** Lists the files sent, those with a question for the person first, and the newest first among the rest. */
+function renderSentFiles() {
+  const list = byId('sent-files')
+
+  // Drawing the list again would lose what the person is choosing in it.
+  if (list.contains(document.activeElement) && document.activeElement?.closest('form')) return
+
+  const files = state.uploads.filter((upload) => upload.kind === 'file').reverse()
+  const questions = files.filter(needsPerson)
+  const others = files.filter((upload) => !needsPerson(upload))
+  byId('sent-count').textContent = files.length
+    ? `${files.length} sent and waiting for Claude${questions.length ? `, ${questions.length} to check` : ''}`
+    : ''
+  list.replaceChildren(...[...questions, ...others].map(sentFileView))
+}
+
+/** Whether the model thinks that a file is not what it was sent as. @param {Upload} upload */
+function isDoubtful(upload) {
+  const { label } = upload
+  return Boolean(upload.request_id && label?.source === 'model' && label.is_sure && !upload.is_as_requested)
+}
+
+/** Whether only a person can say what a file is. @param {Upload} upload */
+function needsPerson(upload) {
+  if (beingIdentified.has(upload.id)) return false
+
+  if (beingCorrected.has(upload.id) || isDoubtful(upload)) return true
+
+  return !upload.request_id && !upload.label?.is_sure
+}
+
+/** @param {Upload} upload */
+function sentFileView(upload) {
+  const name = make('span', { className: 'file-name', textContent: upload.file_name })
+  if (beingIdentified.has(upload.id)) return make('li', {}, [name, make('span', { textContent: 'Looking at it…' })])
+
+  if (needsPerson(upload)) return make('li', { className: 'question' }, [name, labelForm(upload)])
+
+  const change = make('button', { type: 'button', textContent: 'Change' })
+  change.addEventListener('click', () => {
+    beingCorrected.add(upload.id)
+    renderSentFiles()
+  })
+  return make('li', {}, [name, make('span', { textContent: describeSent(upload) }), change])
+}
+
+/** @param {Upload} upload */
+function describeSent(upload) {
+  const request = state.requests.find((candidate) => candidate.id === upload.answers)
+  if (request) return `${request.town}, ${request.document}: on the list ✓`
+
+  const { label } = upload
+  if (!label) return 'Sent'
+
+  return `${describeLabel(label)}: not on the list, kept as an extra`
+}
+
+/** @param {NonNullable<Upload['label']>} label */
+function describeLabel({ town_code, year, kind }) {
+  const place = places.find((candidate) => candidate.code === town_code)
+  return [place?.name, [year, KIND_NAMES[kind]].filter(Boolean).join(' ')].filter(Boolean).join(', ')
+}
+
+/** A place as the person picks it. The county tells towns with the same name apart. @param {Place} place */
+function placeText({ code, name, county }) {
+  return code.endsWith('00') ? name : `${name}, ${county} County`
+}
+
+/**
+ * Asks the person what a file is, starting from the best guess.
+ *
+ * @param {Upload} upload
+ */
+function labelForm(upload) {
+  const { label } = upload
+  const request = state.requests.find((candidate) => candidate.id === upload.request_id)
+  const guess = places.find((candidate) => candidate.code === (label?.town_code ?? request?.town_code))
+
+  const place = make('input', {
+    type: 'text',
+    required: true,
+    placeholder: 'Town or county',
+    ariaLabel: 'Town or county',
+    value: guess ? placeText(guess) : '',
+  })
+  place.setAttribute('list', 'places')
+  const year = make('input', {
+    type: 'number',
+    required: true,
+    min: '1990',
+    max: '2100',
+    placeholder: 'Year',
+    ariaLabel: 'Year',
+    value: String(label?.year ?? ''),
+  })
+  const kinds = Object.entries(KIND_NAMES).map(([value, textContent]) => make('option', { value, textContent }))
+  const kind = make('select', { ariaLabel: 'Kind of document' }, kinds)
+  kind.value = label?.kind ?? 'adopted_budget'
+
+  const question = isDoubtful(upload) && request ? `Sent for ${request.town}, ${request.document}. Is it this?` : ''
+  const form = make('form', {}, [
+    ...(question ? [make('span', { textContent: question })] : []),
+    place,
+    year,
+    kind,
+    make('button', { className: 'primary', textContent: 'That is right' }),
+  ])
+  if (isDoubtful(upload) && request?.wanted) {
+    const { kinds: wantedKinds, year: wantedYear } = request.wanted
+    const keep = make('button', { type: 'button', textContent: 'No, it is what I sent it for' })
+    keep.addEventListener('click', () =>
+      saveLabel(upload, { town_code: request.town_code, kind: wantedKinds[0] ?? 'other', year: wantedYear }),
+    )
+    form.append(keep)
+  }
+
+  place.addEventListener('input', () => place.setCustomValidity(''))
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const chosen = places.find((candidate) => placeText(candidate) === place.value.trim())
+    if (!chosen) {
+      place.setCustomValidity('Choose a town or county from the list')
+      place.reportValidity()
+      return
+    }
+
+    saveLabel(upload, {
+      town_code: chosen.code,
+      kind: /** @type {DocumentKind} */ (kind.value),
+      year: Number(year.value),
+    })
+  })
+  return form
 }
 
 /** @param {FileRequest} request */
@@ -381,7 +587,7 @@ byId('queue').addEventListener('click', () => showMessage(''))
 window.addEventListener('hashchange', render)
 
 window.addEventListener('beforeunload', (event) => {
-  if (sendingCount > 0) event.preventDefault()
+  if (sendingCount > 0 || beingIdentified.size > 0) event.preventDefault()
 })
 
 // Coming back from a town's window is a good time to see what Claude has dealt with since.
@@ -389,6 +595,14 @@ window.addEventListener('focus', () => {
   if (!byId('app').hidden && sendingCount === 0) refresh().catch(() => {})
 })
 
+/** Loads the names for the list of towns, which the page can do without. */
+async function loadPlaces() {
+  places = await (await fetch('places.json')).json()
+  byId('places').replaceChildren(...places.map((place) => make('option', { value: placeText(place) })))
+  render()
+}
+
+loadPlaces().catch(console.error)
 refresh().catch((error) => {
   if (error instanceof ApiError && error.status === 401) return
 

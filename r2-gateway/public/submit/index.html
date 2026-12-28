@@ -30,12 +30,14 @@
         <div id="any-files" class="drop-zone">
           <div>
             <strong>Any other files</strong>
-            <span>Drop anything useful here, for any town. You stay on this request.</span>
+            <span>Drop one file or many, for any town. Each one is matched to the list. You stay on this request.</span>
           </div>
           <button type="button" class="choose">Choose files</button>
           <input type="file" multiple hidden />
         </div>
-        <ul id="any-uploads"></ul>
+        <p id="sent-count" role="status"></p>
+        <ul id="sent-files"></ul>
+        <datalist id="places"></datalist>
       </aside>
     </div>
   </body>

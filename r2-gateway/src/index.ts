@@ -7,13 +7,15 @@
  *
  * Anyone can read the files that the site is built from, without a token. They
  * are public in the repository too. Everything else needs the token.
+ *
+ * The exception is the file submission page (submissions.ts), where a person
+ * signs in with a password and can only add files to staging's incoming/.
  */
 
-export interface Env {
-  STAGING: R2Bucket
-  DATA: R2Bucket
-  ACCESS_TOKEN?: string
-}
+import { HttpError, isSameSecret, json } from './http'
+import { type SubmissionsEnv, answerPage, isSubmissionPath, publishList, readSubmissions } from './submissions'
+
+export type Env = SubmissionsEnv & { ACCESS_TOKEN?: string }
 
 const MIN_TOKEN_LENGTH = 32
 const MAX_KEY_BYTES = 1024
@@ -37,19 +39,13 @@ const PUBLIC_PATH = /^\/public\/site-files\/(?<name>[A-Za-z0-9_-]+)\/(?<sha256>[
 /** A version of a public file never changes, because its address holds its hash, so it can be kept for a year. */
 const PUBLIC_CACHE_CONTROL = 'public, max-age=31536000, immutable, no-transform'
 
-class HttpError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message)
-  }
-}
-
 export default {
   async fetch(request, env): Promise<Response> {
     try {
-      const publicFile = new URL(request.url).pathname.match(PUBLIC_PATH)?.groups
+      const path = new URL(request.url).pathname
+      if (isSubmissionPath(path)) return await answerPage(request, env)
+
+      const publicFile = path.match(PUBLIC_PATH)?.groups
       if (request.method === 'GET' && publicFile) return await readPublicFile(env.DATA, publicFile)
 
       await authorize(request, env)
@@ -67,13 +63,7 @@ async function authorize(request: Request, env: Env): Promise<void> {
     throw new HttpError(503, `ACCESS_TOKEN is not set, or is under ${MIN_TOKEN_LENGTH} characters`)
   }
   const given = request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1] ?? ''
-  // Comparing digests gives equal lengths, which timingSafeEqual requires.
-  const [a, b] = await Promise.all([digest(given), digest(env.ACCESS_TOKEN)])
-  if (!crypto.subtle.timingSafeEqual(a, b)) throw new HttpError(401, 'Wrong or missing token')
-}
-
-function digest(text: string): Promise<ArrayBuffer> {
-  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  if (!(await isSameSecret(given, env.ACCESS_TOKEN))) throw new HttpError(401, 'Wrong or missing token')
 }
 
 function route(request: Request, env: Env): Promise<Response> {
@@ -95,6 +85,10 @@ function route(request: Request, env: Env): Promise<Response> {
       return uploadPart(env.DATA, url, request)
     case 'POST /data/upload/complete':
       return completeUpload(env.DATA, url, request)
+    case 'GET /submissions':
+      return readSubmissions(env)
+    case 'PUT /submissions/requests':
+      return publishList(request, env)
     default:
       throw new HttpError(404, 'No such operation')
   }
@@ -316,8 +310,4 @@ function describe(object: R2Object) {
     uploaded: object.uploaded.toISOString(),
     sha256: object.checksums.toJSON().sha256 ?? null,
   }
-}
-
-function json(value: unknown, status = 200): Response {
-  return Response.json(value, { status, headers: { 'cache-control': 'no-store' } })
 }

@@ -5,7 +5,9 @@ export default defineConfig({
   plugins: [
     cloudflareTest({
       wrangler: { configPath: './wrangler.jsonc' },
-      miniflare: { bindings: { ACCESS_TOKEN: 'test-token-'.padEnd(40, 'x') } },
+      miniflare: {
+        bindings: { ACCESS_TOKEN: 'test-token-'.padEnd(40, 'x'), SUBMIT_PASSWORD: 'test-password-'.padEnd(24, 'x') },
+      },
     }),
   ],
 })

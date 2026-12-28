@@ -2,15 +2,15 @@
   "files": [
     {
       "path": "sources/source-paths.json",
-      "sha256": "94e714f05ea513912a756bb21bb1f145dc5b754a614c3ca87c7a66b5559a770d",
-      "bytes": 129946,
-      "jsonSha256": "a1e3fbd9a3e1abd469977bbf1c9d329fccc6eab1f979924a5eae86a2e1c816d9"
+      "sha256": "e34b204892847ef1bef79574952e5929dfd47b00b9def5127c48693ae3bbd2a6",
+      "bytes": 130576,
+      "jsonSha256": "0bc0bb68d23f5b44b0d3e99d63595c01f77a275e107327dab54acdef2372d955"
     },
     {
       "path": "sources/source-records.json",
-      "sha256": "ec6744f1ab394a831d90cf9693f137b5bd05ce5c8b12c7da2a6990412a06e11f",
-      "bytes": 230085,
-      "jsonSha256": "8e393172ded8d4453391f018680c9f978f946aa7ddaf8fcd946e1836e75b683b"
+      "sha256": "7b002182a7876835b9bb49dcb1607cf40d767e34dadcb08eb021b4bcb16e64d3",
+      "bytes": 230933,
+      "jsonSha256": "f98d463c2b81846e026c0fb48c4820203cac6a84bfb5c5130ec4ea0a3ce42329"
     },
     {
       "path": "sources/source-unused.json",

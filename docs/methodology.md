@@ -114,7 +114,7 @@ Millburn's 2025 budget is read this way too. It has text, but in a font that doe
 
 ### 2.7 Middlesex County's budget (script 73, 2026-12-26)
 
-The county's site refuses scripts, so a person saved the files and uploaded them to `munibudget-staging`, under `saved/13/`. Files under `saved/` are named by their whole key in the manifest, and are never requested from the site.
+The county's site refuses scripts, so a person saved the files and uploaded them to `munibudget-staging`, under `saved/13/`. Files under `saved/` are named by their whole key in the manifest, and are never requested from the site. Files sent through the submission page are under `saved/submitted/`, renamed to say the town, the year and what they are. The originals, and any sent files not used yet, such as older years' audits, stay in `munibudget-staging` under `incoming/`.
 
 - **Columns:** many grant lines are blank for the budget's year and filled in for the year before. Each amount is placed by its position under the page's heading, never by its order in the line.
 - **Categories** come from the first two digits of each line's account code. Public safety includes the sheriff, prosecutor, jail, youth detention and medical examiner.

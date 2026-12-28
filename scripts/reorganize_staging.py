@@ -272,7 +272,7 @@ SERIES_TITLES = {
 # A document that a person saved from a website that refuses scripts, in the folder of its issue on GitHub. It matches
 # `saved/77/Secaucus - 2024 audit.pdf`: town `Secaucus`, year `2024`, document `audit`.
 SAVED_BY_TOWN = re.compile(
-    r'saved/(?:62|68|72|74|77|80|84)/(?P<town>[^/]+) - (?P<year>\d{4}) '
+    r'saved/(?:62|68|72|74|77|80|84|88)/(?P<town>[^/]+) - (?P<year>\d{4}) '
     r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
 )
 

@@ -5537,6 +5537,228 @@
         "read": "Ane! REVENUES",
         "printed": "ANTICIPATED REVENUES"
       }
+    ],
+    "town_newfield/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 26,
+        "line": "7,900",
+        "read": "7,900.00",
+        "printed": "7,500.00"
+      }
+    ],
+    "town_wenonah/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 27,
+        "line": "7,900",
+        "read": "7,900.00",
+        "printed": "7,500.00"
+      }
+    ],
+    "town_bethlehem/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 52,
+        "line": "Capital Improvements",
+        "read": "44-899",
+        "printed": "44-999"
+      }
+    ],
+    "town_pine_hill/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 41,
+        "line": "34-299",
+        "read": "10,297 232.61",
+        "printed": "10,297,232.61"
+      }
+    ],
+    "town_bethlehem/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 22,
+        "line": "20-110                    4,700",
+        "read": "4,700.00",
+        "printed": "1,700.00"
+      },
+      {
+        "page": 22,
+        "line": "Public Information",
+        "read": "4,900.00",
+        "printed": "1,500.00"
+      },
+      {
+        "page": 23,
+        "line": "59,039.08",
+        "read": "20-190",
+        "printed": "20-130"
+      },
+      {
+        "page": 24,
+        "line": "21-180",
+        "read": "26,81 0.83",
+        "printed": "28,810.83"
+      },
+      {
+        "page": 24,
+        "line": "Miscellaneous",
+        "read": "Bo ood od",
+        "printed": "32,000.00"
+      },
+      {
+        "page": 25,
+        "line": "25-241",
+        "read": "1 0,000.00",
+        "printed": "10,000.00"
+      },
+      {
+        "page": 26,
+        "line": "1,500.00",
+        "read": "lo7-335",
+        "printed": "27-335"
+      },
+      {
+        "page": 33,
+        "line": "36-471",
+        "read": "69,334.00",
+        "printed": "89,334.00"
+      },
+      {
+        "page": 37,
+        "line": "24,608.88",
+        "read": "4o-408",
+        "printed": "42-108"
+      },
+      {
+        "page": 42,
+        "line": "First Responders",
+        "read": "44904",
+        "printed": "44-904"
+      },
+      {
+        "page": 42,
+        "line": "Capital Improvement Fund",
+        "read": "44-301",
+        "printed": "44-901"
+      },
+      {
+        "page": 46,
+        "line": "Municipal Purposes Excluded from",
+        "read": "from                                                           1,023,249.21",
+        "printed": "from          34-309          1,023,249.21"
+      }
+    ],
+    "town_lebanon_borough/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 21,
+        "line": "08-112",
+        "read": "19,000.06",
+        "printed": "19,000.00"
+      },
+      {
+        "page": 25,
+        "line": "Energy Receipts",
+        "read": "09-262",
+        "printed": "09-202"
+      },
+      {
+        "page": 31,
+        "line": "Recreational",
+        "read": "10-67%",
+        "printed": "10-671"
+      },
+      {
+        "page": 36,
+        "line": "SafaryWages",
+        "read": "SafaryWages",
+        "printed": "Salary/Wages"
+      },
+      {
+        "page": 51,
+        "line": "23-225",
+        "read": "                   350,00                ",
+        "printed": "     350.00     "
+      },
+      {
+        "page": 51,
+        "line": "Social Security",
+        "read": "26-472",
+        "printed": "36-472"
+      },
+      {
+        "page": 59,
+        "line": "Local Recreational",
+        "read": "190,000.00",
+        "printed": "100,000.00"
+      },
+      {
+        "page": 64,
+        "line": "Payment of Bond Principal",
+        "read": "san",
+        "printed": "45-920"
+      }
+    ],
+    "town_lebanon_borough/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 26,
+        "line": "Mayor and Council",
+        "read": "20-1102",
+        "printed": "20-110"
+      },
+      {
+        "page": 27,
+        "line": "Emergency Management",
+        "read": "25-262",
+        "printed": "25-252"
+      },
+      {
+        "page": 27,
+        "line": "Salary/Wages",
+        "read": "25,000.06",
+        "printed": "25,000.00"
+      },
+      {
+        "page": 52,
+        "line": "Fire Equipment",
+        "read": "44.905",
+        "printed": "44-905"
+      },
+      {
+        "page": 57,
+        "line": "Total General Appropriations",
+        "read": "34.499",
+        "printed": "34-499"
+      },
+      {
+        "page": 58,
+        "line": "Public & Private",
+        "read": "40.999",
+        "printed": "40-999"
+      }
+    ],
+    "town_lebanon_borough/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 17,
+        "line": "08-107",
+        "read": "NJ Hote)",
+        "printed": "NJ Hotel"
+      },
+      {
+        "page": 31,
+        "line": "07-190",
+        "read": "Municipal Pi. :coses",
+        "printed": "Municipal Purposes"
+      },
+      {
+        "page": 62,
+        "line": "Municipal Purposes Excluded from",
+        "read": "34-308",
+        "printed": "34-309"
+      }
+    ],
+    "town_hightstown/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 41,
+        "line": "5,900.00",
+        "read": "5,900.00",
+        "printed": "5,500.00"
+      }
     ]
   }
 }

@@ -4719,7 +4719,7 @@ TOWN_DOCUMENTS = {
     '0810': TownDocuments(
         budgets={
             2024: 'town_mantua/2024/2024_Adopted_Budget.pdf',
-            2025: Scan('town_mantua/2025/2025_Adopted_Budget.pdf', turn=90, is_reduced=True),
+            2025: Scan('town_mantua/2025/2025_Adopted_Budget.pdf', is_shaded=True, turn=90, is_reduced=True),
             2026: 'town_mantua/2026/2026_Adopted_Budget.pdf',
         },
         debt_statements={
@@ -4733,16 +4733,16 @@ TOWN_DOCUMENTS = {
     '0813': TownDocuments(
         budgets={
             2024: Scan('town_newfield/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_newfield/2025/2025_Adopted_Budget.pdf'),
-            2026: Scan('town_newfield/2026/2026_Adopted_Budget.pdf'),
+            2025: Scan('town_newfield/2025/2025_Adopted_Budget.pdf', is_shaded=True),
+            2026: Scan('town_newfield/2026/2026_Adopted_Budget.pdf', is_shaded=True),
         },
     ),
     # Wenonah
     '0819': TownDocuments(
         budgets={
             2024: Scan('town_wenonah/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_wenonah/2025/2025_Adopted_Budget.pdf'),
-            2026: Scan('town_wenonah/2026/2026_Adopted_Budget.pdf'),
+            2025: Scan('town_wenonah/2025/2025_Adopted_Budget.pdf', is_shaded=True),
+            2026: Scan('town_wenonah/2026/2026_Adopted_Budget.pdf', is_shaded=True),
         },
         debt_statements={
             2024: 'town_wenonah/2024/2024_Annual_Debt_Statement.pdf',

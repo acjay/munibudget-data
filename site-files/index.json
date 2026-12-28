@@ -1586,9 +1586,9 @@
     },
     {
       "path": "data/munibudget/Park-Ridge-latest-finances-munibudget.json",
-      "sha256": "4df26de0fedf91d4ddbf739ca64f750a8efd699245138d8292121fee77134e1c",
-      "bytes": 17910,
-      "jsonSha256": "fa6e229a5a6f038e10f03c05fb5c637eb76681b021a5d19bc5944e12f1ca9d89"
+      "sha256": "e09114a5f3b339881f94f76de8ac02bef0ba53a8657c4a496f5c06a7344010c0",
+      "bytes": 37455,
+      "jsonSha256": "1fb9ee03781930648743dfd7ba18446f1ca3dd8420113862e9e8e49d19976d82"
     },
     {
       "path": "data/munibudget/Passaic-latest-finances-munibudget.json",

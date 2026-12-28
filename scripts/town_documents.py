@@ -3494,7 +3494,19 @@ TOWN_DOCUMENTS = {
         },
     ),
     # Park Ridge
-    '0247': TownDocuments(),
+    '0247': TownDocuments(
+        budgets={
+            2024: 'saved/88/Park Ridge - 2024 adopted budget.pdf',
+            2025: 'saved/88/Park Ridge - 2025 adopted budget.pdf',
+            2026: 'saved/88/Park Ridge - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: COPIED_BY_EYE,
+        },
+        debt_statements={
+            2025: 'saved/88/Park Ridge - 2025 annual debt statement.pdf',
+        },
+    ),
     # Teaneck
     '0260': TownDocuments(
         budgets={

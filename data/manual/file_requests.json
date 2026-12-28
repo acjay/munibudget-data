@@ -9,7 +9,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\". Look in the 2025 folder. If only the introduced budget is there, send that.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2025-annual-debt-statement",
@@ -20,7 +20,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "Look in the 2025 folder.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2025-audit-or-annual-financial-statement",
@@ -31,7 +31,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "Look in the 2025 folder.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2026-adopted-budget",
@@ -42,7 +42,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents/2026/1688-2026-adopted-municipal-budget/file",
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2025-adopted-budget",
@@ -593,7 +593,7 @@
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2024-annual-debt-statement",
@@ -605,7 +605,7 @@
       "is_direct_link": true,
       "hint": "Only if 2025's is not posted.",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2024-audit",
@@ -617,7 +617,7 @@
       "is_direct_link": true,
       "hint": "Only if 2025's is not posted.",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2024-adopted-budget",
@@ -680,5 +680,17 @@
       "status": "wanted"
     }
   ],
-  "handled_uploads": []
+  "handled_uploads": [
+    "20261228T024333Z-a07e2241",
+    "20261228T024521Z-229d519a",
+    "20261228T024521Z-041026c5",
+    "20261228T024524Z-06ed1a52",
+    "20261228T024525Z-c1251b66",
+    "20261228T024526Z-299e872e",
+    "20261228T024526Z-deeaea17",
+    "20261228T024713Z-64b725de",
+    "20261228T024714Z-5bae05b0",
+    "20261228T024714Z-d2acbded",
+    "20261228T024715Z-a953f99c"
+  ]
 }

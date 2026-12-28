@@ -2,7 +2,8 @@
  * The preview: a file that was sent, over the rest of the page, with the form that says what it is beside it.
  *
  * It opens from the list of files sent. After an answer it goes on to the next file that has a question, and closes
- * when there is none. As in the list, nothing can be answered while files are still being sent or looked at.
+ * when there is none. A file can be answered as soon as it has been looked at itself, even while others are still being
+ * sent or looked at: unlike in the list, nothing here moves under the person's pointer.
  */
 
 import type { Upload } from '../src/schemas'
@@ -10,7 +11,7 @@ import { fileAddress } from './api'
 import { byId, make } from './elements'
 import { drawLabelForm } from './label-form'
 import { isDoubtful, listQuestions, needsPerson } from './questions'
-import { isUnsettled, sentFiles } from './state'
+import { sentFiles, uploadsBeingIdentified } from './state'
 
 /** Asks the browser's PDF viewer to fit the page's width, and to leave out its column of small pages. */
 const VIEWER_OPTIONS = '#navpanes=0&view=FitH'
@@ -76,14 +77,14 @@ export function drawPreview(): void {
     fileOnShow = upload.id
   }
 
-  const isWaiting = isUnsettled()
+  const isWaiting = uploadsBeingIdentified.has(upload.id)
   for (const control of dialog.querySelectorAll<HTMLButtonElement>('form :is(button, input, select)')) {
     control.disabled = isWaiting
   }
 
   const count = listQuestions().length
   dialog.querySelector('.count')!.textContent = isWaiting
-    ? 'You can answer once every file has been looked at.'
+    ? 'This file is still being looked at. You can answer in a moment.'
     : `${count} to check`
 }
 

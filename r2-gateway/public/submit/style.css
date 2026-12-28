@@ -258,6 +258,91 @@ aside {
   margin-left: auto;
 }
 
+#preview {
+  width: min(96vw, 90rem);
+  height: 94vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  color: inherit;
+}
+
+#preview[open] {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+#preview::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+#preview iframe,
+#preview .no-preview {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+
+#preview .no-preview {
+  align-self: center;
+  text-align: center;
+}
+
+#preview .panel {
+  display: flex;
+  flex: 0 0 23rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+#preview .panel p {
+  margin: 0;
+}
+
+#preview .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#preview .problem {
+  color: var(--error);
+}
+
+#preview .problem:empty {
+  display: none;
+}
+
+#preview h2 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+#preview form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#preview form :is(input, select, button) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+
+#preview :disabled {
+  opacity: 0.5;
+}
+
 #queue {
   grid-area: queue;
   padding: 1.5rem 1rem;
@@ -311,6 +396,14 @@ aside {
 }
 
 @media (max-width: 50rem) {
+  #preview[open] {
+    flex-direction: column;
+  }
+
+  #preview .panel {
+    flex: none;
+  }
+
   #app {
     display: block;
     height: auto;

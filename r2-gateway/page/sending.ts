@@ -129,8 +129,8 @@ function failAfter(milliseconds: number): Promise<never> {
   })
 }
 
-/** Stores the person's own answer to what a file is. */
-export async function saveLabel(upload: Upload, label: PersonLabel): Promise<void> {
+/** Stores the person's own answer to what a file is, and says whether that worked. */
+export async function saveLabel(upload: Upload, label: PersonLabel): Promise<boolean> {
   try {
     await showSignInIfRefused(storeLabel(upload.id, label))
     uploadsBeingCorrected.delete(upload.id)
@@ -139,8 +139,12 @@ export async function saveLabel(upload: Upload, label: PersonLabel): Promise<voi
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
 
     await refresh()
+
+    return true
   } catch (error) {
     showMessage(`That was not saved: ${describeError(error)}.`, true)
+
+    return false
   }
 }
 

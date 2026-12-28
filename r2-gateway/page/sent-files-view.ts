@@ -13,6 +13,8 @@ import { fileAddress } from './api'
 import { byId, make } from './elements'
 import { drawLabelForm } from './label-form'
 import { KIND_NAMES } from './names'
+import { openPreview } from './preview'
+import { isDoubtful, needsPerson } from './questions'
 import {
   findPlace,
   findRequest,
@@ -88,20 +90,6 @@ function describeCount(fileCount: number, questionCount: number, isWaiting: bool
   return `${sent}${toCheck}. You can answer once every file has been looked at.`
 }
 
-/** Whether only a person can say what a file is. */
-function needsPerson(upload: Upload): boolean {
-  if (uploadsBeingIdentified.has(upload.id)) return false
-
-  if (uploadsBeingCorrected.has(upload.id) || isDoubtful(upload)) return true
-
-  return !upload.request_id && !upload.label?.is_sure
-}
-
-/** Whether the model is sure that a file is not what it was sent as. */
-function isDoubtful({ request_id, label, is_as_requested }: Upload): boolean {
-  return Boolean(request_id && label?.source === 'model' && label.is_sure && !is_as_requested)
-}
-
 function drawSentFile(upload: Upload): HTMLElement {
   const fileName = make('a', {
     className: 'file-name',
@@ -110,6 +98,13 @@ function drawSentFile(upload: Upload): HTMLElement {
     rel: 'noopener',
     title: 'Look at the file',
     textContent: upload.file_name,
+  })
+  fileName.addEventListener('click', (event) => {
+    // With a key held, the link opens a tab or a window, as any other does.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return
+
+    event.preventDefault()
+    openPreview(upload)
   })
   if (uploadsBeingIdentified.has(upload.id)) {
     return make('li', {}, [fileName, make('span', { textContent: 'Looking at it…' })])

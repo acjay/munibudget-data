@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "path": "data/extractions/newmilford_2025_surplus.json",
+      "sha256": "8ee7a3e37f655e2ea46fcf2bac35234a98024aee5e46a225935bb1cce849e171",
+      "bytes": 443,
+      "jsonSha256": "09ea489e29cfb10ea6a6a6ca0df924b6b1f1af291375700c5339dbd6896196c0"
+    },
+    {
+      "path": "data/extractions/parkridge_2025_surplus.json",
+      "sha256": "a878f3bbe01e477240261494a91b69ac4cd4120d40e3e6a5f926816981d8352b",
+      "bytes": 428,
+      "jsonSha256": "0a29c9102742dc32ede9fc566df754335cbcaaa6cf074a770ca41f9e3db0ca7e"
+    },
+    {
+      "path": "data/extractions/woodridge_2025_debt.json",
+      "sha256": "864c7960ca851368d4c450802f099815f2e5e5e8ffa8c1d735d53c7906e13cf6",
+      "bytes": 828,
+      "jsonSha256": "def102286f2b0751ee32633fd784a99fd89f97e0a7a31e6086457ec12c0e606d"
+    }
+  ]
+}

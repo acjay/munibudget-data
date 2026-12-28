@@ -9,6 +9,7 @@ from functools import cache
 from pathlib import Path
 
 from covered_towns import CoveredTown
+from extractions import Kind, read_statements
 from town_documents import TOWN_DOCUMENTS, TownDocuments, document_name
 
 # The year that the site shows. A section gives its other years under `other_years`.
@@ -38,9 +39,14 @@ def read_interim(root: Path, name: str) -> dict:
 
 
 @cache
-def read_copied(name: str) -> dict[str, dict]:
-    """The figures of one kind that were copied by eye, by the name of the document they are from."""
-    return json.loads((MANUAL / f'{name}.json').read_text())
+def read_copied(kind: Kind) -> dict[str, dict]:
+    """The debt or surplus statements that were copied by eye, by the name of the document they are from.
+
+    New ones have the place of each figure (extractions.py). Older ones are in data/manual/.
+    """
+    older = json.loads((MANUAL / f'{kind}_statements.json').read_text())
+
+    return {**older, **read_statements(kind)}
 
 
 @dataclass(frozen=True)

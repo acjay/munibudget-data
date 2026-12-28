@@ -1,12 +1,15 @@
-"""Checks on the debt statements that were copied by hand into data/manual/debt_statements.json."""
+"""Checks on the debt statements that were copied by eye."""
 
-import json
+import sys
 from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-STATEMENTS = json.loads((ROOT / 'data/manual/debt_statements.json').read_text())
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+from extractions import Kind
+from town_sections.inputs import read_copied
+
+STATEMENTS = read_copied(Kind.DEBT)
 
 # New Jersey limits a town's net debt to this part of its property value.
 LIMIT_SHARE = 0.035

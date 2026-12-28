@@ -443,7 +443,7 @@ def main() -> None:
     parser.add_argument('--repeated-page', type=int, action='append', default=[], help='a page to leave out')
     options = parser.parse_args()
 
-    if options.budget.endswith('.csv'):
+    if options.budget.endswith(('.csv', '.json')):
         budget = read_copied_budget(Path(options.budget), options.year)
     else:
         is_scan = options.budget.endswith('.txt')

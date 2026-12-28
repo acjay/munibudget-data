@@ -11,7 +11,7 @@ assembler (70_munibudget_assemble.py):
 - `ads_<town code>.json`, all of the town's debt statements.
 
 It stops if one of those scripts fails. Statements copied by eye are left to the assembler, and a budget copied by eye is
-read from data/manual/copied_budgets/.
+read from data/extractions/, or data/manual/copied_budgets/ if it is an older copy.
 """
 
 import subprocess
@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
+from extractions import Kind, extraction_path
 from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, RepeatedPages, Scan, document_name
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -54,7 +55,7 @@ def read_budget(name: str, year: int, budget: str | Scan | RepeatedPages | Copie
         repeated_pages = budget.pages
     elif isinstance(budget, CopiedBudget):
         path = budget.path
-        readable = COPIED_BUDGETS / f'{name}.csv'
+        readable = extraction_path(name, Kind.BUDGET) or COPIED_BUDGETS / f'{name}.csv'
     else:
         path = budget
         readable = RAW / path

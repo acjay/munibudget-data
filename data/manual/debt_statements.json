@@ -4037,34 +4037,5 @@
     "net_debt_pct_of_basis": 0.0,
     "equalized_valuation_basis": 138293256.67,
     "statement_date": "December 31, 2025"
-  },
-  "woodridge_2025": {
-    "source_file": "town_wood_ridge/2025/2025_Audit_Report.pdf",
-    "found": true,
-    "source_page": 34,
-    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
-    "printed_in": "audit",
-    "rows": {
-      "general": {
-        "gross_debt": 79760000.0,
-        "deduction": 20500000.0,
-        "net_debt": 59260000.0
-      },
-      "school": {
-        "gross_debt": 7025513.0,
-        "deduction": 7025513.0,
-        "net_debt": 0.0
-      },
-      "total": {
-        "gross_debt": 86785513.0,
-        "deduction": 27525513.0,
-        "net_debt": 59260000.0
-      }
-    },
-    "net_debt_pct_of_basis": 2.726,
-    "borrowing_limit": 76099843.0,
-    "note": "The audit prints 3.185%, which does not match the net debt in its own table, $59,260,000. The percentage here is calculated from the legal limit on net debt, $76,099,843, which is 3.5% of the property value.",
-    "statement_date": "December 31, 2025",
-    "percent_note": "calculated from the legal limit on net debt that the audit prints, which is 3.5% of the property value, because the percent it prints does not match its own figures"
   }
 }

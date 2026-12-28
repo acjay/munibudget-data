@@ -1598,9 +1598,9 @@
     },
     {
       "path": "data/munibudget/Shrewsbury-Township-latest-finances-munibudget.json",
-      "sha256": "0311061e07aacaa2084ea1b0abcc90ed633c119eea9346ac9daa24f62dac012d",
-      "bytes": 26769,
-      "jsonSha256": "0e7be24585349534abfde7ee6840c6b0bc9d6ebe7fb75cea31a6a43b12bae9c6"
+      "sha256": "68730b271bb1df59adb854a523669c8be9a41ec0e21b511db9f3f8ac2a5b2e91",
+      "bytes": 26744,
+      "jsonSha256": "bb6b0077673b1703b58b1a3364943c041fbfd063e76bab1f08a5cbb97ea7ac9c"
     },
     {
       "path": "data/munibudget/Somerdale-latest-finances-munibudget.json",

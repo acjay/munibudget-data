@@ -6,7 +6,10 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
-  // The secret ACCESS_TOKEN is set with `wrangler secret put ACCESS_TOKEN`, never here.
+  // The secrets ACCESS_TOKEN and SUBMIT_PASSWORD are set in the Worker's settings, never here.
+
+  // The file submission page. Anyone can load it, but it shows nothing until its reader signs in.
+  "assets": { "directory": "./public" },
   "r2_buckets": [
     { "binding": "STAGING", "bucket_name": "munibudget-staging" },
     { "binding": "DATA", "bucket_name": "munibudget-data" },

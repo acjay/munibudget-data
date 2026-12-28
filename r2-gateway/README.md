@@ -14,6 +14,8 @@ A Cloudflare Worker that gives the fetch session limited access to the project's
 | Add an object     | no                   | yes, if its SHA-256 matches |
 | Overwrite, delete | no                   | no                          |
 
+There are two exceptions, both for the [file submission page](#the-file-submission-page): a person who signs in to it can add files to staging's `incoming/`, and the fetch session can replace one object, the list of files wanted (`file-requests/current.json` in `munibudget-data`).
+
 These limits are in the code (`src/index.ts`), not in Cloudflare's settings: a Worker's binding to a bucket always allows everything.
 
 New objects can only have these keys:
@@ -40,6 +42,9 @@ Every request but the public one needs `Authorization: Bearer <token>`. Keys go 
 | `POST /data/upload/complete?key=&sha256=&uploadId=` | Joins and checks the parts, given as `[{partNumber, etag}]` |
 | `GET /public/site-files/<name>/<sha256>.json.gz`    | Reads one of the site's files, gzipped, without a token     |
 
+| `GET /submissions` | Reads the list of files wanted, and every upload |
+| `PUT /submissions/requests` | Replaces the list, if it is valid |
+
 `sha256` is optional where the key contains it. Adding an object that is already there answers `"status": "exists"`; other contents under the same key answer 409, and a wrong hash 422.
 
 `scripts/r2.py` is the client:
@@ -47,6 +52,18 @@ Every request but the public one needs `Authorization: Bearer <token>`. Keys go 
 ```bash
 python3 -I scripts/r2.py check
 ```
+
+## The file submission page
+
+`https://munibudget-data.alanjay1.workers.dev/submit/` asks a person for the files that the fetch session cannot download, one at a time, most wanted first. It opens the closest known page in a new window, takes the file by drag and drop, and moves on to the next request. A second zone takes any other files and does not move on.
+
+- **The list** is `data/manual/file_requests.json` in this repository. `scripts/file_requests.py publish` shows it on the page at once, without a deployment.
+- **An upload** is stored in `munibudget-staging` at `incoming/<request ID, or "any">/<upload ID>/<file name>`. Its metadata says which request it answers, which request was on screen, the original file name and the request's link. Nothing overwrites or deletes an upload. A file can be up to 100 MB, Cloudflare's limit.
+- **"It is not there"** stores a report in the same place, with an optional note.
+- **A request is waiting** once it has an upload that the list's `handled_uploads` does not name, and leaves the page once its `status` is not `wanted`.
+- **The fetch session** reads what was sent with `scripts/file_requests.py list` and `fetch`.
+
+The page is static (`public/submit/`), and shows nothing until its reader signs in with the secret `SUBMIT_PASSWORD`. Its API is in `src/submissions.ts`. The password gives no access to anything else here, and the session's token gives no access to the page.
 
 ## Deploying
 
@@ -73,8 +90,10 @@ Cloudflare deploys the Worker whenever a change to this folder is merged to `mai
 5. **Give the fetch session the same token,** in its cloud environment, as a **network secret**: type Bearer, host `munibudget-data.alanjay1.workers.dev`. Do not paste it into a chat.
 6. **Add the address** to the same environment, as an ordinary environment variable `R2_GATEWAY_URL`.
 
+7. **Set the page's password.** Make a random one of at least 20 characters with a password manager, and add it beside the token as a **Secret** named `SUBMIT_PASSWORD`. Until then the page cannot be used. Changing it signs everyone out.
+
 To replace the token, repeat steps 4 and 5.
 
 ## Developing
 
-`npm test` runs the tests against a local imitation of R2, and `npm run typecheck` checks the types. To try the client against a local Worker, run `npx wrangler dev --var ACCESS_TOKEN:<any 32 or more characters>` and set `R2_GATEWAY_URL=http://localhost:8787` and `R2_GATEWAY_LOCAL_TOKEN` to the same characters.
+`npm test` runs the tests against a local imitation of R2, and `npm run typecheck` checks the types. To try the client against a local Worker, run `npx wrangler dev --var ACCESS_TOKEN:<any 32 or more characters> --var SUBMIT_PASSWORD:<any 20 or more>` and set `R2_GATEWAY_URL=http://localhost:8787` and `R2_GATEWAY_LOCAL_TOKEN` to the same characters.

@@ -434,7 +434,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-77 The seventh batch of 30 towns: what is missing or does not agree.** Read on 2026-12-27.
 
-- **A website that began to show a bot check:** Park Ridge's (0247). It has no budget, debt or surplus here until a person saves the files ([issue 88](https://github.com/acjay/munibudget-data/issues/88)).
+- **A website that shows a bot check:** Park Ridge's (0247). A person saved its budgets, debt statement and audit on 2026-12-28, so nothing is missing now.
 - **Budgets not found for 2025:** Elmwood Park's (0211), Delanco's (0309), Medford Lakes' (0321), Clementon's (0411), Hi-Nella's (0419) and National Park's (0812). Each has a budget for another year. Teaneck's (0260) and Winfield's (2021) were not found for 2026.
 - **Budgets found as introduced only.** They are used, because their property tax is the final levy:
   - for 2024: Weymouth's (0123), Burlington Township's (0306) and Allamuchy's (2101);

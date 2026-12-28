@@ -560,6 +560,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Paramus Borough | 2024 | 90,908,679 | -1,000 | -1,961,923 | 1,961,923 |
 | Paramus Borough | 2025 | 94,963,676 | 0 | -824,832 | 824,832 |
 | Paramus Borough | 2026 | 98,134,489 | 0 | -762,015 | 762,015 |
+| Park Ridge Borough | 2024 | 17,442,387 | 0 | -58,399 | 58,399 |
+| Park Ridge Borough | 2025 | 18,015,863 | 0 | -38,340 | 38,340 |
+| Park Ridge Borough | 2026 | 18,762,772 | 0 | -40,964 | 40,964 |
 | Passaic City | 2024 | 116,514,808 | 0 | 0 | 35,000 |
 | Passaic City | 2025 | 118,671,554 | 0 | 0 | 35,000 |
 | Passaic City | 2026 | 123,391,502 | 0 | 0 | 5,000 |
@@ -918,7 +921,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | National Park Borough | 3,152,807 | 209,311 | 212,311 | 0 |
 | Neptune Township | 56,560,000 | 732,589 | 349,292 | 0 |
 | Ocean Gate Borough | 4,793,465 | 125,636 | 143,636 | 0 |
-| Park Ridge Borough | 18,015,863 | 38,340 | 38,340 | 0 |
 | Penns Grove Borough | not in the database | | | |
 | Piscataway Township | 86,250,688 | 0 | 10,000 | 0 |
 | Pleasantville City | 39,208,167 | 2,598,461 | 4,420,466 | 0 |
@@ -963,20 +965,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 824 of 842 | 0.0% | 73.3% |
-| Revenues | Surplus | 835 of 842 | 0.0% | 14.7% |
-| Revenues | State aid | 834 of 842 | 0.0% | 44.0% |
-| Revenues | Grants | 788 of 842 | 0.0% | 44.0% |
-| Revenues | Local and other revenue, with PILOTs | 775 of 842 | 0.0% | 18.1% |
-| Appropriations | General government | 671 of 842 | 0.2% | 7.1% |
-| Appropriations | Police, fire and EMS | 579 of 842 | 0.4% | 38.9% |
-| Appropriations | Public works | 590 of 842 | 0.0% | 20.8% |
-| Appropriations | Parks and recreation | 822 of 842 | 0.0% | 8.4% |
-| Appropriations | Library | 822 of 842 | 0.0% | 15.2% |
-| Appropriations | Insurance | 816 of 842 | 0.0% | 7.7% |
-| Appropriations | Utilities | 610 of 842 | 0.0% | 22.1% |
-| Appropriations | Pensions | 822 of 842 | 0.0% | 12.2% |
-| Appropriations | Capital | 808 of 842 | 0.0% | 17.7% |
-| Appropriations | Debt service | 819 of 842 | 0.0% | 17.1% |
-| Appropriations | Reserve for uncollected taxes | 822 of 842 | 0.0% | 24.3% |
-| Appropriations | Other | 441 of 842 | 0.9% | 40.1% |
+| Revenues | Property tax | 827 of 845 | 0.0% | 73.3% |
+| Revenues | Surplus | 838 of 845 | 0.0% | 14.7% |
+| Revenues | State aid | 837 of 845 | 0.0% | 44.0% |
+| Revenues | Grants | 791 of 845 | 0.0% | 44.0% |
+| Revenues | Local and other revenue, with PILOTs | 778 of 845 | 0.0% | 18.1% |
+| Appropriations | General government | 674 of 845 | 0.2% | 7.1% |
+| Appropriations | Police, fire and EMS | 582 of 845 | 0.4% | 38.9% |
+| Appropriations | Public works | 590 of 845 | 0.0% | 20.8% |
+| Appropriations | Parks and recreation | 825 of 845 | 0.0% | 8.4% |
+| Appropriations | Library | 825 of 845 | 0.0% | 15.2% |
+| Appropriations | Insurance | 819 of 845 | 0.0% | 7.7% |
+| Appropriations | Utilities | 610 of 845 | 0.0% | 22.1% |
+| Appropriations | Pensions | 825 of 845 | 0.0% | 12.2% |
+| Appropriations | Capital | 811 of 845 | 0.0% | 17.7% |
+| Appropriations | Debt service | 822 of 845 | 0.0% | 17.1% |
+| Appropriations | Reserve for uncollected taxes | 825 of 845 | 0.0% | 24.3% |
+| Appropriations | Other | 444 of 845 | 0.9% | 40.1% |

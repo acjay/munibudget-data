@@ -19,11 +19,9 @@ from abstract_of_ratables import (
     COUNTY_LIBRARY,
     COUNTY_OPEN_SPACE,
     EQUALIZED_VALUE,
-    NET_TAXABLE_VALUE,
-    TOWN_CODE_COLUMN,
-    TOWN_NAME_COLUMN,
     YEARS,
     abstract_path,
+    find_total_row,
     find_town_rows,
     read_abstract,
 )
@@ -50,24 +48,8 @@ SHARE_NOTE = (
     'equalized-valuation share the county uses) is not printed as a separate figure.'
 )
 
-# The county's taxable value is more than this, which tells its totals from a row of notes or subtotals.
-LEAST_COUNTY_VALUE = 1_000_000
-
 # How far the sum of the towns' figures may be from the printed total.
 TOLERANCE = 1
-
-
-def find_total_row(rows: list[tuple]) -> tuple[int, tuple]:
-    """The row with the county's totals, and its number: the first with values but no town."""
-
-    def is_total(row: tuple) -> bool:
-        has_town = row[TOWN_CODE_COLUMN] or row[TOWN_NAME_COLUMN]
-        values = row[NET_TAXABLE_VALUE], row[EQUALIZED_VALUE]
-        has_values = all(isinstance(value, (int, float)) for value in values)
-
-        return not has_town and has_values and row[NET_TAXABLE_VALUE] > LEAST_COUNTY_VALUE
-
-    return next((number, row) for number, row in enumerate(rows, start=1) if is_total(row))
 
 
 def describe_row(row: tuple, source: str, row_name: str) -> dict[str, dict]:

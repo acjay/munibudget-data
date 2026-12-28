@@ -47,9 +47,15 @@ Each file has a `data_notes` list for the site to show: what is missing, older t
 
 `74_boundaries.py` writes every municipality's shape to `municipalities.geojson`, from the Census Bureau's boundary file. It needs pyshp (`pip install pyshp`).
 
-## The county's file (`data/counties/`)
+## The counties' files (`data/counties/`)
 
-`73_county_budget.py` reads Middlesex County's own budgets and debt statements into `data/counties/middlesex.json`, after `69_county_share.py`, and `71_cite_sources.py` adds the source records. It is kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.
+One JSON file for each of the 21 counties, for the site's county pages. `77_county_files.py` makes them. They are kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.
+
+- **Every county** has its population, land area, taxes (`levies`, with what each municipality pays), property (`property_base`) and Census tables, for the same year. These come from statewide sources: `63_acs_towns.py` reads the Census tables, and `12_modiv_aggregate.py` the value of each class of property.
+- **A county's own budget and debt** are there once a script has read them into `data/interim/counties/budget_<county>.json`. So far that is Middlesex County's, from `73_county_budget.py`. The others have a note in `data_notes` that says so.
+- **The levies are before state aid.** `general.total` is what the county's budget raises. `state_aid` is the part of it that the state pays for a few municipalities.
+
+`71_cite_sources.py` adds the source records.
 
 ## Population history
 

@@ -28,6 +28,9 @@ COUNTY_OPEN_SPACE = 26
 # is left after it. Mostly cities have any.
 STATE_AID_FOR_SCHOOLS = 65
 
+# The county's taxable value is more than this, which tells its totals from a row of notes or subtotals.
+LEAST_COUNTY_VALUE = 1_000_000
+
 
 def abstract_path(county: str, year: int) -> str:
     """The file's path in data/raw/. Cape May County's name has no space there."""
@@ -54,3 +57,16 @@ def find_town_rows(rows: list[tuple]) -> dict[str, tuple[int, tuple]]:
         for number, row in enumerate(rows, start=1)
         if row and str(row[TOWN_CODE_COLUMN]).strip().isdigit()
     }
+
+
+def find_total_row(rows: list[tuple]) -> tuple[int, tuple]:
+    """The row with the county's totals, and its number: the first with values but no town."""
+
+    def is_total(row: tuple) -> bool:
+        has_town = row[TOWN_CODE_COLUMN] or row[TOWN_NAME_COLUMN]
+        values = row[NET_TAXABLE_VALUE], row[EQUALIZED_VALUE]
+        has_values = all(isinstance(value, (int, float)) for value in values)
+
+        return not has_town and has_values and row[NET_TAXABLE_VALUE] > LEAST_COUNTY_VALUE
+
+    return next((number, row) for number, row in enumerate(rows, start=1) if is_total(row))

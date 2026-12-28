@@ -46,6 +46,7 @@ MISPRINTED_IN_TRENDS = {
 
 # What the scans call a town that was later renamed, or that is a village or town in them, or how they spell it.
 SCANNED_NAMES = {
+    '0211': 'East Paterson borough',
     '0114': 'Linwood borough',
     '0228': 'Hohokus borough',
     '0233': 'Hohokus township',
@@ -83,10 +84,12 @@ MERGED_PLACES = {
 
 # Towns that are newer than the scans.
 FORMED_AFTER_SCANS = (
+    '0321',  # Medford Lakes, incorporated in 1939
     '0402',  # Audubon Park
     '1324',  # Loch Arbour
     '1341',  # Roosevelt, incorporated in 1937
     '1406',  # Chester Borough, incorporated in 1930
+    '2021',  # Winfield, incorporated in 1941
 )
 
 # What the state's report calls a town, where it is not the name with its kind.
@@ -114,6 +117,8 @@ FIRST_CENSUS = {'1114': 2020}
 # What a reader needs to know to compare a count with the ones beside it. From the notes in the 1910 census
 # (volume 3, table 1 of New Jersey), the 1920 and 1930 censuses, and "New Jersey Population Trends".
 RENAMED = {
+    '0211': ('East Paterson Borough', (1920, 1930, 1940, 1950, 1960, 1970)),
+    '0309': ('Beverly Township', (1900, 1910, 1920)),
     '0116': ('South Atlantic City', (1900,)),
     '0232': ('Union Township', (1900, 1910)),
     '0233': ('Hohokus Township', (1900, 1910, 1920, 1930, 1940)),
@@ -142,6 +147,21 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('0108', 1910): 'Ventnor City was formed from part of the town in 1903, and Northfield in 1905.',
+    ('0108', 1920): 'Part of the town joined Atlantic City after 1910.',
+    ('0108', 1930): 'Parts of the town joined Absecon in 1926 and Pleasantville in 1927.',
+    ('0123', 1930): 'Corbin City and Estell Manor were formed from parts of the town in 1922 and 1925.',
+    ('0211', 1920): 'Formed from part of Saddle River Township after 1910.',
+    ('0260', 1930): 'Parts of the town joined Overpeck Township, now Ridgefield Park, in 1921 and 1926.',
+    ('0309', 1930): 'Edgewater Park was formed from part of the town in 1924.',
+    ('0411', 1930): 'Formed from part of Clementon Township in 1925.',
+    ('0419', 1930): 'Formed from part of Clementon Township in 1929.',
+    ('0715', 1920): 'As corrected in 1930, when 217 people at the Essex County Penitentiary were moved from Caldwell.',
+    ('0718', 1930): 'Part of Essex Fells joined the borough in 1924.',
+    ('2111', 1930): 'Liberty was formed from part of the town in 1926.',
+    ('2119', 1930): 'Part of Lopatcong joined the town in 1929.',
+    ('2120', 1920): 'Alpha was formed from part of the town after 1910.',
+    ('2123', 1920): 'Formed from part of Oxford Township after 1910.',
     ('1532', 1910): 'Formed from part of Little Egg Harbor Township in 1902.',
     ('1601', 1920): 'Formed from part of Pompton Township after 1910.',
     ('1606', 1910): 'Formed from part of Manchester Township in 1901.',

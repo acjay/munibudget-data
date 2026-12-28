@@ -943,6 +943,166 @@
     "appropriated_in_budget_cash": 740000.0,
     "closing_balance_dec31": 2220261.55
   },
+  "burlington_2025": {
+    "year": 2025,
+    "source_file": "town_burlington_township/2025/2025_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 13733676.0,
+    "excess_from_operations": 7806242.0,
+    "appropriated_in_budget_cash": 4466000.0,
+    "closing_balance_dec31": 17073918.0
+  },
+  "clementon_2025": {
+    "year": 2025,
+    "source_file": "town_clementon/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "text",
+    "opening_balance_jan1": 2093864.44,
+    "excess_from_operations": 993931.5,
+    "appropriated_in_budget_cash": 1267000.0,
+    "closing_balance_dec31": 1820795.94
+  },
+  "delanco_2025": {
+    "year": 2025,
+    "source_file": "town_delanco/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 4137162.09,
+    "excess_from_operations": 1485256.81,
+    "appropriated_in_budget_cash": 1850000.0,
+    "closing_balance_dec31": 3772418.9
+  },
+  "delran_2025": {
+    "year": 2025,
+    "source_file": "town_delran/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 12847128.02,
+    "excess_from_operations": 3271474.62,
+    "appropriated_in_budget_cash": 5000000.0,
+    "closing_balance_dec31": 11118602.64
+  },
+  "elmwoodpark_2024": {
+    "year": 2024,
+    "source_file": "town_elmwood_park/2024/2024_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 10126064.0,
+    "excess_from_operations": 3257690.0,
+    "appropriated_in_budget_cash": 5670149.0,
+    "closing_balance_dec31": 7713605.0
+  },
+  "hope_2025": {
+    "year": 2025,
+    "source_file": "town_hope/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 715273.0,
+    "excess_from_operations": 580055.0,
+    "appropriated_in_budget_cash": 320500.0,
+    "closing_balance_dec31": 974828.0
+  },
+  "medfordlakes_2025": {
+    "year": 2025,
+    "source_file": "town_medford_lakes/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 843680.53,
+    "excess_from_operations": 1059807.34,
+    "appropriated_in_budget_cash": 440000.0,
+    "closing_balance_dec31": 1463487.87
+  },
+  "millville_2024": {
+    "year": 2024,
+    "source_file": "town_millville/2024/2024_Audit_Report.pdf",
+    "source_page": 16,
+    "read_from": "text",
+    "opening_balance_jan1": 5527894.37,
+    "excess_from_operations": 10072452.52,
+    "appropriated_in_budget_cash": 5000000.0,
+    "closing_balance_dec31": 10600346.89
+  },
+  "phillipsburg_2024": {
+    "year": 2024,
+    "source_file": "town_phillipsburg/2024/2024_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 5628091.62,
+    "excess_from_operations": 634364.34,
+    "appropriated_in_budget_cash": 2250000.0,
+    "closing_balance_dec31": 4012455.96
+  },
+  "plainfield_2025": {
+    "year": 2025,
+    "source_file": "town_plainfield/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 10446942.08,
+    "excess_from_operations": 5999688.82,
+    "appropriated_in_budget_cash": 9885000.0,
+    "closing_balance_dec31": 6561630.9
+  },
+  "pohatcong_2024": {
+    "year": 2024,
+    "source_file": "town_pohatcong/2024/2024_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 907440.43,
+    "excess_from_operations": 1937863.66,
+    "appropriated_in_budget_cash": 600500.0,
+    "closing_balance_dec31": 2244804.09
+  },
+  "roseland_2025": {
+    "year": 2025,
+    "source_file": "town_roseland/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 3318936.69,
+    "excess_from_operations": 1060348.26,
+    "appropriated_in_budget_cash": 2900000.0,
+    "closing_balance_dec31": 1479284.95
+  },
+  "southharrison_2025": {
+    "year": 2025,
+    "source_file": "town_south_harrison/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 2359456.82,
+    "excess_from_operations": 638360.15,
+    "appropriated_in_budget_cash": 535000.0,
+    "closing_balance_dec31": 2462816.97
+  },
+  "teaneck_2025": {
+    "year": 2025,
+    "source_file": "town_teaneck/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "text",
+    "opening_balance_jan1": 6663986.82,
+    "excess_from_operations": 5906824.59,
+    "appropriated_in_budget_cash": 6518000.0,
+    "closing_balance_dec31": 6052811.41
+  },
+  "washingtontownshipwarrencounty_2025": {
+    "year": 2025,
+    "source_file": "town_washington_warren/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 2398615.22,
+    "excess_from_operations": 2143428.74,
+    "appropriated_in_budget_cash": 1216500.0,
+    "closing_balance_dec31": 3325543.96
+  },
+  "white_2025": {
+    "year": 2025,
+    "source_file": "town_white/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 2152696.23,
+    "excess_from_operations": 1026553.1,
+    "appropriated_in_budget_cash": 650000.0,
+    "closing_balance_dec31": 2529249.33
+  },
   "secaucus_2025": {
     "year": 2025,
     "source_file": "saved/77/Secaucus - 2025 audit.pdf",

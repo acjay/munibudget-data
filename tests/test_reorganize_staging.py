@@ -2,13 +2,14 @@
 
 import hashlib
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 import reorganize_staging
-from reorganize_staging import describe, read_towns, town_scope
+from reorganize_staging import describe, is_inside_zip, read_only_file, read_towns, town_scope
 
 
 @pytest.fixture(autouse=True)
@@ -184,3 +185,29 @@ def test_a_bot_checked_website_needs_an_earlier_download(tmp_path: Path, monkeyp
     monkeypatch.setattr(reorganize_staging, 'ROOT', tmp_path)
     with pytest.raises(ValueError, match='no earlier download'):
         reorganize_staging.store_new_file('missing.pdf', {'url': BOT_CHECKED_URL, 'sha256': ''}, 'application/pdf')
+
+
+@pytest.mark.parametrize(
+    ('path', 'url', 'expected'),
+    [
+        ('town_clementon/2026/2026_Introduced_Budget.pdf', 'https://example.org/budget_2026.zip', True),
+        ('njdoe_tges/2017_TGES.zip', 'https://example.org/2017_TGES.zip', False),
+        ('town_metuchen/2025/budget.pdf', 'https://example.org/budget.pdf', False),
+    ],
+)
+def test_is_inside_zip(path: str, url: str, expected: bool) -> None:
+    assert is_inside_zip(path, url) is expected
+
+
+def test_read_only_file(tmp_path: Path) -> None:
+    archive = tmp_path / 'budget.zip'
+    with zipfile.ZipFile(archive, 'w') as opened:
+        opened.writestr('budget.pdf', b'the budget')
+
+    assert read_only_file(str(archive)) == b'the budget'
+
+    with zipfile.ZipFile(archive, 'a') as opened:
+        opened.writestr('notes.txt', b'something else')
+
+    with pytest.raises(ValueError, match='2 files'):
+        read_only_file(str(archive))

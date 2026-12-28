@@ -42,6 +42,18 @@
       "gap": "G-65"
     }
   ],
+  "0260": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The township's debt statement for 2025, used here, gives a net debt of $79,216,811.68. Its audit gives $78,522,445.03.",
+      "gap": "G-77"
+    }
+  ],
   "0262": [
     {
       "topic": "income",
@@ -71,6 +83,18 @@
       ],
       "text": "Net debt at the end of 2025 is $13,733,624 in the borough's debt statement, used here, and $13,460,277 in its audit.",
       "gap": "G-70"
+    }
+  ],
+  "0310": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2025
+      ],
+      "text": "The township's debt statement for 2025, used here, gives a net debt of $16,891,081.55. Its audit gives $17,001,097.58.",
+      "gap": "G-77"
     }
   ],
   "0327": [
@@ -822,6 +846,46 @@
       ],
       "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
       "gap": "G-54"
+    }
+  ],
+  "2101": [
+    {
+      "topic": "property_tax",
+      "kind": "missing",
+      "importance": "minor",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "text": "The state's list gives the tax rates of the township's special districts, but not the amounts that they raise.",
+      "gap": "G-60"
+    }
+  ],
+  "2119": [
+    {
+      "topic": "debt",
+      "kind": "sources_disagree",
+      "importance": "minor",
+      "years": [
+        2024
+      ],
+      "text": "The town's debt statement for 2024, used here, gives a net debt of $24,205,390.70. Its audit gives $24,015,701.45, from a revised statement that was not found.",
+      "gap": "G-77"
+    }
+  ],
+  "2122": [
+    {
+      "topic": "property_tax",
+      "kind": "missing",
+      "importance": "minor",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "text": "The state's list gives the tax rate of the township's fire district, but not the amount that it raises.",
+      "gap": "G-60"
     }
   ]
 }

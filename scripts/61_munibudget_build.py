@@ -211,15 +211,17 @@ def sort_revenues(lines: Iterable[BudgetLine]) -> tuple[list[dict], dict[str, fl
 
 
 def is_inside_cap(line: BudgetLine) -> bool | None:
-    """Whether the line counts toward the state's limit on spending. None if the budget does not say."""
+    """Whether the line counts toward the state's limit on spending. None if the budget does not say.
+
+    This is currently only for cross-checking: the checks below compare the lines inside the limit, and those outside
+    it, with the total that the budget prints for each. It changes no amount, category or total. The answer is also
+    kept on each line of the town's file, as `inside_cap`.
+    """
     if line.fcoa and SCHOOL_CODE.match(line.fcoa):
         return False
 
     if line.fcoa == CASH_DEFICIT_OUTSIDE_CAP:
         return False
-
-    if line.fcoa == CASH_DEFICIT_INSIDE_CAP:
-        return True
 
     if line.fcoa == JUDGMENTS:
         is_excluded_operation = OPERATIONS_OUTSIDE_CAP.match(line.section or '') is not None
@@ -227,6 +229,12 @@ def is_inside_cap(line: BudgetLine) -> bool | None:
         return not is_excluded_operation and JUDGMENTS_OUTSIDE_CAP not in line.label
 
     section = (line.section or '').lower()
+
+    # Two towns also give this code to the ordinances that they are paying off, in the section outside the cap (Pohatcong
+    # and Shrewsbury Township).
+    if line.fcoa == CASH_DEFICIT_INSIDE_CAP:
+        return 'excluded' not in section
+
     if 'within' in section or 'statutory' in section:
         return True
 

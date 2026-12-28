@@ -24,19 +24,25 @@ OTHER_TOWN_CODES = (
     '0102',  # Atlantic City
     '0103',  # Brigantine
     '0106',  # Corbin City
+    '0108',  # Egg Harbor Township
+    '0110',  # Folsom
     '0114',  # Linwood
     '0115',  # Longport
     '0116',  # Margate City
+    '0117',  # Mullica
     '0118',  # Northfield
     '0119',  # Pleasantville
     '0120',  # Port Republic
     '0121',  # Somers Point
     '0122',  # Ventnor
+    '0123',  # Weymouth
     '0201',  # Allendale
     '0202',  # Alpine
     '0205',  # Carlstadt
     '0206',  # Cliffside Park
     '0208',  # Cresskill
+    '0211',  # Elmwood Park
+    '0214',  # Emerson
     '0215',  # Englewood
     '0216',  # Englewood Cliffs
     '0219',  # Fort Lee
@@ -52,8 +58,10 @@ OTHER_TOWN_CODES = (
     '0235',  # Midland Park
     '0237',  # Moonachie
     '0240',  # Northvale
+    '0241',  # Norwood
     '0245',  # Palisades Park
     '0246',  # Paramus
+    '0247',  # Park Ridge
     '0248',  # Ramsey
     '0249',  # Ridgefield
     '0251',  # Ridgewood
@@ -63,11 +71,16 @@ OTHER_TOWN_CODES = (
     '0255',  # Rockleigh
     '0256',  # Rutherford
     '0258',  # Saddle River
+    '0260',  # Teaneck
     '0261',  # Tenafly
     '0262',  # Teterboro
     '0263',  # Upper Saddle River
     '0265',  # Wallington
     '0267',  # Westwood
+    '0306',  # Burlington Township
+    '0308',  # Cinnaminson
+    '0309',  # Delanco
+    '0310',  # Delran
     '0312',  # Edgewater Park
     '0313',  # Evesham
     '0314',  # Fieldsboro
@@ -75,6 +88,7 @@ OTHER_TOWN_CODES = (
     '0318',  # Mansfield, in Burlington County
     '0319',  # Maple Shade
     '0320',  # Medford
+    '0321',  # Medford Lakes
     '0322',  # Moorestown
     '0324',  # Mount Laurel
     '0325',  # New Hanover
@@ -93,10 +107,12 @@ OTHER_TOWN_CODES = (
     '0408',  # Camden
     '0409',  # Cherry Hill
     '0410',  # Chesilhurst
+    '0411',  # Clementon
     '0412',  # Collingswood
     '0413',  # Gibbsboro
     '0417',  # Haddonfield
     '0418',  # Haddon Heights
+    '0419',  # Hi-Nella
     '0420',  # Laurel Springs
     '0422',  # Lindenwold
     '0431',  # Somerdale
@@ -122,6 +138,7 @@ OTHER_TOWN_CODES = (
     '0601',  # Bridgeton
     '0602',  # Commercial
     '0604',  # Downe
+    '0610',  # Millville
     '0611',  # Shiloh
     '0614',  # Vineland
     '0702',  # Bloomfield
@@ -133,8 +150,10 @@ OTHER_TOWN_CODES = (
     '0712',  # Millburn
     '0713',  # Montclair
     '0714',  # Newark
+    '0715',  # North Caldwell
     '0716',  # Nutley
     '0717',  # Orange
+    '0718',  # Roseland
     '0719',  # South Orange
     '0720',  # Verona
     '0721',  # West Caldwell
@@ -143,7 +162,9 @@ OTHER_TOWN_CODES = (
     '0803',  # East Greenwich
     '0805',  # Franklin, in Gloucester County
     '0808',  # Harrison Township, in Gloucester County
+    '0812',  # National Park
     '0814',  # Paulsboro
+    '0816',  # South Harrison
     '0818',  # Washington Township, in Gloucester County
     '0821',  # Westville
     '0822',  # Woodbury
@@ -293,10 +314,19 @@ OTHER_TOWN_CODES = (
     '2004',  # Elizabeth
     '2005',  # Fanwood
     '2008',  # Kenilworth
+    '2010',  # Mountainside
     '2011',  # New Providence
+    '2012',  # Plainfield
     '2016',  # Scotch Plains
     '2018',  # Summit
     '2020',  # Westfield
+    '2021',  # Winfield
+    '2101',  # Allamuchy
+    '2111',  # Hope
+    '2119',  # Phillipsburg
+    '2120',  # Pohatcong
+    '2122',  # Washington Township, in Warren County
+    '2123',  # White
 )
 
 # The cities whose usual name includes the word, such as Jersey City. In others it only says what kind of town it is:

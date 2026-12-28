@@ -91,6 +91,27 @@ def read_heading(rows: list[tuple], column: int) -> str:
     return ' / '.join(re.sub(r'\s+', ' ', str(cell)).strip() for cell in cells if cell not in (None, ''))
 
 
+def read_district(row: dict[str, str], kind: str, name: str) -> dict:
+    """One district's levy and tax rate, from its row of tax_levies.csv.
+
+    Allamuchy has a district that charges every property the same fee. The Abstract prints the fee in the column for the
+    rate, so it is given as `flat_fee` instead.
+    """
+    printed = number_or_none(row['rate'])
+    has_flat_fee = 'FLAT FEE' in name.upper()
+
+    return {
+        'name': name,
+        'kind': kind,
+        'levy': number_or_none(row['levy']),
+        'rate_per_100_of_district_ratables': None if has_flat_fee else printed,
+        **({'flat_fee': printed} if has_flat_fee else {}),
+        'district_ratables': number_or_none(row['special_district_ratables']),
+        'source_file': row['source_file'],
+        'source_locator': row['source_locator'],
+    }
+
+
 def read_districts(root: Path) -> dict[tuple[str, int], list[dict]]:
     """The fire districts and other special districts of each town and year."""
     districts = defaultdict(list)
@@ -101,17 +122,7 @@ def read_districts(root: Path) -> dict[tuple[str, int], list[dict]]:
             if kind not in DISTRICT_KINDS:
                 continue
 
-            districts[row['muni_code'], int(row['year'])].append(
-                {
-                    'name': name.strip(),
-                    'kind': kind,
-                    'levy': number_or_none(row['levy']),
-                    'rate_per_100_of_district_ratables': number_or_none(row['rate']),
-                    'district_ratables': number_or_none(row['special_district_ratables']),
-                    'source_file': row['source_file'],
-                    'source_locator': row['source_locator'],
-                }
-            )
+            districts[row['muni_code'], int(row['year'])].append(read_district(row, kind, name.strip()))
 
     return districts
 

@@ -594,6 +594,8 @@ Every county has a file with its taxes, property, population and Census tables. 
 
 - **Documents that a person needs to save:** the websites of Oceanport (1338), Jefferson (1414), Mine Hill (1420), Parsippany-Troy Hills (1429), Elmer (1702), Bound Brook (1804) and Andover Township (1902) refuse scripts, or do not link to the files. None of the seven has a budget, debt or surplus here yet. The files are on the file submission page.
 - **Budgets not found:** East Hanover's (1410) for 2025, Wall's (1352) for 2024, and Rockaway Borough's (1434) and Roselle's (2014) for 2026. Interlaken's (1320) file for 2024 lacks the pages of appropriations, so it is not used.
+- **A budget not read:** Garwood's (2006) for 2024 is a poor scan, which would have to be corrected nearly line by line. Its budgets for 2025 and 2026 are read.
+- **Grants that differ from the spending they fund:** Neptune City (1335) budgets $120,000 for the Safe and Secure Communities Program in 2024 and in 2025, against a grant of $45,150. With its $5,000 of matching funds, that is the whole difference of $79,850.
 - **Budgets found as introduced only.** They are used, because their property tax is the final levy: Mount Arlington's (1426) for 2026 and Lacey's (1512) for 2024.
 - **Debt and surplus not found:** Mount Arlington's debt, and Hopatcong's (1912) surplus.
 - **Debt and surplus for the end of 2024, not 2025:** Morristown's (1424), Rockaway Borough's and Roselle's. Hopatcong's debt is for 2024 too.

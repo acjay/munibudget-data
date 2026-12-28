@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
-from extractions import Kind
 from town_sections.inputs import read_copied
+
+from extractions import Kind
 
 STATEMENTS = read_copied(Kind.DEBT)
 

@@ -117,7 +117,11 @@ Some documents cannot be read by software, so an agent copied their figures by e
 
 `scripts/extractions.py` works with them. `place` finds most places by itself, from the PDF file's text or by reading the page with Tesseract, and lists the figures that are not on the page, or are there more than once. `set` gives those a place. `publish` refuses a file that has a figure without one. `fetch` and `diff` work as for the site's files, so **run `fetch` first in a new clone**.
 
-Figures copied before this are still in `data/manual/`: `debt_statements.json`, `surplus_statements.json` and `copied_budgets/`. The scripts read both. Corrections to misread scans stay in `data/manual/scan_corrections.json`, with their page and line. [Issue 101](https://github.com/acjay/munibudget-data/issues/101) has what is left to do.
+Figures copied before this are still in `data/manual/`: `debt_statements.json`, `surplus_statements.json` and `copied_budgets/`. The scripts read both. [Issue 101](https://github.com/acjay/munibudget-data/issues/101) has what is left to do.
+
+### Corrections to misread scans
+
+Where Tesseract misread part of a scanned budget, the text that the page shows is recorded in the same way, in `data/extractions/<town>_<year>_corrections.json`. Each correction has its page, text that picks out the line, what was read, what is printed, and its place on the page. `python3 -I scripts/scan_corrections.py place <town>_<year>` finds the places, by reading those pages again. It fails if a page is not read as it was when it was corrected. `extractions.py` publishes, fetches and compares these files with the others.
 
 ## Rebuilding the tables and the towns' files (2026-12-26)
 

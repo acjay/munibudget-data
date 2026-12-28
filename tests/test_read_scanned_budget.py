@@ -1,18 +1,13 @@
-"""Tests of 59_read_scanned_budget.py: clearing grid lines, laying out words, and correcting misread figures."""
+"""Tests of scan_reader.py: clearing grid lines, laying out words, and finding text on the page."""
 
-import importlib.util
-import json
 import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-specification = importlib.util.spec_from_file_location('scan_reader', ROOT / 'scripts' / '59_read_scanned_budget.py')
-reader = importlib.util.module_from_spec(specification)
-sys.modules['scan_reader'] = reader
-specification.loader.exec_module(reader)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
+import scan_reader as reader
 
 
 def word(text: str, left: int, right: int, middle: float = 100) -> object:
@@ -51,10 +46,10 @@ def test_amounts_line_up_on_the_right() -> None:
             word('Fire', 300, 360, 200),
             word('25.00', 1990, 2080, 200),
         ]
-    ).split('\n')
+    )
 
-    assert rows[0].startswith(' ' * 19 + 'Police')
-    assert len(rows[0]) == len(rows[1]) == 130
+    assert rows[0].text.startswith(' ' * 19 + 'Police')
+    assert len(rows[0].text) == len(rows[1].text) == 130
 
 
 @pytest.mark.parametrize(
@@ -73,24 +68,30 @@ def test_amounts_line_up_on_the_right() -> None:
     ],
 )
 def test_broken_amounts_are_repaired(read: str, printed: str) -> None:
-    assert reader.lay_out([word(read, 1600, 2080)]).strip() == printed
+    assert reader.lay_out([word(read, 1600, 2080)])[0].text.strip() == printed
 
 
-def test_a_correction_keeps_the_right_edge() -> None:
-    line = 'Fire   25-265      42,891,220.50   12,031,173.98'
-    corrected = reader.correct(line, [{'line': '25-265', 'read': '42,891,220.50', 'printed': '891,220.50'}])
-
-    assert corrected == 'Fire   25-265         891,220.50   12,031,173.98'
+def page_with(words: list, angle: float, drawn_size: tuple[int, int], straight_size: tuple[int, int]) -> object:
+    return reader.PageText(reader.lay_out(words), drawn_size, straight_size, angle)
 
 
-@pytest.mark.parametrize('text', ['nothing here', '25-265 9.00\n25-265 9.00'])
-def test_a_correction_must_match_one_line(text: str) -> None:
-    with pytest.raises(ValueError, match='lines match'):
-        reader.correct(text, [{'line': '25-265', 'read': '9.00', 'printed': '5.00'}])
+def test_text_is_found_on_the_page() -> None:
+    page = page_with([word('Police', 300, 400), word('1,000.00', 1900, 2080)], 0, (4000, 3000), (4000, 3000))
+    start = page.text.index('1,000.00')
+
+    assert page.box_of(0, start, start + 8) == pytest.approx((1900, 85, 2080, 115))
+    assert page.box_of(0, start + 4, start + 8) == pytest.approx((1990, 85, 2080, 115))
 
 
-def test_every_correction_changes_something() -> None:
-    for corrections in json.loads(reader.CORRECTIONS.read_text())['scans'].values():
-        for correction in corrections:
-            assert set(correction) == {'page', 'line', 'read', 'printed'}
-            assert correction['read'] != correction['printed']
+def test_text_that_was_not_read_is_placed_by_its_column() -> None:
+    page = page_with([word('Police', 300, 400)], 0, (4000, 3000), (4000, 3000))
+
+    assert page.box_of(0, 100, 110) == pytest.approx((1600, 85, 1760, 115))
+
+
+def test_text_is_found_on_a_sideways_page() -> None:
+    # Turned a quarter counterclockwise, the right edge of the page as drawn becomes the top.
+    page = page_with([word('Police', 300, 400)], 90, (3000, 4000), (4000, 3000))
+    start = page.text.index('Police')
+
+    assert page.box_of(0, start, start + 6) == pytest.approx((2885, 300, 2915, 400))

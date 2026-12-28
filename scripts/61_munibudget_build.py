@@ -107,7 +107,7 @@ SECTION_TOTAL_LABEL = re.compile(r'\(?[A-Z]\)?\s*(?:Total|Subtotal|Reserve|\()')
 
 # A label that only makes sense with the heading above it.
 GENERIC_LABEL = re.compile(
-    r'Salaries\s*(?:&|and)\s*Wages|Other Expenses(?: \(Including Contingent\))?|Salaries|Wages|Grant|Match',
+    r'Salar(?:ies|y)\s*(?:&|and)\s*Wages|Other Expenses(?: \(Including Contingent\))?|Salaries|Wages|Grant|Match',
     re.IGNORECASE,
 )
 

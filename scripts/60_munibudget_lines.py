@@ -54,7 +54,7 @@ BARE_AMOUNT = re.compile(r'(?<=\d{2}-\d{3})(?P<gap>\s{4,})(?P<whole>\d{4,6})(?=\
 BARE_AMOUNT_BEFORE_DASHES = re.compile(r'(?<=[A-Za-z]{3})(?P<gap>\s{4,})(?P<whole>\d{2,6})(?=\s{2,}-\s{2,}-)')
 
 # A line that names only the kind of expense, under a department's heading.
-EXPENSE_KIND = re.compile(r'(?:Salaries\s*(?:&|and)\s*Wages|Other Expenses?)', re.IGNORECASE)
+EXPENSE_KIND = re.compile(r'(?:Salar(?:ies|y)\s*(?:&|and)\s*Wages|Other Expenses?)', re.IGNORECASE)
 
 # What a scan's leftover marks read as at the end of a label: one or two small letters, a lone S, or punctuation.
 LABEL_MARKS = re.compile(r'(?:\s+(?:[a-z]{1,2}|S|[^\w\s)&]+))+$')

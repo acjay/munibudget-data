@@ -11,13 +11,15 @@
  * - api.ts: the calls to the Worker
  * - sending.ts: what happens when a person sends something
  * - read-document.ts: reads the first pages of a file, for the model
- * - request-view.ts, queue-view.ts, sent-files-view.ts and label-form.ts: the parts of the page
+ * - request-view.ts, queue-view.ts, sent-files-view.ts, preview.ts and label-form.ts: the parts of the page
+ * - questions.ts: which files the person is asked about
  */
 
 import { ApiError, signIn } from './api'
 import { acceptFiles } from './drop-zone'
 import { byId, describeError, make, showMessage } from './elements'
 import { namePlace } from './names'
+import { drawPreview, preparePreview } from './preview'
 import { drawQueue } from './queue-view'
 import { drawRequest } from './request-view'
 import { isSending, sendFiles } from './sending'
@@ -29,6 +31,7 @@ function drawPage(): void {
   byId('request').replaceChildren(...drawRequest(request))
   byId('queue').replaceChildren(...drawQueue(request))
   drawSentFiles()
+  drawPreview()
 }
 
 async function handleSignIn(event: SubmitEvent): Promise<void> {
@@ -47,6 +50,7 @@ async function handleSignIn(event: SubmitEvent): Promise<void> {
 
 function listenForEvents(): void {
   byId('sign-in').addEventListener('submit', handleSignIn)
+  preparePreview()
   acceptFiles(byId('any-files'), (files) => sendFiles(files, null))
 
   // A file dropped outside a zone would otherwise replace this page.

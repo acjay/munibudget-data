@@ -54,6 +54,7 @@ class FileRequest(BaseModel):
     document: str
     link: str
     is_direct_link: bool
+    list_link: str | None = None
     hint: str | None = None
     is_optional: bool = False
     status: Literal['wanted', 'finished', 'unavailable']

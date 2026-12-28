@@ -138,6 +138,7 @@
       "document": "2025 adopted budget",
       "link": "https://portal.laserfiche.com/Portal/DocView.aspx?id=323021&repo=r-5d2b351c",
       "is_direct_link": true,
+      "list_link": "https://www.franklinlakes.org/publicrecords",
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "status": "wanted"
     },
@@ -149,6 +150,7 @@
       "document": "2025 Annual Debt Statement",
       "link": "https://portal.laserfiche.com/Portal/DocView.aspx?id=421432&repo=r-5d2b351c",
       "is_direct_link": true,
+      "list_link": "https://www.franklinlakes.org/publicrecords",
       "status": "wanted"
     },
     {
@@ -159,6 +161,7 @@
       "document": "2025 audit or Annual Financial Statement",
       "link": "https://portal.laserfiche.com/Portal/DocView.aspx?id=434898&repo=r-5d2b351c",
       "is_direct_link": true,
+      "list_link": "https://www.franklinlakes.org/publicrecords",
       "status": "wanted"
     },
     {
@@ -169,6 +172,7 @@
       "document": "2026 adopted budget",
       "link": "https://portal.laserfiche.com/Portal/DocView.aspx?id=434899&repo=r-5d2b351c",
       "is_direct_link": true,
+      "list_link": "https://www.franklinlakes.org/publicrecords",
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "status": "wanted"
     },
@@ -268,6 +272,7 @@
       "document": "2025 adopted budget",
       "link": "https://www.historicflemington.com/government/budgets/2025/1863-2025-adopted-budget/file",
       "is_direct_link": true,
+      "list_link": "https://www.historicflemington.com/government/budgets/2025",
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "status": "wanted"
     },
@@ -341,6 +346,7 @@
       "document": "2026 adopted budget",
       "link": "https://www.hamptonboro.org/government/budgets/2026/555-2026-certified-municipal-budget/file",
       "is_direct_link": true,
+      "list_link": "https://www.hamptonboro.org/government/budgets/2026",
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "status": "wanted"
     },
@@ -958,6 +964,7 @@
       "document": "2025 adopted budget",
       "link": "https://www.mercercounty.org/home/showpublisheddocument/34050/638832628888530000",
       "is_direct_link": true,
+      "list_link": "https://www.mercercounty.org/departments/treasurer-s-office/budget-information",
       "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
       "status": "wanted"
     },
@@ -980,6 +987,7 @@
       "document": "2025 adopted budget",
       "link": "https://www.passaiccountynj.org/home/showpublisheddocument/9619/638787575317900000",
       "is_direct_link": true,
+      "list_link": "https://www.passaiccountynj.org/our-county/budget-finance-information/",
       "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
       "status": "wanted"
     },
@@ -1002,6 +1010,7 @@
       "document": "2025 adopted budget",
       "link": "https://www.warrencountynj.gov/home/showpublisheddocument/13162/639086482017670000",
       "is_direct_link": true,
+      "list_link": "https://www.warrencountynj.gov/government/finance/budget",
       "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
       "status": "wanted"
     },
@@ -1066,9 +1075,9 @@
       "town": "Mercer County",
       "county": "Mercer",
       "document": "2025 annual debt statement",
-      "link": "https://www.mercercounty.org/",
+      "link": "https://www.mercercounty.org/departments/treasurer-s-office/financial-statements-supplemental-data",
       "is_direct_link": false,
-      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that.",
       "status": "wanted"
     },
     {
@@ -1090,7 +1099,8 @@
       "document": "2025 annual debt statement",
       "link": "https://www.passaiccountynj.org/home/showpublisheddocument/10690/639044972516800000",
       "is_direct_link": true,
-      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "list_link": "https://www.passaiccountynj.org/our-county/budget-finance-information/debt-statements",
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that.",
       "status": "wanted"
     },
     {
@@ -1110,9 +1120,9 @@
       "town": "Warren County",
       "county": "Warren",
       "document": "2025 annual debt statement",
-      "link": "https://www.warrencountynj.gov/",
+      "link": "https://www.warrencountynj.gov/government/finance/wc-debt-statements",
       "is_direct_link": false,
-      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that.",
       "status": "wanted"
     },
     {
@@ -1217,6 +1227,7 @@
       "document": "2024 adopted budget",
       "link": "https://portal.laserfiche.com/Portal/DocView.aspx?id=196881&repo=r-5d2b351c",
       "is_direct_link": true,
+      "list_link": "https://www.franklinlakes.org/publicrecords",
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "is_optional": true,
       "status": "wanted"

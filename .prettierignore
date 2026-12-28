@@ -17,3 +17,6 @@ docs/
 # Written by scripts/source_records.py and scripts/tables.py
 sources/
 tables/
+
+# Copied from node_modules when the Worker is built
+r2-gateway/public/submit/vendor/

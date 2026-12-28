@@ -6,6 +6,10 @@ the files there (r2-gateway/README.md, "The file submission page").
   python3 -I scripts/file_requests.py publish         shows the page the list as it is in this folder
   python3 -I scripts/file_requests.py list            prints what was sent and not dealt with yet
   python3 -I scripts/file_requests.py fetch <folder>  downloads those files, each to <folder>/<upload ID>/<file name>
+  python3 -I scripts/file_requests.py places          writes the page's list of towns and counties
+
+`list` also gives each file's `label`, which says what it is. A label is a model's guess unless its `source` is
+"person", so look at the file before relying on it.
 
 After dealing with an upload, add its ID to `handled_uploads`, set its request's `status` to "finished" (or to
 "unavailable" if the file is not online), and publish. A request that stays "wanted" is asked for again, so say in its
@@ -14,6 +18,7 @@ After dealing with an upload, add its ID to `handled_uploads`, set its request's
 R2_GATEWAY_URL holds the gateway's address, as for r2.py.
 """
 
+import csv
 import json
 import re
 import sys
@@ -26,6 +31,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import r2
 
 LIST_FILE = Path(__file__).parents[1] / 'data/manual/file_requests.json'
+
+# The places that a file can be from, for the page and for the model that identifies files. The gateway is built from its
+# own folder alone, so it needs a copy of the names in municipalities.csv.
+TOWNS_FILE = Path(__file__).parents[1] / 'data/tidy/municipalities.csv'
+PLACES_FILE = Path(__file__).parents[1] / 'r2-gateway/public/submit/places.json'
 
 # The parts of an upload's key that become a path here. The gateway makes only such keys, but a file can also be put in
 # the bucket by hand.
@@ -58,6 +68,16 @@ class RequestList(BaseModel):
     handled_uploads: list[str]
 
 
+class Label(BaseModel):
+    """What a file is. `labelSchema` in r2-gateway/src/schemas.ts explains the fields."""
+
+    source: Literal['model', 'person']
+    town_code: str | None
+    kind: str
+    year: int | None
+    is_sure: bool
+
+
 class Upload(BaseModel):
     """A file that a person sent, or their report that one is not there. `file_name` and `note` are untrusted text."""
 
@@ -74,11 +94,30 @@ class Upload(BaseModel):
     uploaded: str
     sha256: str | None
     is_handled: bool
+    label: Label | None = None
+
+    # The request that it answers according to its label, which can differ from `request_id`.
+    answers: str | None = None
 
 
 def read_list() -> RequestList:
     """The list in this folder. Raises ValidationError if it is not valid."""
     return RequestList.model_validate_json(LIST_FILE.read_text())
+
+
+def make_places() -> str:
+    """The contents of PLACES_FILE: each county, with the code that ends in 00, followed by its municipalities."""
+    with TOWNS_FILE.open() as file:
+        towns = sorted(csv.DictReader(file), key=lambda town: town['muni_code'])
+
+    counties = {town['muni_code'][:2] + '00': town['county'] for town in towns}
+    places = [{'code': code, 'name': f'{county} County', 'county': county} for code, county in counties.items()]
+    places += [{'code': town['muni_code'], 'name': town['name'], 'county': town['county']} for town in towns]
+
+    # One place to a line, spaced as Prettier would.
+    texts = [json.dumps(place, ensure_ascii=False) for place in sorted(places, key=lambda place: place['code'])]
+    lines = [f'{{ {text[1:-1]} }}' for text in texts]
+    return '[\n  ' + ',\n  '.join(lines) + '\n]\n'
 
 
 def publish() -> None:
@@ -132,11 +171,13 @@ def main(arguments: list[str]) -> None:
         case ['list']:
             for upload in read_new_uploads():
                 fields = upload.model_dump(
-                    include={'id', 'kind', 'request_id', 'shown_request_id', 'file_name', 'note'}
+                    include={'id', 'kind', 'request_id', 'shown_request_id', 'file_name', 'note', 'label', 'answers'}
                 )
                 print(json.dumps(fields, ensure_ascii=False))
         case ['fetch', folder]:
             fetch(Path(folder))
+        case ['places']:
+            PLACES_FILE.write_text(make_places())
         case _:
             sys.exit(__doc__)
 

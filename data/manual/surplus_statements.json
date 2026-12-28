@@ -473,7 +473,7 @@
     "appropriated_in_budget_cash": 1000000.0,
     "closing_balance_dec31": 993814.19
   },
-  "lebanon_2025": {
+  "lebanontownship_2025": {
     "year": 2025,
     "source_file": "town_lebanon_township/2025/2025_Audit_Report.pdf",
     "source_page": 14,
@@ -823,7 +823,7 @@
     "appropriated_in_budget_cash": 2310000.0,
     "closing_balance_dec31": 2761752.83
   },
-  "raritan_2025": {
+  "raritanborough_2025": {
     "year": 2025,
     "source_file": "town_raritan_borough/2025/2025_Audit_Report.pdf",
     "source_page": 18,

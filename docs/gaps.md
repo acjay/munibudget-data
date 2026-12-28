@@ -543,6 +543,36 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Wrightstown (0340) | 2026 | $9,106.00 | As in 2025 |
 | Chester Township (1407) | 2024, 2025 | $2,456.75 | Not explained |
 
+**G-81 The tenth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-28.
+
+- **Documents in a library that refuses scripts:** Ewing's (1102), Raritan Township's (1021), Lumberton's (0317), Swedesboro's (0817) and Glen Gardner's (1012). None has a budget, debt or surplus here until a person saves the files, which are on the file submission page.
+- **No 2025 budget found:** Bordentown Township's (0304) and Brooklawn's (0407) websites have only the 2026 budget, as introduced. Fairfield's in Essex County (0707) has only 2024's. Those are used instead.
+- **Other budgets not found:** Hightstown's (1104) for 2024, and Allentown's (1302) and Holmdel's (1318) for 2026.
+- **Budgets found as introduced only.** They are used, because their property tax is the final levy: Bordentown Township's, Brooklawn's, Glassboro's (0806) and Hightstown's for 2026, and Riverside's (0330) for 2024.
+- **Debt and surplus not found:** Bordentown Township's, Brooklawn's, Newfield's (0813) and Atlantic Highlands's (1304).
+- **Debt and surplus for the end of 2024, not 2025:** Bellmawr's (0404), Fairfield's, Wenonah's (0819) and Bethlehem's (1002). Eatontown's (1311) surplus is for 2024 too.
+- **Hainesport's (0316) file named as its 2025 Annual Debt Statement** is a supplement from January 2025. Its debt here is from its 2025 audit.
+- **Glassboro's net debt at the end of 2025** is $30,534,600.00 in its Annual Debt Statement, which is used, and $30,609,400.00 in its audit.
+- **Bellmawr's net debt at the end of 2024** is $12,119,604.67 in its audit's table, which is used, and $12,122,914.30 in the sentence about it.
+- **Fairfield's school levy for 2025** is $15,285,929 in the school district's budget and $14,926,728 in the Abstract. Not explained.
+- **Grants that differ from the spending they pay for,** as in G-68. None of these is explained by the form:
+
+| Town | Year | Spending above the grants and matching money listed |
+| --- | --- | ---: |
+| Tabernacle (0335) | 2025 | −$129,577.00 |
+| Glassboro (0806) | 2024 | $1,875.00 |
+| Mantua (0810) | 2024 | $1,250.00 |
+| Newfield (0813) | 2024, 2025 | $500.00 |
+| Wenonah (0819) | 2024 | $1,000.00 |
+| Wenonah (0819) | 2025 | $2,000.00 |
+| Lebanon Borough (1018) | 2025 | $18,400.00 |
+| Lebanon Borough (1018) | 2026 | $10,000.00 |
+| Hopewell Township (1106) | 2024, 2025 | $5,321.00 |
+| Hopewell Township (1106) | 2026 | $18,321.00 |
+| Eatontown (1311) | 2024 | $5,977.50 |
+| Eatontown (1311) | 2025 | $3,700.00 |
+| Holmdel (1318) | 2025 | $5,000.00 |
+
 **G-80 The counties' own budgets and debt.** Written on 2026-12-28.
 
 Every county has a file with its taxes, property, population and Census tables. Eleven have the county's own 2025 budget too: Bergen, Burlington, Camden, Cumberland, Essex, Gloucester, Hudson, Middlesex, Ocean, Salem and Union. Thirteen have the county's debt: those eleven except Camden, and Hunterdon, Monmouth and Sussex ([issue 97](https://github.com/acjay/munibudget-data/issues/97)). The other files have a note for readers that says what is missing.

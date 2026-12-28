@@ -4999,7 +4999,7 @@ TOWN_DOCUMENTS = {
     # Mount Olive
     '1427': TownDocuments(
         budgets={
-            2024: 'town_mount_olive/2024/2024_Adopted_Budget.pdf',
+            2024: Scan('town_mount_olive/2024/2024_Adopted_Budget.pdf'),
             2025: Scan('town_mount_olive/2025/2025_Adopted_Budget.pdf'),
             2026: Introduced(Scan('town_mount_olive/2026/2026_Introduced_Budget.pdf')),
         },

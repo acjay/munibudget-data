@@ -52,7 +52,9 @@ function drawDropZone(request: ShownRequest): HTMLElement {
     make('button', { type: 'button', className: 'choose', textContent: 'Choose a file' }),
     make('input', { type: 'file', multiple: true, hidden: true }),
   ])
-  acceptFiles(zone, (files) => sendFiles(files, request))
+
+  // Several files at once cannot all be the one asked for, so each is matched to the list by what it is instead.
+  acceptFiles(zone, (files) => sendFiles(files, files.length === 1 ? request : null))
 
   return zone
 }

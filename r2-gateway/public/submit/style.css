@@ -226,6 +226,10 @@ aside {
   overflow-wrap: anywhere;
 }
 
+#sent-files :disabled {
+  opacity: 0.5;
+}
+
 #sent-files form {
   display: flex;
   flex-wrap: wrap;

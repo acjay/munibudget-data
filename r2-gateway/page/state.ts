@@ -36,6 +36,25 @@ export function redraw(): void {
   drawPage()
 }
 
+/** How many tasks are under way that can add files to the list, or change what is asked about them. */
+let unsettledCount = 0
+
+/** Whether files are still being sent or looked at. The list can change until then, so its questions have to wait. */
+export function isUnsettled(): boolean {
+  return unsettledCount > 0
+}
+
+/** Runs a task during which the list of files can change, and draws the page again once it is over. */
+export async function whileUnsettled(task: () => Promise<void>): Promise<void> {
+  unsettledCount += 1
+  try {
+    await task()
+  } finally {
+    unsettledCount -= 1
+    drawPage()
+  }
+}
+
 /** How many times the state has been asked for, so that an answer which a newer one has overtaken is dropped. */
 let refreshCount = 0
 

@@ -69,6 +69,11 @@ export async function storeFile({ file, sha256, requestId, shownRequestId }: Out
   return storedFileSchema.parse(await callApi('PUT', `file?${query}`, file)).id
 }
 
+/** The address of a stored file, by its key. The browser opens it if it is a PDF file, and downloads any other. */
+export function fileAddress(key: string): string {
+  return `api/file?${new URLSearchParams({ key })}`
+}
+
 /** Has the model guess what a stored file is. The Worker stores the guess. */
 export async function identifyUpload(uploadId: string, excerpt: Excerpt): Promise<void> {
   await callApi('POST', 'identify', JSON.stringify({ upload_id: uploadId, excerpt }))

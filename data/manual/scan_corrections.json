@@ -8967,6 +8967,18 @@
       },
       {
         "page": 28,
+        "line": "', Other",
+        "read": "', Other",
+        "printed": "Other"
+      },
+      {
+        "page": 28,
+        "line": "as!) =e",
+        "read": "as!) =e",
+        "printed": ""
+      },
+      {
+        "page": 28,
         "line": "(22-196                  83,200.00",
         "read": "(22-196                  83,200.00",
         "printed": "22-196        83,200.00"
@@ -9045,6 +9057,12 @@
       },
       {
         "page": 30,
+        "line": "aher",
+        "read": "aher",
+        "printed": "Other"
+      },
+      {
+        "page": 30,
         "line": "(25-255                  37,100.00",
         "read": "(25-255                  37,100.00",
         "printed": "25-255        37,100.00"
@@ -9099,6 +9117,12 @@
       },
       {
         "page": 32,
+        "line": "21-391",
+        "read": "21-391",
+        "printed": "27-331"
+      },
+      {
+        "page": 32,
         "line": "26-315. 2             370}860.00",
         "read": "26-315. 2             370}860.00",
         "printed": "26-315   2        370,850.00"
@@ -9120,6 +9144,12 @@
         "line": "500.00",
         "read": "500.00",
         "printed": "27-331  500.00"
+      },
+      {
+        "page": 33,
+        "line": "CostsC",
+        "read": "CostsC",
+        "printed": "Costs"
       },
       {
         "page": 33,
@@ -9183,6 +9213,12 @@
       },
       {
         "page": 34,
+        "line": "Expenses<5",
+        "read": "<5",
+        "printed": ""
+      },
+      {
+        "page": 34,
         "line": "22195       1          415,000.00",
         "read": "22195       1          415,000.00",
         "printed": "22-195   1        415,000.00"
@@ -9234,6 +9270,12 @@
         "line": "Salariesand Wages                                                                                                                                                 172,080.00",
         "read": "Salariesand Wages                                                                                                                                                 172,080.00",
         "printed": "Salaries and Wages     42-110 1                                                            177,846.00                                                                       "
+      },
+      {
+        "page": 44,
+        "line": "aoe Se",
+        "read": "aoe Se",
+        "printed": ""
       },
       {
         "page": 44,
@@ -9334,6 +9376,18 @@
     ],
     "town_lakehurst/2024/2024_Adopted_Budget.pdf": [
       {
+        "page": 10,
+        "line": "§Surplus",
+        "read": "08-104",
+        "printed": "08-101"
+      },
+      {
+        "page": 10,
+        "line": "§Surplus",
+        "read": "§Surplus",
+        "printed": "Surplus"
+      },
+      {
         "page": 19,
         "line": "Consentof",
         "read": "Consentof",
@@ -9344,6 +9398,18 @@
         "line": "20-120   1             4 39,500.00",
         "read": "20-120   1             4 39,500.00",
         "printed": "20-120   1        139,500.00"
+      },
+      {
+        "page": 27,
+        "line": "Generai",
+        "read": "Generai",
+        "printed": "General"
+      },
+      {
+        "page": 27,
+        "line": "93.210",
+        "read": "93.210    20            ",
+        "printed": "23-210                           2"
       },
       {
         "page": 29,
@@ -9368,6 +9434,18 @@
         "line": "22-195   1               40,325.00",
         "read": "22-195   1               40,325.00",
         "printed": "22-195   1        10,325.00"
+      },
+      {
+        "page": 44,
+        "line": "Municipal Court",
+        "read": "2               57,020.00",
+        "printed": "42-108     57,020.00"
+      },
+      {
+        "page": 44,
+        "line": "42-406",
+        "read": "42-406",
+        "printed": "42-106"
       },
       {
         "page": 51,
@@ -9567,7 +9645,13 @@
         "page": 40,
         "line": "205,830.00",
         "read": "205,830.00",
-        "printed": "36-475  205,830.00"
+        "printed": ""
+      },
+      {
+        "page": 40,
+        "line": "36-475",
+        "read": "36-475                                          215,082.00",
+        "printed": "36-475                  205,830.00                        "
       },
       {
         "page": 41,
@@ -9669,6 +9753,18 @@
       },
       {
         "page": 25,
+        "line": "niinanands",
+        "read": "niinanands",
+        "printed": ""
+      },
+      {
+        "page": 25,
+        "line": "zene",
+        "read": "zene",
+        "printed": ""
+      },
+      {
+        "page": 25,
         "line": "32,783.00",
         "read": "32,783.00",
         "printed": "20-110  32,783.00"
@@ -9678,6 +9774,24 @@
         "line": "20-110                     4,800.00",
         "read": "20-110                     4,800.00",
         "printed": "20-110        1,800.00"
+      },
+      {
+        "page": 26,
+        "line": "eure",
+        "read": "eure",
+        "printed": ""
+      },
+      {
+        "page": 26,
+        "line": "semen",
+        "read": "semen",
+        "printed": ""
+      },
+      {
+        "page": 26,
+        "line": "inion -",
+        "read": "inion -",
+        "printed": ""
       },
       {
         "page": 26,
@@ -9702,6 +9816,24 @@
         "line": "25-265                   54,560.00",
         "read": "25-265                   54,560.00",
         "printed": "25-265        54,550.00"
+      },
+      {
+        "page": 28,
+        "line": "panes",
+        "read": "panes",
+        "printed": ""
+      },
+      {
+        "page": 28,
+        "line": "ieaster",
+        "read": "ieaster",
+        "printed": ""
+      },
+      {
+        "page": 28,
+        "line": "seneeneeeeee",
+        "read": "seneeneeeeee",
+        "printed": ""
       },
       {
         "page": 28,
@@ -9812,6 +9944,12 @@
         "line": "08-101",
         "read": "08-101            4,080,000.00",
         "printed": "08-101     1,080,000.00"
+      },
+      {
+        "page": 25,
+        "line": "oeeee",
+        "read": "oeeee",
+        "printed": ""
       },
       {
         "page": 27,

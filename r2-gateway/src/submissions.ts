@@ -1,0 +1,288 @@
+/**
+ * The file submission page's API, and the fetch session's side of it.
+ *
+ * A person signs in with a password and sends the files that the fetch session cannot download. Each file is stored in
+ * the staging bucket at incoming/<request ID, or "any">/<upload ID>/<file name>, with its context as metadata. Nothing
+ * here overwrites or deletes an upload. The fetch session publishes the list of files wanted, and says in it which
+ * uploads it has dealt with, so a request's state follows from the list and the uploads and is not stored anywhere.
+ */
+
+import { z } from 'zod'
+import { HttpError, isSameSecret, json } from './http'
+import {
+  type PageState,
+  type RequestList,
+  type Upload,
+  missingReportSchema,
+  requestListSchema,
+  uploadContextSchema,
+  uploadMetadataSchema,
+} from './schemas'
+
+export type SubmissionsEnv = {
+  STAGING: R2Bucket
+  DATA: R2Bucket
+  SUBMIT_PASSWORD?: string
+}
+
+const API = '/submit/api/'
+const UPLOADS = 'incoming/'
+
+/** The folder for files that were not sent for one request. No request can have this ID: see `readList`. */
+const ANY_REQUEST = 'any'
+
+/** The one object that the fetch session can replace. */
+const LIST_KEY = 'file-requests/current.json'
+const MAX_LIST_BYTES = 1_000_000
+
+/** Cloudflare refuses larger requests before they reach the Worker. */
+const MAX_FILE_BYTES = 100_000_000
+
+/** The page can be reached by anyone, so a password that could be guessed is refused. */
+const MIN_PASSWORD_LENGTH = 20
+
+const COOKIE = '__Host-submit'
+const SIGNED_IN_SECONDS = 90 * 24 * 60 * 60
+const SHA256 = /^[0-9a-f]{64}$/
+
+/** Whether a path belongs to the page's API, which has its own sign-in instead of the fetch session's token. */
+export function isSubmissionPath(path: string): boolean {
+  return path.startsWith(API)
+}
+
+/** Answers the page's requests. Throws an HttpError if the person is not signed in or the request is not valid. */
+export async function answerPage(request: Request, env: SubmissionsEnv): Promise<Response> {
+  const password = env.SUBMIT_PASSWORD
+  if (!password || password.length < MIN_PASSWORD_LENGTH) {
+    throw new HttpError(503, `SUBMIT_PASSWORD is not set, or is under ${MIN_PASSWORD_LENGTH} characters`)
+  }
+
+  const url = new URL(request.url)
+
+  // Another site's page could otherwise send files with the person's cookie.
+  if (request.method !== 'GET' && request.headers.get('origin') !== url.origin) {
+    throw new HttpError(403, 'Requests must come from the page itself')
+  }
+
+  const operation = `${request.method} ${url.pathname.slice(API.length)}`
+  if (operation === 'POST sign-in') return signIn(request, password)
+
+  if (!(await isSignedIn(request, password))) throw new HttpError(401, 'Sign in first')
+
+  switch (operation) {
+    case 'GET state':
+      return json(await readPageState(env))
+    case 'PUT file':
+      return storeFile(request, url, env)
+    case 'POST missing':
+      return storeMissingReport(request, env)
+    default:
+      throw new HttpError(404, 'No such operation')
+  }
+}
+
+// --- Signing in ------------------------------------------------------------
+
+async function signIn(request: Request, password: string): Promise<Response> {
+  const given = await parseBody(request, z.object({ password: z.string().max(500) }))
+  if (!(await isSameSecret(given.password, password))) throw new HttpError(401, 'That is not the password')
+
+  const expiry = String(Math.floor(Date.now() / 1000) + SIGNED_IN_SECONDS)
+  const cookie = `${COOKIE}=${expiry}.${await sign(expiry, password)}`
+  return json({ status: 'signed in' }, 200, {
+    'set-cookie': `${cookie}; Path=/; Max-Age=${SIGNED_IN_SECONDS}; Secure; HttpOnly; SameSite=Strict`,
+  })
+}
+
+async function isSignedIn(request: Request, password: string): Promise<boolean> {
+  const cookies = (request.headers.get('cookie') ?? '').split(/;\s*/)
+  const value = cookies.find((cookie) => cookie.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1) ?? ''
+  const [expiry = '', signature = ''] = value.split('.')
+  if (!(await isSameSecret(signature, await sign(expiry, password)))) return false
+
+  return Number(expiry) > Date.now() / 1000
+}
+
+/** Signs a cookie's expiry with the password, so changing the password signs everyone out. */
+async function sign(expiry: string, password: string): Promise<string> {
+  const encoder = new TextEncoder()
+  const algorithm = { name: 'HMAC', hash: 'SHA-256' }
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), algorithm, false, ['sign'])
+  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(`submit:${expiry}`))
+  return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+// --- Files from the page ---------------------------------------------------
+
+async function storeFile(request: Request, url: URL, env: SubmissionsEnv): Promise<Response> {
+  const context = parse(uploadContextSchema, {
+    request_id: url.searchParams.get('request_id') || null,
+    shown_request_id: url.searchParams.get('shown_request_id') || null,
+    file_name: url.searchParams.get('file_name'),
+  })
+  const sha256 = url.searchParams.get('sha256') ?? ''
+  if (!SHA256.test(sha256)) throw new HttpError(400, 'sha256 must be 64 lowercase hex digits')
+
+  const size = Number(request.headers.get('content-length'))
+  if (!request.body || !(size > 0)) throw new HttpError(400, 'The file is empty')
+
+  if (size > MAX_FILE_BYTES) throw new HttpError(413, 'The file is over 100 MB')
+
+  const link = await linkOf(env, context.request_id ?? context.shown_request_id)
+  if (context.request_id && link === undefined) throw new HttpError(404, 'That file is no longer wanted')
+
+  const metadata = {
+    kind: 'file',
+    request_id: context.request_id ?? '',
+    shown_request_id: context.shown_request_id ?? '',
+    file_name: context.file_name,
+    link: link ?? '',
+  }
+  const contentType = request.headers.get('content-type') ?? undefined
+  return store(env, context.request_id, context.file_name, request.body, metadata, { sha256, contentType })
+}
+
+async function storeMissingReport(request: Request, env: SubmissionsEnv): Promise<Response> {
+  const report = await parseBody(request, missingReportSchema)
+  const link = await linkOf(env, report.request_id)
+  if (link === undefined) throw new HttpError(404, 'That file is no longer wanted')
+
+  const metadata = { kind: 'missing', request_id: report.request_id, note: report.note, link }
+  return store(env, report.request_id, 'missing.txt', 'Reported missing', metadata)
+}
+
+/** The link of a request that is still wanted, or undefined. */
+async function linkOf(env: SubmissionsEnv, requestId: string | null): Promise<string | undefined> {
+  const { requests } = await readList(env)
+  return requests.find((request) => request.id === requestId && request.status === 'wanted')?.link
+}
+
+async function store(
+  env: SubmissionsEnv,
+  requestId: string | null,
+  fileName: string,
+  body: ReadableStream | string,
+  metadata: Record<string, string>,
+  { sha256, contentType }: { sha256?: string; contentType?: string } = {},
+): Promise<Response> {
+  const time = new Date().toISOString().replace(/[-:]|\.\d+/g, '')
+  const uploadId = `${time}-${crypto.randomUUID().slice(0, 8)}`
+  const key = `${UPLOADS}${requestId ?? ANY_REQUEST}/${uploadId}/${safeFileName(fileName)}`
+
+  // R2 keeps metadata as HTTP headers, which cannot hold every character.
+  const customMetadata = Object.fromEntries(
+    Object.entries(metadata).map(([name, value]) => [name, encodeURIComponent(value.toWellFormed())]),
+  )
+
+  try {
+    const stored = await env.STAGING.put(key, body, {
+      sha256,
+      onlyIf: new Headers({ 'if-none-match': '*' }),
+      httpMetadata: { contentType: contentType || 'application/octet-stream' },
+      customMetadata,
+    })
+    if (!stored) throw new HttpError(409, 'The file could not be stored. Try again')
+  } catch (error) {
+    if (/sha-?256|checksum/i.test(String(error))) {
+      throw new HttpError(422, 'The file was damaged on the way, so it was not stored. Try again')
+    }
+
+    throw error
+  }
+
+  return json({ status: 'stored', id: uploadId, key }, 201)
+}
+
+/** A file's name with only the characters that are safe in a key and on any disk, keeping its extension. */
+export function safeFileName(fileName: string): string {
+  const safe = fileName
+    .normalize('NFKD')
+    .replace(/[^A-Za-z0-9._ -]+/g, '_')
+    .replace(/^[. ]+|[. ]+$/g, '')
+  return safe.slice(-120).trimStart() || 'file'
+}
+
+// --- The list and the uploads ----------------------------------------------
+
+/** The published list, or an empty one before the first. Throws if what is stored is not a valid list. */
+async function readList(env: SubmissionsEnv): Promise<RequestList> {
+  const object = await env.DATA.get(LIST_KEY)
+  return object ? requestListSchema.parse(await object.json()) : { requests: [], handled_uploads: [] }
+}
+
+/** Every upload, oldest first, with whether the fetch session has dealt with it. */
+async function readUploads(env: SubmissionsEnv, handledUploads: string[]): Promise<Upload[]> {
+  const handled = new Set(handledUploads)
+  const uploads: Upload[] = []
+  let cursor: string | undefined
+
+  do {
+    const page = await env.STAGING.list({ prefix: UPLOADS, cursor, include: ['customMetadata'] })
+    for (const object of page.objects) {
+      const id = object.key.split('/')[2] ?? ''
+      const metadata = Object.entries(object.customMetadata ?? {}).map(([name, value]) => [name, decode(value)])
+      const parsed = uploadMetadataSchema.safeParse(Object.fromEntries(metadata))
+      uploads.push({
+        // A file put here some other way has no metadata. It is still an upload to deal with.
+        ...(parsed.data ?? uploadMetadataSchema.parse({ kind: 'file', file_name: object.key.split('/').at(-1) })),
+        id,
+        key: object.key,
+        size: object.size,
+        uploaded: object.uploaded.toISOString(),
+        sha256: object.checksums.toJSON().sha256 ?? null,
+        is_handled: handled.has(id),
+      })
+    }
+    cursor = page.truncated ? page.cursor : undefined
+  } while (cursor)
+
+  return uploads.sort((first, second) => first.uploaded.localeCompare(second.uploaded))
+}
+
+function decode(value: string): string {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
+/** What the page shows: the files still wanted, and the uploads that the fetch session has not dealt with yet. */
+async function readPageState(env: SubmissionsEnv): Promise<PageState> {
+  const { requests, handled_uploads } = await readList(env)
+  const uploads = await readUploads(env, handled_uploads)
+  return {
+    requests: requests.filter((request) => request.status === 'wanted'),
+    uploads: uploads.filter((upload) => !upload.is_handled),
+  }
+}
+
+/** For the fetch session: the published list, and every upload. */
+export async function readSubmissions(env: SubmissionsEnv): Promise<Response> {
+  const list = await readList(env)
+  return json({ ...list, uploads: await readUploads(env, list.handled_uploads) })
+}
+
+/** For the fetch session: replaces the list. Throws a 400 that names the field if the new one is not valid. */
+export async function publishList(request: Request, env: SubmissionsEnv): Promise<Response> {
+  if (Number(request.headers.get('content-length')) > MAX_LIST_BYTES) throw new HttpError(413, 'The list is too long')
+
+  const list = await parseBody(request, requestListSchema)
+  if (list.requests.some((item) => item.id === ANY_REQUEST)) throw new HttpError(400, `"${ANY_REQUEST}" is reserved`)
+
+  await env.DATA.put(LIST_KEY, JSON.stringify(list), { httpMetadata: { contentType: 'application/json' } })
+  return json({ status: 'published', requests: list.requests.length })
+}
+
+// --- Helpers ---------------------------------------------------------------
+
+async function parseBody<Schema extends z.ZodType>(request: Request, schema: Schema): Promise<z.infer<Schema>> {
+  return parse(schema, await request.json().catch(() => null))
+}
+
+function parse<Schema extends z.ZodType>(schema: Schema, value: unknown): z.infer<Schema> {
+  const parsed = schema.safeParse(value)
+  if (!parsed.success) throw new HttpError(400, z.prettifyError(parsed.error))
+
+  return parsed.data
+}

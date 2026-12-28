@@ -67,6 +67,8 @@ Town documents: `python3 -I scripts/40_tier2_town_docs.py --list <slug>` then `-
 
 `r2-gateway/` is the Cloudflare Worker through which the fetch session reads `munibudget-staging` and adds to `munibudget-data`; `scripts/r2.py` is its client. Rules, requests and deployment: `r2-gateway/README.md`.
 
+**Files that a person has to download** are listed in `data/manual/file_requests.json`, most wanted first. The gateway shows the list at `/submit/`, where a person drops the files, and `scripts/file_requests.py` publishes the list and fetches what was sent.
+
 ## Source records (2026-12-26)
 
 Every original file that a table or a town's JSON file cites is stored in R2 (`munibudget-data`, `files/<sha256>.<ext>`), and has a record in `sources/<publisher>/<series>/<year>/<scope>.json`: what it is, where it came from, and each version held. `scripts/source_records.py` is the schema.

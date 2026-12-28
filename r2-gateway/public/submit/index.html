@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Send budget files – munibudget</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <form id="sign-in" hidden>
+      <h1>Send budget files</h1>
+      <input type="text" name="username" value="munibudget" autocomplete="username" hidden />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <button class="primary">Sign in</button>
+      <p id="sign-in-error" role="alert"></p>
+    </form>
+
+    <div id="app" hidden>
+      <main>
+        <p id="message" role="status"></p>
+        <section id="request"></section>
+      </main>
+
+      <nav id="queue" aria-label="Files wanted"></nav>
+
+      <aside aria-label="Any other files">
+        <div id="any-files" class="drop-zone">
+          <div>
+            <strong>Any other files</strong>
+            <span>Drop anything useful here, for any town. You stay on this request.</span>
+          </div>
+          <button type="button" class="choose">Choose files</button>
+          <input type="file" multiple hidden />
+        </div>
+        <ul id="any-uploads"></ul>
+      </aside>
+    </div>
+  </body>
+</html>

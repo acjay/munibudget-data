@@ -5,12 +5,9 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "types": [],
-    "allowJs": true,
-    "checkJs": true,
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["submit"],
-  "exclude": ["submit/vendor"]
+  "include": ["."]
 }

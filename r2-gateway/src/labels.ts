@@ -7,7 +7,7 @@
 
 import type { DocumentKind, FileRequest, Label, RequestedDocument } from './schemas'
 
-/** A place and what it publishes: a municipality, or a county, whose code ends in 00. */
+/** A place that publishes documents: a municipality, or a county, whose code ends in 00. */
 export type Place = { code: string; name: string; county: string }
 
 /** The kinds of document that each phrase in a request asks for. A request may accept more than one. */

@@ -11,8 +11,8 @@
   // The file submission page. Anyone can load it, but it shows nothing until its reader signs in.
   "assets": { "directory": "./public" },
 
-  // The page reads PDF files with pdf.js, which this copies next to it.
-  "build": { "command": "node scripts/copy-pdfjs.mjs" },
+  // The page's script is written in TypeScript, in page/. This builds it into public/submit/.
+  "build": { "command": "node scripts/build-page.mjs" },
 
   // Workers AI, which guesses what an uploaded file is (src/identify.ts).
   "ai": { "binding": "AI", "remote": true },

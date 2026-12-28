@@ -24,6 +24,7 @@ OTHER_MEMBERS = {
     '1305': '0180',  # Avon-by-the-Sea
     '1343': '3830',  # Sea Bright, in Oceanport's
     '1519': '4220',  # Mantoloking, in Point Pleasant Beach's
+    '1702': '4150',  # Elmer, whose district merged into Pittsgrove's
     '1812': '2170',  # Millstone, in Hillsborough's
     '1817': '3320',  # Rocky Hill, in Montgomery's
     '1903': '1560',  # Branchville, in Frankford's
@@ -44,6 +45,7 @@ DISTRICTS_WITHOUT_SCHOOLS = {
     '0513': ('095700', 'West Wildwood School District'),
     '0813': ('153580', 'Newfield Borough School District'),
     '1301': ('250050', 'Allenhurst School District'),
+    '1320': ('252320', 'Interlaken School District'),
     '1324': ('255645', 'Loch Arbour School District'),
     '1347': ('254840', 'Lake Como School District'),
     '1527': ('294720', 'Seaside Park School District'),

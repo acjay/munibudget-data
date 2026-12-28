@@ -5156,9 +5156,6 @@ TOWN_DOCUMENTS = {
             2025: Scan('town_hopatcong/2025/2025_Adopted_Budget.pdf'),
             2026: Scan('town_hopatcong/2026/2026_Adopted_Budget.pdf'),
         },
-        surplus={
-            2024: 'town_hopatcong/2024/2024_Annual_Financial_Statement.pdf',
-        },
         debt_statements={
             2024: 'town_hopatcong/2024/2024_Annual_Debt_Statement.pdf',
         },

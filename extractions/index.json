@@ -31,6 +31,12 @@
       "jsonSha256": "7a989b0169aaa68cf5175782b9812bffee2c4074b886d196a13ea13d49b0ea8c"
     },
     {
+      "path": "data/extractions/branchburg_2025_surplus.json",
+      "sha256": "ad247b9f60695869e0f3c53ba4b70eb6c681b78511c92737a945baa0307da549",
+      "bytes": 459,
+      "jsonSha256": "4866a3c5bf26163125341e7dd2404e750a00fbf611668b63b830a11cec622933"
+    },
+    {
       "path": "data/extractions/clinton_2025_debt.json",
       "sha256": "339e97f8a51ae93f3568696093dd33a0ae73eabb502471b92cec0aade1ab2deb",
       "bytes": 793,
@@ -61,6 +67,24 @@
       "jsonSha256": "33a710943fe6215ee8067cf0f00fe3f14298699d881970916adb1010c99a8d0d"
     },
     {
+      "path": "data/extractions/fredon_2025_debt.json",
+      "sha256": "d0ceed06a370a4c21e1a65230d8e29fd55698441ab3380265e8c31fa7a6ffc4f",
+      "bytes": 733,
+      "jsonSha256": "feeafd8eee22d41d6188d908522fdfa5f07e5312092e1494155c2d3db6b676a4"
+    },
+    {
+      "path": "data/extractions/fredon_2025_surplus.json",
+      "sha256": "4060d9abfa2045b9187c4a3b6dda41e6f96f3a1c6fe48225e85d824a2350f52c",
+      "bytes": 425,
+      "jsonSha256": "35815e076f8defb153844fe91a25ca3638cd483fb0304f9b317efba2fa943e67"
+    },
+    {
+      "path": "data/extractions/garwood_2025_surplus.json",
+      "sha256": "1684bba57423c92d9d38c2256516c2563008c2e0018a2109aba3e466c6c3c683",
+      "bytes": 438,
+      "jsonSha256": "68c7b7375669205662ace17688e884d9285d58dc3393c9b5f8a638681d5e69eb"
+    },
+    {
       "path": "data/extractions/glassboro_2025_surplus.json",
       "sha256": "5b3df65260ff0093b43985f7fa3f960106c49bd101e7ee0ed457466804e9c579",
       "bytes": 427,
@@ -79,6 +103,36 @@
       "jsonSha256": "2c07072346bb4c973615c706a7f3e04bd11f47236b6413fbfc603790a0ed2cb0"
     },
     {
+      "path": "data/extractions/interlaken_2025_debt.json",
+      "sha256": "e416510a1434fe2311624bde2055d6bb9b0fb818f5327b3e55e702a7b5675a33",
+      "bytes": 599,
+      "jsonSha256": "27385a9b98007fa7862c1659731ddbb672a241e82cc25a37c8ba3edbee61ddb1"
+    },
+    {
+      "path": "data/extractions/interlaken_2025_surplus.json",
+      "sha256": "6a8e47b9b8db8774819260f4ba4a2b2a3ed4ffc44c0138399c1bf08c2ce87b4a",
+      "bytes": 443,
+      "jsonSha256": "6c45a0506f9b0635b215a22349bea968a8836913caa064402a21ac1d5da6a11e"
+    },
+    {
+      "path": "data/extractions/lacey_2025_debt.json",
+      "sha256": "60e9577945232f0322d2da8f5d5193156920c74f63faa2b486544266615ccc1c",
+      "bytes": 672,
+      "jsonSha256": "9f8606cb6462731a56a28666e9315479e4a709d695656ed74c6eeab1085b0508"
+    },
+    {
+      "path": "data/extractions/lacey_2025_surplus.json",
+      "sha256": "ea5f3167aa747bb308be40cda0c4ddb080a6a896bad9eca0a87caae5b63ada49",
+      "bytes": 429,
+      "jsonSha256": "618f2a0346106b0a8d5280a02a0f737aae704df16216cca1e6975f49cba01f97"
+    },
+    {
+      "path": "data/extractions/lakehurst_2025_surplus.json",
+      "sha256": "eb3e7bc6bd81b1aeabb8a1d2bc76b8ae776bd0eb324e7581d6525cae09773b00",
+      "bytes": 428,
+      "jsonSha256": "f2751cf21e8bf73c12a58e1b65f6608fd6e71db853fec6fc8455509f894e29d0"
+    },
+    {
       "path": "data/extractions/lebanonborough_2025_debt.json",
       "sha256": "bdde3b3188996a14379f77f56d9f3f5ed09d0cb129773f0dd52c393bde2a05bd",
       "bytes": 680,
@@ -91,10 +145,40 @@
       "jsonSha256": "3c36e6bb562e69f9ba718368e6d4de650f9a7d1202ec87411890430a3faf45f3"
     },
     {
+      "path": "data/extractions/linden_2025_debt.json",
+      "sha256": "4ce30768e77d637f618370aee4c6d0f119f0e9f2d1de46bfba40170aa9be0894",
+      "bytes": 609,
+      "jsonSha256": "85ee97bf2a4cc6eeaaee61f50f9b49002565b0d3d501b8f60187842a0e0d0ef0"
+    },
+    {
+      "path": "data/extractions/linden_2025_surplus.json",
+      "sha256": "d90f907fd06c35b5b14d0a6a963a2b58d3cbe3dcc6e27aa0a07e702bad2a64e4",
+      "bytes": 436,
+      "jsonSha256": "e517ebfc91a7d347331864243c68fccfd99bc69a686b9e940ffaf3dc79f61e00"
+    },
+    {
       "path": "data/extractions/mantua_2025_surplus.json",
       "sha256": "27d4fdb956b7cc2b4023806c44377b4d4eb64b04f291b3c4492b716603243101",
       "bytes": 423,
       "jsonSha256": "22a10244410b7aab71db315d3ffaff1d9e5c841ec83a0aba3ce5bca9f6c8af03"
+    },
+    {
+      "path": "data/extractions/mountolive_2025_debt.json",
+      "sha256": "6561570775103ff9b7708cdd248041d57261ad52a9a0ada56290b985e35b2377",
+      "bytes": 765,
+      "jsonSha256": "964494d3d53e52d2589877aad304b32a960a660bdb23c8a7edac4afae55a8d99"
+    },
+    {
+      "path": "data/extractions/mountolive_2025_surplus.json",
+      "sha256": "fe474d9d596a746dfedc2750d829771167053fd6897e0e5d166ef7d1718f4753",
+      "bytes": 409,
+      "jsonSha256": "96f4e1639c52c05ddfc71f558c66174f518c5d17a8628c2fa13641954c38a715"
+    },
+    {
+      "path": "data/extractions/neptunecity_2025_surplus.json",
+      "sha256": "7e52c72727852ebed7f09b2ecbd291acd3afa3720af27d89d92683be2a810abb",
+      "bytes": 463,
+      "jsonSha256": "3bf988f11536c1e9c104d379476f4e105750955dd76c58b8bb7668da543f36aa"
     },
     {
       "path": "data/extractions/newmilford_2025_surplus.json",
@@ -151,6 +235,18 @@
       "jsonSha256": "94eed597eb5b2733b0abab19930e4dcaccbad65a1317fb09be2f9e0fc671ead5"
     },
     {
+      "path": "data/extractions/rockawayborough_2024_debt.json",
+      "sha256": "f0131acbb155fa83ac6934d2b2e3d9396bd6d430cf1d49cc3845a8b4230f02dc",
+      "bytes": 848,
+      "jsonSha256": "192ce715471097b9313cf37934f8af1f70482f96274563cbbb9495a9594a3a50"
+    },
+    {
+      "path": "data/extractions/rockawayborough_2024_surplus.json",
+      "sha256": "045482c7bf424280149b1ca0115851b585a02179157363fecb86d6e0d4680862",
+      "bytes": 441,
+      "jsonSha256": "ba85305593b5bddfd1b6ffa63d5709c7d2a7cc49c48f1bb0650b3f21a946963a"
+    },
+    {
       "path": "data/extractions/stratford_2025_debt.json",
       "sha256": "c4f1bff57423b077912164ae7fa6554e6d61f748a6ebd1f259c702eec7b6d443",
       "bytes": 707,
@@ -167,6 +263,42 @@
       "sha256": "a8b7378bc4813b04d2103d71431d34e81f22c0fdc4dee9d608f885e369a87511",
       "bytes": 428,
       "jsonSha256": "d11d3925ac810b3e797f834641389e30ab85de5a3da3eecb93cf350c477b0974"
+    },
+    {
+      "path": "data/extractions/unionbeach_2025_debt.json",
+      "sha256": "8ac1e6ef660b58464aecdfb40b06658c6db930c87bcdb33aa48b03c756186c49",
+      "bytes": 694,
+      "jsonSha256": "2a60010bd02eb1201d4d116b70daea554e04589557ec5749432beb6d3ebc1edb"
+    },
+    {
+      "path": "data/extractions/unionbeach_2025_surplus.json",
+      "sha256": "502febbc7535e9e52cfbdda6a43d49ab11786eebcb9ebfbda2230e411309156c",
+      "bytes": 432,
+      "jsonSha256": "df6bead5b4286516f56b26f0b7dae3aa00a82e3c7280d8639a4ff2a162d6aab4"
+    },
+    {
+      "path": "data/extractions/wall_2025_debt.json",
+      "sha256": "5202c0e41423bfc4b0648f1970e38cfe2d5c65742406a34b0eccffdc45d19257",
+      "bytes": 740,
+      "jsonSha256": "307cd195d2b8512be6f36aee2554f5a1790e9f870f114aeb2916b4f46ff90900"
+    },
+    {
+      "path": "data/extractions/wall_2025_surplus.json",
+      "sha256": "e2a364af458411ee259122941f5770a5c526d45f106539d6dab2c47e9c83d7d6",
+      "bytes": 432,
+      "jsonSha256": "c22c0ec100c1189d2e82cb2a808182b30d2c9ec9e4016e3b55de8e4f75babd1c"
+    },
+    {
+      "path": "data/extractions/wanaque_2025_debt.json",
+      "sha256": "f9d8cd946657865383b4b4083f61b6af5c702e9a1c993450ea4ca9cb8345c62d",
+      "bytes": 881,
+      "jsonSha256": "9c757f39c692f491dafd55d137a971c6e5fc89c0fe5cc261fdf0815332dcae0f"
+    },
+    {
+      "path": "data/extractions/wanaque_2025_surplus.json",
+      "sha256": "2fe4001ba0ea5c091148ca673a79508151252e8a1ed61f6c708696e87c54335d",
+      "bytes": 447,
+      "jsonSha256": "eafbcc5d9ac9ce088b0960df9d1f13c98435821b69b88bdc0c165d15115ab7e4"
     },
     {
       "path": "data/extractions/wenonah_2024_surplus.json",

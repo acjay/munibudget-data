@@ -4578,6 +4578,28 @@
         "printed": "32,591,243"
       }
     ],
+    "town_mountain_lakes/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 20,
+        "line": "10-858",
+        "read": "30,000:00",
+        "printed": "30,000.00"
+      }
+    ],
+    "town_north_wildwood/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 50,
+        "line": "9,620,000.00",
+        "read": "9,620,000.00",
+        "printed": " "
+      },
+      {
+        "page": 50,
+        "line": "44-999",
+        "read": "44-999",
+        "printed": "44-999     2,620,000.00"
+      }
+    ],
     "town_sea_bright/2025/2025_Adopted_Budget.pdf": [
       {
         "page": 37,
@@ -4590,14 +4612,80 @@
         "line": "within  ",
         "read": "34-199                                        5,161,545.00",
         "printed": "34-199     5,435,936.00     5,161,545.00"
+      },
+      {
+        "page": 30,
+        "line": "43-495",
+        "read": "2,900.00  ",
+        "printed": "2,500.00  "
+      },
+      {
+        "page": 40,
+        "line": "23-225",
+        "read": "6,000.00",
+        "printed": "5,000.00"
       }
     ],
-    "town_mountain_lakes/2024/2024_Adopted_Budget.pdf": [
+    "town_east_newark/2025/2025_Adopted_Budget.pdf": [
       {
-        "page": 20,
-        "line": "10-858",
-        "read": "30,000:00",
-        "printed": "30,000.00"
+        "page": 10,
+        "line": "Fees and Permits",
+        "read": "425,000.00",
+        "printed": "125,000.00"
+      },
+      {
+        "page": 40,
+        "line": "Total Deferred",
+        "read": "462,209.73",
+        "printed": " "
+      },
+      {
+        "page": 40,
+        "line": "Municipal within",
+        "read": "34-209",
+        "printed": "34-209     462,209.73"
+      },
+      {
+        "page": 40,
+        "line": "(H-1)",
+        "read": "3,505,575.55",
+        "printed": " "
+      },
+      {
+        "page": 31,
+        "line": "23-210",
+        "read": "4 27,200.00",
+        "printed": "127,200.00"
+      },
+      {
+        "page": 57,
+        "line": "es298,750.00",
+        "read": "306,247.00",
+        "printed": " "
+      },
+      {
+        "page": 57,
+        "line": "42-999",
+        "read": "42-999",
+        "printed": "42-999     306,247.00"
+      },
+      {
+        "page": 57,
+        "line": "187,500.00a",
+        "read": "187,500.00a",
+        "printed": " "
+      },
+      {
+        "page": 57,
+        "line": "50-899",
+        "read": "50-899",
+        "printed": "50-899     187,500.00"
+      },
+      {
+        "page": 56,
+        "line": "50-898",
+        "read": "50-898",
+        "printed": "50-899"
       }
     ],
     "town_sea_bright/2024/2024_Adopted_Budget.pdf": [
@@ -4642,66 +4730,42 @@
         "line": "7,477,198.17",
         "read": "7,477,198.17",
         "printed": " "
-      }
-    ],
-    "town_east_newark/2025/2025_Adopted_Budget.pdf": [
-      {
-        "page": 10,
-        "line": "Fees and Permits",
-        "read": "425,000.00",
-        "printed": "125,000.00"
       },
       {
-        "page": 40,
-        "line": "Total Deferred",
-        "read": "462,209.73",
+        "page": 28,
+        "line": "Salaries and Wages  ",
+        "read": "26-310   1                9,000.00",
+        "printed": "26-310     1     2,000.00"
+      },
+      {
+        "page": 34,
+        "line": "22-196",
+        "read": "13,600.00",
+        "printed": "13,500.00"
+      },
+      {
+        "page": 44,
+        "line": "42-119",
+        "read": "4,500.00",
+        "printed": "1,500.00"
+      },
+      {
+        "page": 46,
+        "line": "ee214,490.00",
+        "read": "214,450.00",
         "printed": " "
       },
       {
-        "page": 40,
-        "line": "Municipal within",
-        "read": "34-209",
-        "printed": "34-209     462,209.73"
-      },
-      {
-        "page": 40,
-        "line": "(H-1)",
-        "read": "3,505,575.55",
-        "printed": " "
-      }
-    ],
-    "town_north_wildwood/2025/2025_Adopted_Budget.pdf": [
-      {
-        "page": 50,
-        "line": "9,620,000.00",
-        "read": "9,620,000.00",
-        "printed": " "
+        "page": 46,
+        "line": "42-999",
+        "read": "42-999",
+        "printed": "42-999     214,450.00"
       },
       {
         "page": 50,
-        "line": "44-999",
-        "read": "44-999",
-        "printed": "44-999     2,620,000.00"
-      }
-    ],
-    "town_asbury_park/2025/2025_Adopted_Budget.pdf": [
-      {
-        "page": 14,
-        "line": "Total Section C",
-        "read": "000,000.00  ",
-        "printed": "1,000,000.00  "
-      },
-      {
-        "page": 22,
-        "line": "08-002",
-        "read": "4,000,000.00",
-        "printed": "1,000,000.00"
-      },
-      {
-        "page": 33,
-        "line": "36-475",
-        "read": "6,047 246",
-        "printed": "6,047,246"
+        "line": "34305",
+        "read": "34305 2",
+        "printed": "34-305 2"
       }
     ],
     "town_allenhurst/2024/2024_Adopted_Budget.pdf": [
@@ -4734,8 +4798,609 @@
         "line": "(H-2",
         "read": "4,790,017.29",
         "printed": " "
+      },
+      {
+        "page": 25,
+        "line": "A Operations",
+        "read": "A Operations",
+        "printed": "(A) Operations"
+      },
+      {
+        "page": 35,
+        "line": "31-430",
+        "read": "20,800.00",
+        "printed": "20,600.00"
+      },
+      {
+        "page": 52,
+        "line": "45-930",
+        "read": "387,036.00",
+        "printed": "387,035.00"
+      },
+      {
+        "page": 49,
+        "line": "Revenues  ",
+        "read": "52.60",
+        "printed": " "
+      },
+      {
+        "page": 56,
+        "line": "487,806.00",
+        "read": "487,806.00",
+        "printed": " "
+      },
+      {
+        "page": 56,
+        "line": "42-999",
+        "read": "42-999",
+        "printed": "42-999     487,806.00"
+      },
+      {
+        "page": 56,
+        "line": "(Ht)",
+        "read": "34-209",
+        "printed": "34-299"
       }
     ],
-    "town_oakland/2025/2025_Adopted_Budget.pdf": []
+    "town_asbury_park/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 14,
+        "line": "Total Section C",
+        "read": "000,000.00  ",
+        "printed": "1,000,000.00  "
+      },
+      {
+        "page": 22,
+        "line": "08-002",
+        "read": "4,000,000.00",
+        "printed": "1,000,000.00"
+      },
+      {
+        "page": 33,
+        "line": "36-475",
+        "read": "6,047 246",
+        "printed": "6,047,246"
+      },
+      {
+        "page": 10,
+        "line": "Totai",
+        "read": "Totai",
+        "printed": "Total"
+      },
+      {
+        "page": 10,
+        "line": "08-114",
+        "read": "+,004,000.00",
+        "printed": "1,004,000.00"
+      },
+      {
+        "page": 22,
+        "line": "1,676,856.57",
+        "read": "1,676,856.57",
+        "printed": " "
+      },
+      {
+        "page": 22,
+        "line": "Government Services-Public",
+        "read": "10-001",
+        "printed": "10-001     1,676,856.57"
+      },
+      {
+        "page": 23,
+        "line": "422,500.00",
+        "read": "a 20   2         422,500.00",
+        "printed": "20-120     2     122,500.00"
+      },
+      {
+        "page": 23,
+        "line": "204 30",
+        "read": "204 30",
+        "printed": "20-130"
+      },
+      {
+        "page": 24,
+        "line": "56,300.00",
+        "read": "56,300.00",
+        "printed": "96,300.00"
+      },
+      {
+        "page": 19,
+        "line": "10-004",
+        "read": "10-004",
+        "printed": "10-001"
+      },
+      {
+        "page": 24,
+        "line": "33,500.00",
+        "read": "33,500.00",
+        "printed": " "
+      },
+      {
+        "page": 24,
+        "line": "20-103                                           31,000",
+        "read": "20-103                                           31,000.00",
+        "printed": "20-103                    33,500.00          31,000.00"
+      },
+      {
+        "page": 49,
+        "line": "Capital Improvements",
+        "read": "44-399",
+        "printed": "44-999"
+      }
+    ],
+    "town_oakland/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 39,
+        "line": "(H-1)",
+        "read": "19,040,197.80",
+        "printed": " "
+      },
+      {
+        "page": 41,
+        "line": "34-300",
+        "read": "4,702,078",
+        "printed": "1,702,078"
+      },
+      {
+        "page": 46,
+        "line": "2,224,957.20",
+        "read": "2,224,957.20",
+        "printed": " "
+      },
+      {
+        "page": 46,
+        "line": "34-305                                        2,470",
+        "read": "34-305",
+        "printed": "34-305     2,224,087.20"
+      },
+      {
+        "page": 52,
+        "line": "4-489",
+        "read": "4-489",
+        "printed": "34-499"
+      },
+      {
+        "page": 53,
+        "line": "34-299",
+        "read": "49,040,197.80",
+        "printed": "19,040,197.80"
+      },
+      {
+        "page": 40,
+        "line": "A Operations",
+        "read": "A Operations",
+        "printed": "(A) Operations -"
+      },
+      {
+        "page": 52,
+        "line": "50-898",
+        "read": "50-898",
+        "printed": "50-899"
+      },
+      {
+        "page": 39,
+        "line": "34-299",
+        "read": "34-299                                                                                        18,444,758.59",
+        "printed": "34-299                         19,040,197.80          18,452,758.59                              18,444,758.59"
+      }
+    ],
+    "town_ho_ho_kus/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 10,
+        "line": "08-105",
+        "read": "31,1 00.00",
+        "printed": "31,100.00"
+      },
+      {
+        "page": 10,
+        "line": "08-135",
+        "read": "63,000.00               63,976",
+        "printed": "63,000.00          63,000.00          63,976"
+      },
+      {
+        "page": 16,
+        "line": "11-108",
+        "read": "51                         48,000.00",
+        "printed": "51,000.00     48,000.00"
+      },
+      {
+        "page": 20,
+        "line": "4,641.07",
+        "read": "4,641.07",
+        "printed": "1,641.07"
+      },
+      {
+        "page": 27,
+        "line": "43-495",
+        "read": "2               4,000.00                 4,000.00",
+        "printed": "2     1,000.00     1,000.00"
+      },
+      {
+        "page": 51,
+        "line": "44-901",
+        "read": "400,000.00",
+        "printed": "100,000.00"
+      }
+    ],
+    "town_fair_lawn/2024/2024_Adopted_Budget.pdf": [
+      {
+        "page": 56,
+        "line": "80,541.72",
+        "read": "12,524,977.00",
+        "printed": " "
+      },
+      {
+        "page": 56,
+        "line": "34-399",
+        "read": "34-399                                     13,159",
+        "printed": "34-399          12,524,977.00          13,159"
+      }
+    ],
+    "town_fair_lawn/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 14,
+        "line": "167)",
+        "read": "3,789,185.00 oa3,789,185.00",
+        "printed": " "
+      },
+      {
+        "page": 26,
+        "line": "407,000.00",
+        "read": "srs",
+        "printed": "Salaries & Wages               20-165 1"
+      },
+      {
+        "page": 26,
+        "line": "407,000.00",
+        "read": "407,000.00",
+        "printed": "107,000.00"
+      },
+      {
+        "page": 26,
+        "line": "416,400",
+        "read": "20-165 1",
+        "printed": " "
+      },
+      {
+        "page": 27,
+        "line": "414,700",
+        "read": "414,700.00",
+        "printed": "114,700.00"
+      },
+      {
+        "page": 28,
+        "line": "25-205",
+        "read": "25-205",
+        "printed": "25-265"
+      },
+      {
+        "page": 29,
+        "line": "236(000",
+        "read": "236(000",
+        "printed": "236,000"
+      },
+      {
+        "page": 34,
+        "line": "22-195",
+        "read": "4,046,000.00",
+        "printed": "1,046,000.00"
+      },
+      {
+        "page": 37,
+        "line": "42,978,094",
+        "read": "42,978,094.00",
+        "printed": " "
+      },
+      {
+        "page": 37,
+        "line": "34-199",
+        "read": "34-199",
+        "printed": "34-199          42,978,094.00"
+      },
+      {
+        "page": 37,
+        "line": "23,793,310",
+        "read": "23,793,310.00",
+        "printed": " "
+      },
+      {
+        "page": 37,
+        "line": "34.201",
+        "read": "34.201",
+        "printed": "34-201"
+      },
+      {
+        "page": 40,
+        "line": "36-471",
+        "read": "4,923,136.00",
+        "printed": "1,923,136.00"
+      },
+      {
+        "page": 40,
+        "line": "(H-1)",
+        "read": "49,664,903.00",
+        "printed": " "
+      },
+      {
+        "page": 41,
+        "line": "1,517,550",
+        "read": "29-300          1,517,550.00",
+        "printed": " "
+      },
+      {
+        "page": 41,
+        "line": "1,463,930",
+        "read": "1                          1,463,930.00",
+        "printed": "29-390 1     1,517,550.00          1,463,930.00"
+      },
+      {
+        "page": 50,
+        "line": "37,651.52",
+        "read": "37,651.52",
+        "printed": " "
+      },
+      {
+        "page": 53,
+        "line": "3,510,000",
+        "read": "eeica                 Principal                                     18820",
+        "printed": "Payment of Bond Principal          45-920"
+      },
+      {
+        "page": 56,
+        "line": "({L)",
+        "read": "({L)",
+        "printed": "(L)"
+      },
+      {
+        "page": 14,
+        "line": "09-202",
+        "read": "09-202                                              3,789,184.79",
+        "printed": "09-202          3,789,185.00          3,789,185.00          3,789,184.79"
+      },
+      {
+        "page": 16,
+        "line": "11-110",
+        "read": "565,000.00",
+        "printed": "555,000.00"
+      },
+      {
+        "page": 40,
+        "line": "34-299",
+        "read": "34-299                              46,757,044.00",
+        "printed": "34-299          49,664,903.00          46,757,044.00"
+      },
+      {
+        "page": 48,
+        "line": "and Private Programs Offset",
+        "read": "and Private Programs Offsetby",
+        "printed": "Public and Private Programs Offset by"
+      }
+    ],
+    "town_washington_burlington/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 19,
+        "line": "25-255",
+        "read": "410,000.00",
+        "printed": "110,000.00"
+      }
+    ],
+    "town_hammonton/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 32,
+        "line": "28-370",
+        "read": "4,500.00",
+        "printed": "1,500.00"
+      },
+      {
+        "page": 26,
+        "line": "13,300.00",
+        "read": "13,300.00",
+        "printed": " "
+      },
+      {
+        "page": 26,
+        "line": "7,300.00",
+        "read": "20-150                                            7,300.00",
+        "printed": "20-150 2          13,300.00          7,300.00"
+      }
+    ],
+    "town_hammonton/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 19,
+        "line": "10-501",
+        "read": "4,392.74",
+        "printed": "1,392.74"
+      },
+      {
+        "page": 32,
+        "line": "30-41",
+        "read": "30-41 1",
+        "printed": "30-411"
+      }
+    ],
+    "town_washington_burlington/2026/2026_Adopted_Budget.pdf": [
+      {
+        "page": 27,
+        "line": "25-255",
+        "read": "4 0,000.00",
+        "printed": "110,000.00"
+      },
+      {
+        "page": 27,
+        "line": "25-260",
+        "read": "95,000:00",
+        "printed": "55,000.00"
+      },
+      {
+        "page": 29,
+        "line": "Telephone",
+        "read": "31 -440                   41,000.00",
+        "printed": "31-440     11,000.00"
+      },
+      {
+        "page": 29,
+        "line": "26-305",
+        "read": "410,000.00",
+        "printed": "110,000.00"
+      },
+      {
+        "page": 45,
+        "line": "42-108",
+        "read": "20,000.00",
+        "printed": "25,000.00"
+      },
+      {
+        "page": 56,
+        "line": "(H-2)",
+        "read": "217,000.00",
+        "printed": " "
+      },
+      {
+        "page": 41,
+        "line": "36-472",
+        "read": "19,000.00",
+        "printed": "15,000.00"
+      },
+      {
+        "page": 27,
+        "line": "23-216",
+        "read": "23-216",
+        "printed": "23-215"
+      },
+      {
+        "page": 26,
+        "line": "27,500.00",
+        "read": "20:130",
+        "printed": "20-130"
+      },
+      {
+        "page": 26,
+        "line": "21,000.00",
+        "read": "                                                                                   22,000.00",
+        "printed": "20-135 2          22,000.00"
+      },
+      {
+        "page": 27,
+        "line": "2,651.91",
+        "read": "ane",
+        "printed": "21-180 2"
+      },
+      {
+        "page": 29,
+        "line": "4,897.47",
+        "read": "34 -430",
+        "printed": "31-430"
+      },
+      {
+        "page": 29,
+        "line": "11,783.62",
+        "read": "31 “447",
+        "printed": "31-447"
+      }
+    ],
+    "town_allenhurst/2025/2025_Introduced_Budget.pdf": [
+      {
+        "page": 24,
+        "line": "15-499",
+        "read": "127,500:00",
+        "printed": "127,500.00"
+      },
+      {
+        "page": 29,
+        "line": "40:13",
+        "read": "400.00",
+        "printed": "100.00"
+      },
+      {
+        "page": 29,
+        "line": "998,650",
+        "read": "998,650.00",
+        "printed": "598,650.00"
+      },
+      {
+        "page": 40,
+        "line": "34-299",
+        "read": "§,782,099.00",
+        "printed": "5,782,099.00"
+      },
+      {
+        "page": 44,
+        "line": "Holmdel",
+        "read": "42-1042              62,360.00",
+        "printed": "42-104 2     52,350.00"
+      },
+      {
+        "page": 44,
+        "line": "40-107",
+        "read": "40-107",
+        "printed": "42-107"
+      },
+      {
+        "page": 51,
+        "line": "(CG)",
+        "read": "(CG)",
+        "printed": "(C)"
+      },
+      {
+        "page": 20,
+        "line": "ANTICIPATED",
+        "read": "REVIENU ES",
+        "printed": "REVENUES"
+      },
+      {
+        "page": 50,
+        "line": "145,061.00",
+        "read": "Wages                                                                                 145,061.00",
+        "printed": "Wages               34-305 1          145,061.00"
+      },
+      {
+        "page": 25,
+        "line": "113,900.00",
+        "read": "25-2402",
+        "printed": "25-240 2"
+      },
+      {
+        "page": 26,
+        "line": "2,990.90",
+        "read": "26-310. 2                                       3,000.00",
+        "printed": "26-310 2               3,000.00               3,000.00"
+      },
+      {
+        "page": 26,
+        "line": "3,000.00 7",
+        "read": "3,000.00",
+        "printed": " "
+      },
+      {
+        "page": 16,
+        "line": "Fire and First Aid",
+        "read": "11-19",
+        "printed": "11-119"
+      },
+      {
+        "page": 18,
+        "line": "H001",
+        "read": "H001",
+        "printed": "11-001"
+      },
+      {
+        "page": 41,
+        "line": "LOSAP",
+        "read": "25.286",
+        "printed": "25-286"
+      },
+      {
+        "page": 48,
+        "line": "Matching",
+        "read": "4-899",
+        "printed": "41-899"
+      },
+      {
+        "page": 48,
+        "line": "Monsanto",
+        "read": "174",
+        "printed": "41-774 2"
+      }
+    ]
   }
 }

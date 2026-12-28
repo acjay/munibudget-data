@@ -4298,7 +4298,7 @@ TOWN_DOCUMENTS = {
     '0242': TownDocuments(
         budgets={
             2024: 'town_oakland/2024/2024_Adopted_Budget.pdf',
-            2025: Scan('town_oakland/2025/2025_Adopted_Budget.pdf', repeated_pages=tuple(range(77, 117))),
+            2025: Scan('town_oakland/2025/2025_Adopted_Budget.pdf', repeated_pages=(34, *range(77, 117))),
             2026: Scan('town_oakland/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
@@ -4311,9 +4311,9 @@ TOWN_DOCUMENTS = {
     # Oradell
     '0244': TownDocuments(
         budgets={
-            2024: Scan('town_oradell/2024/2024_Adopted_Budget.pdf'),
-            2025: Scan('town_oradell/2025/2025_Adopted_Budget.pdf'),
-            2026: Scan('town_oradell/2026/2026_Adopted_Budget.pdf'),
+            2024: CopiedBudget('town_oradell/2024/2024_Adopted_Budget.pdf'),
+            2025: CopiedBudget('town_oradell/2025/2025_Adopted_Budget.pdf'),
+            2026: CopiedBudget('town_oradell/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
             2025: COPIED_BY_EYE,
@@ -4340,8 +4340,8 @@ TOWN_DOCUMENTS = {
     '0264': TownDocuments(
         budgets={
             2024: 'town_waldwick/2024/2024_Adopted_Budget.pdf',
-            2025: Scan('town_waldwick/2025/2025_Adopted_Budget.pdf'),
-            2026: Scan('town_waldwick/2026/2026_Adopted_Budget.pdf'),
+            2025: CopiedBudget('town_waldwick/2025/2025_Adopted_Budget.pdf'),
+            2026: CopiedBudget('town_waldwick/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
             2025: 'town_waldwick/2025/2025_Annual_Financial_Statement.pdf',
@@ -4353,8 +4353,8 @@ TOWN_DOCUMENTS = {
     # Wood Ridge
     '0269': TownDocuments(
         budgets={
-            2024: Scan('town_wood_ridge/2024/2024_Adopted_Budget.pdf', is_reduced=True),
-            2025: Scan('town_wood_ridge/2025/2025_Adopted_Budget.pdf', is_reduced=True),
+            2024: CopiedBudget('town_wood_ridge/2024/2024_Adopted_Budget.pdf'),
+            2025: CopiedBudget('town_wood_ridge/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_wood_ridge/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
@@ -4397,14 +4397,13 @@ TOWN_DOCUMENTS = {
     '0340': TownDocuments(
         budgets={
             2024: 'town_wrightstown/2024/2024_Adopted_Budget.pdf',
-            2025: Scan('town_wrightstown/2025/2025_Adopted_Budget.pdf', is_shaded=True),
+            2025: CopiedBudget('town_wrightstown/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_wrightstown/2026/2026_Adopted_Budget.pdf',
         },
     ),
     # North Wildwood
     '0507': TownDocuments(
         budgets={
-            2024: Scan('town_north_wildwood/2024/2024_Adopted_Budget.pdf', turn=90),
             2025: Scan('town_north_wildwood/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_north_wildwood/2026/2026_Adopted_Budget.pdf',
         },
@@ -4475,7 +4474,7 @@ TOWN_DOCUMENTS = {
     '1303': TownDocuments(
         budgets={
             2025: Scan('town_asbury_park/2025/2025_Adopted_Budget.pdf'),
-            2026: 'town_asbury_park/2026/2026_Adopted_Budget.pdf',
+            2026: Scan('town_asbury_park/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
             2025: COPIED_BY_EYE,

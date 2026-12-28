@@ -1,961 +1,1183 @@
 {
-  "0102": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's debt statement for 2025, used here, gives a net debt of $221,825,000. Its audit gives $214,140,000.",
-      "gap": "G-78"
-    },
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's audit for 2025, used here, gives a surplus of $71,034,204.04 at the end of the year. Its own financial statement gives $78,561,226.22.",
-      "gap": "G-78"
-    }
-  ],
-  "0114": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The debt comes from the city's audit, which says that its figures do not agree with the debt statement that the city filed.",
-      "gap": "G-69"
-    },
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $1,121,781.11 in the city's financial statement, used here, and $1,120,421.11 in its audit.",
-      "gap": "G-69"
-    }
-  ],
-  "0254": [
-    {
-      "topic": "schools",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's record gives $102,627,882 of state aid for schools in 2025, more than the township's whole tax levy. It is left out as a misprint.",
-      "gap": "G-70"
-    }
-  ],
-  "0255": [
-    {
-      "topic": "income",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "The Census gives no median household income here, because the town has too few people.",
-      "gap": "G-65"
-    }
-  ],
-  "0260": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The township's debt statement for 2025, used here, gives a net debt of $79,216,811.68. Its audit gives $78,522,445.03.",
-      "gap": "G-77"
-    }
-  ],
-  "0262": [
-    {
-      "topic": "income",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "The Census gives no median family income here, because the town has too few people.",
-      "gap": "G-65"
-    },
-    {
-      "topic": "debt",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough has no debt. Its statement leaves the percentage of property value blank, and it is recorded as zero here.",
-      "gap": "G-68"
-    }
-  ],
-  "0267": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "Net debt at the end of 2025 is $13,733,624 in the borough's debt statement, used here, and $13,460,277 in its audit.",
-      "gap": "G-70"
-    }
-  ],
-  "0310": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The township's debt statement for 2025, used here, gives a net debt of $16,891,081.55. Its audit gives $17,001,097.58.",
-      "gap": "G-77"
-    }
-  ],
-  "0327": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $6,015,507.97 in the borough's audit, used here, and $6,541,008.17 in its financial statement.",
-      "gap": "G-70"
-    }
-  ],
-  "0402": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "major",
-      "years": [
-        2024,
-        2025,
-        2026
-      ],
-      "text": "No home in the borough is taxed on its own. A mutual housing corporation owns them all, and they are taxed together as apartments, so there is no average tax bill, assessment or sale price.",
-      "gap": "G-65"
-    }
-  ],
-  "0405": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's two school districts raise more from property tax in their budgets than the state's record of tax levies has: $28,551 more for its own district, and $16,925 more for the regional one.",
-      "gap": "G-70"
-    }
-  ],
-  "0410": [
-    {
-      "topic": "schools",
-      "kind": "as_printed",
-      "importance": "minor",
-      "text": "The school district's 2025-26 budget counts 171 students as its own, after none in earlier years, but still pays for no teaching except preschool. It is treated as a district that runs no schools.",
-      "gap": "G-70"
-    }
-  ],
-  "0412": [
-    {
-      "topic": "property_tax",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's lists call three districts here only \"special tax\". The borough's 2025 audit shows that together they are its Special Improvement District.",
-      "gap": "G-61"
-    }
-  ],
-  "0433": [
-    {
-      "topic": "income",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "The Census gives no median household income, median family income or income per person here, because the town has too few people.",
-      "gap": "G-65"
-    },
-    {
-      "topic": "debt",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's audit says that it has no long-term debt, but gives no table of it.",
-      "gap": "G-68"
-    }
-  ],
-  "0503": [
-    {
-      "topic": "income",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "The Census gives no median family income here, because the town has too few people.",
-      "gap": "G-65"
-    }
-  ],
-  "0713": [
-    {
-      "topic": "budget",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The revenue lines of the 2025 budget add up to $779,474.31 less than its printed total. The difference is exactly five grants that its spending pages list and its revenue pages leave out.",
-      "gap": "G-53"
-    }
-  ],
-  "0720": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $6,998,218.96 in the township's audit, used here, and $6,969,291.25 in its financial statement.",
-      "gap": "G-71"
-    },
-    {
-      "topic": "budget",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The 2025 water and sewer budget lists $400,000 of surplus, but its total counts only $375,000.",
-      "gap": "G-71"
-    }
-  ],
-  "0818": [
-    {
-      "topic": "debt",
-      "kind": "substitute",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The debt comes from the township's 2025 audit, which says that the township should file a revised debt statement.",
-      "gap": "G-61"
-    }
-  ],
-  "0901": [
-    {
-      "topic": "budget",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The 2025 budget lists many payments in lieu of taxes by the name of a building or company alone. They are counted under local revenue, so the total for such payments is too low.",
-      "gap": "G-67"
-    },
-    {
-      "topic": "debt",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The 2025 audit prints the debt tables of 2024 and 2025 under each other's headings. The figures used are the ones that its text gives for the end of 2025.",
-      "gap": "G-67"
-    }
-  ],
-  "0902": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The school district's budget raises $1,565,847 from property tax, and the state's record of tax levies has $1,547,705. No reason was found.",
-      "gap": "G-66"
-    }
-  ],
-  "0906": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The school district's budget raises $488,977,070 from property tax, and the state's record of tax levies has $490,803,695. No reason was found.",
-      "gap": "G-66"
-    }
-  ],
-  "0909": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The 2024 audit prints net debt as $57,056,687.76 in two tables, used here, and as $57,876,087.76 in one line.",
-      "gap": "G-73"
-    }
-  ],
-  "0910": [
-    {
-      "topic": "budget",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2026
-      ],
-      "text": "The 2026 budget puts $724,659.10 of the city's own money next to its grants, but spends only $4,742.50 more on grant programs than the grants it lists.",
-      "gap": "G-71"
-    }
-  ],
-  "1103": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "major",
-      "years": [
-        2025
-      ],
-      "text": "The township's debt statement for 2025 gives a net debt of $85,461,571.03, and its audit $139,514,568.03. The statement leaves out a $55 million note for the municipal building, so the audit's figure is used.",
-      "gap": "G-67"
-    }
-  ],
-  "1114": [
-    {
-      "topic": "population",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "Population starts at 2020, because Princeton Borough and Princeton Township were counted separately until they merged in 2013.",
-      "gap": "G-57"
-    }
-  ],
-  "1201": [
-    {
-      "topic": "property_tax",
-      "kind": "as_printed",
-      "importance": "minor",
-      "text": "The levy of a special tax district here is more than its rate raises in most years, maybe because part of it is a fixed charge. The state's lists do not say.",
-      "gap": "G-60"
-    }
-  ],
-  "1202": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The township's 2025 audit prints two figures for net debt: $19,260,376 and $19,612,376. The first is used, because the parts of the debt add up to it.",
-      "gap": "G-52"
-    }
-  ],
-  "1208": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "text": "The spending lines of the school budget, divided by its students, come to 10.9% less than the state's own cost per student. The state may count fewer students, but this was not checked.",
-      "gap": "G-50"
-    }
-  ],
-  "1214": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The school district's budget raises $38,182,400 from property tax, and the state's record of tax levies has $38,632,385. The state's figure is used for the tax bill. The difference equals what the city raises for school debt in its own budget, less what it transfers to the school board.",
-      "gap": "G-48"
-    }
-  ],
-  "1216": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "text": "The spending lines of the school budget, divided by its students, come to 11.6% less than the state's own cost per student. The state may count fewer students, but this was not checked.",
-      "gap": "G-50"
-    }
-  ],
-  "1225": [
-    {
-      "topic": "surplus",
-      "kind": "context",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The township reports its surplus for a fiscal year that ends on June 30, so its opening balance is for July 1, 2024 and its closing one for June 30, 2025."
-    }
-  ],
-  "1303": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The school district's budget raises $32,676,977 from property tax, and the state's record of tax levies has $32,564,722. No reason was found.",
-      "gap": "G-66"
-    }
-  ],
-  "1312": [
-    {
-      "topic": "debt",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The audit prints a property value about ten times what its own percentage was worked out from, so the value is left out.",
-      "gap": "G-71"
-    },
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's share in the school budgets is more than the state's record of tax levies: $3,210 more in the Manalapan-Englishtown district, and $9,266 more in the Freehold Regional one. No reason was found.",
-      "gap": "G-71"
-    }
-  ],
-  "1314": [
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's share in the school budgets is more than the state's record of tax levies: $16,544 more in its own district, and $4,105 more in the regional one. No reason was found.",
-      "gap": "G-71"
-    }
-  ],
-  "1317": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's debt statement for 2025, used here, gives a net debt of $21,129,877.05. Its audit gives $21,125,632.55.",
-      "gap": "G-78"
-    }
-  ],
-  "1321": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's debt statement for 2025, used here, gives a net debt of $15,917,108.67. Its audit gives $15,870,858.67.",
-      "gap": "G-78"
-    }
-  ],
-  "1330": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $1,797,544.65 in the town's audit, used here, and $1,797,551.06 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1345": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $3,007,599.80 in the town's audit, used here, and $3,006,116.49 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1401": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $5,413,253 in the town's audit, used here, and $5,460,406 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1403": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $1,427,895.20 in the town's audit, used here, and $1,426,775.20 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1406": [
-    {
-      "topic": "property_tax",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "text": "The state's lists put a small water district in Chester Township in some years and Chester Borough in others. It is counted under the township here.",
-      "gap": "G-59"
-    }
-  ],
-  "1407": [
-    {
-      "topic": "property_tax",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "text": "The state's lists put a small water district in Chester Township in some years and Chester Borough in others. It is counted under the township here.",
-      "gap": "G-59"
-    }
-  ],
-  "1409": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's debt statement for 2025, used here, gives a net debt of $28,008,535.99. Its audit gives $27,066,822.",
-      "gap": "G-78"
-    }
-  ],
-  "1411": [
-    {
-      "topic": "budget",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The two sides of the 2025 water budget differ by $60, as printed.",
-      "gap": "G-72"
-    },
-    {
-      "topic": "property_tax",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2026
-      ],
-      "text": "The 2026 library tax is $1,965,571.95 in the borough's budget and $1,968,516.11 in the state's record of tax levies.",
-      "gap": "G-72"
-    },
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $5,819,196.71 in the town's audit, used here, and $5,727,994.02 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1415": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $6,296,115 in the town's audit, used here, and $6,272,066 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1422": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $12,821,414.36 in the town's audit, used here, and $12,813,081.04 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1430": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $2,504,520.87 in the town's audit, used here, and $2,511,747.86 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1504": [
-    {
-      "topic": "budget",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The two sides of the 2024 water budget differ by $90, as printed.",
-      "gap": "G-72"
-    }
-  ],
-  "1507": [
-    {
-      "topic": "budget",
-      "kind": "as_printed",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The lines of the 2024 budget add up to $1 less than its printed total. The missing line is an appropriation of $1.",
-      "gap": "G-67"
-    }
-  ],
-  "1518": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $2,897,584.38 in the township's financial statement, used here, and $2,897,884.38 in its audit.",
-      "gap": "G-72"
-    }
-  ],
-  "1520": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $2,061,154.45 in the town's audit, used here, and $2,022,354.72 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1523": [
-    {
-      "topic": "property_tax",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2024,
-        2025,
-        2026
-      ],
-      "text": "The published general tax rate is a little higher than the levies divided by the taxable value: 3.150 against 3.148 in 2025. No reason was found.",
-      "gap": "G-72"
-    }
-  ],
-  "1524": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $5,036,818 in the town's audit, used here, and $3,346,879.63 in its financial statement.",
-      "gap": "G-72"
-    }
-  ],
-  "1601": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The surplus at the end of 2025 is $147,898.57 in the borough's audit, used here, and $152,397.51 in its financial statement.",
-      "gap": "G-76"
-    }
-  ],
-  "1607": [
-    {
-      "topic": "debt",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The audit gives net debt as a percentage of the city's property value, but not that value, so it is blank.",
-      "gap": "G-67"
-    }
-  ],
-  "1609": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's debt statement for 2025, used here, gives a net debt of $12,772,117.38. Its audit gives $12,714,117.38.",
-      "gap": "G-76"
-    }
-  ],
-  "1610": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "Net debt at the end of 2024 is 1.885% of property value in the borough's debt statement, used here, and 1.923% in its audit.",
-      "gap": "G-69"
-    }
-  ],
-  "1612": [
-    {
-      "topic": "surplus",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's audit for 2025, used here, gives a surplus of $5,726,201 at the end of the year. Its own financial statement gives $5,710,201.",
-      "gap": "G-78"
-    }
-  ],
-  "1811": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,216,971.39. Its audit gives $1,742,295.25.",
-      "gap": "G-76"
-    }
-  ],
-  "1911": [
-    {
-      "topic": "population",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2000
-      ],
-      "text": "The state's report of past populations misprints the township's count for 2000 as 3,171. The Census Bureau's own report says 6,171, which is used here.",
-      "gap": "G-76"
-    }
-  ],
-  "1915": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The town's debt statement for 2025, used here, gives a net debt of $14,814,609.00. Its audit gives $15,799,530.00.",
-      "gap": "G-76"
-    }
-  ],
-  "1916": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's debt statement for 2025, used here, gives a net debt of $2,285,460.81. Its audit gives $1,966,248.39.",
-      "gap": "G-76"
-    }
-  ],
-  "1921": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,123,125.00. Its audit gives $862,616.00.",
-      "gap": "G-76"
-    }
-  ],
-  "1922": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The debt comes from the township's audit, which gives a net debt of $30,669,477.60. The township's debt statement gives $30,382,369.00, but does not take off the school debt as the form asks.",
-      "gap": "G-76"
-    }
-  ],
-  "1923": [
-    {
-      "topic": "income",
-      "kind": "missing",
-      "importance": "minor",
-      "text": "The Census gives no median household income, median family income or income per person here, because the town has too few people.",
-      "gap": "G-65"
-    },
-    {
-      "topic": "schools",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The school district's budget raises $28,840 from property tax, and the state's record of tax levies has none.",
-      "gap": "G-66"
-    }
-  ],
-  "2001": [
-    {
-      "topic": "property_tax",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The state's record of the 2024 municipal levy is $50,000 more than the adopted budget raises. The documents do not say why.",
-      "gap": "G-58"
-    }
-  ],
-  "2003": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
-      "gap": "G-54"
-    }
-  ],
-  "2011": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
-      "gap": "G-54"
-    }
-  ],
-  "2016": [
-    {
-      "topic": "budget",
-      "kind": "substitute",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The 2025 budget comes from the workbook that makes the state's form, because the adopted PDF was not found. Its property tax equals the final levy.",
-      "gap": "G-53"
-    }
-  ],
-  "2018": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
-      "gap": "G-54"
-    }
-  ],
-  "2020": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2025
-      ],
-      "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
-      "gap": "G-54"
-    }
-  ],
-  "2101": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2024,
-        2025,
-        2026
-      ],
-      "text": "The state's list gives the tax rates of the township's special districts, but not the amounts that they raise.",
-      "gap": "G-60"
-    }
-  ],
-  "2119": [
-    {
-      "topic": "debt",
-      "kind": "sources_disagree",
-      "importance": "minor",
-      "years": [
-        2024
-      ],
-      "text": "The town's debt statement for 2024, used here, gives a net debt of $24,205,390.70. Its audit gives $24,015,701.45, from a revised statement that was not found.",
-      "gap": "G-77"
-    }
-  ],
-  "2122": [
-    {
-      "topic": "property_tax",
-      "kind": "missing",
-      "importance": "minor",
-      "years": [
-        2024,
-        2025,
-        2026
-      ],
-      "text": "The state's list gives the tax rate of the township's fire district, but not the amount that it raises.",
-      "gap": "G-60"
-    }
-  ]
+  "0102": {
+    "town": "Atlantic City, Atlantic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's debt statement for 2025, used here, gives a net debt of $221,825,000. Its audit gives $214,140,000.",
+        "gap": "G-78"
+      },
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's audit for 2025, used here, gives a surplus of $71,034,204.04 at the end of the year. Its own financial statement gives $78,561,226.22.",
+        "gap": "G-78"
+      }
+    ]
+  },
+  "0114": {
+    "town": "Linwood City, Atlantic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The debt comes from the city's audit, which says that its figures do not agree with the debt statement that the city filed.",
+        "gap": "G-69"
+      },
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $1,121,781.11 in the city's financial statement, used here, and $1,120,421.11 in its audit.",
+        "gap": "G-69"
+      }
+    ]
+  },
+  "0254": {
+    "town": "Rochelle Park Township, Bergen County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's record gives $102,627,882 of state aid for schools in 2025, more than the township's whole tax levy. It is left out as a misprint.",
+        "gap": "G-70"
+      }
+    ]
+  },
+  "0255": {
+    "town": "Rockleigh Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "income",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "The Census gives no median household income here, because the town has too few people.",
+        "gap": "G-65"
+      }
+    ]
+  },
+  "0260": {
+    "town": "Teaneck Township, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The township's debt statement for 2025, used here, gives a net debt of $79,216,811.68. Its audit gives $78,522,445.03.",
+        "gap": "G-77"
+      }
+    ]
+  },
+  "0262": {
+    "town": "Teterboro Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "income",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "The Census gives no median family income here, because the town has too few people.",
+        "gap": "G-65"
+      },
+      {
+        "topic": "debt",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough has no debt. Its statement leaves the percentage of property value blank, and it is recorded as zero here.",
+        "gap": "G-68"
+      }
+    ]
+  },
+  "0267": {
+    "town": "Westwood Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "Net debt at the end of 2025 is $13,733,624 in the borough's debt statement, used here, and $13,460,277 in its audit.",
+        "gap": "G-70"
+      }
+    ]
+  },
+  "0310": {
+    "town": "Delran Township, Burlington County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The township's debt statement for 2025, used here, gives a net debt of $16,891,081.55. Its audit gives $17,001,097.58.",
+        "gap": "G-77"
+      }
+    ]
+  },
+  "0327": {
+    "town": "Palmyra Borough, Burlington County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $6,015,507.97 in the borough's audit, used here, and $6,541,008.17 in its financial statement.",
+        "gap": "G-70"
+      }
+    ]
+  },
+  "0402": {
+    "town": "Audubon Park Borough, Camden County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "major",
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "text": "No home in the borough is taxed on its own. A mutual housing corporation owns them all, and they are taxed together as apartments, so there is no average tax bill, assessment or sale price.",
+        "gap": "G-65"
+      }
+    ]
+  },
+  "0405": {
+    "town": "Berlin Borough, Camden County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's two school districts raise more from property tax in their budgets than the state's record of tax levies has: $28,551 more for its own district, and $16,925 more for the regional one.",
+        "gap": "G-70"
+      }
+    ]
+  },
+  "0410": {
+    "town": "Chesilhurst Borough, Camden County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "as_printed",
+        "importance": "minor",
+        "text": "The school district's 2025-26 budget counts 171 students as its own, after none in earlier years, but still pays for no teaching except preschool. It is treated as a district that runs no schools.",
+        "gap": "G-70"
+      }
+    ]
+  },
+  "0412": {
+    "town": "Collingswood Borough, Camden County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's lists call three districts here only \"special tax\". The borough's 2025 audit shows that together they are its Special Improvement District.",
+        "gap": "G-61"
+      }
+    ]
+  },
+  "0433": {
+    "town": "Tavistock Borough, Camden County",
+    "notes": [
+      {
+        "topic": "income",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "The Census gives no median household income, median family income or income per person here, because the town has too few people.",
+        "gap": "G-65"
+      },
+      {
+        "topic": "debt",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit says that it has no long-term debt, but gives no table of it.",
+        "gap": "G-68"
+      }
+    ]
+  },
+  "0503": {
+    "town": "Cape May Point Borough, Cape May County",
+    "notes": [
+      {
+        "topic": "income",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "The Census gives no median family income here, because the town has too few people.",
+        "gap": "G-65"
+      }
+    ]
+  },
+  "0713": {
+    "town": "Montclair Township, Essex County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The revenue lines of the 2025 budget add up to $779,474.31 less than its printed total. The difference is exactly five grants that its spending pages list and its revenue pages leave out.",
+        "gap": "G-53"
+      }
+    ]
+  },
+  "0720": {
+    "town": "Verona Township, Essex County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $6,998,218.96 in the township's audit, used here, and $6,969,291.25 in its financial statement.",
+        "gap": "G-71"
+      },
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The 2025 water and sewer budget lists $400,000 of surplus, but its total counts only $375,000.",
+        "gap": "G-71"
+      }
+    ]
+  },
+  "0818": {
+    "town": "Washington Township, Gloucester County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "substitute",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The debt comes from the township's 2025 audit, which says that the township should file a revised debt statement.",
+        "gap": "G-61"
+      }
+    ]
+  },
+  "0901": {
+    "town": "Bayonne City, Hudson County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The 2025 budget lists many payments in lieu of taxes by the name of a building or company alone. They are counted under local revenue, so the total for such payments is too low.",
+        "gap": "G-67"
+      },
+      {
+        "topic": "debt",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The 2025 audit prints the debt tables of 2024 and 2025 under each other's headings. The figures used are the ones that its text gives for the end of 2025.",
+        "gap": "G-67"
+      }
+    ]
+  },
+  "0902": {
+    "town": "East Newark Borough, Hudson County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget raises $1,565,847 from property tax, and the state's record of tax levies has $1,547,705. No reason was found.",
+        "gap": "G-66"
+      }
+    ]
+  },
+  "0906": {
+    "town": "Jersey City, Hudson County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget raises $488,977,070 from property tax, and the state's record of tax levies has $490,803,695. No reason was found.",
+        "gap": "G-66"
+      }
+    ]
+  },
+  "0909": {
+    "town": "Secaucus Town, Hudson County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The 2024 audit prints net debt as $57,056,687.76 in two tables, used here, and as $57,876,087.76 in one line.",
+        "gap": "G-73"
+      }
+    ]
+  },
+  "0910": {
+    "town": "Union City, Hudson County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2026
+        ],
+        "text": "The 2026 budget puts $724,659.10 of the city's own money next to its grants, but spends only $4,742.50 more on grant programs than the grants it lists.",
+        "gap": "G-71"
+      }
+    ]
+  },
+  "1103": {
+    "town": "Hamilton Township, Mercer County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "major",
+        "years": [
+          2025
+        ],
+        "text": "The township's debt statement for 2025 gives a net debt of $85,461,571.03, and its audit $139,514,568.03. The statement leaves out a $55 million note for the municipal building, so the audit's figure is used.",
+        "gap": "G-67"
+      }
+    ]
+  },
+  "1114": {
+    "town": "Princeton, Mercer County",
+    "notes": [
+      {
+        "topic": "population",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "Population starts at 2020, because Princeton Borough and Princeton Township were counted separately until they merged in 2013.",
+        "gap": "G-57"
+      }
+    ]
+  },
+  "1201": {
+    "town": "Carteret Borough, Middlesex County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "as_printed",
+        "importance": "minor",
+        "text": "The levy of a special tax district here is more than its rate raises in most years, maybe because part of it is a fixed charge. The state's lists do not say.",
+        "gap": "G-60"
+      }
+    ]
+  },
+  "1202": {
+    "town": "Cranbury Township, Middlesex County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The township's 2025 audit prints two figures for net debt: $19,260,376 and $19,612,376. The first is used, because the parts of the debt add up to it.",
+        "gap": "G-52"
+      }
+    ]
+  },
+  "1208": {
+    "town": "Jamesburg Borough, Middlesex County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "text": "The spending lines of the school budget, divided by its students, come to 10.9% less than the state's own cost per student. The state may count fewer students, but this was not checked.",
+        "gap": "G-50"
+      }
+    ]
+  },
+  "1214": {
+    "town": "New Brunswick City, Middlesex County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget raises $38,182,400 from property tax, and the state's record of tax levies has $38,632,385. The state's figure is used for the tax bill. The difference equals what the city raises for school debt in its own budget, less what it transfers to the school board.",
+        "gap": "G-48"
+      }
+    ]
+  },
+  "1216": {
+    "town": "Perth Amboy City, Middlesex County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "text": "The spending lines of the school budget, divided by its students, come to 11.6% less than the state's own cost per student. The state may count fewer students, but this was not checked.",
+        "gap": "G-50"
+      }
+    ]
+  },
+  "1225": {
+    "town": "Woodbridge Township, Middlesex County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "context",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The township reports its surplus for a fiscal year that ends on June 30, so its opening balance is for July 1, 2024 and its closing one for June 30, 2025."
+      }
+    ]
+  },
+  "1303": {
+    "town": "Asbury Park City, Monmouth County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget raises $32,676,977 from property tax, and the state's record of tax levies has $32,564,722. No reason was found.",
+        "gap": "G-66"
+      }
+    ]
+  },
+  "1312": {
+    "town": "Englishtown Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The audit prints a property value about ten times what its own percentage was worked out from, so the value is left out.",
+        "gap": "G-71"
+      },
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's share in the school budgets is more than the state's record of tax levies: $3,210 more in the Manalapan-Englishtown district, and $9,266 more in the Freehold Regional one. No reason was found.",
+        "gap": "G-71"
+      }
+    ]
+  },
+  "1314": {
+    "town": "Farmingdale Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's share in the school budgets is more than the state's record of tax levies: $16,544 more in its own district, and $4,105 more in the regional one. No reason was found.",
+        "gap": "G-71"
+      }
+    ]
+  },
+  "1317": {
+    "town": "Highlands Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's debt statement for 2025, used here, gives a net debt of $21,129,877.05. Its audit gives $21,125,632.55.",
+        "gap": "G-78"
+      }
+    ]
+  },
+  "1321": {
+    "town": "Keansburg Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's debt statement for 2025, used here, gives a net debt of $15,917,108.67. Its audit gives $15,870,858.67.",
+        "gap": "G-78"
+      }
+    ]
+  },
+  "1330": {
+    "town": "Aberdeen Township, Monmouth County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $1,797,544.65 in the town's audit, used here, and $1,797,551.06 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1345": {
+    "town": "Shrewsbury Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $3,007,599.80 in the town's audit, used here, and $3,006,116.49 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1401": {
+    "town": "Boonton Town, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $5,413,253 in the town's audit, used here, and $5,460,406 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1403": {
+    "town": "Butler Borough, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $1,427,895.20 in the town's audit, used here, and $1,426,775.20 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1406": {
+    "town": "Chester Borough, Morris County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "text": "The state's lists put a small water district in Chester Township in some years and Chester Borough in others. It is counted under the township here.",
+        "gap": "G-59"
+      }
+    ]
+  },
+  "1407": {
+    "town": "Chester Township, Morris County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "text": "The state's lists put a small water district in Chester Township in some years and Chester Borough in others. It is counted under the township here.",
+        "gap": "G-59"
+      }
+    ]
+  },
+  "1409": {
+    "town": "Dover Town, Morris County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's debt statement for 2025, used here, gives a net debt of $28,008,535.99. Its audit gives $27,066,822.",
+        "gap": "G-78"
+      }
+    ]
+  },
+  "1411": {
+    "town": "Florham Park Borough, Morris County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The two sides of the 2025 water budget differ by $60, as printed.",
+        "gap": "G-72"
+      },
+      {
+        "topic": "property_tax",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2026
+        ],
+        "text": "The 2026 library tax is $1,965,571.95 in the borough's budget and $1,968,516.11 in the state's record of tax levies.",
+        "gap": "G-72"
+      },
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $5,819,196.71 in the town's audit, used here, and $5,727,994.02 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1415": {
+    "town": "Kinnelon Borough, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $6,296,115 in the town's audit, used here, and $6,272,066 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1422": {
+    "town": "Morris Township, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $12,821,414.36 in the town's audit, used here, and $12,813,081.04 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1430": {
+    "town": "Long Hill Township, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $2,504,520.87 in the town's audit, used here, and $2,511,747.86 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1504": {
+    "town": "Beachwood Borough, Ocean County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The two sides of the 2024 water budget differ by $90, as printed.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1507": {
+    "town": "Toms River Township, Ocean County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The lines of the 2024 budget add up to $1 less than its printed total. The missing line is an appropriation of $1.",
+        "gap": "G-67"
+      }
+    ]
+  },
+  "1518": {
+    "town": "Manchester Township, Ocean County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $2,897,584.38 in the township's financial statement, used here, and $2,897,884.38 in its audit.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1520": {
+    "town": "Ocean Township, Ocean County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $2,061,154.45 in the town's audit, used here, and $2,022,354.72 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1523": {
+    "town": "Plumsted Township, Ocean County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "text": "The published general tax rate is a little higher than the levies divided by the taxable value: 3.150 against 3.148 in 2025. No reason was found.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1524": {
+    "town": "Point Pleasant Borough, Ocean County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $5,036,818 in the town's audit, used here, and $3,346,879.63 in its financial statement.",
+        "gap": "G-72"
+      }
+    ]
+  },
+  "1601": {
+    "town": "Bloomingdale Borough, Passaic County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The surplus at the end of 2025 is $147,898.57 in the borough's audit, used here, and $152,397.51 in its financial statement.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1607": {
+    "town": "Passaic City, Passaic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The audit gives net debt as a percentage of the city's property value, but not that value, so it is blank.",
+        "gap": "G-67"
+      }
+    ]
+  },
+  "1609": {
+    "town": "Pompton Lakes Borough, Passaic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $12,772,117.38. Its audit gives $12,714,117.38.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1610": {
+    "town": "Prospect Park Borough, Passaic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "Net debt at the end of 2024 is 1.885% of property value in the borough's debt statement, used here, and 1.923% in its audit.",
+        "gap": "G-69"
+      }
+    ]
+  },
+  "1612": {
+    "town": "Totowa Borough, Passaic County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's audit for 2025, used here, gives a surplus of $5,726,201 at the end of the year. Its own financial statement gives $5,710,201.",
+        "gap": "G-78"
+      }
+    ]
+  },
+  "1811": {
+    "town": "Manville Borough, Somerset County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,216,971.39. Its audit gives $1,742,295.25.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1911": {
+    "town": "Hardyston Township, Sussex County",
+    "notes": [
+      {
+        "topic": "population",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2000
+        ],
+        "text": "The state's report of past populations misprints the township's count for 2000 as 3,171. The Census Bureau's own report says 6,171, which is used here.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1915": {
+    "town": "Newton Town, Sussex County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The town's debt statement for 2025, used here, gives a net debt of $14,814,609.00. Its audit gives $15,799,530.00.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1916": {
+    "town": "Ogdensburg Borough, Sussex County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $2,285,460.81. Its audit gives $1,966,248.39.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1921": {
+    "town": "Sussex Borough, Sussex County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $1,123,125.00. Its audit gives $862,616.00.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1922": {
+    "town": "Vernon Township, Sussex County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The debt comes from the township's audit, which gives a net debt of $30,669,477.60. The township's debt statement gives $30,382,369.00, but does not take off the school debt as the form asks.",
+        "gap": "G-76"
+      }
+    ]
+  },
+  "1923": {
+    "town": "Walpack Township, Sussex County",
+    "notes": [
+      {
+        "topic": "income",
+        "kind": "missing",
+        "importance": "minor",
+        "text": "The Census gives no median household income, median family income or income per person here, because the town has too few people.",
+        "gap": "G-65"
+      },
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget raises $28,840 from property tax, and the state's record of tax levies has none.",
+        "gap": "G-66"
+      }
+    ]
+  },
+  "2001": {
+    "town": "Berkeley Heights Township, Union County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The state's record of the 2024 municipal levy is $50,000 more than the adopted budget raises. The documents do not say why.",
+        "gap": "G-58"
+      }
+    ]
+  },
+  "2003": {
+    "town": "Cranford Township, Union County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
+        "gap": "G-54"
+      }
+    ]
+  },
+  "2011": {
+    "town": "New Providence Borough, Union County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
+        "gap": "G-54"
+      }
+    ]
+  },
+  "2016": {
+    "town": "Scotch Plains Township, Union County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "substitute",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The 2025 budget comes from the workbook that makes the state's form, because the adopted PDF was not found. Its property tax equals the final levy.",
+        "gap": "G-53"
+      }
+    ]
+  },
+  "2018": {
+    "town": "Summit City, Union County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
+        "gap": "G-54"
+      }
+    ]
+  },
+  "2020": {
+    "town": "Westfield Town, Union County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The state's record of taxes names a special tax district here only by the town, and does not say what it is for.",
+        "gap": "G-54"
+      }
+    ]
+  },
+  "2101": {
+    "town": "Allamuchy Township, Warren County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "text": "The state's list gives the tax rates of the township's special districts, but not the amounts that they raise.",
+        "gap": "G-60"
+      }
+    ]
+  },
+  "2119": {
+    "town": "Phillipsburg Town, Warren County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The town's debt statement for 2024, used here, gives a net debt of $24,205,390.70. Its audit gives $24,015,701.45, from a revised statement that was not found.",
+        "gap": "G-77"
+      }
+    ]
+  },
+  "2122": {
+    "town": "Washington Township, Warren County",
+    "notes": [
+      {
+        "topic": "property_tax",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "text": "The state's list gives the tax rate of the township's fire district, but not the amount that it raises.",
+        "gap": "G-60"
+      }
+    ]
+  }
 }

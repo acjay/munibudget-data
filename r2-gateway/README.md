@@ -56,7 +56,7 @@ python3 -I scripts/r2.py check
 
 ## The file submission page
 
-`https://munibudget-data.alanjay1.workers.dev/submit/` asks a person for the files that the fetch session cannot download, one at a time, most wanted first. It opens the closest known page in a new window, takes the file by drag and drop, and moves on to the next request. A second zone takes any other files and does not move on.
+`https://munibudget-data.alanjay1.workers.dev/submit/` asks a person for the files that the fetch session cannot download, one at a time, most wanted first. It opens the closest known page in a new tab, takes the file by drag and drop, and moves on to the next request. A second zone takes any other files and does not move on.
 
 - **The list** is `data/manual/file_requests.json` in this repository. `scripts/file_requests.py publish` shows it on the page at once, without a deployment.
 - **An upload** is stored in `munibudget-staging` at `incoming/<request ID, or "any">/<upload ID>/<file name>`. Its metadata says which request it answers, which request was on screen, the original file name and the request's link. Nothing overwrites or deletes an upload. A file can be up to 100 MB, Cloudflare's limit.

@@ -83,6 +83,8 @@ export async function showSignInIfRefused<Answer>(call: Promise<Answer>): Promis
 }
 
 export function showSignIn(): void {
+  // An open dialog would keep the person from reaching the form.
+  ;(byId('preview') as HTMLDialogElement).close()
   byId('app').hidden = true
   byId('sign-in').hidden = false
   byId('password').focus()

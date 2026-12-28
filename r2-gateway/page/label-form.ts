@@ -1,6 +1,7 @@
 /** The form that asks a person what a file is, starting from the best guess. */
 
 import { documentKindSchema, type ShownRequest, type Upload } from '../src/schemas'
+import type { PersonLabel } from './api'
 import { make } from './elements'
 import { KIND_NAMES, namePlace } from './names'
 import { saveLabel } from './sending'
@@ -13,9 +14,15 @@ const USUAL_KIND = 'adopted_budget'
  * Makes the form for an upload.
  *
  * `isDoubtful` says that the model thinks the file is not what it was sent as. The form then says what it was sent as,
- * and has a button to keep it that way.
+ * and has a button to keep it that way. `handleSaved` is told whether the person's answer could be stored.
  */
-export function drawLabelForm(upload: Upload, isDoubtful: boolean): HTMLFormElement {
+export function drawLabelForm(
+  upload: Upload,
+  isDoubtful: boolean,
+  handleSaved: (isSaved: boolean) => void = () => {},
+): HTMLFormElement {
+  const save = (label: PersonLabel): Promise<void> => saveLabel(upload, label).then(handleSaved)
+
   const request = findRequest(upload.request_id)
   const place = drawPlaceField(upload.label?.town_code ?? request?.town_code)
   const year = drawYearField(upload.label?.year)
@@ -29,7 +36,7 @@ export function drawLabelForm(upload: Upload, isDoubtful: boolean): HTMLFormElem
 
   if (isDoubtful && request) {
     form.prepend(make('span', { textContent: `Sent for ${request.town}, ${request.document}. Is it this?` }))
-    form.append(...drawKeepButton(upload, request))
+    form.append(...drawKeepButton(request, save))
   }
 
   form.addEventListener('submit', (event) => {
@@ -42,7 +49,7 @@ export function drawLabelForm(upload: Upload, isDoubtful: boolean): HTMLFormElem
       return
     }
 
-    saveLabel(upload, {
+    save({
       town_code: chosenPlace.code,
       kind: documentKindSchema.parse(kind.value),
       year: Number(year.value),
@@ -91,13 +98,11 @@ function drawKindField({ label }: Upload): HTMLSelectElement {
 }
 
 /** The button to keep a file as what it was sent for. None if the request does not say which kind of document it wants. */
-function drawKeepButton(upload: Upload, { town_code, wanted }: ShownRequest): HTMLButtonElement[] {
+function drawKeepButton({ town_code, wanted }: ShownRequest, save: (label: PersonLabel) => void): HTMLButtonElement[] {
   if (!wanted) return []
 
   const button = make('button', { type: 'button', textContent: 'No, it is what I sent it for' })
-  button.addEventListener('click', () =>
-    saveLabel(upload, { town_code, kind: wanted.kinds[0] ?? 'other', year: wanted.year }),
-  )
+  button.addEventListener('click', () => save({ town_code, kind: wanted.kinds[0] ?? 'other', year: wanted.year }))
 
   return [button]
 }

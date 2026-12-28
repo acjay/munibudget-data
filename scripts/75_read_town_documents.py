@@ -21,9 +21,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from extractions import Kind, extraction_path
 from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, RepeatedPages, Scan, document_name
 from upright_scan import write_upright_copy
+
+from extractions import Kind, extraction_path
 
 SCRIPTS = Path(__file__).resolve().parent
 RAW = Path('data/raw')
@@ -52,11 +53,12 @@ def read_budget(name: str, year: int, budget: str | Scan | RepeatedPages | Copie
         repeated_pages = budget.repeated_pages
         scan = RAW / path
         if budget.upside_down_pages:
-            # The path under data/raw/ stays the end of the copy's, because the reader finds a scan's corrections by it.
             scan = UPRIGHT_COPIES / path
             write_upright_copy(RAW / path, scan, budget.upside_down_pages)
 
-        run('59_read_scanned_budget.py', scan, readable, *turn, *shaded, *reduced)
+        found = extraction_path(name, Kind.CORRECTIONS)
+        corrections = ['--corrections', found] if found else []
+        run('59_read_scanned_budget.py', scan, readable, *turn, *shaded, *reduced, *corrections)
     elif isinstance(budget, RepeatedPages):
         path = budget.path
         readable = RAW / path

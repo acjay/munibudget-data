@@ -16,12 +16,15 @@ from r2 import sha256_of
 from extractions import (
     BBOX_PAGE,
     BBOX_WORD,
+    CONTENTS,
     FOLDER,
     Box,
     Covers,
     Extraction,
     Figure,
     FoundBy,
+    Kind,
+    ScanCorrections,
     Word,
     figures_of,
     find_in_columns,
@@ -29,6 +32,7 @@ from extractions import (
     printed_forms,
     read_index,
     summarize,
+    summarize_corrections,
     words_in_text,
     words_in_tsv,
 )
@@ -55,14 +59,15 @@ def test_the_files_here_are_the_ones_in_the_index() -> None:
 
 
 @pytest.mark.parametrize('path', sorted((ROOT / FOLDER).glob('*.json')), ids=lambda path: path.stem)
-def test_every_stored_figure_has_a_place_in_a_known_document(path: Path) -> None:
-    extraction = Extraction.model_validate_json(path.read_text())
+def test_everything_stored_has_a_place_in_a_known_document(path: Path) -> None:
+    extraction = CONTENTS.validate_json(path.read_text())
     assert path.stem.endswith(f'_{extraction.kind}')
     assert extraction.unplaced() == []
 
     with (ROOT / 'data/raw/manifest.csv').open(newline='') as file:
-        hashes = {row['path']: row['sha256'] for row in csv.DictReader(file)}
-    assert hashes[f'data/raw/{extraction.document}'] == extraction.document_sha256
+        # Some of the paths start at data/raw, and some inside it.
+        hashes = {row['path'].removeprefix('data/raw/'): row['sha256'] for row in csv.DictReader(file)}
+    assert hashes[extraction.document] == extraction.document_sha256
 
 
 # --- Figures
@@ -192,3 +197,13 @@ def test_the_summary_for_a_pull_request() -> None:
     assert '| c_debt | `town/audit.pdf` | 2 figures: 2 without a place |' in summary
     assert '**b_debt** is gone' in summary
     assert '**a_debt**: `percent` 2.726 → 2.8' in summary
+
+
+def test_the_summary_of_corrections() -> None:
+    def scan(*printed: str) -> ScanCorrections:
+        corrections = [{'page': 1, 'line': 'Fire', 'read': 'x', 'printed': text} for text in printed]
+        return ScanCorrections(kind=Kind.CORRECTIONS, document='scan.pdf', corrections=corrections)
+
+    summary = summarize_corrections({'a_2025_corrections': scan('1', '2')}, {'a_2025_corrections': scan('2', '3', '4')})
+
+    assert summary.endswith('- **a_2025**: 2 added, 1 removed')

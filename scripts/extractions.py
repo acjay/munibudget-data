@@ -4,6 +4,8 @@ An extraction is what was copied from one document: a JSON file in data/extracti
 the kind (`Extraction` describes it). The files are stored in R2, and extractions/index.json in git says which version
 of each is current. Older copies, without places, are still in data/manual/.
 
+Corrections to misread scans are kept the same way (`ScanCorrections`). scan_corrections.py finds their places.
+
   python3 -I scripts/extractions.py place <file> [--raw <folder>]    find where each figure is printed
   python3 -I scripts/extractions.py set <file> <figure> <where>      say where one is, if `place` could not
   python3 -I scripts/extractions.py publish [--allow-removals]       store what changed, and update the index
@@ -39,9 +41,9 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, NamedTuple, Self
+from typing import Annotated, Literal, NamedTuple, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, model_validator
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2
@@ -72,6 +74,9 @@ class Kind(StrEnum):
     BUDGET = 'budget'
     DEBT = 'debt'
     SURPLUS = 'surplus'
+
+    # Text of a scanned budget that was misread (`ScanCorrections`). The others are an `Extraction`.
+    CORRECTIONS = 'corrections'
 
 
 class Covers(StrEnum):
@@ -120,12 +125,55 @@ class Place(BaseModel):
     found_by: FoundBy
 
 
+class Correction(BaseModel):
+    """Text of a scan that was misread. The figures of a line that was not read at all are added in the same way."""
+
+    model_config = ConfigDict(extra='forbid')
+
+    # Counting from 1, in the document.
+    page: int = Field(ge=1)
+
+    # Text that picks out the line, as it was read or after the corrections before this one.
+    line: str
+
+    # What was read, and what the page shows.
+    read: Annotated[str, StringConstraints(min_length=1)]
+    printed: str
+
+    # Where it is printed. None until scan_corrections.py has found it.
+    place: Place | None = None
+
+    @model_validator(mode='after')
+    def _check_change(self) -> Self:
+        if self.read == self.printed:
+            raise ValueError(f'nothing is corrected: {self.read}')
+
+        return self
+
+
+class ScanCorrections(BaseModel):
+    """The corrections to one scanned budget, in the order that they are made."""
+
+    model_config = ConfigDict(extra='forbid')
+
+    kind: Literal[Kind.CORRECTIONS]
+
+    # As in `Extraction`. The hash is None until scan_corrections.py has found the places.
+    document: str
+    document_sha256: Sha256 | None = None
+
+    corrections: list[Correction]
+
+    def unplaced(self) -> list[Correction]:
+        return [correction for correction in self.corrections if correction.place is None]
+
+
 class Extraction(BaseModel):
     """What was copied by eye from one document."""
 
     model_config = ConfigDict(extra='forbid')
 
-    kind: Kind
+    kind: Literal[Kind.BUDGET, Kind.DEBT, Kind.SURPLUS]
 
     # The document's path under data/raw/, and its hash, so that the places cannot be taken for another version's.
     document: str
@@ -159,7 +207,12 @@ class Extraction(BaseModel):
 class ExtractionVersion(StoredFile):
     """The current version of one extraction."""
 
-    path: Annotated[str, StringConstraints(pattern=r'^data/extractions/[\w-]+_(?:budget|debt|surplus)\.json$')]
+    path: Annotated[
+        str, StringConstraints(pattern=r'^data/extractions/[\w-]+_(?:budget|debt|surplus|corrections)\.json$')
+    ]
+
+
+CONTENTS = TypeAdapter(Annotated[Extraction | ScanCorrections, Field(discriminator='kind')])
 
 
 class Index(BaseModel):
@@ -372,7 +425,7 @@ def read_words(document: Path, page: int) -> tuple[list[Word], FoundBy]:
 # --- The commands for one file ------------------------------------------------
 
 
-def write(path: Path, extraction: Extraction) -> None:
+def write(path: Path, extraction: Extraction | ScanCorrections) -> None:
     path.write_text(json.dumps(extraction.model_dump(mode='json'), ensure_ascii=False, indent=1) + '\n')
 
 
@@ -475,6 +528,11 @@ def extraction_path(name: str, kind: Kind) -> Path | None:
     return None
 
 
+def read_corrections(path: Path) -> ScanCorrections:
+    """The corrections to one scan, from its file."""
+    return ScanCorrections.model_validate_json(path.read_text())
+
+
 def read_statements(kind: Kind) -> dict[str, dict]:
     """The debt or surplus statements, in the form of those in data/manual/, by name.
 
@@ -506,9 +564,9 @@ def publish(may_remove: bool) -> None:
     """Store the files that differ from the index, then write the index. Raises ValueError if one is not complete."""
     contents = {path.relative_to(ROOT).as_posix(): path.read_bytes() for path in sorted((ROOT / FOLDER).glob('*.json'))}
     for path, content in contents.items():
-        unplaced = Extraction.model_validate_json(content).unplaced()
+        unplaced = CONTENTS.validate_json(content).unplaced()
         if unplaced:
-            raise ValueError(f'{path}: {len(unplaced)} figures have no place, e.g. {unplaced[0].path}')
+            raise ValueError(f'{path}: {len(unplaced)} have no place, e.g. {unplaced[0]}')
 
     current = {version.path: version for version in read_index().files}
     missing = sorted(current.keys() - contents.keys())
@@ -576,13 +634,39 @@ def summarize(old: dict[str, Extraction], new: dict[str, Extraction]) -> str:
     return '\n'.join(lines if len(lines) > 2 else [*lines, 'None.'])
 
 
+def summarize_corrections(old: dict[str, ScanCorrections], new: dict[str, ScanCorrections]) -> str:
+    """Markdown that says how many corrections to each scan differ, for a pull request."""
+    lines = ['## Changes to the corrections of misread scans', '']
+    for path in sorted(old.keys() | new.keys()):
+        before, after = (
+            Counter(
+                (correction.page, correction.line, correction.read, correction.printed)
+                for correction in (files[path].corrections if path in files else [])
+            )
+            for files in (old, new)
+        )
+        added, removed = (after - before).total(), (before - after).total()
+        if added or removed:
+            lines += [f'- **{Path(path).stem.removesuffix("_corrections")}**: {added} added, {removed} removed']
+        elif path not in old or path not in new or old[path] != new[path]:
+            lines += [f'- **{Path(path).stem.removesuffix("_corrections")}**: only its description or places']
+
+    return '\n'.join(lines if len(lines) > 2 else [*lines, 'None.'])
+
+
 def diff(ref: str) -> None:
     git('rev-parse', '--verify', '--quiet', f'{ref}^{{commit}}')
     old, new = (
-        {path: Extraction.model_validate_json(content) for path, content in download_all(index.files).items()}
+        {path: CONTENTS.validate_json(content) for path, content in download_all(index.files).items()}
         for index in (index_at(ref), read_index())
     )
-    print(summarize(old, new))
+    figures, corrections = (
+        [{path: item for path, item in files.items() if isinstance(item, kind)} for files in (old, new)]
+        for kind in (Extraction, ScanCorrections)
+    )
+    print(summarize(*figures))
+    print()
+    print(summarize_corrections(*corrections))
 
 
 def parts(count: int):

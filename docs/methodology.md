@@ -97,13 +97,13 @@ Earlier notes said tesseract was not installed; on 2026-12-23 `/usr/bin/tesserac
 
 Section 2.5 reads only totals. To read every line of a scanned budget:
 
-1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded] [--reduced]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
+1. `python3 -I scripts/59_read_scanned_budget.py <scan.pdf> <out.txt> [--turn 90] [--shaded] [--reduced] [--corrections <file>]` straightens each page, clears its grid lines and lays the text out as `pdftotext -layout` would.
    The text as read is stored, before its corrections, so correcting a figure or running the script again does not read the scan again (`scripts/scan_cache.py`).
 
 2. Scripts 60 and 61 then read `<out.txt>` as they read any other budget.
 3. **Use the budget only if it balances:** its revenue lines, its appropriation lines, and the lines inside and outside the cap must each add up to the totals that it prints.
 4. If the table's cells are shaded grey, add `--shaded`, which clears the shading first (Spotswood's 2025 budget). If the scan is of a page printed smaller than the form, add `--reduced`, which enlarges it first.
-5. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/manual/scan_corrections.json`, with its page, what was read and what is printed. Never change a figure only to make a total work. A comma read as a period, as in 263.680.00, is put back by the script and needs no correction. If the scan has a page twice by mistake, list the second copy in the `Scan`'s `repeated_pages`.
+5. If it does not balance, compare the doubtful cells with the scan by eye. Record each misread one in `data/extractions/<town>_<year>_corrections.json`, with its page, what was read and what is printed, then run `scripts/scan_corrections.py place` to find where it is on the page. Never change a figure only to make a total work. A comma read as a period, as in 263.680.00, is put back by the script and needs no correction. If the scan has a page twice by mistake, list the second copy in the `Scan`'s `repeated_pages`.
 6. If too much is misread to correct, but a person can read the scan, copy its lines by eye into `data/extractions/<town>_<year>_budget.json`, with their places (`scripts/extractions.py`; `scripts/copied_budget.py` describes the lines), and list the budget as a `CopiedBudget` in `scripts/town_documents.py`. Copy every printed total too, so that the same checks are made.
 
 A balanced total does not rule out two misread lines that cancel out, or a misread label.

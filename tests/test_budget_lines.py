@@ -157,6 +157,12 @@ def test_appropriation_categories(changes: dict, category: str) -> None:
     assert categorize_appropriation(make_line(**changes)).category == category
 
 
+@pytest.mark.parametrize('salaries', ['Salaries and Wages', 'Salaries & Wages', 'Salary and Wages', 'Salary & Wages'])
+def test_salaries_take_the_name_of_their_department(salaries: str) -> None:
+    appropriation = builder.describe_appropriation(make_line(fcoa=None, label=salaries, parent='Police'))
+    assert (appropriation['category'], appropriation['label_in_source']) == ('police', f'Police - {salaries}')
+
+
 @pytest.mark.parametrize(
     ('code', 'section', 'label', 'category'),
     [

@@ -1,6 +1,12 @@
 {
   "files": [
     {
+      "path": "data/extractions/bergencounty_2025_debt.json",
+      "sha256": "8af35eb6765e52d27a241d34db5bcca8f19e7509c03304cbf7f99b9e82797bce",
+      "bytes": 597,
+      "jsonSha256": "7f904fae7b221ea2f10b81d323d63356095809443e2eaca1ac84b455704f167b"
+    },
+    {
       "path": "data/extractions/newmilford_2025_surplus.json",
       "sha256": "8ee7a3e37f655e2ea46fcf2bac35234a98024aee5e46a225935bb1cce849e171",
       "bytes": 443,

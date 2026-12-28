@@ -69,8 +69,9 @@ def test_property_classes_are_added_over_the_towns() -> None:
     ('budget', 'aid', 'topics'),
     [
         ({}, 0, ['budget', 'debt']),
-        ({'budget_revenues': {}, 'debt': {}}, 0, []),
-        ({'budget_revenues': {}, 'debt': {}}, 5.0, ['property_tax']),
+        ({'budget_revenues': {}, 'debt': {'year': 2025}}, 0, []),
+        ({'budget_revenues': {}, 'debt': {'year': 2025}}, 5.0, ['property_tax']),
+        ({'budget_revenues': {}, 'debt': {'year': 2023, 'as_of': 'December 31, 2023'}}, 0, ['debt']),
     ],
 )
 def test_notes_say_what_is_missing(budget: dict, aid: float, topics: list[str]) -> None:

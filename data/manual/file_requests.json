@@ -578,8 +578,8 @@
       "town": "Passaic County",
       "county": "Passaic",
       "document": "2025 annual debt statement",
-      "link": "https://www.passaiccountynj.org/",
-      "is_direct_link": false,
+      "link": "https://www.passaiccountynj.org/home/showpublisheddocument/10690/639044972516800000",
+      "is_direct_link": true,
       "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
       "status": "wanted"
     },
@@ -604,6 +604,40 @@
       "is_direct_link": false,
       "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
       "status": "wanted"
+    },
+    {
+      "id": "camden-county-2025-annual-debt-statement",
+      "town_code": "0400",
+      "town": "Camden County",
+      "county": "Camden",
+      "document": "2025 annual debt statement",
+      "link": "https://www.camdencounty.com/",
+      "is_direct_link": false,
+      "hint": "Annual Debt Statement for the year ending December 31, 2025. The 2025 audit also works.",
+      "status": "wanted"
+    },
+    {
+      "id": "cape-may-county-2025-annual-debt-statement",
+      "town_code": "0500",
+      "town": "Cape May County",
+      "county": "Cape May",
+      "document": "2025 annual debt statement",
+      "link": "https://capemaycountynj.gov/Archive.aspx",
+      "is_direct_link": false,
+      "hint": "Annual Debt Statement for the year ending December 31, 2025. The 2025 audit also works.",
+      "status": "wanted"
+    },
+    {
+      "id": "essex-county-2025-annual-debt-statement",
+      "town_code": "0700",
+      "town": "Essex County",
+      "county": "Essex",
+      "document": "2025 annual debt statement",
+      "link": "https://essexcountynj.org/treasurer/",
+      "is_direct_link": false,
+      "hint": "Annual Debt Statement for the year ending December 31, 2025. The page had none after 2023 on December 28.",
+      "status": "wanted",
+      "is_optional": true
     },
     {
       "id": "park-ridge-2024-adopted-budget",

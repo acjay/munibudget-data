@@ -2,14 +2,13 @@
 
   python3 -I scripts/73_county_budgets.py
 
-It reads the budgets, in the state's form, and the Annual Debt Statements that county_documents.py lists, and
-77_county_files.py puts them in the counties' files. county_budget_form.py reads the form. The script stops if a budget
-does not add up to its printed totals.
+It reads the budgets and debt that county_documents.py lists, and 77_county_files.py puts them in the counties' files.
+county_budget_form.py reads the budgets and county_debt.py the debt. The script stops if a budget does not add up to its
+printed totals, or if a county's debt does not agree with itself.
 """
 
 import json
 import os
-import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from decimal import Decimal
@@ -18,7 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from abstract_of_ratables import COUNTY_LEVY, find_total_row, read_abstract
 from counties import County, read_counties
-from county_budget_form import ALL_REVENUE, PROPERTY_TAX, by_category, money, read_budget, read_pages
+from county_budget_form import ALL_REVENUE, PROPERTY_TAX, by_category, read_budget
+from county_debt import read_debt
 from county_documents import COUNTY_DOCUMENTS, CountyDocuments
 from county_services import list_services
 
@@ -75,45 +75,6 @@ def describe_budget(county: County, year: int, path: str) -> tuple[dict, list[di
     return sections, [*budget.checks, *check_levy(county, year, budget.revenue_totals[PROPERTY_TAX])]
 
 
-# The state's form changed for 2025. Both versions print these on the first page, but put the date differently.
-DEBT_CELL = r'\$\s*(?P<{}>\d[\d,]*\.\d\d)'
-DEBT_TOTAL = re.compile(
-    r'(?m)^\s*(?:2\s+)?Total\s+' + r'\s+'.join(DEBT_CELL.format(name) for name in ('gross', 'deduction', 'net'))
-)
-DEBT_PERCENT = re.compile(r'percentage of such equalized valuation basis is: %\s+(?P<percent>[\d.]+)%')
-DEBT_DATE = re.compile(
-    r'Budget Year Ending:?\s+(?P<month>[A-Z][a-z]+)\s+(?P<day>\d+)\s+(?:\(Month D-D\)\s+)?(?P<year>\d{4})'
-)
-PROPERTY_VALUE = re.compile(r'(?:\d{4}|RR) Property\s+\$\s*(?P<value>\d[\d,]*\.\d\d)')
-
-
-def parse_debt_summary(page: str, year: int) -> dict[str, object]:
-    """The figures on the first page of an Annual Debt Statement. Raises ValueError if they do not agree."""
-    total, percent, date = DEBT_TOTAL.search(page), DEBT_PERCENT.search(page), DEBT_DATE.search(page)
-    values = [money(match['value']) for match in PROPERTY_VALUE.finditer(page)]
-    if not (total and percent and date) or date['year'] != str(year) or len(values) != 3:
-        raise ValueError(f'{year}: the debt statement does not have the expected form')
-
-    gross, deduction, net = (money(total[name]) for name in ('gross', 'deduction', 'net'))
-    share = Decimal(percent['percent'])
-    # The form prints the share with three decimals.
-    if gross - deduction != net or abs(net / (sum(values) / 3) * 100 - share) > Decimal('0.0006'):
-        raise ValueError(f'{year}: the debt statement does not agree with itself')
-
-    return {
-        'as_of': f'{date["month"]} {date["day"]}, {date["year"]}',
-        'gross_debt': gross,
-        'deductions': deduction,
-        'net_debt': net,
-        'net_debt_pct_of_basis': share,
-    }
-
-
-def read_debt(path: str, year: int) -> dict[str, object]:
-    """An Annual Debt Statement's summary, with where it is from."""
-    return {'year': year, 'source': path, 'source_page': 1, **parse_debt_summary(read_pages(RAW / path)[0], year)}
-
-
 def describe_county(county: County, documents: CountyDocuments) -> dict:
     """What a county's documents say, for its file."""
     checks: list[dict] = []
@@ -126,16 +87,28 @@ def describe_county(county: County, documents: CountyDocuments) -> dict:
 
         checks += year_checks
 
-    contents = {
-        **years[CHOSEN_YEAR],
-        'other_years': {str(year): years[year] for year in years if year != CHOSEN_YEAR},
-    }
-    statements = {year: read_debt(path, year) for year, path in documents.debt_statements.items()}
-    if CHOSEN_YEAR in statements:
-        contents['debt'] = statements.pop(CHOSEN_YEAR)
+    contents = {}
+    if CHOSEN_YEAR in years:
+        contents = years.pop(CHOSEN_YEAR)
+        contents['other_years'] = {str(year): budget for year, budget in years.items()}
+
+    if documents.debt:
+        statements = {year: read_debt(RAW, document, year) for year, document in documents.debt.items()}
+        # The debt at the end of the year before the chosen one, or earlier, if that is the latest there is.
+        latest = CHOSEN_YEAR if CHOSEN_YEAR in statements else max(statements)
+        contents['debt'] = statements.pop(latest)
         contents['debt_other_years'] = {str(year): statement for year, statement in statements.items()}
 
     return {**contents, 'checks': checks}
+
+
+def summarize(contents: dict) -> str:
+    """The county's revenue and net debt, for the log."""
+    budget, debt = contents.get('budget_revenues'), contents.get('debt')
+    revenue = f'budget {budget["printed_totals"][ALL_REVENUE]:,.2f}' if budget else 'no budget'
+    net_debt = f'net debt {debt["net_debt"]:,.2f} in {debt["year"]}' if debt else 'no debt'
+
+    return f'{revenue}, {net_debt}'
 
 
 def main() -> None:
@@ -146,9 +119,8 @@ def main() -> None:
         for county, contents in zip(counties, results, strict=True):
             text = json.dumps(contents, indent=1, ensure_ascii=False, default=float)
             (OUTPUT / f'budget_{county.slug}.json').write_text(text)
-            total = contents['budget_revenues']['printed_totals'][ALL_REVENUE]
             failed = [check for check in contents['checks'] if check['result'] != 'passed']
-            print(f'{county.full_name}: {total:,.2f}, {len(contents["checks"])} checks, {len(failed)} failed')
+            print(f'{county.full_name}: {summarize(contents)}, {len(contents["checks"])} checks, {len(failed)} failed')
             for check in failed:
                 print(f'  {check["name"]}: {check["detail"]}')
 

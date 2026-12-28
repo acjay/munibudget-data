@@ -245,6 +245,11 @@ def write_notes(county: County, levies: dict, budget: dict) -> list[DataNote]:
         text = f"{county.full_name}'s debt is not here yet."
         notes.append(DataNote(topic=Topic.DEBT, kind=Kind.MISSING, importance=Importance.MAJOR, text=text, gap=GAP))
 
+    elif budget['debt']['year'] != YEAR:
+        as_of = budget['debt']['as_of']
+        text = f"{county.full_name}'s debt is as of {as_of}, because no later statement was found."
+        notes.append(DataNote(topic=Topic.DEBT, kind=Kind.CONTEXT, importance=Importance.MAJOR, text=text, gap=GAP))
+
     if aid := levies['general']['state_aid']:
         paid_for = len(levies['general']['state_aid_by_municipality'])
         places = 'one municipality' if paid_for == 1 else f'{paid_for} municipalities'

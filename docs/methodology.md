@@ -125,6 +125,8 @@ The county's site refuses scripts, so a person saved the files and uploaded them
 - **Exceptions to the categories,** so that a service is in the same one everywhere: what a county pays for patients in the state's mental hospitals is `healthAndHumanServices`, though Bergen and Burlington code it as general government. Bergen's youth detention center is `publicSafety`, though it is coded with health.
 - **The property tax may differ from the Abstract by up to $5.** Only Essex County's does, by $3 to $4, because the towns' shares are rounded.
 - **Services** (`county_services.py`) are found by the account code and the label together, because counties use the codes differently. No line counts for two services.
+- **Debt** (`county_debt.py`) is from the Annual Debt Statement for the end of 2025, or the latest one available, with a note for readers. Where the statement could not be had, it is from the summary of it in the county's audit, in whole dollars, and the file has `printed_in: audit`. That is so for Gloucester, Salem, Sussex and Union. The gross debt less the deductions must equal the net debt, and the net debt must be the printed share of the property value.
+- **Bergen's debt statement for 2025** does not have its amounts in its text, so they were copied by eye, with their places on the page (`data/extractions/`).
 - **What makes counties hard to compare** is in `data/manual/county_notes.json`, written by hand for readers: jails that hold people for others, and social services run by a separate board.
 
 ### 2.8 Budgets as introduced (2026-12-27)

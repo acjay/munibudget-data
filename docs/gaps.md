@@ -541,3 +541,11 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Wrightstown (0340) | 2025 | $9,260.00 | The school district's share of a state payment is listed with the grants |
 | Wrightstown (0340) | 2026 | $9,106.00 | As in 2025 |
 | Chester Township (1407) | 2024, 2025 | $2,456.75 | Not explained |
+
+**G-80 The counties' own budgets and debt.** Written on 2026-12-28.
+
+Every county has a file with its taxes, property, population and Census tables. Only Middlesex County's has the county's own budget and debt yet ([issue 97](https://github.com/acjay/munibudget-data/issues/97)). Each of the other 20 has a note for readers that says so.
+
+- **Websites that refuse scripts:** Atlantic, Mercer, Morris, Passaic, Somerset and Warren counties' answered with HTTP 403. A person has to save their documents.
+- **Addresses that no longer work:** Sussex County's 2025 budget and Union County's 2025 Annual Debt Statement answered with HTTP 404.
+- **Not found yet:** Hunterdon County's 2025 budget, and Cape May County's, whose website lists 2026 and then nothing between 2018 and 2025.

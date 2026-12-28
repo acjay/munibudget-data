@@ -130,6 +130,16 @@ A town proposes its budget (introduces it), and can change it before adopting it
 
 An equal levy does not prove that every line stayed the same. When the adopted budget turns up, replace the introduced one.
 
+### 2.9 The counties' statewide figures (scripts 63 and 77, 2026-12-28)
+
+Every county's file has the same figures, for the year that the site shows:
+
+- **Taxes and property** are from the county's Abstract of Ratables, which has one row for each municipality and a printed total. The script checks that the rows add up to the total.
+- **State aid.** The levy in the file is before the aid that pays part of it. In 2025 that aid is in Essex ($30,000,000), Hudson ($3,000,000) and Sussex ($200) counties.
+- **Value by class of property** is added up from the MOD-IV tax lists.
+- **Land area** is the sum of the municipalities' areas in the Census gazetteer.
+- **Census tables** are the county's own rows of the 5-year tables, not sums over its towns.
+
 ## 3. Checks and spot-checks (run after any pull)
 `30_checks.py` writes `docs/checks.md` (class sums, rate x value vs levy, levy components, budget PDFs vs tidy tables, orphans); `34_spot_checks.py` writes `docs/spot-checks.md` (at least five figures per Tier 1 town re-read from the original with a separate parser). A re-run should reproduce the same exact matches; any new DIFF is listed, not hidden.
 

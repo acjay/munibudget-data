@@ -1,9 +1,11 @@
-"""Reads each covered town's figures from the Census's American Community Survey, over the five years 2020 to 2024.
+"""Reads the figures of each covered town, and of every county, from the Census's American Community Survey.
+
+The survey covers the five years 2020 to 2024.
 
   python3 -I scripts/63_acs_towns.py
 
-Run it in a folder made by rebuild.py. It writes data/interim/munibudget/acs_<town code>.json, with every row of the
-tables below. Each estimate has its margin of error. Where the Census writes a code instead of a number, the number is
+Run it in a folder made by rebuild.py. It writes data/interim/munibudget/acs_<town code>.json for each town and
+data/interim/counties/acs_<county>.json for each county, with every row of the tables below. Each estimate has its margin of error. Where the Census writes a code instead of a number, the number is
 blank and the code is kept.
 
 The site groups homes by the size of their building: 1 to 4 units are "homes" (property class 2), and 5 or more are
@@ -15,10 +17,12 @@ import math
 import sys
 from collections.abc import Iterable
 from pathlib import Path
+from typing import NamedTuple
 
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from counties import read_counties
 from covered_towns import CoveredTown, read_covered_towns
 
 # The tables, in the order that the town files list them.
@@ -65,6 +69,9 @@ NOT_PUBLISHED = 'not published'
 
 # What a town's code starts with in the survey's files: the code for a county subdivision.
 GEOGRAPHY_PREFIX = '0600000US'
+
+# What a county's code starts with.
+COUNTY_PREFIX = '0500000US'
 
 # The rows of tables B25033 and B25032 that are in each of the site's groups, for homes that are owned and rented.
 PEOPLE_GROUPS = {
@@ -290,26 +297,58 @@ def geography_code(town: CoveredTown) -> str:
     return GEOGRAPHY_PREFIX + town.census_geoid
 
 
+class Place(NamedTuple):
+    """A town or a county, and the file that its figures are written to."""
+
+    # What the file starts with, before the figures.
+    description: dict[str, str]
+
+    geography: str
+    output: Path
+
+
+def list_places(root: Path) -> list[Place]:
+    towns = [
+        Place(
+            {'muni_code': code, 'name': town.full_name},
+            geography_code(town),
+            root / f'data/interim/munibudget/acs_{code}.json',
+        )
+        for code, town in read_covered_towns(root).items()
+    ]
+    counties = [
+        Place(
+            {'name': county.full_name},
+            COUNTY_PREFIX + county.census_code,
+            root / f'data/interim/counties/acs_{county.slug}.json',
+        )
+        for county in read_counties(root)
+    ]
+
+    return towns + counties
+
+
 def main() -> None:
     root = Path.cwd()
     folder = root / 'data/raw/census_acs/2024'
-    towns = read_covered_towns(root)
+    places = list_places(root)
     titles, universes, labels = read_labels(folder / 'ACS2024_Table_Shells.xlsx')
-    places = {geography_code(town) for town in towns.values()}
-    figures = {table: read_figures(folder, table, places) for table in TABLES}
+    geographies = {place.geography for place in places}
+    figures = {table: read_figures(folder, table, geographies) for table in TABLES}
     row_labels = {
         table: [label for (labelled_table, _), label in sorted(labels.items()) if labelled_table == table]
         for table in TABLES
     }
 
-    for code, town in towns.items():
-        place = geography_code(town)
-        rows = {table: describe_table(table, row_labels[table], figures[table].get(place)) for table in TABLES}
+    (root / 'data/interim/counties').mkdir(parents=True, exist_ok=True)
+    for place in places:
+        rows = {
+            table: describe_table(table, row_labels[table], figures[table].get(place.geography)) for table in TABLES
+        }
         checks = make_checks(rows)
         result = {
-            'muni_code': code,
-            'name': town.full_name,
-            'geo_id': place,
+            **place.description,
+            'geo_id': place.geography,
             'acs_period': '2020-2024',
             'source_file_pattern': SOURCE,
             'tables': {
@@ -319,8 +358,8 @@ def main() -> None:
             'site_grouping_B25032_housing_units': group_homes(rows['B25032']),
             **checks,
         }
-        (root / f'data/interim/munibudget/acs_{code}.json').write_text(json.dumps(result, indent=1))
-        print(f'{code} {town.full_name}: {", ".join(check["result"] for check in checks.values())}')
+        place.output.write_text(json.dumps(result, indent=1))
+        print(f'{place.description["name"]}: {", ".join(check["result"] for check in checks.values())}')
 
 
 if __name__ == '__main__':

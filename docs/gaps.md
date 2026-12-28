@@ -600,6 +600,7 @@ Every county has a file with its taxes, property, population and Census tables. 
 - **Debt and surplus not found:** Mount Arlington's debt, and Hopatcong's (1912) surplus.
 - **Debt and surplus for the end of 2024, not 2025:** Morristown's (1424), Rockaway Borough's and Roselle's. Hopatcong's debt is for 2024 too.
 - **Mount Olive (1427) spent $4,719,556 more than it took in during 2025,** so its 2026 budget has $4,724,292 for the "Cash Deficit of Preceding Year". Its file has a note about it.
+- **Linden's landfill in 2024:** the form leaves the landfill utility's revenues blank, against $93,500 of spending, which the general budget pays. The town's file has no revenue for it.
 - **Morristown's 2025 budget** prints a total inside the spending cap that is 2 cents less than its lines add up to.
 - **Wanaque's 2025 budget (1613)** prints a total of $8,386.20 for shared service agreements, but no line for it. The total is used as the line. Its audit prints a total for gross debt that is $6 more than its lines.
 - **Fredon's audit (1907)** prints a net debt of 0.146% of property value, but its own figures give 0.104%.

@@ -86,6 +86,8 @@ export async function answerPage(request: Request, env: SubmissionsEnv): Promise
   switch (operation) {
     case 'GET state':
       return json(await readPageState(env))
+    case 'GET file':
+      return readFile(url, env)
     case 'PUT file':
       return storeFile(request, url, env)
     case 'POST missing':
@@ -158,6 +160,32 @@ async function storeFile(request: Request, url: URL, env: SubmissionsEnv): Promi
   }
   const contentType = request.headers.get('content-type') ?? undefined
   return store(env, context.request_id, context.file_name, request.body, metadata, { sha256, contentType })
+}
+
+/**
+ * Answers with a file that was sent, by its key, so that the person can look at it. Throws a 404 if there is none.
+ *
+ * Only a PDF file opens in the browser. Anything else is downloaded, because a file that the browser took for a web page
+ * could act with the person's cookie.
+ */
+async function readFile(url: URL, env: SubmissionsEnv): Promise<Response> {
+  const key = url.searchParams.get('key') ?? ''
+  const object = key.startsWith(UPLOADS) ? await env.STAGING.get(key) : null
+  if (!object) throw new HttpError(404, 'No such file')
+
+  const isPdf = /\.pdf$/i.test(key)
+  const name = key.split('/').at(-1) ?? 'file'
+  return new Response(object.body, {
+    headers: {
+      'cache-control': 'private, no-store',
+      'content-type': isPdf ? 'application/pdf' : 'application/octet-stream',
+
+      // A key can also be from a file that was put here some other way, so its name may hold any character.
+      'content-disposition': `${isPdf ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(name)}`,
+      'content-length': String(object.size),
+      'x-content-type-options': 'nosniff',
+    },
+  })
 }
 
 async function storeMissingReport(request: Request, env: SubmissionsEnv): Promise<Response> {

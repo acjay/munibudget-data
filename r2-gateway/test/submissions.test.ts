@@ -87,6 +87,7 @@ describe('signing in', () => {
 
   it.each([
     ['GET', 'state'],
+    ['GET', 'file?key=incoming/any/x/budget.pdf'],
     ['PUT', 'file'],
     ['POST', 'missing'],
   ])('refuses %s %s without a valid cookie', async (method, operation) => {
@@ -132,6 +133,30 @@ describe('sending files', () => {
     })
     expect(uploads[0]!.key).toMatch(/^incoming\/park-ridge-2025-budget\/\d{8}T\d{6}Z-[0-9a-f]{8}\/[ -~]+\.pdf$/)
     expect(await (await STAGING.get(uploads[0]!.key))!.text()).toBe('budget')
+  })
+
+  it.each([
+    ['budget.pdf', 'application/pdf', 'inline'],
+    ['budget.html', 'application/octet-stream', 'attachment'],
+  ])('shows %s to the person as %s, %s', async (name, type, disposition) => {
+    await sendFile('contents', { file_name: name })
+    const key = (await pageState()).uploads[0]!.key
+    const response = await fromPage('GET', `file?${new URLSearchParams({ key })}`)
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe(type)
+    expect(response.headers.get('content-disposition')).toBe(`${disposition}; filename*=UTF-8''${name}`)
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff')
+    expect(await response.text()).toBe('contents')
+  })
+
+  it('shows only files that were sent', async () => {
+    await STAGING.put('saved/1/other.pdf', 'other')
+    for (const key of ['', 'saved/1/other.pdf', 'incoming/any/none/budget.pdf']) {
+      const response = await fromPage('GET', `file?${new URLSearchParams({ key })}`)
+      expect(response.status).toBe(404)
+      await response.text()
+    }
   })
 
   it('keeps both files when one is sent twice', async () => {

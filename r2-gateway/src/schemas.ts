@@ -58,6 +58,59 @@ export const missingReportSchema = z.object({
   note: z.string().max(300),
 })
 
+/** The kinds of document that the pipeline reads, and "other" for anything else. */
+export const documentKindSchema = z.enum([
+  'adopted_budget',
+  'introduced_budget',
+  'user_friendly_budget',
+  'debt_statement',
+  'financial_statement',
+  'audit',
+  'other',
+])
+
+/** What a file is, as the model guesses it or a person says it. */
+export const labelSchema = z.object({
+  source: z.enum(['model', 'person']),
+
+  // A municipality's code, or a county's, which ends in 00. Null if it is not known.
+  town_code: z
+    .string()
+    .regex(/^\d{4}$/)
+    .nullable(),
+  kind: documentKindSchema,
+  year: z.number().int().min(1990).max(2100).nullable(),
+
+  // Whether the label counts without a person's check. A person's own label always does.
+  is_sure: z.boolean(),
+})
+
+/** What the page sends of a file for the model to look at. */
+export const excerptSchema = z.object({
+  file_name: z.string().min(1).max(300),
+  text: z.string().max(12_000),
+
+  // The first pages as pictures, if they have too little text.
+  images: z
+    .array(
+      z
+        .string()
+        .max(2_000_000)
+        .regex(/^data:image\/jpeg;base64,/),
+    )
+    .max(3),
+})
+
+const uploadId = z.string().regex(/^[A-Za-z0-9-]{1,60}$/)
+
+/** The page's request to have an upload identified. */
+export const identifyRequestSchema = z.object({ upload_id: uploadId, excerpt: excerptSchema })
+
+/** A person's answer to what an upload is. */
+export const personLabelSchema = labelSchema.pick({ town_code: true, kind: true, year: true }).extend({
+  upload_id: uploadId,
+})
+
 /** How an upload's context is stored in R2, where every value is text. */
 export const uploadMetadataSchema = z.object({
   kind: z.enum(['file', 'missing']),
@@ -69,6 +122,9 @@ export const uploadMetadataSchema = z.object({
 })
 
 export type FileRequest = z.infer<typeof fileRequestSchema>
+export type DocumentKind = z.infer<typeof documentKindSchema>
+export type Label = z.infer<typeof labelSchema>
+export type Excerpt = z.infer<typeof excerptSchema>
 export type RequestList = z.infer<typeof requestListSchema>
 
 /** One thing that a person has sent: a file, or a report that a file is missing. */
@@ -79,7 +135,20 @@ export type Upload = z.infer<typeof uploadMetadataSchema> & {
   uploaded: string
   sha256: string | null
   is_handled: boolean
+  label: Label | null
+
+  // Whether the label fits the request that the file was sent for.
+  is_as_requested: boolean
+
+  // The ID of the request that it answers, which can differ from the one it was sent for: see labels.ts.
+  answers: string | null
 }
 
-/** What the page shows. A request is waiting for the fetch session when `uploads` has one for it. */
-export type PageState = { requests: FileRequest[]; uploads: Upload[] }
+/** The year and the kinds of document that a request accepts, the usual kind first. */
+export type RequestedDocument = { year: number; kinds: DocumentKind[] }
+
+/** A request with what its description says, or null if that names no known kind of document. */
+export type ShownRequest = FileRequest & { wanted: RequestedDocument | null }
+
+/** What the page shows. A request is waiting for the fetch session when an upload answers it. */
+export type PageState = { requests: ShownRequest[]; uploads: Upload[] }

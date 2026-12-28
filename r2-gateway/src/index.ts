@@ -9,11 +9,19 @@
  * are public in the repository too. Everything else needs the token.
  *
  * The exception is the file submission page (submissions.ts), where a person
- * signs in with a password and can only add files to staging's incoming/.
+ * signs in with a password and can only add files to staging's incoming/, and
+ * labels that say what they are to its upload-labels/.
  */
 
 import { HttpError, isSameSecret, json } from './http'
-import { type SubmissionsEnv, answerPage, isSubmissionPath, publishList, readSubmissions } from './submissions'
+import {
+  type SubmissionsEnv,
+  answerPage,
+  isSubmissionPath,
+  publishList,
+  readSubmissions,
+  tryIdentifying,
+} from './submissions'
 
 export type Env = SubmissionsEnv & { ACCESS_TOKEN?: string }
 
@@ -89,6 +97,8 @@ function route(request: Request, env: Env): Promise<Response> {
       return readSubmissions(env)
     case 'PUT /submissions/requests':
       return publishList(request, env)
+    case 'POST /submissions/identify':
+      return tryIdentifying(request, env)
     default:
       throw new HttpError(404, 'No such operation')
   }

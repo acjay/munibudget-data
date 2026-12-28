@@ -14,7 +14,7 @@ A Cloudflare Worker that gives the fetch session limited access to the project's
 | Add an object     | no                   | yes, if its SHA-256 matches |
 | Overwrite, delete | no                   | no                          |
 
-There are two exceptions, both for the [file submission page](#the-file-submission-page): a person who signs in to it can add files to staging's `incoming/`, and the fetch session can replace one object, the list of files wanted (`file-requests/current.json` in `munibudget-data`).
+There are two exceptions, both for the [file submission page](#the-file-submission-page): a person who signs in to it can add files to staging's `incoming/`, and labels for them to its `upload-labels/`, and the fetch session can replace one object, the list of files wanted (`file-requests/current.json` in `munibudget-data`).
 
 These limits are in the code (`src/index.ts`), not in Cloudflare's settings: a Worker's binding to a bucket always allows everything.
 
@@ -44,6 +44,7 @@ Every request but the public one needs `Authorization: Bearer <token>`. Keys go 
 
 | `GET /submissions` | Reads the list of files wanted, and every upload |
 | `PUT /submissions/requests` | Replaces the list, if it is valid |
+| `POST /submissions/identify` | Guesses what a document is, to measure the guesses. Stores nothing |
 
 `sha256` is optional where the key contains it. Adding an object that is already there answers `"status": "exists"`; other contents under the same key answer 409, and a wrong hash 422.
 
@@ -59,11 +60,14 @@ python3 -I scripts/r2.py check
 
 - **The list** is `data/manual/file_requests.json` in this repository. `scripts/file_requests.py publish` shows it on the page at once, without a deployment.
 - **An upload** is stored in `munibudget-staging` at `incoming/<request ID, or "any">/<upload ID>/<file name>`. Its metadata says which request it answers, which request was on screen, the original file name and the request's link. Nothing overwrites or deletes an upload. A file can be up to 100 MB, Cloudflare's limit.
+- **What each file is** is guessed after it is stored, so that a pile of files can be dropped at once. The browser reads the text of a PDF file's first pages, or draws the first two if they are scans, and a [decision model](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) on Workers AI picks the town or county, the kind of document and the year (`src/identify.ts`). A file whose guess is at least 80% likely in every part, and fits a request, answers that request. Otherwise the page asks the person, who can also change any answer.
+- **A guess never moves or renames a file.** It is a label, stored at `upload-labels/<upload ID>/<label ID>`. A person's label counts over the model's.
+- **If the model cannot be asked,** for example because the account's free daily allowance is used up, the file is still stored, and the person is asked instead.
 - **"It is not there"** stores a report in the same place, with an optional note.
 - **A request is waiting** once it has an upload that the list's `handled_uploads` does not name, and leaves the page once its `status` is not `wanted`.
 - **The fetch session** reads what was sent with `scripts/file_requests.py list` and `fetch`.
 
-The page is static (`public/submit/`), and shows nothing until its reader signs in with the secret `SUBMIT_PASSWORD`. Its API is in `src/submissions.ts`. The password gives no access to anything else here, and the session's token gives no access to the page.
+The page is static (`public/submit/`). It reads PDF files with pdf.js, which `scripts/copy-pdfjs.mjs` copies from `node_modules` whenever the Worker is run or deployed. The page shows nothing until its reader signs in with the secret `SUBMIT_PASSWORD`. Its API is in `src/submissions.ts`. The password gives no access to anything else here, and the session's token gives no access to the page.
 
 ## Deploying
 
@@ -95,5 +99,7 @@ Cloudflare deploys the Worker whenever a change to this folder is merged to `mai
 To replace the token, repeat steps 4 and 5.
 
 ## Developing
+
+The model has no local version. The tests use a stand-in, and `wrangler dev` needs a Cloudflare sign-in for the real one.
 
 `npm test` runs the tests against a local imitation of R2, and `npm run typecheck` checks the types. To try the client against a local Worker, run `npx wrangler dev --var ACCESS_TOKEN:<any 32 or more characters> --var SUBMIT_PASSWORD:<any 20 or more>` and set `R2_GATEWAY_URL=http://localhost:8787` and `R2_GATEWAY_LOCAL_TOKEN` to the same characters.

@@ -24,6 +24,21 @@
       }
     ]
   },
+  "0105": {
+    "town": "Buena Vista Township, Atlantic County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The township's debt statement for 2025, used here, gives a net debt of $6,997,784.11. Its audit gives $7,002,784.11.",
+        "gap": "G-79"
+      }
+    ]
+  },
   "0114": {
     "town": "Linwood City, Atlantic County",
     "notes": [
@@ -46,6 +61,86 @@
         ],
         "text": "The surplus at the end of 2025 is $1,121,781.11 in the city's financial statement, used here, and $1,120,421.11 in its audit.",
         "gap": "G-69"
+      }
+    ]
+  },
+  "0212": {
+    "town": "East Rutherford Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit for 2025, used here, gives a surplus of $5,007,886.30 at the end of the year. Its own financial statement gives $5,007,961.30.",
+        "gap": "G-79"
+      }
+    ]
+  },
+  "0223": {
+    "town": "Hackensack City, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The city's debt statement for 2025, used here, gives a net debt of $135,627,209.51. Its audit gives $137,212,050.",
+        "gap": "G-79"
+      }
+    ]
+  },
+  "0227": {
+    "town": "Hillsdale Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $9,377,219.55. Its audit gives $9,508,238.",
+        "gap": "G-79"
+      },
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit for 2025, used here, gives a surplus of $4,090,952 at the end of the year. Its own financial statement gives $4,151,725.24.",
+        "gap": "G-79"
+      }
+    ]
+  },
+  "0238": {
+    "town": "New Milford Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $17,975,074.51. Its audit gives $17,985,025.",
+        "gap": "G-79"
+      },
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit for 2025, used here, gives a surplus of $4,027,813 at the end of the year. Its own financial statement gives $4,039,442.61.",
+        "gap": "G-79"
       }
     ]
   },
@@ -113,6 +208,21 @@
       }
     ]
   },
+  "0263": {
+    "town": "Upper Saddle River Borough, Bergen County",
+    "notes": [
+      {
+        "topic": "debt",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's debt statement for 2025, used here, gives a net debt of $30,132,339.03. Its audit gives $28,859,017.03.",
+        "gap": "G-79"
+      }
+    ]
+  },
   "0267": {
     "town": "Westwood Borough, Bergen County",
     "notes": [
@@ -155,6 +265,23 @@
         ],
         "text": "The surplus at the end of 2025 is $6,015,507.97 in the borough's audit, used here, and $6,541,008.17 in its financial statement.",
         "gap": "G-70"
+      }
+    ]
+  },
+  "0336": {
+    "town": "Washington Township, Burlington County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "as_printed",
+        "importance": "minor",
+        "years": [
+          2024,
+          2025,
+          2026
+        ],
+        "text": "The township raises no property tax for its own budget, so its budgets have no such line.",
+        "gap": "G-79"
       }
     ]
   },
@@ -251,6 +378,36 @@
       }
     ]
   },
+  "0507": {
+    "town": "North Wildwood City, Cape May County",
+    "notes": [
+      {
+        "topic": "budget",
+        "kind": "missing",
+        "importance": "minor",
+        "years": [
+          2024
+        ],
+        "text": "The 2024 budget is not here, because the city's file has only every other page of it.",
+        "gap": "G-79"
+      }
+    ]
+  },
+  "0509": {
+    "town": "Sea Isle City, Cape May County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The city's audit for 2025, used here, gives a surplus of $9,358,284.31 at the end of the year. Its own financial statement gives $9,358,184.31.",
+        "gap": "G-79"
+      }
+    ]
+  },
   "0713": {
     "town": "Montclair Township, Essex County",
     "notes": [
@@ -343,6 +500,16 @@
         ],
         "text": "The school district's budget raises $1,565,847 from property tax, and the state's record of tax levies has $1,547,705. No reason was found.",
         "gap": "G-66"
+      },
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget has $18,142 more property tax than the state's record of tax levies. The borough's budget pays the district exactly that amount.",
+        "gap": "G-79"
       }
     ]
   },
@@ -498,6 +665,21 @@
       }
     ]
   },
+  "1301": {
+    "town": "Allenhurst Borough, Monmouth County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit for 2025, used here, gives a surplus of $1,524,132.71 at the end of the year. Its own financial statement gives $1,526,532.71.",
+        "gap": "G-79"
+      }
+    ]
+  },
   "1303": {
     "town": "Asbury Park City, Monmouth County",
     "notes": [
@@ -510,6 +692,16 @@
         ],
         "text": "The school district's budget raises $32,676,977 from property tax, and the state's record of tax levies has $32,564,722. No reason was found.",
         "gap": "G-66"
+      },
+      {
+        "topic": "schools",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The school district's budget has $112,255 more property tax than the state's record of tax levies. The city's budget pays the district exactly that amount.",
+        "gap": "G-79"
       }
     ]
   },
@@ -744,6 +936,21 @@
         ],
         "text": "The surplus at the end of 2025 is $12,821,414.36 in the town's audit, used here, and $12,813,081.04 in its financial statement.",
         "gap": "G-72"
+      }
+    ]
+  },
+  "1425": {
+    "town": "Mountain Lakes Borough, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "sources_disagree",
+        "importance": "minor",
+        "years": [
+          2025
+        ],
+        "text": "The borough's audit for 2025, used here, gives a surplus of $3,853,176.85 at the end of the year. Its own financial statement gives $3,852,801.85.",
+        "gap": "G-79"
       }
     ]
   },

@@ -395,7 +395,11 @@ def make_checks(budget: dict) -> list[dict]:
     inside_cap = sum_amounts(line for line in budget['appropriation_lines'] if line['inside_cap'] is True)
 
     total_revenues, total_appropriations = revenues.get('13-299'), appropriations.get(TOTAL_APPROPRIATIONS)
-    raised_by_taxes = revenues.get('07-199')
+
+    # A town that raises nothing by taxes prints no total for them. If the total were there but unread, the check of
+    # total revenues would fail.
+    raised_by_taxes = revenues.get('07-199', None if property_tax else 0.0)
+
     total_outside_cap = appropriations.get('34-399', appropriations.get('34-309'))
     total_inside_cap = appropriations.get('34-299')
 

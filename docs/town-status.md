@@ -8,10 +8,10 @@ Where each of New Jersey's 564 towns stands. `scripts/76_town_status.py` writes 
 
 | Status | Towns | Meaning |
 | --- | ---: | --- |
-| Complete | 272 | Its file has a budget by line, and debt and year-end surplus from its own documents. |
-| Partial | 35 | Its file has some of those three. |
-| Statewide figures only | 52 | Its file has the taxes, property values, population and schools that statewide sources give. |
-| Not started | 205 | It has no file yet. |
+| Complete | 299 | Its file has a budget by line, and debt and year-end surplus from its own documents. |
+| Partial | 36 | Its file has some of those three. |
+| Statewide figures only | 41 | Its file has the taxes, property values, population and schools that statewide sources give. |
+| Not started | 188 | It has no file yet. |
 
 ## Roadmap
 
@@ -34,7 +34,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | 6 | text | 30 of 30 | Stafford Township, Tuckerton Borough, Bloomingdale Borough, North Haledon Borough, Pompton Lakes Borough, West Milford Township, Mannington Township, Pilesgrove Township, Pittsgrove Township, Woodstown Borough, Manville Borough, Raritan Borough, South Bound Brook Borough, Watchung Borough, Branchville Borough, Byram Township, Frankford Township, Franklin Borough, Hamburg Borough, Hardyston Township, Newton Town, Ogdensburg Borough, Sparta Township, Stanhope Borough, Sussex Borough, Vernon Township, Wantage Township, Clark Township, Fanwood Borough, Kenilworth Borough |
 | 7 | text | 24 of 30 | Egg Harbor Township, Folsom Borough, Mullica Township, Weymouth Township, Elmwood Park Borough, Emerson Borough, Norwood Borough, Park Ridge Borough, Teaneck Township, Burlington Township, Cinnaminson Township, Delanco Township, Delran Township, Medford Lakes Borough, Clementon Borough, Hi-Nella Borough, Millville City, North Caldwell Borough, Roseland Borough, National Park Borough, South Harrison Township, Mountainside Borough, Plainfield City, Winfield Township, Allamuchy Township, Hope Township, Phillipsburg Town, Pohatcong Township, Washington Township, White Township |
 | 8 | text, scan | 20 of 30 | Atlantic City, Longport Borough, Franklin Lakes Borough, Woolwich Township, Flemington Borough, Hampton Borough, Kingwood Township, Union Township, West Amwell Township, Robbinsville Township, Highlands Borough, Keansburg Borough, Dover Town, Harding Township, Mendham Borough, Morris Plains Borough, Wharton Borough, Barnegat Township, Haledon Borough, Totowa Borough, Wayne Township, Elsinboro Township, Bernards Township, Lafayette Township, Stillwater Township, Springfield Township, Alpha Borough, Hardwick Township, Harmony Township, Independence Township |
-| 9 | scan | 0 of 30 | Buena Vista Township, Hamilton Township, Hammonton Town, Bergenfield Borough, East Rutherford Borough, Fair Lawn Borough, Hackensack City, Hillsdale Borough, Ho-Ho-Kus Borough, Maywood Borough, New Milford Borough, North Arlington Borough, Oakland Borough, Oradell Borough, Upper Saddle River Borough, Waldwick Borough, Wood-Ridge Borough, Wyckoff Township, Bordentown City, Washington Township, Wrightstown Borough, North Wildwood City, Sea Isle City, Stone Harbor Borough, East Newark Borough, Allenhurst Borough, Asbury Park City, Sea Bright Borough, Chester Township, Mountain Lakes Borough |
+| 9 | scan | 27 of 30 | Buena Vista Township, Hamilton Township, Hammonton Town, Bergenfield Borough, East Rutherford Borough, Fair Lawn Borough, Hackensack City, Hillsdale Borough, Ho-Ho-Kus Borough, Maywood Borough, New Milford Borough, North Arlington Borough, Oakland Borough, Oradell Borough, Upper Saddle River Borough, Waldwick Borough, Wood-Ridge Borough, Wyckoff Township, Bordentown City, Washington Township, Wrightstown Borough, North Wildwood City, Sea Isle City, Stone Harbor Borough, East Newark Borough, Allenhurst Borough, Asbury Park City, Sea Bright Borough, Chester Township, Mountain Lakes Borough |
 | 10 | scan | 0 of 30 | Bordentown Township, Hainesport Township, Lumberton Township, Pemberton Township, Riverside Township, Riverton Borough, Tabernacle Township, Bellmawr Borough, Brooklawn Borough, Pine Hill Borough, Stratford Borough, Fairfield Township, Glassboro Borough, Mantua Township, Newfield Borough, Swedesboro Borough, Wenonah Borough, North Bergen Township, Bethlehem Township, Clinton Town, Glen Gardner Borough, Lebanon Borough, Raritan Township, Ewing Township, Hightstown Borough, Hopewell Township, Allentown Borough, Atlantic Highlands Borough, Eatontown Borough, Holmdel Township |
 | 11 | scan | 0 of 30 | Interlaken Borough, Neptune City Borough, Oceanport Borough, Union Beach Borough, Wall Township, East Hanover Township, Hanover Township, Jefferson Township, Mine Hill Township, Morristown Town, Mount Arlington Borough, Mount Olive Township, Parsippany-Troy Hills Township, Randolph Township, Rockaway Borough, Rockaway Township, Lacey Township, Lakehurst Borough, Wanaque Borough, Alloway Township, Elmer Borough, Bound Brook Borough, Branchburg Township, Warren Township, Andover Township, Fredon Township, Hopatcong Borough, Garwood Borough, Linden City, Roselle Borough |
 | 12 | scan, reconcile | 0 of 30 | Brigantine City, Margate City, Ventnor City, Closter Borough, Edgewater Borough, Lodi Borough, Ridgefield Park Village, Pennsauken Township, Clinton Township, Milford Borough, Bradley Beach Borough, Barnegat Light Borough, Harvey Cedars Borough, Long Beach Township, Mantoloking Borough, Surf City Borough, Oldmans Township, Penns Grove Borough, Pennsville Township, Salem City, Green Township, Hampton Township, Roselle Park Borough, Union Township, Blairstown Township, Franklin Township, Hackettstown Town, Knowlton Township, Mansfield Township, Washington Borough |
@@ -54,15 +54,15 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Atlantic City (0102) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 8 | scan | [Page](https://www.acnj.gov/) |  |
 | Brigantine City (0103) | Statewide figures only |  |  |  | 12 | reconcile | [Page](https://brigantinebeach.org/municipal/departments/finance/budget/) | For 2025, the state database has $26,556,936 of property tax for the town, and the levy is $25,556,936; Its own budget raises some school tax |
 | Buena Borough (0104) | Not started |  |  |  | 14 | by hand | [Page](https://www.buenaboro.gov/budget) | No recent budget was found on its website |
-| Buena Vista Township (0105) | Not started |  |  |  | 9 | scan | [Page](https://buenavistanj.com/departments/finance/financial-statements-and-budgets/) | Its budget page was found, but the file could not be opened automatically |
+| Buena Vista Township (0105) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://buenavistanj.com/departments/finance/financial-statements-and-budgets/) | Its budget page was found, but the file could not be opened automatically |
 | Corbin City (0106) | Statewide figures only |  |  |  | 13 | by hand |  | No recent budget was found on its website |
 | Egg Harbor City (0107) | Not started |  |  |  | 14 | by hand | [Page](https://www.eggharborcity.org/finance) | No recent budget was found on its website |
 | Egg Harbor Township (0108) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 7 | text | [Page](https://www.ehtnj.gov/departments/finance/audits_budgets_financial_statements.php) |  |
 | Estell Manor City (0109) | Not started |  |  |  | 14 | by hand | [Page](http://www.estellmanor.org/) | No recent budget was found on its website |
 | Folsom Borough (0110) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 7 | text | [Page](https://folsomborough.com/government/budgets.asp) |  |
 | Galloway Township (0111) | Not started |  |  |  | 14 | by hand | [Page](https://www.gtnj.org/) | No recent budget was found on its website |
-| Hamilton Township (0112) | Not started |  |  |  | 9 | scan | [Page](https://www.ecode360.com/documents/pub/HA0315/Budgets/?subCategory=Bill+List) | Its documents are in a separate document portal |
-| Hammonton Town (0113) | Not started |  |  |  | 9 | scan | [Page](https://www.townofhammonton.org/budget-financials/) |  |
+| Hamilton Township (0112) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.ecode360.com/documents/pub/HA0315/Budgets/?subCategory=Bill+List) | Its documents are in a separate document portal |
+| Hammonton Town (0113) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.townofhammonton.org/budget-financials/) |  |
 | Linwood City (0114) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](http://www.linwoodcity.org/government/reports.asp) |  |
 | Longport Borough (0115) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 8 | scan | [Page](https://www.longportnj.gov/) |  |
 | Margate City (0116) | Statewide figures only |  |  |  | 12 | reconcile | [Page](https://www.margate-nj.com/1330/Municipal-Budgets) | Its own budget raises some school tax |
@@ -80,7 +80,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
 | Allendale Borough (0201) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.allendalenj.gov/your-government/budget-and-finance/budget/) |  |
 | Alpine Borough (0202) | Statewide figures only |  |  |  | 13 | by hand | [Page](https://www.alpinenj.gov/) | No recent budget was found on its website |
-| Bergenfield Borough (0203) | Not started |  |  |  | 9 | scan | [Page](https://bergenfieldnj.gov/documents/finance/) | Its budget page was found, but the file could not be opened automatically |
+| Bergenfield Borough (0203) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://bergenfieldnj.gov/documents/finance/) | Its budget page was found, but the file could not be opened automatically |
 | Bogota Borough (0204) | Not started |  |  |  | 14 | by hand | [Page](https://www.bogotanj.gov/boro-finances) | No recent budget was found on its website |
 | Carlstadt Borough (0205) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.carlstadtnj.us/) |  |
 | Cliffside Park Borough (0206) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.cliffsideparknj.gov/mayor_and_council/annual_borough_budgets_financial_statements_audits.php) |  |
@@ -89,39 +89,39 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Demarest Borough (0209) | Not started |  |  |  | 14 | by hand | [Page](http://www.demarestnj.net/) | Its website was not found or did not answer |
 | Dumont Borough (0210) | Not started |  |  |  | 14 | by hand | [Page](https://www.dumontnj.gov/) | No recent budget was found on its website |
 | Elmwood Park Borough (0211) | Complete | 2026 | 2024 | 2024 | 7 | text | [Page](https://www.elmwoodparknj.us/elmwood-park-municipal-budgets) |  |
-| East Rutherford Borough (0212) | Not started |  |  |  | 9 | scan | [Page](https://www.eastrutherfordnj.net/Archive.aspx?AMID=40) |  |
+| East Rutherford Borough (0212) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.eastrutherfordnj.net/Archive.aspx?AMID=40) |  |
 | Edgewater Borough (0213) | Not started |  |  |  | 12 | reconcile | [Page](https://www.edgewaternj.org/208/Finance) | For 2025, the state database has $28,698,392 of property tax for the town, and the levy is $28,394,650 |
 | Emerson Borough (0214) | Partial | 2024, 2025, 2026 |  |  | 7 | text | [Page](https://emersonnj.gov/index.asp?SEC=173522C8-8ABB-4581-B19A-22698FCFA6F7&DE=066B8C0B-3E64-48F8-BC21-3B6D670C80D0) |  |
 | Englewood City (0215) | Complete | 2024, 2025 | 2024 | 2025 | 2 | text | [Page](https://cityofenglewood.org/Archive.aspx?AMID=37) |  |
 | Englewood Cliffs Borough (0216) | Statewide figures only |  |  |  | 13 | by hand | [Page](https://englewoodcliffsnj.org/departments/finance.php) | No recent budget was found on its website |
-| Fair Lawn Borough (0217) | Not started |  |  |  | 9 | scan | [Page](https://www.fairlawn.org/index.asp?SEC=C3E1F817-030A-490F-B830-108FCEA4186E) |  |
+| Fair Lawn Borough (0217) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.fairlawn.org/index.asp?SEC=C3E1F817-030A-490F-B830-108FCEA4186E) |  |
 | Fairview Borough (0218) | Not started |  |  |  | 14 | by hand | [Page](https://www.fairviewborough.com/) | Its website refuses scripts |
 | Fort Lee Borough (0219) | Partial | 2024, 2025, 2026 |  | 2025 | 2 | text | [Page](https://www.fortleenj.org/DocumentCenter/Index/118) | No debt statement was found |
 | Franklin Lakes Borough (0220) | Statewide figures only |  |  |  | 8 | scan | [Page](https://portal.laserfiche.com/Portal/Browse.aspx?id=170977&repo=r-5d2b351c) | Its document portal refuses scripts; its files have to be saved by hand (issue 92) |
 | Garfield City (0221) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.garfieldnj.org/) |  |
 | Glen Rock Borough (0222) | Partial | 2025 | 2025 |  | 2 | text | [Page](https://glenrocknj.net/government/documents/forms-documents/financial-documents/2024) | No financial statement or audit was found |
-| Hackensack City (0223) | Not started |  |  |  | 9 | scan | [Page](https://www.hackensack.org/finance/) |  |
+| Hackensack City (0223) | Complete | 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.hackensack.org/finance/) |  |
 | Harrington Park Borough (0224) | Not started |  |  |  | 14 | by hand | [Page](https://www.harringtonparknj.gov/government/budgets) | No recent budget was found on its website |
 | Hasbrouck Heights Borough (0225) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://hasbrouck-heightsnj.org/pages/budgets-and-financials) |  |
 | Haworth Borough (0226) | Partial | 2024, 2025, 2026 |  | 2025 | 1 | text | [Page](https://haworthnj.org/index.asp?SEC=2B879FB4-E441-44D9-B812-4A865F79B426&DE=FE2B255B-2DCE-4D44-9088-CD2598148020) | Done but for its debt statement, which was not found |
-| Hillsdale Borough (0227) | Not started |  |  |  | 9 | scan | [Page](https://www.hillsdalenj.org/budgetreports) |  |
-| Ho-Ho-Kus Borough (0228) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.hhkborough.com/1422/Budgets) |  |
+| Hillsdale Borough (0227) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.hillsdalenj.org/budgetreports) |  |
+| Ho-Ho-Kus Borough (0228) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.hhkborough.com/1422/Budgets) |  |
 | Leonia Borough (0229) | Not started |  |  |  | 14 | by hand | [Page](https://www.leonianj.gov/) | Its website refuses scripts |
 | Little Ferry Borough (0230) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://littleferrynj.org/departments-boards/finance/financial-documents/2025-financial-documents) |  |
 | Lodi Borough (0231) | Not started |  |  |  | 12 | reconcile | [Page](https://www.lodi-nj.org/p/budgets) | For 2025, the state database has $14,009,290 of property tax for the town, and the levy is $22,314,398 |
 | Lyndhurst Township (0232) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.lyndhurstnj.org/) |  |
 | Mahwah Township (0233) | Complete | 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.mahwahtwp.org/177/Budgets-Reports-Statements) |  |
-| Maywood Borough (0234) | Not started |  |  |  | 9 | scan | [Page](https://www.maywoodnj.com/index.asp?SEC=1A08A386-9370-4C64-9B37-BA070BB4C65D) |  |
+| Maywood Borough (0234) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.maywoodnj.com/index.asp?SEC=1A08A386-9370-4C64-9B37-BA070BB4C65D) |  |
 | Midland Park Borough (0235) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.midlandparknj.gov/1271/Finance-Documents) |  |
 | Montvale Borough (0236) | Not started |  |  |  | 14 | by hand | [Page](https://www.montvalenj.gov/your-government/budget-and-financial-documents/) | Its website refuses scripts |
 | Moonachie Borough (0237) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://www.moonachie.us/222/Forms-Applications) |  |
-| New Milford Borough (0238) | Not started |  |  |  | 9 | scan | [Page](https://www.newmilfordnj.gov/page/budgets-tax-records) | Its budget page was found, but the file could not be opened automatically |
-| North Arlington Borough (0239) | Not started |  |  |  | 9 | scan | [Page](https://www.northarlington.org/) |  |
+| New Milford Borough (0238) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.newmilfordnj.gov/page/budgets-tax-records) | Its budget page was found, but the file could not be opened automatically |
+| North Arlington Borough (0239) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.northarlington.org/) |  |
 | Northvale Borough (0240) | Partial | 2024, 2025, 2026 |  | 2025 | 2 | text | [Page](https://www.boroughofnorthvale.com/financial) | No debt statement was found |
 | Norwood Borough (0241) | Partial | 2024, 2025, 2026 | 2024 |  | 7 | text | [Page](https://boroughnorwoodnj.sites.thrillshare.com/documents/departments/finance-and-tax/budgets/25498030) |  |
-| Oakland Borough (0242) | Not started |  |  |  | 9 | scan | [Page](https://www.oakland-nj.gov/1249/Budgets) |  |
+| Oakland Borough (0242) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.oakland-nj.gov/1249/Budgets) |  |
 | Old Tappan Borough (0243) | Not started |  |  |  | 15 | by hand | [Page](https://oldtappan.net/departments/tax) | No recent budget was found on its website |
-| Oradell Borough (0244) | Not started |  |  |  | 9 | scan | [Page](https://www.oradell.org/1320/Budgets-Audits) |  |
+| Oradell Borough (0244) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.oradell.org/1320/Budgets-Audits) |  |
 | Palisades Park Borough (0245) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 2 | text | [Page](https://palisadesparknj.org/government/municipal-budgets/) |  |
 | Paramus Borough (0246) | Complete | 2024, 2025, 2026 | 2024 | 2024 | 2 | text | [Page](https://www.paramusborough.gov/Archive.aspx?AMID=36) |  |
 | Park Ridge Borough (0247) | Statewide figures only |  |  |  | 7 | text | [Page](https://www.parkridgeboro.com/forms-documents/forms/financial-documents/2026) | Its website began to show a bot check; its files have to be saved by hand (issue 88) |
@@ -140,14 +140,14 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Teaneck Township (0260) | Complete | 2024, 2025 | 2025 | 2025 | 7 | text | [Page](https://www.teanecknj.gov/our-government/budget-documents/budget/) |  |
 | Tenafly Borough (0261) | Complete | 2024, 2025 | 2025 | 2025 | 3 | text | [Page](https://www.tenaflynj.gov/Archive.aspx?AMID=36) |  |
 | Teterboro Borough (0262) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://www.teterboronj.org/government/financial-documents/budgets) |  |
-| Upper Saddle River Borough (0263) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.usrtoday.org/Archive.aspx?AMID=38) |  |
-| Waldwick Borough (0264) | Not started |  |  |  | 9 | scan | [Page](https://www.waldwicknj.gov/departments/budgetfinance/financialstatements) |  |
+| Upper Saddle River Borough (0263) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.usrtoday.org/Archive.aspx?AMID=38) |  |
+| Waldwick Borough (0264) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.waldwicknj.gov/departments/budgetfinance/financialstatements) |  |
 | Wallington Borough (0265) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://www.wallingtonnj.org/1512/Financial-Reports) |  |
 | Washington Township (0266) | Not started |  |  |  | 15 | by hand | [Page](https://www.twpofwashington.us/page/tax-finance) | No recent budget was found on its website |
 | Westwood Borough (0267) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://www.westwoodnj.gov/Archive.aspx?AMID=41) |  |
 | Woodcliff Lake Borough (0268) | Not started |  |  |  | 15 | by hand | [Page](http://www.wclnj.com/) | Its website refuses scripts |
-| Wood-Ridge Borough (0269) | Not started |  |  |  | 9 | scan | [Page](https://www.woodridgenj.gov/) |  |
-| Wyckoff Township (0270) | Not started |  |  |  | 9 | scan | [Page](https://www.wyckoffnj.gov/municipal-records/pages/municipal-budget-adverts) |  |
+| Wood-Ridge Borough (0269) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.woodridgenj.gov/) |  |
+| Wyckoff Township (0270) | Complete | 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.wyckoffnj.gov/municipal-records/pages/municipal-budget-adverts) |  |
 
 ### Burlington County
 
@@ -155,7 +155,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
 | Bass River Township (0301) | Not started |  |  |  | 15 | by hand | [Page](https://bassriver-nj.org/) | No recent budget was found on its website |
 | Beverly City (0302) | Not started |  |  |  | 15 | by hand | [Page](https://thecityofbeverly.com/) | No recent budget was found on its website |
-| Bordentown City (0303) | Not started |  |  |  | 9 | scan | [Page](https://ecode360.com/BO1079/documents/Municipal_Financial_Documents) | Its documents are in a separate document portal |
+| Bordentown City (0303) | Statewide figures only |  |  |  | 9 | scan | [Page](https://ecode360.com/BO1079/documents/Municipal_Financial_Documents) | Its documents are in a separate document portal |
 | Bordentown Township (0304) | Not started |  |  |  | 10 | scan | [Page](https://www.bordentowntownship.com/article/2783213) | Its budget page was found, but the file could not be opened automatically |
 | Burlington City (0305) | Not started |  |  |  | 15 | by hand | [Page](https://www.burlingtonnj.us/finance/) | No recent budget was found on its website |
 | Burlington Township (0306) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 7 | text | [Page](https://twp.burlington.nj.us/content/84/193/default.aspx) |  |
@@ -188,11 +188,11 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Southampton Township (0333) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://www.southamptonnj.org/government/finance.php) |  |
 | Springfield Township (0334) | Not started |  |  |  | 15 | by hand | [Page](https://www.springfieldtownshipnj.org/budget) | No recent budget was found on its website |
 | Tabernacle Township (0335) | Not started |  |  |  | 10 | scan | [Page](https://www.tabernacle-nj.gov/municipal_budget/index.php) |  |
-| Washington Township (0336) | Statewide figures only |  |  |  | 9 | scan | [Page](https://wtbcnj.org/financial-documents/) |  |
+| Washington Township (0336) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://wtbcnj.org/financial-documents/) |  |
 | Westampton Township (0337) | Not started |  |  |  | 15 | by hand | [Page](https://www.westamptonnj.gov/1297/Financial-Documents) | No recent budget was found on its website; For 2025, the state database has $9,487,299 of property tax for the town, and the levy is $9,957,160 |
 | Willingboro Township (0338) | Not started |  |  |  | 15 | by hand | [Page](https://www.willingboronj.gov/Archive.aspx?AMID=37) | No recent budget was found on its website |
 | Woodland Township (0339) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://www.woodlandtownship.org/index.asp?SEC=82B836B7-9FA0-40A4-A281-FD72185AEA17&DE=E746C104-9892-40D5-8505-A99400E8CA28) |  |
-| Wrightstown Borough (0340) | Statewide figures only |  |  |  | 9 | scan | [Page](https://drive.google.com/folderview?id=0B3xvAba6MtucZElGVm5Xa0l1Sm8&usp=sharing) | Its documents are in a separate document portal |
+| Wrightstown Borough (0340) | Partial | 2024, 2025, 2026 |  |  | 9 | scan | [Page](https://drive.google.com/folderview?id=0B3xvAba6MtucZElGVm5Xa0l1Sm8&usp=sharing) | Its documents are in a separate document portal |
 
 ### Camden County
 
@@ -245,10 +245,10 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Dennis Township (0504) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://dennistwp.org/financial-documents/) |  |
 | Lower Township (0505) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://townshipoflower.org/treasurer) |  |
 | Middle Township (0506) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 3 | text | [Page](https://middletownship.com/departments/finance/budget/) |  |
-| North Wildwood City (0507) | Statewide figures only |  |  |  | 9 | scan | [Page](https://northwildwood.com/departments/treasurers-department/) |  |
+| North Wildwood City (0507) | Complete | 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://northwildwood.com/departments/treasurers-department/) |  |
 | Ocean City (0508) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://www.ocnj.us/finance) |  |
-| Sea Isle City (0509) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.seaislecitynj.us/departments/financeaccountspayable/cityauditsbudgets) |  |
-| Stone Harbor Borough (0510) | Statewide figures only |  |  |  | 9 | scan | [Page](https://stoneharbornj.org/departments/finance/department-of-finance/) |  |
+| Sea Isle City (0509) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.seaislecitynj.us/departments/financeaccountspayable/cityauditsbudgets) |  |
+| Stone Harbor Borough (0510) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://stoneharbornj.org/departments/finance/department-of-finance/) |  |
 | Upper Township (0511) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://uppertownship.com/departments/finance-and-treasurer/budget-documents/) |  |
 | West Cape May Borough (0512) | Statewide figures only |  |  |  | 13 | by hand | [Page](http://www.westcapemay.us/) | Its website refuses scripts |
 | West Wildwood Borough (0513) | Statewide figures only |  |  |  | 13 | by hand | [Page](http://westwildwoodnj.com/) | Its website refuses scripts |
@@ -336,7 +336,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Town | Status | Budgets | Debt | Surplus | Batch | Group | Website | Notes |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
 | Bayonne City (0901) | Complete | 2025 | 2025 | 2025 | 13 | by hand |  | Its 2025 budget was copied by eye; those of 2024 and 2026 are not read |
-| East Newark Borough (0902) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.boroughofeastnewark.com/) |  |
+| East Newark Borough (0902) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.boroughofeastnewark.com/) |  |
 | Guttenberg Town (0903) | Not started |  |  |  | 13 | reconcile | [Page](https://www.guttenbergnj.org/) | For 2025, the state database has $16,736,802 of property tax for the town, and the levy is $16,486,802 |
 | Harrison Town (0904) | Not started |  |  |  | 13 | reconcile | [Page](https://townofharrison.com/Archive.aspx?AMID=42) | Only an introduced budget was found for 2025; Its own budget raises some school tax |
 | Hoboken City (0905) | Not started |  |  |  | 16 | by hand | [Page](https://www.hobokennj.gov/departments/finance) | No recent budget was found on its website |
@@ -430,9 +430,9 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 
 | Town | Status | Budgets | Debt | Surplus | Batch | Group | Website | Notes |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| Allenhurst Borough (1301) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.allenhurstnj.org/247/Budget-Statements) | Only an introduced budget was found for 2025 |
+| Allenhurst Borough (1301) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.allenhurstnj.org/247/Budget-Statements) | Only an introduced budget was found for 2025 |
 | Allentown Borough (1302) | Not started |  |  |  | 10 | scan | [Page](https://allentownboronj.com/index.asp?SEC=15163395-C6EB-410E-999A-BDDB2F2CE42C&DE=664A5850-456D-4A5D-AD99-8F53362B9B52) |  |
-| Asbury Park City (1303) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.cityofasburypark.com/220/Finance) |  |
+| Asbury Park City (1303) | Complete | 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.cityofasburypark.com/220/Finance) |  |
 | Atlantic Highlands Borough (1304) | Not started |  |  |  | 10 | scan | [Page](https://www.ahnj.com/ahnj/Government/Budget%20Information/#gsc.tab=0) |  |
 | Avon-by-the-Sea Borough (1305) | Statewide figures only |  |  |  | 14 | by hand | [Page](http://www.avon-by-the-sea.com/) | Its website was not found or did not answer; For 2025, the state database has $4,398,679 of property tax for the town, and the levy is $3,798,686 |
 | Belmar Borough (1306) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://www.belmar.com/government/documents/resident-forms/financial-documents/2025) |  |
@@ -472,7 +472,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Red Bank Borough (1340) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 5 | text | [Page](https://www.redbanknj.org/Archive.aspx?AMID=36) |  |
 | Roosevelt Borough (1341) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 5 | text | [Page](https://www.rooseveltnj.us/) |  |
 | Rumson Borough (1342) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://www.rumsonnj.gov/budgets) |  |
-| Sea Bright Borough (1343) | Statewide figures only |  |  |  | 9 | scan | [Page](https://www.seabrightnj.org/sbnj/Departments/Finance/Budgets/) |  |
+| Sea Bright Borough (1343) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://www.seabrightnj.org/sbnj/Departments/Finance/Budgets/) |  |
 | Sea Girt Borough (1344) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 1 | text | [Page](https://www.seagirt-nj.gov/288/Budgets) |  |
 | Shrewsbury Borough (1345) | Complete | 2024, 2025, 2026 | 2024 | 2025 | 5 | text | [Page](https://www.shrewsburyboro.com/snj/Transparency/Financial%20Information/Budgets/) |  |
 | Shrewsbury Township (1346) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 5 | text | [Page](https://townshipofshrewsbury.com/finance.html) |  |
@@ -494,7 +494,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Chatham Borough (1404) | Complete | 2025, 2026 | 2025 | 2025 |  |  |  |  |
 | Chatham Township (1405) | Complete | 2024, 2025, 2026 | 2025 | 2025 |  |  |  |  |
 | Chester Borough (1406) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 5 | text | [Page](https://www.chesterborough.org/forms-documents/forms/financial-documents/2025) |  |
-| Chester Township (1407) | Statewide figures only |  |  |  | 9 | scan | [Page](https://drive.google.com/drive/folders/0BzfNq4BnE5lGb19fNVgxT1AxeVU?resourcekey=0-s1TIQDUgi5DWnd3kKQiRrA&usp=sharing) | Its documents are in a separate document portal |
+| Chester Township (1407) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://drive.google.com/drive/folders/0BzfNq4BnE5lGb19fNVgxT1AxeVU?resourcekey=0-s1TIQDUgi5DWnd3kKQiRrA&usp=sharing) | Its documents are in a separate document portal |
 | Denville Township (1408) | Not started |  |  |  | 16 | by hand | [Page](https://www.denvillenj.gov/departments/municipal_budget.php) | No recent budget was found on its website |
 | Dover Town (1409) | Complete | 2024, 2025 | 2025 | 2025 | 8 | text | [Page](https://www.dover.nj.us/cn/FormCenter/?tpid=18701) |  |
 | East Hanover Township (1410) | Not started |  |  |  | 11 | scan | [Page](https://www.easthanovertownship.com/) |  |
@@ -512,7 +512,7 @@ The towns that still need work are added 30 at a time, the easiest first. In eac
 | Morris Township (1422) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 5 | text | [Page](https://www.morristwp.com/404/Municipal-BudgetsAudits) |  |
 | Morris Plains Borough (1423) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 8 | text | [Page](https://morrisplainsboro.org/budget/) |  |
 | Morristown Town (1424) | Not started |  |  |  | 11 | scan | [Page](https://www.townofmorristown.org/index.asp?SEC=DEB3C52F-7C87-4647-8F14-2FF0DD1D1EF6&DE=FBD389F9-AF18-48D3-BF15-4E961316160E) |  |
-| Mountain Lakes Borough (1425) | Statewide figures only |  |  |  | 9 | scan | [Page](https://mountainlakes.gov/departments/finance-office/budget-and-finances/) |  |
+| Mountain Lakes Borough (1425) | Complete | 2024, 2025, 2026 | 2025 | 2025 | 9 | scan | [Page](https://mountainlakes.gov/departments/finance-office/budget-and-finances/) |  |
 | Mount Arlington Borough (1426) | Not started |  |  |  | 11 | scan | [Page](https://mountarlingtonnj.org/2026-municipal-budget/) |  |
 | Mount Olive Township (1427) | Not started |  |  |  | 11 | scan | [Page](https://www.mountolivetwpnj.org/307/2024-Budgets-Statements-and-Reports) |  |
 | Netcong Borough (1428) | Not started |  |  |  | 13 | reconcile | [Page](https://netcong.org/budgets/) | For 2025, the state database has $3,245,445 of property tax for the town, and the levy is $3,155,445 |

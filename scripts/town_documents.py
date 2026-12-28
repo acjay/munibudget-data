@@ -4191,7 +4191,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_east_rutherford/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_east_rutherford/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_east_rutherford/2025/2025_Annual_Debt_Statement.pdf',
@@ -4232,7 +4232,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_hillsdale/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_hillsdale/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: COPIED_BY_EYE,
@@ -4274,7 +4274,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_new_milford/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_new_milford/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_new_milford/2025/2025_Annual_Debt_Statement.pdf',
@@ -4284,7 +4284,7 @@ TOWN_DOCUMENTS = {
     '0239': TownDocuments(
         budgets={
             2024: Scan('town_north_arlington/2024/2024_Adopted_Budget.pdf', is_reduced=True),
-            2025: Scan('town_north_arlington/2025/2025_Adopted_Budget.pdf', is_reduced=True),
+            2025: Scan('town_north_arlington/2025/2025_Adopted_Budget.pdf'),
             2026: 'town_north_arlington/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
@@ -4422,7 +4422,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_sea_isle_city/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_sea_isle_city/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: COPIED_BY_EYE,
@@ -4464,7 +4464,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_allenhurst/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_allenhurst/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_allenhurst/2025/2025_Annual_Debt_Statement.pdf',
@@ -4519,7 +4519,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_mountain_lakes/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_mountain_lakes/2025/2025_Annual_Financial_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_mountain_lakes/2025/2025_Annual_Debt_Statement.pdf',

@@ -496,3 +496,48 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | Dover (1409) | 2025 | −$0.50 |
 | Elsinboro (1703) | 2024 | −$2,712.54 |
 | Elsinboro (1703) | 2026 | −$3,539.08 |
+
+**G-79 The ninth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-28.
+
+- **Documents in a library that refuses scripts:** Hamilton Township's in Atlantic County (0112) and Bordentown City's (0303). Neither has a budget, debt or surplus here until a person saves the files ([issue 94](https://github.com/acjay/munibudget-data/issues/94)).
+- **New Milford's (0238) website** began to refuse scripts after its files had been downloaded. Nothing is missing here because of it, but later files have to be saved by hand.
+- **Budgets not found for 2024:** Hackensack's (0223), Wyckoff's (0270) and Asbury Park's (1303). North Wildwood's (0507) file has only every other page of the budget, so it is not used.
+- **Budgets found as introduced only.** They are used, because their property tax is the final levy: Allenhurst's (1301) for 2025 and East Newark's (0902) for 2026.
+- **Hammonton's (0113) budgets for 2025 and 2026** have the word "Introduction" at the foot of their pages, but the town names them as adopted, and their property tax is the final levy. They are labelled as adopted.
+- **Debt and surplus not found:** Wrightstown's (0340).
+- **Washington Township in Burlington County (0336)** raises no municipal property tax, so its budgets print no total for it.
+- **Net debt at the end of 2025 that differs between two documents.** The Annual Debt Statement's is used:
+
+| Town | Annual Debt Statement | Audit |
+| --- | ---: | ---: |
+| Buena Vista Township (0105) | $6,997,784.11 | $7,002,784.11 |
+| Hackensack City (0223) | $135,627,209.51 | $137,212,050.00 |
+| Hillsdale Borough (0227) | $9,377,219.55 | $9,508,238.00 |
+| New Milford Borough (0238) | $17,975,074.51 | $17,985,025.00 |
+| Upper Saddle River Borough (0263) | $30,132,339.03 | $28,859,017.03 |
+
+- **Surplus at the end of 2025 that differs between two documents.** The audit's is used:
+
+| Town | Audit | Annual Financial Statement |
+| --- | ---: | ---: |
+| East Rutherford Borough (0212) | $5,007,886.30 | $5,007,961.30 |
+| Hillsdale Borough (0227) | $4,090,952.00 | $4,151,725.24 |
+| New Milford Borough (0238) | $4,027,813.00 | $4,039,442.61 |
+| Sea Isle City (0509) | $9,358,284.31 | $9,358,184.31 |
+| Allenhurst Borough (1301) | $1,524,132.71 | $1,526,532.71 |
+| Mountain Lakes Borough (1425) | $3,853,176.85 | $3,852,801.85 |
+
+- **Wood-Ridge's (0269) 2025 audit** prints its net debt as 3.185% of property value, which does not match its own figures. The percentage here, 2.726%, is worked out from the legal limit on debt that the audit prints.
+- **School levies for 2025 that are higher in the district's budget than in the Abstract:** by $112,255 in Asbury Park and $18,142 in East Newark. Each town's own budget pays its district exactly that amount, to replace the old tax on business personal property (30-428). Resolved on 2026-12-28.
+- **Whole budgets copied by eye,** because the scans read too poorly: Bergenfield's (0203) and Waldwick's (0264) for 2025 and 2026, Oradell's (0244) for 2024 to 2026, Wood-Ridge's for 2024 and 2025, and Wrightstown's for 2025.
+- **Hillsdale's (0227) 2026 budget** has lines inside the spending cap that come to $0.02 more than their printed total.
+- **Grants that differ from the spending they pay for,** as in G-68:
+
+| Town | Year | Spending above the grants listed as revenue | Why |
+| --- | --- | ---: | --- |
+| Buena Vista (0105) | 2024, 2025, 2026 | $2,897.00 | A fire district payment is listed with the grants |
+| Oakland (0242) | 2026 | $1,904.16 | Not explained |
+| Wrightstown (0340) | 2024 | −$10,962.01 | Not explained |
+| Wrightstown (0340) | 2025 | $9,260.00 | The school district's share of a state payment is listed with the grants |
+| Wrightstown (0340) | 2026 | $9,106.00 | As in 2025 |
+| Chester Township (1407) | 2024, 2025 | $2,456.75 | Not explained |

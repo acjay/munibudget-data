@@ -99,6 +99,7 @@ BOT_CHECKED = {
     'www.kingwoodtownship.gov',
     'www.lambertvillenj.org',
     'www.littleferrynj.org',
+    'www.newmilfordnj.gov',
     'www.northhanovertwp.com',
     'www.parkridgeboro.com',
     'www.rutherfordboronj.com',

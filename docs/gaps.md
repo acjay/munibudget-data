@@ -589,3 +589,16 @@ Every county has a file with its taxes, property, population and Census tables. 
 - **Websites that refuse scripts:** Atlantic, Mercer, Morris, Passaic, Somerset and Warren counties' answered with HTTP 403. A person has to save their documents.
 - **Addresses that no longer work:** Sussex County's 2025 budget and Union County's 2025 Annual Debt Statement answered with HTTP 404. Union's debt is from its audit instead.
 - **Not found yet:** Hunterdon County's 2025 budget, and Cape May County's, whose website lists 2026 and then nothing between 2018 and 2025.
+
+**G-82 The eleventh batch of 30 towns: what is missing or does not agree.** Read on 2026-12-28.
+
+- **Documents that a person needs to save:** the websites of Oceanport (1338), Jefferson (1414), Mine Hill (1420), Parsippany-Troy Hills (1429), Elmer (1702), Bound Brook (1804) and Andover Township (1902) refuse scripts, or do not link to the files. None of the seven has a budget, debt or surplus here yet. The files are on the file submission page.
+- **Budgets not found:** East Hanover's (1410) for 2025, Wall's (1352) for 2024, and Rockaway Borough's (1434) and Roselle's (2014) for 2026. Interlaken's (1320) file for 2024 lacks the pages of appropriations, so it is not used.
+- **Budgets found as introduced only.** They are used, because their property tax is the final levy: Mount Arlington's (1426) for 2026 and Lacey's (1512) for 2024.
+- **Debt and surplus not found:** Mount Arlington's debt, and Hopatcong's (1912) surplus.
+- **Debt and surplus for the end of 2024, not 2025:** Morristown's (1424), Rockaway Borough's and Roselle's. Hopatcong's debt is for 2024 too.
+- **Mount Olive (1427) spent $4,719,556 more than it took in during 2025,** so its 2026 budget has $4,724,292 for the "Cash Deficit of Preceding Year". Its file has a note about it.
+- **Morristown's 2025 budget** prints a total inside the spending cap that is 2 cents less than its lines add up to.
+- **Wanaque's 2025 budget (1613)** prints a total of $8,386.20 for shared service agreements, but no line for it. The total is used as the line. Its audit prints a total for gross debt that is $6 more than its lines.
+- **Fredon's audit (1907)** prints a net debt of 0.146% of property value, but its own figures give 0.104%.
+- **Rockaway Borough's audit** prints its net debt as .0637% of property value, with the decimal point misplaced. The percent here is calculated from its own figures.

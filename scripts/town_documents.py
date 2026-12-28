@@ -4579,7 +4579,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_hainesport/2026/2026_Adopted_Budget.pdf',
         },
         debt_statements={
-            2025: 'town_hainesport/2025/2025_Annual_Debt_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
         surplus={
             2025: COPIED_BY_EYE,

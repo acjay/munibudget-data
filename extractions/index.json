@@ -67,6 +67,12 @@
       "jsonSha256": "87ded30c1da54c8ac6d26b4cd08aa3bbee4e3606a006f29f26fc775d5d650729"
     },
     {
+      "path": "data/extractions/hainesport_2025_debt.json",
+      "sha256": "3b2efa9d7ff4fe8b3319544a3303f75bf858c6231b694b2ffc161676050e7c52",
+      "bytes": 721,
+      "jsonSha256": "4ab4d122bac97d002d9462cd5af11cf027552cae84ce3284da8f313e1a21ac98"
+    },
+    {
       "path": "data/extractions/hainesport_2025_surplus.json",
       "sha256": "117082afd53db5759ba4e65db3530ff9e05ee268b5fdc017d2423f199058fdb9",
       "bytes": 437,

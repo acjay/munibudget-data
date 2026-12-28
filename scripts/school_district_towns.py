@@ -42,6 +42,7 @@ DISTRICTS_WITHOUT_SCHOOLS = {
     '0503': ('090730', 'Cape May Point School District'),
     '0509': ('094700', 'Sea Isle City School District'),
     '0513': ('095700', 'West Wildwood School District'),
+    '0813': ('153580', 'Newfield Borough School District'),
     '1301': ('250050', 'Allenhurst School District'),
     '1324': ('255645', 'Loch Arbour School District'),
     '1347': ('254840', 'Lake Como School District'),

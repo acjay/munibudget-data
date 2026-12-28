@@ -215,7 +215,7 @@ def read_hand_written_notes() -> dict[str, list[DataNote]]:
 
 
 def describe_rare_services(county: County, budget: dict) -> list[DataNote]:
-    """A note for each service in the budget that most counties do not run."""
+    """A note for each service in the budget that many counties do not run."""
     services = budget.get('budget_appropriations', {}).get('services', [])
 
     return [
@@ -226,7 +226,7 @@ def describe_rare_services(county: County, budget: dict) -> list[DataNote]:
             years=(YEAR,),
             text=(
                 f'{county.full_name} pays for {RARE_SERVICES[service["service"]]}, with ${service["amount"]:,.0f} in its '
-                f'{YEAR} budget. Most counties do not, so this makes its spending look higher beside theirs.'
+                f'{YEAR} budget. Many counties do not, so this makes its spending look higher beside theirs.'
             ),
         )
         for service in services

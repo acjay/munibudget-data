@@ -48,6 +48,7 @@ def test_a_page_without_the_budget_year_has_no_columns() -> None:
         ('3. Interest on Bonds:', '(d) Other Bonds', '3. Interest on Bonds - (d) Other Bonds'),
         ('3. Interest on Bonds:', '1 (e) MCIA Bond Principal', '1 (e) MCIA Bond Principal'),
         ('County Counsel', 'Surety Bond Premiums', 'Surety Bond Premiums'),
+        ('Contribution to:', 'Judgments (N.J.S.A. 40A:4-45.3cc)', 'Judgments (N.J.S.A. 40A:4-45.3cc)'),
     ],
 )
 def test_a_line_is_named_with_the_heading_it_needs(heading: str, label: str, full: str) -> None:

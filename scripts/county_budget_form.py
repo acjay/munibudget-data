@@ -142,6 +142,9 @@ MATCHING_FUNDS = 'Match'
 # The end of a label that began on a line above.
 CONTINUED = re.compile(r'^(?:$|\(|[a-z])')
 
+# The judgments against the county look like a part of the heading above them, but stand on their own.
+JUDGMENTS_LABEL = re.compile(r'^(?:\(F\) )?judgments\b', re.IGNORECASE)
+
 # The headings of the columns, on every page of appropriations.
 COLUMN_HEADING = re.compile(
     r'^(?:Appropriation All Transfers|FCOA\b|8\. GENERAL APPROPRIATIONS|\([A-E]\) .*(?:Operations|Improvements|Service|Expenditures)'
@@ -307,6 +310,9 @@ def read_revenues(pages: list[str], year: int) -> tuple[list[dict], dict[str, De
 
 def full_label(heading: str, label: str) -> str:
     """A line's label, after the heading above it if it needs that to be understood."""
+    if JUDGMENTS_LABEL.match(label):
+        return label
+
     if match := PLAIN_LABEL.search(label):
         # One line of Middlesex County's 2025 budget is misprinted "SalaSalaries and Wages".
         return f'{heading.rstrip(":")} - {match["kind"]}'

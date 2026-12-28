@@ -68,6 +68,7 @@ SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
 # These sites began to answer with a bot check after some of their files had been downloaded. Never request them again:
 # `run` stores the earlier download, if it is at its path under data/raw/.
 BOT_CHECKED = {
+    'www.camdencounty.com',
     'alexandrianj.gov',
     'belmar.com',
     'bernards.org',

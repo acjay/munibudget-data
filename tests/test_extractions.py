@@ -65,8 +65,9 @@ def test_everything_stored_has_a_place_in_a_known_document(path: Path) -> None:
     assert extraction.unplaced() == []
 
     with (ROOT / 'data/raw/manifest.csv').open(newline='') as file:
-        hashes = {row['path']: row['sha256'] for row in csv.DictReader(file)}
-    assert hashes[f'data/raw/{extraction.document}'] == extraction.document_sha256
+        # Some of the paths start at data/raw, and some inside it.
+        hashes = {row['path'].removeprefix('data/raw/'): row['sha256'] for row in csv.DictReader(file)}
+    assert hashes[extraction.document] == extraction.document_sha256
 
 
 # --- Figures

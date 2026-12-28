@@ -1,0 +1,139 @@
+{
+ "bergen": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "major",
+   "years": [
+    2025
+   ],
+   "text": "Bergen County's jail also holds people for Passaic County. The county's 2025 budget expects $20,116,000 from Passaic for this, so not all of what the jail costs falls on Bergen's taxpayers."
+  },
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "New Bridge Medical Center, the county's hospital, is not in the county's spending. The 2025 budget expects $4,800,000 in rent for it, through the Bergen County Improvement Authority."
+  },
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Bergen County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "burlington": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Burlington County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "camden": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Camden County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "cumberland": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Cumberland County's 2025 budget for corrections includes $7,150,000 for contracted services. The budget says that the county runs its own jail and also houses inmates in other counties' jails."
+  }
+ ],
+ "essex": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "major",
+   "years": [
+    2025
+   ],
+   "text": "Essex County's jail also holds people for the federal government and for Union County. The county's 2025 budget expects $28,900,600 from the federal government and $12,455,625 from Union County for this, so not all of what the jail costs falls on Essex's taxpayers."
+  }
+ ],
+ "hudson": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "major",
+   "years": [
+    2025
+   ],
+   "text": "Hudson County's jail also holds people for other counties and for the federal government. The county's 2025 budget expects $13,775,425 from other counties for this, and $17,578,400 from the federal government, so not all of what the jail costs falls on Hudson's taxpayers."
+  }
+ ],
+ "middlesex": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Middlesex County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "ocean": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Ocean County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "salem": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "major",
+   "years": [
+    2025
+   ],
+   "text": "Salem County's jail also holds people for others. The county's 2025 budget expects $9,850,000 for this, so not all of what the jail costs falls on Salem's taxpayers."
+  },
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "minor",
+   "years": [
+    2025
+   ],
+   "text": "Social services in Salem County are run by a separate board. The county's budget has only what the county pays towards it, so this amount is lower than in counties that run the service themselves."
+  }
+ ],
+ "union": [
+  {
+   "topic": "budget",
+   "kind": "context",
+   "importance": "major",
+   "years": [
+    2025
+   ],
+   "text": "Union County pays Essex County to hold people in its jail. Essex County's 2025 budget expects $12,455,625 from Union for this."
+  }
+ ]
+}

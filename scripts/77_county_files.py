@@ -3,7 +3,7 @@
   python3 -I scripts/77_county_files.py
 
 Run it in a folder made by rebuild.py, after 63_acs_towns.py (the Census tables), 12_modiv_aggregate.py (the value of
-each class of property) and 73_county_budget.py. Every county has the sections that come from statewide sources. Its
+each class of property) and 73_county_budgets.py. Every county has the sections that come from statewide sources. Its
 own budget and debt are added where a script has read them into data/interim/counties/budget_<county>.json, and a note
 for readers says so where they are missing.
 
@@ -16,6 +16,8 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+
+from pydantic import TypeAdapter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from abstract_of_ratables import (
@@ -199,15 +201,48 @@ def describe_population(census: dict) -> dict:
     return population
 
 
+# The kinds of service that only a few counties run, with how a reader would call each.
+RARE_SERVICES = {'hospital': 'a hospital', 'nursingHome': 'a nursing home'}
+
+# Notes written by hand, by the county's name in its file's name.
+NOTES_FILE = 'data/manual/county_notes.json'
+
+
+def read_hand_written_notes() -> dict[str, list[DataNote]]:
+    text = (Path(__file__).resolve().parent.parent / NOTES_FILE).read_text()
+
+    return TypeAdapter(dict[str, list[DataNote]]).validate_json(text)
+
+
+def describe_rare_services(county: County, budget: dict) -> list[DataNote]:
+    """A note for each service in the budget that most counties do not run."""
+    services = budget.get('budget_appropriations', {}).get('services', [])
+
+    return [
+        DataNote(
+            topic=Topic.BUDGET,
+            kind=Kind.CONTEXT,
+            importance=Importance.MAJOR,
+            years=(YEAR,),
+            text=(
+                f'{county.full_name} pays for {RARE_SERVICES[service["service"]]}, with ${service["amount"]:,.0f} in its '
+                f'{YEAR} budget. Most counties do not, so this makes its spending look higher beside theirs.'
+            ),
+        )
+        for service in services
+        if service['service'] in RARE_SERVICES
+    ]
+
+
 def write_notes(county: County, levies: dict, budget: dict) -> list[DataNote]:
     """What a reader should know about the state of the county's figures."""
     notes = []
     if 'budget_revenues' not in budget:
-        text = f"{county.full_name}'s own budget has not been read yet, so what it spends and its other revenue are not here."
+        text = f"{county.full_name}'s {YEAR} budget is not here yet, so neither is what it spends or its other revenue."
         notes.append(DataNote(topic=Topic.BUDGET, kind=Kind.MISSING, importance=Importance.MAJOR, text=text, gap=GAP))
 
     if 'debt' not in budget:
-        text = f"{county.full_name}'s debt statement has not been read yet, so its debt is not here."
+        text = f"{county.full_name}'s debt is not here yet."
         notes.append(DataNote(topic=Topic.DEBT, kind=Kind.MISSING, importance=Importance.MAJOR, text=text, gap=GAP))
 
     if aid := levies['general']['state_aid']:
@@ -218,7 +253,7 @@ def write_notes(county: County, levies: dict, budget: dict) -> list[DataNote]:
             DataNote(topic=Topic.PROPERTY_TAX, kind=Kind.CONTEXT, importance=Importance.MINOR, years=(YEAR,), text=text)
         )
 
-    return notes
+    return [*notes, *describe_rare_services(county, budget), *read_hand_written_notes().get(county.slug, [])]
 
 
 def describe_county(root: Path, county: County, land_area: float, class_values: dict[str, Counter]) -> dict:

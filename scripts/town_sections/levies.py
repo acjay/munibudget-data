@@ -6,7 +6,7 @@ from town_sections.budgets import FISCAL_YEAR_TOWNS, RAISED_BY_TAXES, RAISED_FOR
 from town_sections.checks import CENT, check, check_not_run, format_amount, with_prefix
 from town_sections.inputs import SITE_YEAR, TownInputs, read_table
 
-# The counties whose own budget is collected, with the file that has it (73_county_budget.py).
+# The counties whose own budget is collected, with the file that has it (73_county_budgets.py).
 COUNTY_BUDGETS = {'Middlesex': 'data/counties/middlesex.json'}
 
 

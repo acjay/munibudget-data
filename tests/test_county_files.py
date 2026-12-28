@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -85,3 +86,34 @@ def test_a_countys_file_agrees_with_itself(path: Path) -> None:
     codes = {row['muni_code'] for row in contents['property_base']['by_municipality']}
     assert len(codes) == contents['county']['municipalities']
     assert {row['muni_code'] for row in contents['levies']['general']['by_municipality']} == codes
+
+
+@pytest.mark.parametrize('path', sorted((ROOT / 'data/counties').glob('*.json')), ids=lambda path: path.stem)
+def test_the_services_and_notes_of_a_county_agree_with_its_budget(path: Path) -> None:
+    contents = json.loads(path.read_text())
+    if 'budget_appropriations' not in contents:
+        assert path.stem not in county_files.read_hand_written_notes()
+        return
+
+    lines = contents['budget_appropriations']['lines']
+    services = contents['budget_appropriations']['services']
+    for service in services:
+        assert service['amount'] == pytest.approx(sum(lines[position]['amount'] for position in service['lines']))
+
+    # No line pays for two services.
+    positions = [position for service in services for position in service['lines']]
+    assert len(positions) == len(set(positions))
+
+
+def test_the_amounts_in_hand_written_notes_are_in_the_budgets() -> None:
+    # What the federal government pays Hudson County, over two lines.
+    amounts = {14_941_640 + 2_636_760}
+    for path in (ROOT / 'data/counties').glob('*.json'):
+        contents = json.loads(path.read_text())
+        for section in ('budget_revenues', 'budget_appropriations'):
+            amounts |= {round(line['amount']) for line in contents.get(section, {}).get('lines', [])}
+
+    for county, notes in county_files.read_hand_written_notes().items():
+        for note in notes:
+            for amount in re.findall(r'\$(?P<amount>[\d,]+)(?<!,)', note.text):
+                assert int(amount.replace(',', '')) in amounts, (county, amount)

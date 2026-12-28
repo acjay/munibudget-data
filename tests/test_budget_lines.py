@@ -149,6 +149,8 @@ def test_a_code_on_a_heading_is_kept_for_the_lines_below() -> None:
         ({'label': 'CAP Waiver - Communications', 'parent': 'Free Public Library'}, 'other'),
         ({'fcoa': '25-240', 'label': 'American Rescue Plan', 'parent': 'Police'}, 'police'),
         ({'fcoa': '29-410', 'label': 'School Purposes, Items (I) and (J)'}, 'other'),
+        ({'fcoa': '41-877', 'label': 'Local School', 'parent': 'BPP Adjustment for School Purposes'}, 'other'),
+        ({'fcoa': '41-877', 'label': 'County Parks Grant'}, 'grantFundedPrograms'),
     ],
 )
 def test_appropriation_categories(changes: dict, category: str) -> None:

@@ -2,21 +2,21 @@
   "files": [
     {
       "path": "sources/source-paths.json",
-      "sha256": "d3eafe33626e39200488ccf65f373d01d5663ff5f5b9e10d49b61bc1c0139c24",
-      "bytes": 113298,
-      "jsonSha256": "3e9e4e80168d863123f47f47b429b09a0ed315cb5c699209b5f494ffddeda1df"
+      "sha256": "5b4480cf2980d923101635d97902904e96087348074eabb2e6daaf3bfcb29933",
+      "bytes": 120279,
+      "jsonSha256": "7bfa46abb3dbeead6a3cafa23556a653fb8f336471b8781525952f85c1084e88"
     },
     {
       "path": "sources/source-records.json",
-      "sha256": "90feb43db1a57bb024efb4d30750b092ecae730415db9ab7b55611bbb2a12d9e",
-      "bytes": 197054,
-      "jsonSha256": "59738e1938780f3bef49dff1d83f525e1edbdfafcb1054b3b891ed1ab4eca2f4"
+      "sha256": "f5508b323026d0798a1d28651dc347e20fe794496fad43e1408e8a62f13eccb3",
+      "bytes": 210950,
+      "jsonSha256": "a06bfb3cc2dbc540a04ca9bdce49969a9090aa858ac4be564ff928aa771f1e8a"
     },
     {
       "path": "sources/source-unused.json",
-      "sha256": "871715cbf0dc1502490a34d0d71f9f1df007be62d17e8ebaeb2d47c2038ed10c",
-      "bytes": 76290,
-      "jsonSha256": "a40cab7cfcdea01ccb995c277dc817ebf3d15433ce32861048290439b7d8ce1b"
+      "sha256": "cbfd045d43a1692975e7b2a6b341b453a71e98e21d127fb3fed7f7405015602b",
+      "bytes": 76716,
+      "jsonSha256": "bcf762e6aa9af5704340048c3083278d4923f1ac153af95fed15c3638c60ca7e"
     }
   ]
 }

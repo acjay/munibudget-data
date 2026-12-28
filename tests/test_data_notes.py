@@ -18,6 +18,7 @@ from town_sections.data_notes import (
     debt_notes,
     grant_notes,
     join_words,
+    read_written_entries,
     read_written_notes,
     surplus_notes,
 )
@@ -142,6 +143,12 @@ def test_the_written_notes_are_for_covered_towns_and_real_gaps() -> None:
     for notes in written.values():
         for note in notes:
             assert note.gap is None or f'**{note.gap} ' in gaps
+
+
+def test_the_written_notes_name_the_right_town() -> None:
+    towns = read_covered_towns(ROOT)
+    for code, entry in read_written_entries().items():
+        assert entry.town == f'{towns[code].full_name}, {towns[code].county} County'
 
 
 @pytest.mark.parametrize('name', TOWNS)

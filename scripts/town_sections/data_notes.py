@@ -90,9 +90,24 @@ GRANTS_CHECK = re.compile(r'budget (?P<year>\d{4}): grantFundedPrograms equals g
 SMALLEST_DIFFERENCE = 1
 
 
+class WrittenNotes(BaseModel):
+    """One town's entry in NOTES_FILE."""
+
+    model_config = ConfigDict(extra='forbid')
+
+    # The town's full name and county, for people who read the file, which is keyed by town code. A test checks it.
+    town: str
+    notes: list[DataNote]
+
+
+def read_written_entries() -> dict[str, WrittenNotes]:
+    """The entries of NOTES_FILE, by town code. Raises ValidationError if one has an unknown topic, kind or field."""
+    return TypeAdapter(dict[str, WrittenNotes]).validate_json(NOTES_FILE.read_text())
+
+
 def read_written_notes() -> dict[str, list[DataNote]]:
-    """The notes written by hand, by town code. Raises ValidationError if one has an unknown topic, kind or field."""
-    return TypeAdapter(dict[str, list[DataNote]]).validate_json(NOTES_FILE.read_text())
+    """The notes written by hand, by town code. Raises ValidationError as `read_written_entries` does."""
+    return {code: entry.notes for code, entry in read_written_entries().items()}
 
 
 def join_words(words: list[str]) -> str:

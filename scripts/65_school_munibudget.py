@@ -326,8 +326,13 @@ def read_guide_table(root: Path, table: str) -> list[tuple]:
     return list(workbook[workbook.sheetnames[0]].iter_rows(values_only=True))
 
 
+# What the guide has for a year that a district did not report, such as the years before a new district began.
+NOT_REPORTED = 'N.R.'
+
+
 def describe_costs(rows: list[tuple], table: str, code: str) -> dict | None:
-    """A district's row in one of the guide's tables: its cost per student, and part of all costs, in each year."""
+    """A district's row in one of the guide's tables: its cost per student, and part of all costs, in each year
+    that it reported."""
 
     def is_district(row: tuple) -> bool:
         return bool(row) and str(row[GUIDE_CODE_COLUMN]).strip().zfill(4) == code
@@ -341,10 +346,10 @@ def describe_costs(rows: list[tuple], table: str, code: str) -> dict | None:
     for heading, value in zip(headings, row, strict=False):
         # Each heading starts with its school year, e.g. "2023-24 Actual Per Pupil Amount".
         year = heading.split(' ')[0]
-        if 'Per Pupil Amount' in heading:
+        if 'Per Pupil Amount' in heading and value != NOT_REPORTED:
             amounts[year] = {'label': heading, 'value': value}
 
-        if '% of Budgetary Cost' in heading and value not in (None, 'N.A.'):
+        if '% of Budgetary Cost' in heading and value not in (None, 'N.A.', NOT_REPORTED):
             shares[year] = value
 
     return {

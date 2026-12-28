@@ -301,7 +301,7 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 - **Palmyra's (0327) 2025 surplus:** its audit, used here, has $6,015,507.97 at the end of the year, and its Annual Financial Statement has $6,541,008.17.
 - **Westwood's (0267) 2025 debt:** its Annual Debt Statement, used here, has net debt of $13,733,624, and its audit has $13,460,277.
 - **Rochelle Park's state aid for schools in 2025:** the Abstract gives $102,627,882, which is more than the town's whole levy of $28,262,253, and between $102,337 for 2024 and $102,456 for 2026. It is left out as a misprint. The school district's budget has $102,832 more than the Abstract's school levy.
-- **Berlin Borough's (0405) school levies for 2025:** its own district's budget has $28,551 more than the Abstract's levy, or $16,925 less once the Abstract's $45,476 of state aid is added. The Eastern Camden County Regional district's budget has $16,925 more.
+- **Berlin Borough's (0405) school levies for 2025:** the two districts' budgets have $28,551 and $16,925 more than the Abstract's levies. Together that is the Abstract's $45,476 of state aid for schools, which does not say how it is divided. Haledon's (1603) are alike, with $19,288 and $15,595 of $34,883. Resolved on 2026-12-28.
 - **Chesilhurst's schools:** its district's budget for 2025-26 counts 171 students as its own, after none in the years before. It still pays for no teaching but preschool, and its tuition for other districts grew. The town's file says that the district runs no schools.
 - **Grants that differ from the spending they pay for,** as in G-68:
 
@@ -466,3 +466,33 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 | National Park (0812) | 2024 | $1,125.00 |
 | South Harrison (0816) | 2024 | $275.00 |
 | Washington Township, Warren County (2122) | 2026 | $360.00 |
+
+**G-78 The eighth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-28.
+
+- **Websites that refuse scripts, or began to show a bot check:** Franklin Lakes' (0220), Flemington's (1009), Hampton's (1013), Kingwood's (1016), Robbinsville's (1112), Harding's (1413), Bernards' (1802) and Alpha's (2102). Franklin Lakes, Kingwood and Harding have no budget, debt or surplus here until a person saves the files ([issue 92](https://github.com/acjay/munibudget-data/issues/92)).
+- **Budgets not found for 2025:** Flemington's, Hampton's, Robbinsville's, Haledon's (1603), Lafayette's (1913), Alpha's and Hardwick's (2109). Each has a budget for another year.
+- **Budgets found as introduced only.** They are used, because their property tax is the final levy:
+  - for 2024: Woolwich's (0824), Bernards' and Stillwater's (1920);
+  - for 2025: Woolwich's, Highlands' (1317), Keansburg's (1321), Dover's (1409), Wharton's (1439), Elsinboro's (1703), Bernards', Stillwater's, Harmony's (2110) and Independence's (2112);
+  - for 2026: Woolwich's, Morris Plains' (1423), Wharton's and Elsinboro's.
+- **Debt and surplus not found:** both for Hampton, Alpha and Hardwick, the surplus of Flemington, Wayne (1614) and Bernards, and the debt of Independence.
+- **Debt or surplus only for 2024:** both for Haledon, the debt of Flemington and the surplus of Independence.
+- **Net debt at the end of 2025 that differs between two documents.** The Annual Debt Statement's is used:
+
+| Town | Annual Debt Statement | Audit |
+| --- | ---: | ---: |
+| Atlantic City (0102) | $221,825,000.00 | $214,140,000.00 |
+| Highlands (1317) | $21,129,877.05 | $21,125,632.55 |
+| Keansburg (1321) | $15,917,108.67 | $15,870,858.67 |
+| Dover (1409) | $28,008,535.99 | $27,066,822.00 |
+
+- **Surplus at the end of 2025 that differs between two documents.** The audit's is used: for Atlantic City, $71,034,204.04, where its Annual Financial Statement gives $78,561,226.22, and for Totowa (1612), $5,726,201, where it gives $5,710,201.
+- **Barnegat's (1533) 2025 audit** prints the year before's property value and percentage beside its debt. The value is left blank here, and the percentage is worked out from the legal limit on debt that the audit prints.
+- **Whole budgets copied by eye,** because the scans read too poorly: Longport's (0115) for 2025, Morris Plains' for 2024 and Springfield's (2017) for 2026. Springfield's swimming pool budget was not copied.
+- **Grants that differ from the spending they pay for,** as in G-68:
+
+| Town | Year | Spending above the grants listed as revenue |
+| --- | --- | ---: |
+| Dover (1409) | 2025 | −$0.50 |
+| Elsinboro (1703) | 2024 | −$2,712.54 |
+| Elsinboro (1703) | 2026 | −$3,539.08 |

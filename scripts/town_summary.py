@@ -252,7 +252,10 @@ def debt_percent(statement: dict, percent_place: str) -> dict:
     if 'net_debt_pct_of_basis' not in statement and statement['rows']['total']['net_debt'] == 0:
         return {'value': 0.0, 'note': 'the town has no net debt, so its statement leaves the percent blank'}
 
-    return {'value': statement['net_debt_pct_of_basis'], 'note': f'the percent printed {percent_place}'}
+    # A statement says so where its percentage is not the one that was printed.
+    note = statement.get('percent_note', f'the percent printed {percent_place}')
+
+    return {'value': statement['net_debt_pct_of_basis'], 'note': note}
 
 
 def debt_from_statement(year: int, statement: dict) -> dict:

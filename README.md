@@ -52,7 +52,8 @@ Each file has a `data_notes` list for the site to show: what is missing, older t
 One JSON file for each of the 21 counties, for the site's county pages. `77_county_files.py` makes them. They are kept apart from the towns' files because the site reads every file in `data/munibudget/` as a town.
 
 - **Every county** has its population, land area, taxes (`levies`, with what each municipality pays), property (`property_base`) and Census tables, for the same year. These come from statewide sources: `63_acs_towns.py` reads the Census tables, and `12_modiv_aggregate.py` the value of each class of property.
-- **A county's own budget and debt** are there once a script has read them into `data/interim/counties/budget_<county>.json`. So far that is Middlesex County's, from `73_county_budget.py`. The others have a note in `data_notes` that says so.
+- **A county's own budget and debt** are there once a script has read them into `data/interim/counties/budget_<county>.json`. `73_county_budgets.py` does that for the documents listed in `scripts/county_documents.py`: 11 counties' budgets, and Middlesex County's debt. The others have a note in `data_notes` that says so.
+- **`budget_appropriations.services`** lists what a county spends on each service that readers know by name, such as `sheriff` or `countyCollege`. Each has the `amount` and the positions of the `lines` it adds up. A service without a line of its own is left out.
 - **The levies are before state aid.** `general.total` is what the county's budget raises. `state_aid` is the part of it that the state pays for a few municipalities.
 
 `71_cite_sources.py` adds the source records.

@@ -82,8 +82,8 @@ STEPS = {
     'school sections': Step('65_school_munibudget.py', ['schools']),
     'condominiums': Step('66_condos_modiv.py', ['municipalities'], ['2025']),
     'county shares': Step('69_county_share.py', ['municipalities']),
-    'county budget': Step('73_county_budget.py', ['county shares']),
-    'county files': Step('77_county_files.py', ['modiv', 'census sections', 'county budget']),
+    'county budgets': Step('73_county_budgets.py', ['county shares']),
+    'county files': Step('77_county_files.py', ['modiv', 'census sections', 'county budgets']),
     'town files': Step(
         '70_munibudget_assemble.py',
         [

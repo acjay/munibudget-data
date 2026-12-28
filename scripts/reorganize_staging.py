@@ -68,6 +68,7 @@ SAVED_BY_HAND = {'www.hpboro.com', 'www.middlesexcountynj.gov'}
 # These sites began to answer with a bot check after some of their files had been downloaded. Never request them again:
 # `run` stores the earlier download, if it is at its path under data/raw/.
 BOT_CHECKED = {
+    'www.camdencounty.com',
     'alexandrianj.gov',
     'belmar.com',
     'bernards.org',
@@ -276,6 +277,10 @@ SAVED_BY_TOWN = re.compile(
     r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
 )
 
+# A county's adopted budget, downloaded from its website. It matches `county_cape_may/2026/2026_Adopted_Budget.pdf`:
+# county `cape_may`, year `2026`.
+COUNTY_BUDGET = re.compile(r'county_(?P<county>[a-z_]+)/(?P<year>\d{4})/(?P=year)_Adopted_Budget\.pdf')
+
 # The files of issue 62 that keep the names their websites gave them, which do not say whose they are: each one's town,
 # series and year.
 SAVED_FOR_ISSUE_62 = {
@@ -479,6 +484,22 @@ def describe(path: str, documents: dict[str, tuple[str, str]], towns, counties) 
         scope = slug(f'{match["year"]} {match["series"]}')
 
         return Source('middlesex-county', series, match['year'], scope, title, 'Middlesex County', 'county:12')
+
+    if match := COUNTY_BUDGET.fullmatch(path):
+        county = match['county'].replace('_', ' ').title()
+        title = f'{county} County adopted county budget, {match["year"]}'
+        publisher = f'{slug(county)}-county'
+        scope = f'{match["year"]}-adopted-budget'
+
+        return Source(
+            publisher,
+            'county-budget',
+            match['year'],
+            scope,
+            title,
+            f'{county} County',
+            f'county:{counties[slug(county)]}',
+        )
 
     if match := re.fullmatch(r'nj_taxation/abstract_of_ratables/(?P<county>\D+)(?P<year>\d{4})\.xlsx', path):
         county = slug(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', match['county'].replace('_', ' ').replace('%20', ' ')))

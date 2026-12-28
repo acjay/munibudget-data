@@ -518,6 +518,28 @@
       "status": "wanted"
     },
     {
+      "id": "monmouth-county-2025-adopted-budget",
+      "town_code": "1300",
+      "town": "Monmouth County",
+      "county": "Monmouth",
+      "document": "2025 adopted budget",
+      "link": "https://www.co.monmouth.nj.us/",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form. The one linked on the county's site is the introduced budget, whose property tax is $368,672,000. The adopted one should have $369,672,000.",
+      "status": "wanted"
+    },
+    {
+      "id": "cape-may-county-2025-adopted-budget",
+      "town_code": "0500",
+      "town": "Cape May County",
+      "county": "Cape May",
+      "document": "2025 adopted budget",
+      "link": "https://capemaycountynj.gov/",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 75 pages. The 2026 one is not needed.",
+      "status": "wanted"
+    },
+    {
       "id": "atlantic-county-2025-annual-debt-statement",
       "town_code": "0100",
       "town": "Atlantic County",

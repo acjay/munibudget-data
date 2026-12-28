@@ -121,6 +121,12 @@ The county's site refuses scripts, so a person saved the files and uploaded them
 - **Checks:** each section's lines must add up to its printed total, revenue must equal appropriations, and the property tax must equal the county levy in the Abstract of Ratables. The script stops if a section does not add up.
 - **A shared label is completed** with the heading above it, such as "County Counsel - Other Expenses".
 
+- **The same form for every county.** `county_budget_form.py` reads it, since 2026-12-28. Amounts are placed in the budget year's column by their right edge.
+- **Exceptions to the categories,** so that a service is in the same one everywhere: what a county pays for patients in the state's mental hospitals is `healthAndHumanServices`, though Bergen and Burlington code it as general government. Bergen's youth detention center is `publicSafety`, though it is coded with health.
+- **The property tax may differ from the Abstract by up to $5.** Only Essex County's does, by $3 to $4, because the towns' shares are rounded.
+- **Services** (`county_services.py`) are found by the account code and the label together, because counties use the codes differently. No line counts for two services.
+- **What makes counties hard to compare** is in `data/manual/county_notes.json`, written by hand for readers: jails that hold people for others, and social services run by a separate board.
+
 ### 2.8 Budgets as introduced (2026-12-27)
 
 A town proposes its budget (introduces it), and can change it before adopting it. Where the adopted budget is not available, the introduced one may stand in for it, under two rules:

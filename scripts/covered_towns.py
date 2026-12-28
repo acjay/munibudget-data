@@ -350,6 +350,23 @@ OTHER_TOWN_CODES = (
     '2110',  # Harmony
     '2111',  # Hope
     '2112',  # Independence
+    '0105',  # Buena Vista
+    '0112',  # Hamilton Township, in Atlantic County
+    '0113',  # Hammonton
+    '0203',  # Bergenfield
+    '0212',  # East Rutherford
+    '0217',  # Fair Lawn
+    '0223',  # Hackensack
+    '0227',  # Hillsdale
+    '0234',  # Maywood
+    '0238',  # New Milford
+    '0239',  # North Arlington
+    '0242',  # Oakland
+    '0244',  # Oradell
+    '0264',  # Waldwick
+    '0269',  # Wood-Ridge
+    '0270',  # Wyckoff
+    '0303',  # Bordentown City
     '2119',  # Phillipsburg
     '2120',  # Pohatcong
     '2122',  # Washington Township, in Warren County

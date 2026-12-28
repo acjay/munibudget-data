@@ -209,6 +209,17 @@ def test_levy_leaves_out_school_tax_in_the_towns_budget() -> None:
     assert result['detail'].endswith('without the 40.00 for school purposes (07-191)')
 
 
+def test_a_town_without_a_municipal_tax_prints_no_total_of_it() -> None:
+    levy = {'figures': {f'municipal_{part}': {'value': 0.0} for part in ('purpose', 'library', 'open_space')}}
+    budget = {'printed_totals': {'revenues': {}}, 'revenue_lines': []}
+    untaxed = check_levy_against_budget(make_inputs(levies={2025: levy}, budgets={2025: budget}), 2025)
+    assert untaxed['result'] == 'passed'
+
+    levy['figures']['municipal_purpose']['value'] = 100.0
+    unread = check_levy_against_budget(make_inputs(levies={2025: levy}, budgets={2025: budget}), 2025)
+    assert unread['result'] == 'failed'
+
+
 def test_levy_without_a_budget_is_not_checked() -> None:
     assert check_levy_against_budget(make_inputs(), 2025)['result'] == 'not run'
 

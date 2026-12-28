@@ -33,6 +33,9 @@ SHARED_DISTRICT_LEVY = 'school_regional_consolidated_joint'
 # How the budget of a shared school district names a town, or the start of that, where its own name does not tell which
 # one it is, by code. Medford's is here because Medford Lakes starts the same way.
 SCHOOL_BUDGET_NAMES = {
+    '0112': 'Hamilton Twp',
+    '0212': 'E Rutherford',
+    '0303': 'Bordentown City',
     '0320': 'Medford Twp',
     '0324': 'Mt Laurel',
     '0328': 'Pemberton Borough',

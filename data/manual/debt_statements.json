@@ -2362,7 +2362,7 @@
     "equalized_valuation_basis": 535090299.67,
     "statement_date": "December 31, 2025"
   },
-  "hamilton_2025": {
+  "hamiltontownshipmercercounty_2025": {
     "source_file": "saved/62/2025 Audit Report (PDF).pdf",
     "found": true,
     "source_page": 63,
@@ -3544,5 +3544,527 @@
     "net_debt_pct_of_basis": 0.132,
     "equalized_valuation_basis": 1171955617.67,
     "statement_date": "December 31, 2025"
+  },
+  "asburypark_2025": {
+    "source_file": "town_asbury_park/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 54,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "utility": {
+        "gross_debt": 67009460.49,
+        "deduction": 67009460.49,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 43543335.36,
+        "deduction": 908745.86,
+        "net_debt": 42634589.5
+      },
+      "total": {
+        "gross_debt": 110552795.85,
+        "deduction": 67918206.35,
+        "net_debt": 42634589.5
+      }
+    },
+    "net_debt_pct_of_basis": 1.36,
+    "equalized_valuation_basis": 3134570254.0,
+    "statement_date": "December 31, 2025"
+  },
+  "bergenfield_2025": {
+    "source_file": "town_bergenfield/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 38,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 36629675.0,
+        "deduction": 1167509.0,
+        "net_debt": 35462166.0
+      },
+      "total": {
+        "gross_debt": 36629675.0,
+        "deduction": 1167509.0,
+        "net_debt": 35462166.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.775,
+    "borrowing_limit": 160116284.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
+    "statement_date": "December 31, 2025"
+  },
+  "eastnewark_2025": {
+    "source_file": "town_east_newark/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 46,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement, by eye from a scan",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 1825000.0,
+        "deduction": 1825000.0,
+        "net_debt": 0.0
+      },
+      "water_utility": {
+        "gross_debt": 184178.0,
+        "deduction": 184178.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 5849084.0,
+        "deduction": 193542.0,
+        "net_debt": 5655542.0
+      },
+      "total": {
+        "gross_debt": 7858262.0,
+        "deduction": 2202720.0,
+        "net_debt": 5655542.0
+      }
+    },
+    "net_debt_pct_of_basis": 1.952,
+    "equalized_valuation_basis": 289729085.0,
+    "statement_date": "December 31, 2025"
+  },
+  "fairlawn_2025": {
+    "source_file": "town_fair_lawn/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 61,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement, by eye from a scan",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 32490000.0,
+        "deduction": 32490000.0,
+        "net_debt": 0.0
+      },
+      "water_utility": {
+        "gross_debt": 24040800.0,
+        "deduction": 24040800.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 49551707.0,
+        "deduction": 49932.0,
+        "net_debt": 49501775.0
+      },
+      "total": {
+        "gross_debt": 106082507.0,
+        "deduction": 56580732.0,
+        "net_debt": 49501775.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.68,
+    "equalized_valuation_basis": 7275226506.0,
+    "statement_date": "December 31, 2025"
+  },
+  "hackensack_2025": {
+    "source_file": "town_hackensack/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_local": {
+        "gross_debt": 9760000.0,
+        "deduction": 9760000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Parking Utility": {
+        "gross_debt": 4560000.0,
+        "deduction": 4560000.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 135627209.51,
+        "deduction": 0.0,
+        "net_debt": 135627209.51
+      },
+      "total": {
+        "gross_debt": 149947209.51,
+        "deduction": 14320000.0,
+        "net_debt": 135627209.51
+      }
+    },
+    "net_debt_pct_of_basis": 1.656,
+    "equalized_valuations_3yr": {
+      "2023": 7568298135.0,
+      "2024": 8239423844.0,
+      "2025": 8769806651.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "hammonton_2025": {
+    "source_file": "town_hammonton/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 59,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 9825000.0,
+        "deduction": 9825000.0,
+        "net_debt": 0.0
+      },
+      "water_sewer_utility": {
+        "gross_debt": 13168261.56,
+        "deduction": 13168261.56,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 15952796.03,
+        "deduction": 2759.89,
+        "net_debt": 15950036.14
+      },
+      "total": {
+        "gross_debt": 38946057.59,
+        "deduction": 22996021.45,
+        "net_debt": 15950036.14
+      }
+    },
+    "net_debt_pct_of_basis": 0.834,
+    "equalized_valuation_basis": 1912899318.33,
+    "statement_date": "December 31, 2025"
+  },
+  "hillsdale_2025": {
+    "source_file": "town_hillsdale/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_local": {
+        "gross_debt": 62359000.0,
+        "deduction": 62359000.0,
+        "net_debt": 0.0
+      },
+      "school_regional": {
+        "gross_debt": 1340840.0,
+        "deduction": 1340840.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Swimming Pool Utility": {
+        "gross_debt": 268500.0,
+        "deduction": 268500.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 9670356.82,
+        "deduction": 293137.27,
+        "net_debt": 9377219.55
+      },
+      "total": {
+        "gross_debt": 73638696.82,
+        "deduction": 64261477.27,
+        "net_debt": 9377219.55
+      }
+    },
+    "net_debt_pct_of_basis": 0.38,
+    "equalized_valuations_3yr": {
+      "2023": 2250707439.0,
+      "2024": 2474544903.0,
+      "2025": 2683992797.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "maywood_2025": {
+    "source_file": "town_maywood/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_local": {
+        "gross_debt": 25620000.0,
+        "deduction": 25620000.0,
+        "net_debt": 0.0
+      },
+      "utility: Bonds and Notes for the Swimming Pool Utility": {
+        "gross_debt": 97241.0,
+        "deduction": 0.0,
+        "net_debt": 97241.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 18709661.29,
+        "deduction": 678469.25,
+        "net_debt": 18031192.04
+      },
+      "total": {
+        "gross_debt": 44426902.29,
+        "deduction": 26298469.25,
+        "net_debt": 18128433.04
+      }
+    },
+    "net_debt_pct_of_basis": 0.868,
+    "equalized_valuations_3yr": {
+      "2023": 1894906862.0,
+      "2024": 2078955592.0,
+      "2025": 2294418043.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "northarlington_2025": {
+    "source_file": "town_north_arlington/2025/2025_Annual_Debt_Statement.pdf",
+    "found": true,
+    "source_page": 1,
+    "read_by": "copied by eye from the first page of the statement",
+    "rows": {
+      "school_local": {
+        "gross_debt": 823000.0,
+        "deduction": 823000.0,
+        "net_debt": 0.0
+      },
+      "municipal_county_general_obligations": {
+        "gross_debt": 15500118.0,
+        "deduction": 92900.0,
+        "net_debt": 15407218.0
+      },
+      "total": {
+        "gross_debt": 16323118.0,
+        "deduction": 915900.0,
+        "net_debt": 15407218.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.555,
+    "equalized_valuations_3yr": {
+      "2023": 2630303358.0,
+      "2024": 2708280968.0,
+      "2025": 2984746998.0
+    },
+    "statement_date": "December 31, 2025"
+  },
+  "oakland_2025": {
+    "source_file": "town_oakland/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 49,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 20977699.0,
+        "deduction": 801047.0,
+        "net_debt": 20176652.0
+      },
+      "school": {
+        "gross_debt": 2079128.0,
+        "deduction": 2079128.0,
+        "net_debt": 0.0
+      },
+      "water_sewer_utility": {
+        "gross_debt": 12995000.0,
+        "deduction": 12995000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 36051827.0,
+        "deduction": 15875175.0,
+        "net_debt": 20176652.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.566,
+    "borrowing_limit": 124739819.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
+    "statement_date": "December 31, 2025"
+  },
+  "oradell_2025": {
+    "source_file": "town_oradell/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 37,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 20696230.0,
+        "deduction": 435411.0,
+        "net_debt": 20260819.0
+      },
+      "school": {
+        "gross_debt": 8726374.0,
+        "deduction": 8726374.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 29422604.0,
+        "deduction": 9161785.0,
+        "net_debt": 20260819.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.838,
+    "borrowing_limit": 84633454.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
+    "statement_date": "December 31, 2025"
+  },
+  "seabright_2025": {
+    "source_file": "town_sea_bright/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 75,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_regional": {
+        "gross_debt": 712817.73,
+        "deduction": 712817.73,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 8779815.0,
+        "deduction": 419204.84,
+        "net_debt": 8360610.16
+      },
+      "utility": {
+        "gross_debt": 3333000.0,
+        "deduction": 3333000.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 12825632.73,
+        "deduction": 4465022.57,
+        "net_debt": 8360610.16
+      }
+    },
+    "net_debt_pct_of_basis": 0.592,
+    "equalized_valuation_basis": 1411491403.33,
+    "statement_date": "December 31, 2025"
+  },
+  "seaislecity_2025": {
+    "source_file": "town_sea_isle_city/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 59,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "water_sewer_utility": {
+        "gross_debt": 12467649.95,
+        "deduction": 12467649.95,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 79707250.0,
+        "deduction": 0.0,
+        "net_debt": 79707250.0
+      },
+      "total": {
+        "gross_debt": 92174899.95,
+        "deduction": 12467649.95,
+        "net_debt": 79707250.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.805,
+    "equalized_valuation_basis": 9903515063.33,
+    "statement_date": "December 31, 2025"
+  },
+  "stoneharbor_2025": {
+    "source_file": "town_stone_harbor/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 62,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "water_sewer_utility": {
+        "gross_debt": 34576691.12,
+        "deduction": 34576691.12,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 36797580.97,
+        "deduction": 0.0,
+        "net_debt": 36797580.97
+      },
+      "total": {
+        "gross_debt": 71374272.09,
+        "deduction": 34576691.12,
+        "net_debt": 36797580.97
+      }
+    },
+    "net_debt_pct_of_basis": 0.392,
+    "equalized_valuation_basis": 9378874336.33,
+    "statement_date": "December 31, 2025"
+  },
+  "waldwick_2025": {
+    "source_file": "town_waldwick/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 46,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 15825176.0,
+        "deduction": 0.0,
+        "net_debt": 15825176.0
+      },
+      "school": {
+        "gross_debt": 27570000.0,
+        "deduction": 27570000.0,
+        "net_debt": 0.0
+      },
+      "water_utility": {
+        "gross_debt": 7924801.0,
+        "deduction": 7924801.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 51319977.0,
+        "deduction": 35494801.0,
+        "net_debt": 15825176.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.68,
+    "borrowing_limit": 81206815.0,
+    "note": "The audit does not print the property value that the percentage is of, only the legal limit on net debt, which is 3.5% of it.",
+    "statement_date": "December 31, 2025"
+  },
+  "washingtontownshipburlingtoncounty_2025": {
+    "source_file": "town_washington_burlington/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 48,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "school_local": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "general": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 0.0,
+        "deduction": 0.0,
+        "net_debt": 0.0
+      }
+    },
+    "net_debt_pct_of_basis": 0.0,
+    "equalized_valuation_basis": 138293256.67,
+    "statement_date": "December 31, 2025"
+  },
+  "woodridge_2025": {
+    "source_file": "town_wood_ridge/2025/2025_Audit_Report.pdf",
+    "found": true,
+    "source_page": 34,
+    "read_by": "copied from the audit's note on municipal debt, which prints a summary of the Annual Debt Statement",
+    "printed_in": "audit",
+    "rows": {
+      "general": {
+        "gross_debt": 79760000.0,
+        "deduction": 20500000.0,
+        "net_debt": 59260000.0
+      },
+      "school": {
+        "gross_debt": 7025513.0,
+        "deduction": 7025513.0,
+        "net_debt": 0.0
+      },
+      "total": {
+        "gross_debt": 86785513.0,
+        "deduction": 27525513.0,
+        "net_debt": 59260000.0
+      }
+    },
+    "net_debt_pct_of_basis": 2.726,
+    "borrowing_limit": 76099843.0,
+    "note": "The audit prints 3.185%, which does not match the net debt in its own table, $59,260,000. The percentage here is calculated from the legal limit on net debt, $76,099,843, which is 3.5% of the property value.",
+    "statement_date": "December 31, 2025",
+    "percent_note": "calculated from the legal limit on net debt that the audit prints, which is 3.5% of the property value, because the percent it prints does not match its own figures"
   }
 }

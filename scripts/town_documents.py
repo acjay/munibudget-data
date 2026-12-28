@@ -5110,7 +5110,7 @@ TOWN_DOCUMENTS = {
     # Branchburg
     '1805': TownDocuments(
         budgets={
-            2024: Scan('town_branchburg/2024/2024_Adopted_Budget.pdf', is_reduced=True),
+            2024: Scan('town_branchburg/2024/2024_Adopted_Budget.pdf', is_shaded=True, is_reduced=True),
             2025: Scan('town_branchburg/2025/2025_Adopted_Budget.pdf', is_shaded=True, is_reduced=True),
             2026: Scan('town_branchburg/2026/2026_Adopted_Budget.pdf'),
         },

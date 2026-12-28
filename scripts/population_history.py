@@ -182,6 +182,7 @@ BOUNDARY_NOTES = {
     ('1911', 1920): 'Franklin was formed from part of the town after 1910.',
     ('1911', 1930): 'Hamburg was formed from part of the town in 1920.',
     ('1911', 2000): 'The state report prints 3,171. This is the count in the Census Bureau report.',
+    ('1920', 1910): 'Fredon was formed partly from the town after 1900.',
     ('1915', 1930): 'Parts of Fredon and Andover townships joined the town in 1920 and 1927.',
     ('1916', 1920): 'Formed from part of Sparta Township after 1910.',
     ('1918', 1920): 'Ogdensburg was formed from part of the town after 1910.',

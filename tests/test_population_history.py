@@ -75,6 +75,7 @@ REAL_FALLS = {
     'Teterboro': (1950, 1960),
     'Walpack': (1910, 1930, 1980, 1990, 2000, 2010, 2020),
     'Washington-Township-Burlington-County': (2000,),
+    'West-Amwell': (2020,),
     'Woodbine': (1920,),
     'Woodland': (2000,),
     'Wrightstown': (1930, 1970, 2000),

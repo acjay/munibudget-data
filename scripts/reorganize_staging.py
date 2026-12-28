@@ -300,6 +300,7 @@ SHARED_TOWN_NAMES = {
     'washington-township-gloucester': ('0818', 'Washington Township (Gloucester)'),
     'franklin-gloucester': ('0805', 'Franklin Township (Gloucester)'),
     'boonton': ('1401', 'Boonton Town'),
+    'hampton': ('1013', 'Hampton Borough'),
     'shrewsbury': ('1345', 'Shrewsbury Borough'),
     'ocean-ocean': ('1520', 'Ocean Township (Ocean)'),
     'washington-morris': ('1438', 'Washington Township (Morris)'),

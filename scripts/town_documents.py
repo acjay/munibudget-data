@@ -3811,7 +3811,7 @@ TOWN_DOCUMENTS = {
             2026: 'town_atlantic_city/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_atlantic_city/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_atlantic_city/2025/2025_Annual_Debt_Statement.pdf',
@@ -3841,11 +3841,11 @@ TOWN_DOCUMENTS = {
         },
         surplus={
             2024: 'town_woolwich/2024/2024_Annual_Financial_Statement.pdf',
-            2025: 'town_woolwich/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2024: 'town_woolwich/2024/2024_Annual_Debt_Statement.pdf',
-            2025: 'town_woolwich/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Flemington
@@ -3871,11 +3871,11 @@ TOWN_DOCUMENTS = {
             2026: 'town_union_hunterdon/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_union_hunterdon/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2024: 'town_union_hunterdon/2024/2024_Annual_Debt_Statement.pdf',
-            2025: 'town_union_hunterdon/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # West Amwell
@@ -3886,10 +3886,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_west_amwell/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_west_amwell/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_west_amwell/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Robbinsville
@@ -3912,10 +3912,10 @@ TOWN_DOCUMENTS = {
             2026: Scan('town_highlands/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
-            2025: 'town_highlands/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_highlands/2025/2025_Annual_Debt_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Keansburg
@@ -3925,10 +3925,10 @@ TOWN_DOCUMENTS = {
             2025: Introduced(Scan('town_keansburg/2025/2025_Introduced_Budget.pdf')),
         },
         surplus={
-            2025: 'town_keansburg/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_keansburg/2025/2025_Annual_Debt_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Dover
@@ -3938,7 +3938,7 @@ TOWN_DOCUMENTS = {
             2025: Introduced('town_dover/2025/2025_Introduced_Budget.pdf'),
         },
         surplus={
-            2025: 'town_dover/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2025: 'town_dover/2025/2025_Annual_Debt_Statement.pdf',
@@ -3952,10 +3952,10 @@ TOWN_DOCUMENTS = {
             2026: Scan('town_mendham_borough/2026/2026_Adopted_Budget.pdf'),
         },
         surplus={
-            2025: 'town_mendham_borough/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_mendham_borough/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Morris Plains
@@ -3966,10 +3966,10 @@ TOWN_DOCUMENTS = {
             2026: Introduced('town_morris_plains/2026/2026_Introduced_Budget.pdf'),
         },
         surplus={
-            2025: 'town_morris_plains/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_morris_plains/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Wharton
@@ -3981,7 +3981,7 @@ TOWN_DOCUMENTS = {
         },
         surplus={
             2024: 'town_wharton/2024/2024_Annual_Financial_Statement.pdf',
-            2025: 'town_wharton/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
             2024: 'town_wharton/2024/2024_Annual_Debt_Statement.pdf',
@@ -3996,10 +3996,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_barnegat/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_barnegat/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_barnegat/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Haledon
@@ -4008,10 +4008,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_haledon/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2024: 'town_haledon/2024/2024_Audit_Report.pdf',
+            2024: COPIED_BY_EYE,
         },
         debt_statements={
-            2024: 'town_haledon/2024/2024_Audit_Report.pdf',
+            2024: COPIED_BY_EYE,
         },
     ),
     # Totowa
@@ -4022,10 +4022,10 @@ TOWN_DOCUMENTS = {
             2026: 'town_totowa/2026/2026_Adopted_Budget.pdf',
         },
         surplus={
-            2025: 'town_totowa/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_totowa/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Wayne
@@ -4047,10 +4047,10 @@ TOWN_DOCUMENTS = {
             2026: Introduced('town_elsinboro/2026/2026_Introduced_Budget.pdf'),
         },
         surplus={
-            2025: 'town_elsinboro/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_elsinboro/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Bernards
@@ -4083,10 +4083,10 @@ TOWN_DOCUMENTS = {
             2026: Scan('town_stillwater/2026/2026_Adopted_Budget.pdf', is_reduced=True),
         },
         surplus={
-            2025: 'town_stillwater/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_stillwater/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Springfield, in Union County
@@ -4122,10 +4122,10 @@ TOWN_DOCUMENTS = {
             2025: Introduced('town_harmony/2025/2025_Introduced_Budget.pdf'),
         },
         surplus={
-            2025: 'town_harmony/2025/2025_Audit_Report.pdf',
+            2025: COPIED_BY_EYE,
         },
         debt_statements={
-            2025: 'town_harmony/2025/2025_Annual_Debt_Statement.pdf',
+            2025: COPIED_BY_EYE,
         },
     ),
     # Independence

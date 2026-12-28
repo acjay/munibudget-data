@@ -68,6 +68,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
             'Wantage',
             'Woodstown',
         ),
+        *('Dover', 'Flemington', 'Hardwick', 'Highlands', 'Independence', 'West-Amwell', 'Woolwich'),
     }
 
     # Helmetta and Spotswood are the whole of theirs.

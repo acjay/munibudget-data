@@ -67,7 +67,7 @@ python3 -I scripts/r2.py check
 - **A request is waiting** once it has an upload that the list's `handled_uploads` does not name, and leaves the page once its `status` is not `wanted`.
 - **The fetch session** reads what was sent with `scripts/file_requests.py list` and `fetch`.
 
-The page is static (`public/submit/`). It reads PDF files with pdf.js, which `scripts/copy-pdfjs.mjs` copies from `node_modules` whenever the Worker is run or deployed. The page shows nothing until its reader signs in with the secret `SUBMIT_PASSWORD`. Its API is in `src/submissions.ts`. The password gives no access to anything else here, and the session's token gives no access to the page.
+The page's script is written in TypeScript, in `page/`, and the rest of the page is in `public/submit/`. Whenever the Worker is run or deployed, `scripts/build-page.mjs` builds the script into `public/submit/app.js`, and copies pdf.js, which reads PDF files, from `node_modules`. Neither is in git. The page shows nothing until its reader signs in with the secret `SUBMIT_PASSWORD`. Its API is in `src/submissions.ts`. The password gives no access to anything else here, and the session's token gives no access to the page.
 
 ## Deploying
 

@@ -1,13 +1,24 @@
 /**
- * Copies the parts of pdf.js that the file submission page uses from node_modules to public/submit/vendor/, which is
- * not in git. Wrangler runs this before it serves or deploys the Worker ("build" in wrangler.jsonc).
+ * Builds the file submission page's script, page/app.ts, into public/submit/app.js, and copies the parts of pdf.js that
+ * it uses from node_modules to public/submit/vendor/. Neither is in git. Wrangler runs this before it serves or deploys
+ * the Worker ("build" in wrangler.jsonc).
  */
 
 import { cp, mkdir, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { build } from 'esbuild'
 
 const source = fileURLToPath(new URL('../node_modules/pdfjs-dist/', import.meta.url))
 const target = fileURLToPath(new URL('../public/submit/vendor/', import.meta.url))
+
+await build({
+  entryPoints: [fileURLToPath(new URL('../page/app.ts', import.meta.url))],
+  outfile: fileURLToPath(new URL('../public/submit/app.js', import.meta.url)),
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  minify: true,
+})
 
 await rm(target, { recursive: true, force: true })
 await mkdir(target, { recursive: true })

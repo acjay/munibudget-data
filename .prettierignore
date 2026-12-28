@@ -19,4 +19,5 @@ sources/
 tables/
 
 # Copied from node_modules when the Worker is built
+r2-gateway/public/submit/app.js
 r2-gateway/public/submit/vendor/

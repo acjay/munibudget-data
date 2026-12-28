@@ -954,6 +954,21 @@
       }
     ]
   },
+  "1427": {
+    "town": "Mount Olive Township, Morris County",
+    "notes": [
+      {
+        "topic": "surplus",
+        "kind": "context",
+        "importance": "major",
+        "years": [
+          2025
+        ],
+        "text": "The township spent $4,719,556 more than it took in during 2025. The law requires it to raise that amount in its next budget.",
+        "gap": "G-82"
+      }
+    ]
+  },
   "1430": {
     "town": "Long Hill Township, Morris County",
     "notes": [

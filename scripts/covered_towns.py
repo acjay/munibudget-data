@@ -371,6 +371,36 @@ OTHER_TOWN_CODES = (
     '2120',  # Pohatcong
     '2122',  # Washington Township, in Warren County
     '2123',  # White
+    '0304',  # Bordentown Township
+    '0316',  # Hainesport Township
+    '0317',  # Lumberton Township
+    '0329',  # Pemberton Township
+    '0330',  # Riverside Township
+    '0331',  # Riverton Borough
+    '0335',  # Tabernacle Township
+    '0404',  # Bellmawr Borough
+    '0407',  # Brooklawn Borough
+    '0428',  # Pine Hill Borough
+    '0432',  # Stratford Borough
+    '0707',  # Fairfield Township, in Essex County
+    '0806',  # Glassboro Borough
+    '0810',  # Mantua Township
+    '0813',  # Newfield Borough
+    '0817',  # Swedesboro Borough
+    '0819',  # Wenonah Borough
+    '0908',  # North Bergen Township
+    '1002',  # Bethlehem Township
+    '1005',  # Clinton Town
+    '1012',  # Glen Gardner Borough
+    '1018',  # Lebanon Borough
+    '1021',  # Raritan Township
+    '1102',  # Ewing Township
+    '1104',  # Hightstown Borough
+    '1106',  # Hopewell Township, in Mercer County
+    '1302',  # Allentown Borough
+    '1304',  # Atlantic Highlands Borough
+    '1311',  # Eatontown Borough
+    '1318',  # Holmdel Township
 )
 
 # The cities whose usual name includes the word, such as Jersey City. In others it only says what kind of town it is:

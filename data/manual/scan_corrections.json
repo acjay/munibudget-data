@@ -5529,6 +5529,14 @@
         "read": "                                                                                 a               25-265",
         "printed": "     "
       }
+    ],
+    "town_tabernacle/2025/2025_Adopted_Budget.pdf": [
+      {
+        "page": 15,
+        "line": "FUND",
+        "read": "Ane! REVENUES",
+        "printed": "ANTICIPATED REVENUES"
+      }
     ]
   }
 }

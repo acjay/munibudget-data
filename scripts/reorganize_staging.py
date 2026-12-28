@@ -311,6 +311,8 @@ SHARED_TOWN_NAMES = {
     'union-hunterdon': ('1025', 'Union Township (Hunterdon)'),
     'springfield-union': ('2017', 'Springfield Township (Union)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
+    'washington-burlington': ('0336', 'Washington Township (Burlington)'),
+    'chester-township': ('1407', 'Chester Township (Morris)'),
 }
 
 DLGS_TABLES = {

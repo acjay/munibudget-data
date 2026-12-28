@@ -723,7 +723,7 @@
     "appropriated_in_budget_cash": 800000.0,
     "closing_balance_dec31": 3366196.76
   },
-  "hamilton_2025": {
+  "hamiltontownshipmercercounty_2025": {
     "year": 2025,
     "source_file": "saved/62/2025 Audit Report (PDF).pdf",
     "source_page": 16,
@@ -1292,5 +1292,135 @@
     "excess_from_operations": 25354003.65,
     "appropriated_in_budget_cash": 28000000.0,
     "closing_balance_dec31": 71034204.04
+  },
+  "asburypark_2025": {
+    "year": 2025,
+    "source_file": "town_asbury_park/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "text",
+    "opening_balance_jan1": 11203149.35,
+    "excess_from_operations": 6227278.91,
+    "appropriated_in_budget_cash": 8500000.0,
+    "closing_balance_dec31": 8930428.26
+  },
+  "bergenfield_2025": {
+    "year": 2025,
+    "source_file": "town_bergenfield/2025/2025_Audit_Report.pdf",
+    "source_page": 11,
+    "read_from": "text",
+    "opening_balance_jan1": 8674021.0,
+    "excess_from_operations": 4373669.0,
+    "appropriated_in_budget_cash": 6660000.0,
+    "closing_balance_dec31": 6387690.0
+  },
+  "fairlawn_2025": {
+    "year": 2025,
+    "source_file": "town_fair_lawn/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 19829240.0,
+    "excess_from_operations": 7938667.0,
+    "appropriated_in_budget_cash": 10650000.0,
+    "closing_balance_dec31": 17117907.0
+  },
+  "hackensack_2025": {
+    "year": 2025,
+    "source_file": "town_hackensack/2025/2025_Audit_Report.pdf",
+    "source_page": 15,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 21876480.0,
+    "excess_from_operations": 3683684.0,
+    "appropriated_in_budget_cash": 6770000.0,
+    "closing_balance_dec31": 18790164.0
+  },
+  "hammonton_2025": {
+    "year": 2025,
+    "source_file": "town_hammonton/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 3130413.69,
+    "excess_from_operations": 3211697.09,
+    "appropriated_in_budget_cash": 2300000.0,
+    "closing_balance_dec31": 4042110.78
+  },
+  "maywood_2025": {
+    "year": 2025,
+    "source_file": "town_maywood/2025/2025_Audit_Report.pdf",
+    "source_page": 14,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 3389925.0,
+    "excess_from_operations": 1109819.0,
+    "appropriated_in_budget_cash": 2200000.0,
+    "closing_balance_dec31": 2299744.0
+  },
+  "oakland_2025": {
+    "year": 2025,
+    "source_file": "town_oakland/2025/2025_Audit_Report.pdf",
+    "source_page": 11,
+    "read_from": "text",
+    "opening_balance_jan1": 6133448.0,
+    "excess_from_operations": 2905900.0,
+    "appropriated_in_budget_cash": 2856000.0,
+    "closing_balance_dec31": 6183348.0
+  },
+  "oradell_2025": {
+    "year": 2025,
+    "source_file": "town_oradell/2025/2025_Audit_Report.pdf",
+    "source_page": 10,
+    "read_from": "text",
+    "opening_balance_jan1": 4673293.0,
+    "excess_from_operations": 1869280.0,
+    "appropriated_in_budget_cash": 1600000.0,
+    "closing_balance_dec31": 4942573.0
+  },
+  "seabright_2025": {
+    "year": 2025,
+    "source_file": "town_sea_bright/2025/2025_Audit_Report.pdf",
+    "source_page": 20,
+    "read_from": "text",
+    "opening_balance_jan1": 5561624.16,
+    "excess_from_operations": 1244652.18,
+    "appropriated_in_budget_cash": 844691.89,
+    "closing_balance_dec31": 5961584.45
+  },
+  "stoneharbor_2025": {
+    "year": 2025,
+    "source_file": "town_stone_harbor/2025/2025_Audit_Report.pdf",
+    "source_page": 18,
+    "read_from": "text",
+    "opening_balance_jan1": 4149319.35,
+    "excess_from_operations": 2483760.61,
+    "appropriated_in_budget_cash": 2400000.0,
+    "closing_balance_dec31": 4233079.96
+  },
+  "uppersaddleriver_2025": {
+    "year": 2025,
+    "source_file": "town_upper_saddle_river/2025/2025_Audit_Report.pdf",
+    "source_page": 12,
+    "read_from": "text",
+    "opening_balance_jan1": 3591317.87,
+    "excess_from_operations": 365405.97,
+    "appropriated_in_budget_cash": 900000.0,
+    "closing_balance_dec31": 3056723.84
+  },
+  "woodridge_2025": {
+    "year": 2025,
+    "source_file": "town_wood_ridge/2025/2025_Audit_Report.pdf",
+    "source_page": 10,
+    "read_from": "text",
+    "opening_balance_jan1": 6831963.0,
+    "excess_from_operations": 3917323.0,
+    "appropriated_in_budget_cash": 2500000.0,
+    "closing_balance_dec31": 8249286.0
+  },
+  "eastnewark_2025": {
+    "year": 2025,
+    "source_file": "town_east_newark/2025/2025_Audit_Report.pdf",
+    "source_page": 13,
+    "read_from": "scan, by eye",
+    "opening_balance_jan1": 2000807.0,
+    "excess_from_operations": 116308.0,
+    "appropriated_in_budget_cash": 634605.0,
+    "closing_balance_dec31": 1482510.0
   }
 }

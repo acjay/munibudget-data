@@ -872,9 +872,9 @@
     },
     {
       "path": "data/munibudget/Harding-latest-finances-munibudget.json",
-      "sha256": "58ec48860abf0621b354775ff9dc5b524e33c7bea51c39f1059bfa3eef575485",
-      "bytes": 16819,
-      "jsonSha256": "842a82c3248a81cfb992e20a892cb436ab9c9d51a5450bc143c341273f60dae8"
+      "sha256": "bee63d1d3d0c9a01a433881e7ffb7753786136532c464a83a738d72ba9648dfb",
+      "bytes": 32952,
+      "jsonSha256": "84f6c9b8c2c97f4c93229a34373511ea8df2b69c54e763ec529e39b01c9c3602"
     },
     {
       "path": "data/munibudget/Hardwick-latest-finances-munibudget.json",
@@ -1028,9 +1028,9 @@
     },
     {
       "path": "data/munibudget/Kingwood-latest-finances-munibudget.json",
-      "sha256": "dbf1cd2ce173b8d123d7b1a4f51c4aadca10918f492e8fd086ec518a7d8881e0",
-      "bytes": 18771,
-      "jsonSha256": "a51ff544aa08d7cd8687f79bec0346f16b44c77f890f0d7ad6e86417a610df95"
+      "sha256": "49ba9d72f9d2c582623835cd63d3e04ca8d39b77f00a10f3d87f64192e8590c7",
+      "bytes": 30600,
+      "jsonSha256": "b0e3043d5d604a56e51eba3daf1deaee55eb33c9d8af554f8d31aa2c9a308fee"
     },
     {
       "path": "data/munibudget/Kinnelon-latest-finances-munibudget.json",

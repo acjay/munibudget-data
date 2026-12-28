@@ -289,6 +289,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Hammonton Town | 2025 | 17,081,739 | 0 | 0 | 22,217 |
 | Hammonton Town | 2026 | 18,047,650 | 0 | 0 | 12,209 |
 | Hampton Borough | 2024 | 1,501,807 | 0 | -1,515 | 1,515 |
+| Harding Township | 2024 | 11,288,550 | 0 | -266,375 | 266,375 |
+| Harding Township | 2025 | 11,277,288 | 0 | -83,344 | 83,344 |
+| Harding Township | 2026 | 11,509,348 | 0 | -58,713 | 58,713 |
 | Hardwick Township | 2024 | 1,624,604 | 0 | -51,879 | 51,879 |
 | Hardwick Township | 2026 | 1,718,084 | 0 | -1,506 | 1,506 |
 | Hardyston Township | 2024 | 12,732,367 | -7,969,028 | -272,369 | 272,369 |
@@ -345,6 +348,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Kenilworth Borough | 2024 | 20,144,634 | 0 | -18,997 | 18,997 |
 | Kenilworth Borough | 2025 | 20,873,049 | 0 | -19,328 | 19,328 |
 | Kenilworth Borough | 2026 | 23,235,169 | 0 | -13,679 | 13,679 |
+| Kingwood Township | 2024 | 3,565,700 | 0 | -69,000 | 69,000 |
+| Kingwood Township | 2025 | 8,043,285 | 0 | -4,462,582 | 4,458,582 |
+| Kingwood Township | 2026 | 3,812,849 | 0 | -187,949 | 187,449 |
 | Kinnelon Borough | 2024 | 18,053,010 | 0 | -833,598 | 833,598 |
 | Kinnelon Borough | 2025 | 17,946,072 | 0 | -78,801 | 78,801 |
 | Kinnelon Borough | 2026 | 18,360,570 | 0 | -69,382 | 69,382 |
@@ -903,12 +909,10 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Haledon Borough | 14,430,065 | -28 | 83,744 | 0 |
 | Hamilton Township | 30,727,703 | 59,117 | 59,117 | +12,166 |
 | Hampton Borough | 1,531,874 | 0 | 1,561 | 0 |
-| Harding Township | 11,277,288 | 83,344 | 73,344 | 0 |
 | Hardwick Township | 1,603,264 | 916 | 916 | 0 |
 | Harvey Cedars Borough | 6,595,396 | 2,204,230 | 42,207 | 0 |
 | Hi-Nella Borough | 1,163,293 | 7,194 | 7,194 | 0 |
 | Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
-| Kingwood Township | 8,043,285 | 4,462,582 | 4,458,582 | 0 |
 | Lafayette Township | 2,920,988 | 168,349 | 168,349 | 0 |
 | Loch Arbour Village | 1,435,391 | 0 | 0 | 0 |
 | Long Beach Township | 36,572,554 | 0 | 690,667 | 0 |
@@ -965,20 +969,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 827 of 845 | 0.0% | 73.3% |
-| Revenues | Surplus | 838 of 845 | 0.0% | 14.7% |
-| Revenues | State aid | 837 of 845 | 0.0% | 44.0% |
-| Revenues | Grants | 791 of 845 | 0.0% | 44.0% |
-| Revenues | Local and other revenue, with PILOTs | 778 of 845 | 0.0% | 18.1% |
-| Appropriations | General government | 674 of 845 | 0.2% | 7.1% |
-| Appropriations | Police, fire and EMS | 582 of 845 | 0.4% | 38.9% |
-| Appropriations | Public works | 590 of 845 | 0.0% | 20.8% |
-| Appropriations | Parks and recreation | 825 of 845 | 0.0% | 8.4% |
-| Appropriations | Library | 825 of 845 | 0.0% | 15.2% |
-| Appropriations | Insurance | 819 of 845 | 0.0% | 7.7% |
-| Appropriations | Utilities | 610 of 845 | 0.0% | 22.1% |
-| Appropriations | Pensions | 825 of 845 | 0.0% | 12.2% |
-| Appropriations | Capital | 811 of 845 | 0.0% | 17.7% |
-| Appropriations | Debt service | 822 of 845 | 0.0% | 17.1% |
-| Appropriations | Reserve for uncollected taxes | 825 of 845 | 0.0% | 24.3% |
-| Appropriations | Other | 444 of 845 | 0.9% | 40.1% |
+| Revenues | Property tax | 833 of 851 | 0.0% | 73.3% |
+| Revenues | Surplus | 844 of 851 | 0.0% | 14.7% |
+| Revenues | State aid | 843 of 851 | 0.0% | 44.0% |
+| Revenues | Grants | 797 of 851 | 0.0% | 44.0% |
+| Revenues | Local and other revenue, with PILOTs | 784 of 851 | 0.0% | 18.1% |
+| Appropriations | General government | 680 of 851 | 0.2% | 7.1% |
+| Appropriations | Police, fire and EMS | 588 of 851 | 0.4% | 38.9% |
+| Appropriations | Public works | 596 of 851 | 0.0% | 20.8% |
+| Appropriations | Parks and recreation | 831 of 851 | 0.0% | 8.4% |
+| Appropriations | Library | 831 of 851 | 0.0% | 15.2% |
+| Appropriations | Insurance | 825 of 851 | 0.0% | 7.7% |
+| Appropriations | Utilities | 612 of 851 | 0.0% | 22.1% |
+| Appropriations | Pensions | 831 of 851 | 0.0% | 12.2% |
+| Appropriations | Capital | 817 of 851 | 0.0% | 17.7% |
+| Appropriations | Debt service | 827 of 851 | 0.0% | 17.1% |
+| Appropriations | Reserve for uncollected taxes | 830 of 851 | 0.0% | 24.3% |
+| Appropriations | Other | 446 of 851 | 0.9% | 40.1% |

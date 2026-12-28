@@ -469,7 +469,8 @@ Rule followed: no number was invented or estimated. Where a figure is missing th
 
 **G-78 The eighth batch of 30 towns: what is missing or does not agree.** Read on 2026-12-28.
 
-- **Websites that refuse scripts, or began to show a bot check:** Franklin Lakes' (0220), Flemington's (1009), Hampton's (1013), Kingwood's (1016), Robbinsville's (1112), Harding's (1413), Bernards' (1802) and Alpha's (2102). Franklin Lakes, Kingwood and Harding have no budget, debt or surplus here until a person saves the files ([issue 92](https://github.com/acjay/munibudget-data/issues/92)).
+- **Websites that refuse scripts, or began to show a bot check:** Franklin Lakes' (0220), Flemington's (1009), Hampton's (1013), Kingwood's (1016), Robbinsville's (1112), Harding's (1413), Bernards' (1802) and Alpha's (2102). Franklin Lakes has no budget, debt or surplus here until a person saves the files ([issue 92](https://github.com/acjay/munibudget-data/issues/92)). A person saved Kingwood's and Harding's on 2026-12-28.
+- **Kingwood's surplus is for the end of 2024.** Its website has no 2025 audit or Annual Financial Statement.
 - **Budgets not found for 2025:** Flemington's, Hampton's, Robbinsville's, Haledon's (1603), Lafayette's (1913), Alpha's and Hardwick's (2109). Each has a budget for another year.
 - **Budgets found as introduced only.** They are used, because their property tax is the final levy:
   - for 2024: Woolwich's (0824), Bernards' and Stillwater's (1920);

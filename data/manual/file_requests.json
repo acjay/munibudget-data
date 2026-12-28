@@ -53,7 +53,7 @@
       "link": "https://www.hardingnj.org/forms-documents/forms/financial-documents/municipal-budget",
       "is_direct_link": false,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2025-annual-debt-statement",
@@ -64,7 +64,7 @@
       "link": "https://www.hardingnj.org/forms-documents/forms/financial-documents/municipal-budget",
       "is_direct_link": false,
       "hint": "It may be in the financial documents folder above this page.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2025-audit-or-annual-financial-statement",
@@ -75,7 +75,7 @@
       "link": "https://www.hardingnj.org/forms-documents/forms/financial-documents/municipal-budget",
       "is_direct_link": false,
       "hint": "It may be in the financial documents folder above this page.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2026-adopted-budget",
@@ -86,7 +86,7 @@
       "link": "https://www.hardingnj.org/forms-documents/forms/financial-documents/municipal-budget/3116-municipal-budget-2026/file",
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "kingwood-2025-adopted-budget",
@@ -97,7 +97,7 @@
       "link": "https://www.kingwoodtownship.gov/government/budgets/2024",
       "is_direct_link": false,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "kingwood-2025-annual-debt-statement",
@@ -107,7 +107,7 @@
       "document": "2025 Annual Debt Statement",
       "link": "https://www.kingwoodtownship.gov/government/budgets/2024",
       "is_direct_link": false,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "kingwood-2025-audit-or-annual-financial-statement",
@@ -117,7 +117,7 @@
       "document": "2025 audit or Annual Financial Statement",
       "link": "https://www.kingwoodtownship.gov/government/budgets/2024",
       "is_direct_link": false,
-      "status": "wanted"
+      "status": "unavailable"
     },
     {
       "id": "kingwood-2026-adopted-budget",
@@ -128,7 +128,7 @@
       "link": "https://www.kingwoodtownship.gov/government/budgets/2026-1/3746-2026-certified-adopted-budget/file",
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "franklin-lakes-2025-adopted-budget",
@@ -685,7 +685,7 @@
       "is_direct_link": false,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "kingwood-2024-adopted-budget",
@@ -697,7 +697,7 @@
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "franklin-lakes-2024-adopted-budget",
@@ -747,6 +747,52 @@
     "20261228T024713Z-64b725de",
     "20261228T024714Z-5bae05b0",
     "20261228T024714Z-d2acbded",
-    "20261228T024715Z-a953f99c"
+    "20261228T024715Z-a953f99c",
+    "20261228T060241Z-0cacbb47",
+    "20261228T060242Z-1a91edb2",
+    "20261228T060242Z-41888b1f",
+    "20261228T060243Z-894284a6",
+    "20261228T060243Z-e5a592f6",
+    "20261228T060244Z-f20f4fce",
+    "20261228T060244Z-55a2561f",
+    "20261228T060245Z-7cc6b45e",
+    "20261228T060246Z-c2473dfa",
+    "20261228T060247Z-defdb481",
+    "20261228T060248Z-71083584",
+    "20261228T060248Z-1054d3c2",
+    "20261228T060249Z-0180198f",
+    "20261228T060252Z-bfe6c585",
+    "20261228T060253Z-c4eac772",
+    "20261228T060253Z-9e7fed15",
+    "20261228T060253Z-6967b2cb",
+    "20261228T060254Z-59c2d5d2",
+    "20261228T060254Z-cd1d9848",
+    "20261228T060255Z-3e9053d4",
+    "20261228T060255Z-4b5f97bd",
+    "20261228T060256Z-a746d5d6",
+    "20261228T060256Z-b11c7dc8",
+    "20261228T060257Z-6a67974b",
+    "20261228T060257Z-8d4281f6",
+    "20261228T060758Z-dd005a60",
+    "20261228T060758Z-24f0bf9d",
+    "20261228T060759Z-fbc4c4a0",
+    "20261228T060759Z-f2c8cfef",
+    "20261228T060800Z-473024a0",
+    "20261228T060801Z-4e3c4c91",
+    "20261228T060802Z-57bb828d",
+    "20261228T060802Z-b358861d",
+    "20261228T060803Z-c788acc2",
+    "20261228T060803Z-1032d6b0",
+    "20261228T060804Z-89998ff2",
+    "20261228T060804Z-b8c977e1",
+    "20261228T060805Z-8bf82504",
+    "20261228T060805Z-114eb108",
+    "20261228T060806Z-4cdcba83",
+    "20261228T060807Z-3ef0112c",
+    "20261228T060808Z-ae055cb4",
+    "20261228T060809Z-b1bd9d25",
+    "20261228T060809Z-24d75918",
+    "20261228T060810Z-10ee9773",
+    "20261228T061140Z-81f87263"
   ]
 }

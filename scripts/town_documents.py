@@ -335,6 +335,20 @@ TOWN_DOCUMENTS = {
         },
     ),
     # West Windsor
+    '1016': TownDocuments(
+        budgets={
+            2024: 'saved/submitted/Kingwood - 2024 adopted budget.pdf',
+            2025: 'saved/submitted/Kingwood - 2025 adopted budget.pdf',
+            2026: 'saved/submitted/Kingwood - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2024: 'saved/submitted/Kingwood - 2024 annual financial statement.pdf',
+        },
+        debt_statements={
+            2024: 'saved/submitted/Kingwood - 2024 annual debt statement.pdf',
+            2025: 'saved/submitted/Kingwood - 2025 annual debt statement.pdf',
+        },
+    ),
     '1113': TownDocuments(
         budgets={
             2025: Scan('town_west_windsor/2025/2025-Adopted-Budget.pdf'),
@@ -689,6 +703,20 @@ TOWN_DOCUMENTS = {
         },
     ),
     # Madison
+    '1413': TownDocuments(
+        budgets={
+            2024: 'saved/submitted/Harding - 2024 adopted budget.pdf',
+            2025: 'saved/submitted/Harding - 2025 adopted budget.pdf',
+            2026: 'saved/submitted/Harding - 2026 adopted budget.pdf',
+        },
+        surplus={
+            2025: 'saved/submitted/Harding - 2025 annual financial statement.pdf',
+        },
+        debt_statements={
+            2024: 'saved/submitted/Harding - 2024 annual debt statement.pdf',
+            2025: 'saved/submitted/Harding - 2025 annual debt statement.pdf',
+        },
+    ),
     '1417': TownDocuments(
         budgets={
             2025: 'town_madison/2025/Archive.aspx__2025_Municipal_Budget.pdf',

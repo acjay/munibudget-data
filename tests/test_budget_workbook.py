@@ -9,7 +9,8 @@ import openpyxl
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 from budget_workbook import workbook_text
 
-read_budget = importlib.import_module('60_munibudget_lines').read_budget
+budget_lines = importlib.import_module('60_munibudget_lines')
+read_budget = budget_lines.read_budget
 
 REVENUES = [
     [None, 'CURRENT  FUND  -  ANTICIPATED  REVENUES'],
@@ -64,6 +65,12 @@ def test_the_lines_of_a_workbook_are_read(tmp_path: Path) -> None:
     assert [
         (line.page, line.parent, line.label, line.fcoa, line.suffix, line.amount) for line in budget.appropriations_raw
     ] == [(3, 'Emergency Management', 'Other Expenses', '25-252', '2', 4000)]
+
+
+def test_a_workbook_without_macros_is_read_too(tmp_path: Path) -> None:
+    path = write_workbook(tmp_path / 'budget.xlsx', REVENUES, APPROPRIATIONS)
+
+    assert budget_lines.read_text(str(path)) == workbook_text(path)
 
 
 def test_a_sheet_without_budget_lines_is_an_empty_page(tmp_path: Path) -> None:

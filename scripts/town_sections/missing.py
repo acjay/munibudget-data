@@ -9,6 +9,14 @@ from town_sections.surplus import WOODBRIDGE
 
 # Why each town without a budget for SITE_YEAR has none, by code.
 BUDGET_GAPS = {
+    '0304': "the township's website has only its 2026 budget, as introduced",
+    '0317': "the township's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
+    '0407': "the borough's website has only its 2026 budget, as introduced",
+    '0707': "the township's website has its budget for 2024, but not for 2025",
+    '0817': "the borough's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
+    '1012': "the borough's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
+    '1021': "the township's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
+    '1102': "the township's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
     '0112': "the township's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
     '0303': "the city's website keeps its budgets in a document library that refuses scripts, so they have to be saved by hand",
     '0220': 'the borough keeps its budgets in a document portal that refuses scripts, so they have to be saved by hand',

@@ -427,7 +427,7 @@ def read_text(path: str) -> str:
     if path.endswith('.txt'):
         return restore_commas(Path(path).read_text())
 
-    if path.endswith('.xlsm'):
+    if path.endswith(('.xlsm', '.xlsx')):
         return workbook_text(Path(path))
 
     return subprocess.run(

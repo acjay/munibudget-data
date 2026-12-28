@@ -60,6 +60,7 @@ SCANNED_NAMES = {
     '0319': 'Chester township',
     '0409': 'Delaware township',
     '0702': 'Bloomfield town',
+    '0707': 'Caldwell township',
     '0713': 'Montclair town',
     '0716': 'Nutley town',
     '0719': 'South Orange village',
@@ -122,6 +123,7 @@ FIRST_CENSUS = {'1114': 2020}
 # What a reader needs to know to compare a count with the ones beside it. From the notes in the 1910 census
 # (volume 3, table 1 of New Jersey), the 1920 and 1930 censuses, and "New Jersey Population Trends".
 RENAMED = {
+    '0707': ('Caldwell Township', (1900, 1910, 1920, 1930, 1940, 1950, 1960)),
     '0211': ('East Paterson Borough', (1920, 1930, 1940, 1950, 1960, 1970)),
     '0309': ('Beverly Township', (1900, 1910, 1920)),
     '0116': ('South Atlantic City', (1900,)),
@@ -155,6 +157,26 @@ RENAMED = {
     '2016': ('Fanwood Township', (1900, 1910)),
 }
 BOUNDARY_NOTES = {
+    ('0316', 1930): 'Formed from part of Lumberton in 1924.',
+    ('0317', 1930): 'Hainesport was formed from part of the town in 1924.',
+    ('0335', 1910): 'Formed from parts of Shamong, Southampton and Woodland townships in 1901.',
+    ('0404', 1930): 'Formed from part of Centre Township in 1926.',
+    ('0407', 1930): 'Formed from part of Centre Township in 1924.',
+    ('0428', 1930): 'Formed from part of Clementon Township in 1929.',
+    ('0432', 1930): 'Formed from part of Clementon Township in 1925.',
+    ('0707', 1910): 'Essex Fells and West Caldwell were formed from parts of the town in 1902 and 1904.',
+    ('0806', 1910): 'Pitman was formed from parts of Glassboro and Mantua in 1905.',
+    ('0810', 1910): 'Pitman was formed from parts of Mantua and Glassboro in 1905.',
+    ('0813', 1930): 'Formed from part of Franklin Township in 1924.',
+    ('0817', 1910): 'Formed from part of Woolwich Township in 1902.',
+    ('0819', 1930): 'Part of Deptford joined the borough in 1928.',
+    ('1002', 1910): 'Bloomsbury was formed from part of the town in 1905.',
+    ('1002', 1920): 'Glen Gardner was formed partly from the town after 1910.',
+    ('1012', 1920): 'Formed from parts of Bethlehem and Lebanon townships after 1910.',
+    ('1018', 1930): 'Formed from part of Clinton Township in 1926.',
+    ('1102', 1910): 'Part of the town joined Trenton in 1900.',
+    ('1104', 1930): 'Part of East Windsor joined the borough in 1927.',
+    ('1311', 1930): 'Formed from part of Eatontown Township in 1926.',
     ('0108', 1910): 'Ventnor City was formed from part of the town in 1903, and Northfield in 1905.',
     ('0108', 1920): 'Part of the town joined Atlantic City after 1910.',
     ('0108', 1930): 'Parts of the town joined Absecon in 1926 and Pleasantville in 1927.',

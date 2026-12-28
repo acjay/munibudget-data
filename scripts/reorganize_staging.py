@@ -327,6 +327,8 @@ SHARED_TOWN_NAMES = {
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
     'washington-burlington': ('0336', 'Washington Township (Burlington)'),
     'chester-township': ('1407', 'Chester Township (Morris)'),
+    'fairfield-essex': ('0707', 'Fairfield Township (Essex)'),
+    'hopewell-mercer': ('1106', 'Hopewell Township (Mercer)'),
 }
 
 DLGS_TABLES = {

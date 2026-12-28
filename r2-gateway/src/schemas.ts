@@ -1,7 +1,7 @@
 /**
  * The data of the file submission page: the list of files wanted, and the files that a person has uploaded.
  *
- * The page's own script (public/submit/app.js) takes its types from here.
+ * The page's own script (page/app.ts) checks the Worker's answers with these too.
  */
 
 import { z } from 'zod'
@@ -121,34 +121,38 @@ export const uploadMetadataSchema = z.object({
   note: z.string().default(''),
 })
 
+/** One thing that a person has sent: a file, or a report that a file is missing. */
+export const uploadSchema = uploadMetadataSchema.extend({
+  id: z.string(),
+  key: z.string(),
+  size: z.number(),
+  uploaded: z.string(),
+  sha256: z.string().nullable(),
+  is_handled: z.boolean(),
+  label: labelSchema.nullable(),
+
+  // Whether the label fits the request that the file was sent for.
+  is_as_requested: z.boolean(),
+
+  // The ID of the request that it answers, which can differ from the one it was sent for: see labels.ts.
+  answers: z.string().nullable(),
+})
+
+/** The year and the kinds of document that a request accepts, the usual kind first. */
+export const requestedDocumentSchema = z.object({ year: z.number(), kinds: z.array(documentKindSchema) })
+
+/** A request with what its description says, or null if that names no known kind of document. */
+export const shownRequestSchema = z.object({ ...fileRequestSchema.shape, wanted: requestedDocumentSchema.nullable() })
+
+/** What the page shows. A request is waiting for the fetch session when an upload answers it. */
+export const pageStateSchema = z.object({ requests: z.array(shownRequestSchema), uploads: z.array(uploadSchema) })
+
 export type FileRequest = z.infer<typeof fileRequestSchema>
 export type DocumentKind = z.infer<typeof documentKindSchema>
 export type Label = z.infer<typeof labelSchema>
 export type Excerpt = z.infer<typeof excerptSchema>
 export type RequestList = z.infer<typeof requestListSchema>
-
-/** One thing that a person has sent: a file, or a report that a file is missing. */
-export type Upload = z.infer<typeof uploadMetadataSchema> & {
-  id: string
-  key: string
-  size: number
-  uploaded: string
-  sha256: string | null
-  is_handled: boolean
-  label: Label | null
-
-  // Whether the label fits the request that the file was sent for.
-  is_as_requested: boolean
-
-  // The ID of the request that it answers, which can differ from the one it was sent for: see labels.ts.
-  answers: string | null
-}
-
-/** The year and the kinds of document that a request accepts, the usual kind first. */
-export type RequestedDocument = { year: number; kinds: DocumentKind[] }
-
-/** A request with what its description says, or null if that names no known kind of document. */
-export type ShownRequest = FileRequest & { wanted: RequestedDocument | null }
-
-/** What the page shows. A request is waiting for the fetch session when an upload answers it. */
-export type PageState = { requests: ShownRequest[]; uploads: Upload[] }
+export type Upload = z.infer<typeof uploadSchema>
+export type RequestedDocument = z.infer<typeof requestedDocumentSchema>
+export type ShownRequest = z.infer<typeof shownRequestSchema>
+export type PageState = z.infer<typeof pageStateSchema>

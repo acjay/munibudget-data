@@ -21,13 +21,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from extractions import Kind, extraction_path
 from town_documents import COPIED_BY_EYE, TOWN_DOCUMENTS, CopiedBudget, RepeatedPages, Scan, document_name
+from upright_scan import write_upright_copy
+
+from extractions import Kind, extraction_path
 
 SCRIPTS = Path(__file__).resolve().parent
 RAW = Path('data/raw')
 RESULTS = Path('data/interim/munibudget')
 SCANS = Path('data/interim/scans')
+UPRIGHT_COPIES = SCANS / 'upright'
 
 # Woodbridge's surplus is in an audit for a fiscal year, laid out in its own way, which the assembler reads itself.
 READ_BY_ASSEMBLER = '1225'
@@ -48,7 +51,14 @@ def read_budget(name: str, year: int, budget: str | Scan | RepeatedPages | Copie
         shaded = ['--shaded'] if budget.is_shaded else []
         reduced = ['--reduced'] if budget.is_reduced else []
         repeated_pages = budget.repeated_pages
-        run('59_read_scanned_budget.py', RAW / path, readable, *turn, *shaded, *reduced)
+        scan = RAW / path
+        if budget.upside_down_pages:
+            scan = UPRIGHT_COPIES / path
+            write_upright_copy(RAW / path, scan, budget.upside_down_pages)
+
+        found = extraction_path(name, Kind.CORRECTIONS)
+        corrections = ['--corrections', found] if found else []
+        run('59_read_scanned_budget.py', scan, readable, *turn, *shaded, *reduced, *corrections)
     elif isinstance(budget, RepeatedPages):
         path = budget.path
         readable = RAW / path

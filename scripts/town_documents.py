@@ -28,6 +28,10 @@ class Scan(NamedTuple):
     # Pages, counting from 1, that are in the scan a second time by mistake, so their lines would be counted twice.
     repeated_pages: tuple[int, ...] = ()
 
+    # Pages, counting from 1, that are the other way up from the rest, as when a stack was scanned with some sheets
+    # reversed. They are turned round first (upright_scan.py), and then every page is turned by `turn`.
+    upside_down_pages: tuple[int, ...] = ()
+
 
 class RepeatedPages(NamedTuple):
     """A budget with text, some of whose pages are in the file twice, so their lines would be counted twice."""

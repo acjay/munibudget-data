@@ -10,7 +10,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'scripts'))
 from copied_budget import COPIED_BUDGETS
 from covered_towns import read_covered_towns
-from extractions import FOLDER, Kind, read_statements
 from town_documents import (
     COPIED_BY_EYE,
     TOWN_DOCUMENTS,
@@ -23,6 +22,8 @@ from town_documents import (
     document_name,
 )
 from town_sections.inputs import read_copied
+
+from extractions import FOLDER, Kind, read_statements
 
 ROOT = Path(__file__).resolve().parent.parent
 

@@ -45,10 +45,11 @@ def check_levy_against_budget(inputs: TownInputs, year: int) -> dict:
     open_space = figures['municipal_open_space']['value']
 
     # A town with a Type I school district raises part of the school tax in its own budget, and the levy counts that
-    # part as school tax.
+    # part as school tax. A town that raises nothing by taxes, such as Washington Township in Burlington County, prints
+    # no total for them.
     budget = inputs.budgets[year]
     for_schools = sum_of_account(budget, RAISED_FOR_SCHOOLS)
-    budgeted = round(budget['printed_totals']['revenues'][RAISED_BY_TAXES] - for_schools, 2)
+    budgeted = round(budget['printed_totals']['revenues'].get(RAISED_BY_TAXES, 0) - for_schools, 2)
 
     # Some towns' budgets include the open space tax, and others keep it apart.
     is_equal_without_open_space = abs(municipal + library - budgeted) < CENT

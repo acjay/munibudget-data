@@ -99,6 +99,7 @@ BOT_CHECKED = {
     'www.kingwoodtownship.gov',
     'www.lambertvillenj.org',
     'www.littleferrynj.org',
+    'www.newmilfordnj.gov',
     'www.northhanovertwp.com',
     'www.parkridgeboro.com',
     'www.rutherfordboronj.com',
@@ -271,7 +272,7 @@ SERIES_TITLES = {
 # A document that a person saved from a website that refuses scripts, in the folder of its issue on GitHub. It matches
 # `saved/77/Secaucus - 2024 audit.pdf`: town `Secaucus`, year `2024`, document `audit`.
 SAVED_BY_TOWN = re.compile(
-    r'saved/(?:62|68|72|74|77|80|84)/(?P<town>[^/]+) - (?P<year>\d{4}) '
+    r'saved/(?:62|68|72|74|77|80|84|88)/(?P<town>[^/]+) - (?P<year>\d{4}) '
     r'(?P<document>adopted budget|annual debt statement|annual financial statement|audit)\.pdf'
 )
 
@@ -311,6 +312,8 @@ SHARED_TOWN_NAMES = {
     'union-hunterdon': ('1025', 'Union Township (Hunterdon)'),
     'springfield-union': ('2017', 'Springfield Township (Union)'),
     'franklin-somerset': ('1808', 'Franklin Township (Somerset)'),
+    'washington-burlington': ('0336', 'Washington Township (Burlington)'),
+    'chester-township': ('1407', 'Chester Township (Morris)'),
 }
 
 DLGS_TABLES = {

@@ -1,10 +1,9 @@
-"""Middlesex County's own adopted budgets and debt, written to data/counties/middlesex.json.
+"""Middlesex County's own adopted budgets and debt, written to data/interim/counties/budget_middlesex.json.
 
   python3 -I scripts/73_county_budget.py
 
 It reads the county's budgets, in the state's form, and its Annual Debt Statements from data/raw/saved/13/. A person
-saved them, because the county's site refuses scripts. The file is kept apart from the towns' files in
-data/munibudget/, because a county budget has other sections and is paid for by all 25 towns.
+saved them, because the county's site refuses scripts. 77_county_files.py puts them in the county's file.
 
 Every line that has an amount for the budget's own year is kept, with the page it is on. Amounts are placed in the
 printed columns by their position, because many lines are blank for the budget's year and filled in for the year
@@ -23,9 +22,7 @@ from typing import NamedTuple
 
 ROOT = Path.cwd()
 RAW = ROOT / 'data/raw'
-OUTPUT = ROOT / 'data/counties/middlesex.json'
-
-COUNTY = {'name': 'Middlesex County', 'dlgs_code': '1200', 'municipalities': 25}
+OUTPUT = ROOT / 'data/interim/counties/budget_middlesex.json'
 
 # The year the app shows, which matches the towns' files.
 CHOSEN_YEAR = 2025
@@ -405,12 +402,6 @@ def main() -> None:
         }
 
     county = {
-        '_about': (
-            "The county's own budget, which its 25 municipalities' county tax pays most of. Every line is copied from "
-            'the adopted budget; categories are added here from the account codes. The separate county open space tax '
-            'and trust funds are not part of these totals.'
-        ),
-        'county': COUNTY,
         **years[CHOSEN_YEAR],
         'other_years': {str(year): years[year] for year in years if year != CHOSEN_YEAR},
         'debt': read_debt(DEBT_STATEMENTS[CHOSEN_YEAR], CHOSEN_YEAR),

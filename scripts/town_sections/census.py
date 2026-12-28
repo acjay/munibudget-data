@@ -24,8 +24,8 @@ def population_row(inputs: TownInputs) -> dict:
     return row
 
 
-def census_section(inputs: TownInputs) -> dict:
-    census = inputs.census
+def describe_census(census: dict) -> dict:
+    """The section for a town or a county, from the file that 63_acs_towns.py writes for it."""
 
     def describe_row(row: dict) -> dict:
         return {
@@ -54,7 +54,15 @@ def census_section(inputs: TownInputs) -> dict:
     }
 
 
-def census_checks(inputs: TownInputs) -> list[dict]:
+def list_checks(census: dict) -> list[dict]:
     return with_prefix(
-        'ACS: ', [inputs.census[name] for name in ('check_population', 'check_tenure_totals', 'check_table_totals')]
+        'ACS: ', [census[name] for name in ('check_population', 'check_tenure_totals', 'check_table_totals')]
     )
+
+
+def census_section(inputs: TownInputs) -> dict:
+    return describe_census(inputs.census)
+
+
+def census_checks(inputs: TownInputs) -> list[dict]:
+    return list_checks(inputs.census)

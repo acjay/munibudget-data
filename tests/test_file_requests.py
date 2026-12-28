@@ -16,13 +16,19 @@ def upload(key: str) -> Upload:
     return Upload(key=key, kind='file', size=1, sha256=None, is_handled=False, **texts)
 
 
-def test_the_requests_are_different_and_name_real_towns() -> None:
+def test_the_requests_are_different_and_name_real_places() -> None:
     requests = read_list().requests
     assert len({request.id for request in requests}) == len(requests)
 
     with open(ROOT / 'data/tidy/municipalities.csv') as file:
         towns = {row['muni_code']: row for row in csv.DictReader(file)}
     for request in requests:
+        # A county's own code ends in 00. No town's does.
+        if request.town_code.endswith('00'):
+            assert request.town == f'{request.county} County'
+            assert request.county == towns[f'{request.town_code[:2]}01']['county']
+            continue
+
         row = towns[request.town_code]
         assert row['name'].startswith(request.town) and row['county'] == request.county
 

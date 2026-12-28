@@ -9,7 +9,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\". Look in the 2025 folder. If only the introduced budget is there, send that.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2025-annual-debt-statement",
@@ -20,7 +20,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "Look in the 2025 folder.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2025-audit-or-annual-financial-statement",
@@ -31,7 +31,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents",
       "is_direct_link": false,
       "hint": "Look in the 2025 folder.",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2026-adopted-budget",
@@ -42,7 +42,7 @@
       "link": "https://www.parkridgeboro.com/forms-documents/forms/financial-documents/2026/1688-2026-adopted-municipal-budget/file",
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2025-adopted-budget",
@@ -430,6 +430,160 @@
       "status": "wanted"
     },
     {
+      "id": "atlantic-county-2025-adopted-budget",
+      "town_code": "0100",
+      "town": "Atlantic County",
+      "county": "Atlantic",
+      "document": "2025 adopted budget",
+      "link": "https://www.atlanticcountynj.gov/government/county-departments/department-of-executive-and-administrator/office-of-treasurer",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "mercer-county-2025-adopted-budget",
+      "town_code": "1100",
+      "town": "Mercer County",
+      "county": "Mercer",
+      "document": "2025 adopted budget",
+      "link": "https://www.mercercounty.org/home/showpublisheddocument/34050/638832628888530000",
+      "is_direct_link": true,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "morris-county-2025-adopted-budget",
+      "town_code": "1400",
+      "town": "Morris County",
+      "county": "Morris",
+      "document": "2025 adopted budget",
+      "link": "https://www.morriscountynj.gov/Government/Open-Government/Financial-Information",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "passaic-county-2025-adopted-budget",
+      "town_code": "1600",
+      "town": "Passaic County",
+      "county": "Passaic",
+      "document": "2025 adopted budget",
+      "link": "https://www.passaiccountynj.org/home/showpublisheddocument/9619/638787575317900000",
+      "is_direct_link": true,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "somerset-county-2025-adopted-budget",
+      "town_code": "1800",
+      "town": "Somerset County",
+      "county": "Somerset",
+      "document": "2025 adopted budget",
+      "link": "https://www.somersetcountynj.gov/",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "warren-county-2025-adopted-budget",
+      "town_code": "2100",
+      "town": "Warren County",
+      "county": "Warren",
+      "document": "2025 adopted budget",
+      "link": "https://www.warrencountynj.gov/home/showpublisheddocument/13162/639086482017670000",
+      "is_direct_link": true,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "sussex-county-2025-adopted-budget",
+      "town_code": "1900",
+      "town": "Sussex County",
+      "county": "Sussex",
+      "document": "2025 adopted budget",
+      "link": "https://www.sussex.nj.us/",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that. It used to be at sussex.nj.us/documents/budget/2025/, but that address no longer works.",
+      "status": "wanted"
+    },
+    {
+      "id": "hunterdon-county-2025-adopted-budget",
+      "town_code": "1000",
+      "town": "Hunterdon County",
+      "county": "Hunterdon",
+      "document": "2025 adopted budget",
+      "link": "https://www.co.hunterdon.nj.us/2925/Budget-Audits",
+      "is_direct_link": false,
+      "hint": "The full adopted 2025 budget on the state's county form, usually about 100 pages. If only the introduced budget is there, send that. In December 2026 this page listed only the 2026 introduced budget.",
+      "status": "wanted"
+    },
+    {
+      "id": "atlantic-county-2025-annual-debt-statement",
+      "town_code": "0100",
+      "town": "Atlantic County",
+      "county": "Atlantic",
+      "document": "2025 annual debt statement",
+      "link": "https://www.atlanticcountynj.gov/government/county-departments/department-of-executive-and-administrator/office-of-treasurer",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "mercer-county-2025-annual-debt-statement",
+      "town_code": "1100",
+      "town": "Mercer County",
+      "county": "Mercer",
+      "document": "2025 annual debt statement",
+      "link": "https://www.mercercounty.org/",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "status": "wanted"
+    },
+    {
+      "id": "morris-county-2025-annual-debt-statement",
+      "town_code": "1400",
+      "town": "Morris County",
+      "county": "Morris",
+      "document": "2025 annual debt statement",
+      "link": "https://www.morriscountynj.gov/Government/Open-Government/Financial-Information",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that.",
+      "status": "wanted"
+    },
+    {
+      "id": "passaic-county-2025-annual-debt-statement",
+      "town_code": "1600",
+      "town": "Passaic County",
+      "county": "Passaic",
+      "document": "2025 annual debt statement",
+      "link": "https://www.passaiccountynj.org/",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "status": "wanted"
+    },
+    {
+      "id": "somerset-county-2025-annual-debt-statement",
+      "town_code": "1800",
+      "town": "Somerset County",
+      "county": "Somerset",
+      "document": "2025 annual debt statement",
+      "link": "https://www.somersetcountynj.gov/",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "status": "wanted"
+    },
+    {
+      "id": "warren-county-2025-annual-debt-statement",
+      "town_code": "2100",
+      "town": "Warren County",
+      "county": "Warren",
+      "document": "2025 annual debt statement",
+      "link": "https://www.warrencountynj.gov/",
+      "is_direct_link": false,
+      "hint": "The state's Annual Debt Statement form for the year ended December 31, 2025. If only 2024's is there, send that. Look for the Finance or Treasurer page.",
+      "status": "wanted"
+    },
+    {
       "id": "park-ridge-2024-adopted-budget",
       "town_code": "0247",
       "town": "Park Ridge",
@@ -439,7 +593,7 @@
       "is_direct_link": true,
       "hint": "The full adopted budget on the state's form, usually more than 50 pages. Not the \"User Friendly Budget\".",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2024-annual-debt-statement",
@@ -451,7 +605,7 @@
       "is_direct_link": true,
       "hint": "Only if 2025's is not posted.",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "park-ridge-2024-audit",
@@ -463,7 +617,7 @@
       "is_direct_link": true,
       "hint": "Only if 2025's is not posted.",
       "is_optional": true,
-      "status": "wanted"
+      "status": "finished"
     },
     {
       "id": "harding-2024-adopted-budget",
@@ -526,5 +680,17 @@
       "status": "wanted"
     }
   ],
-  "handled_uploads": []
+  "handled_uploads": [
+    "20261228T024333Z-a07e2241",
+    "20261228T024521Z-229d519a",
+    "20261228T024521Z-041026c5",
+    "20261228T024524Z-06ed1a52",
+    "20261228T024525Z-c1251b66",
+    "20261228T024526Z-299e872e",
+    "20261228T024526Z-deeaea17",
+    "20261228T024713Z-64b725de",
+    "20261228T024714Z-5bae05b0",
+    "20261228T024714Z-d2acbded",
+    "20261228T024715Z-a953f99c"
+  ]
 }

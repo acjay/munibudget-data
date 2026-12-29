@@ -353,6 +353,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Hazlet Township | 2025 | 24,666,071 | 0 | +3,014,933 | 83,067 |
 | Helmetta Borough | 2025 | 2,686,255 | +11,410,225 | +11,410,225 | 114,313 |
 | Hi-Nella Borough | 2026 | 1,241,490 | 0 | -4,583 | 4,583 |
+| Highland Park Borough | 2024 | 20,348,284 | 0 | -582,437 | 582,437 |
+| Highland Park Borough | 2025 | 22,266,927 | 0 | -1,946,912 | 1,946,912 |
+| Highland Park Borough | 2026 | 22,263,994 | 0 | -1,328,968 | 1,329,043 |
 | Highlands Borough | 2024 | 14,209,038 | 0 | 0 | 90,694 |
 | Highlands Borough | 2025 | 14,710,664 | 0 | 0 | 133,885 |
 | Highlands Borough | 2026 | 15,553,536 | 0 | -57,179 | 57,179 |
@@ -981,6 +984,9 @@ Differences are the database less the document. Grants are the document’s spen
 | Wood-Ridge Borough | 2024 | 33,857,280 | 0 | -105,192 | 105,192 |
 | Wood-Ridge Borough | 2025 | 32,463,151 | 0 | -58,861 | 58,861 |
 | Woodbine Borough | 2026 | 6,323,890 | 0 | -4,275,005 | 4,275,005 |
+| Woodbridge Township | 2024 | 213,735,886 | 0 | -7,487,739 | 7,487,739 |
+| Woodbridge Township | 2025 | 205,649,521 | 0 | -3,324,662 | 3,324,662 |
+| Woodbridge Township | 2026 | 219,603,427 | 0 | -3,100,209 | 3,100,209 |
 | Woodbury Heights Borough | 2024 | 4,591,979 | 0 | -17,975 | 17,975 |
 | Woodbury Heights Borough | 2025 | 4,743,186 | 0 | -18,795 | 18,795 |
 | Woodbury Heights Borough | 2026 | 4,835,165 | 0 | -9,296 | 9,296 |
@@ -1049,7 +1055,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | Hardwick Township | 1,603,264 | 916 | 916 | 0 |
 | Harvey Cedars Borough | 6,595,396 | 2,204,230 | 42,207 | 0 |
 | Hi-Nella Borough | 1,163,293 | 7,194 | 7,194 | 0 |
-| Highland Park Borough | 22,266,927 | 1,946,912 | 1,915,746 | 0 |
 | Jefferson Township | 35,065,238 | 114,690 | 112,490 | 0 |
 | Lafayette Township | 2,920,988 | 168,349 | 168,349 | 0 |
 | Loch Arbour Village | 1,435,391 | 0 | 0 | 0 |
@@ -1085,7 +1090,6 @@ An entry balances if revenue less spending is nothing, or about the grants. Matc
 | West Cape May Borough | 3,839,239 | 0 | 0 | 0 |
 | West Wildwood Borough | 3,653,572 | 10,000 | 10,000 | 0 |
 | Woodbine Borough | 4,509,587 | 2,489,664 | 2,436,664 | 0 |
-| Woodbridge Township | 205,649,521 | 3,324,662 | 3,319,662 | -5,817,009 |
 
 - **Usable:** Carteret, Highland Park, Piscataway and Woodbridge. Woodbridge’s levy differs because its budget year runs from July to June.
 - **Not usable:** Spotswood (none).
@@ -1113,20 +1117,20 @@ How many budgets have a category within 1% of the whole budget, and the middle a
 
 | Side | Category | Within 1% | Middle | Largest |
 | --- | --- | ---: | ---: | ---: |
-| Revenues | Property tax | 958 of 979 | 0.0% | 73.3% |
-| Revenues | Surplus | 969 of 979 | 0.0% | 14.7% |
-| Revenues | State aid | 970 of 979 | 0.0% | 44.0% |
-| Revenues | Grants | 914 of 979 | 0.0% | 44.0% |
-| Revenues | Local and other revenue, with PILOTs | 894 of 979 | 0.0% | 70.8% |
-| Appropriations | General government | 773 of 979 | 0.2% | 9.3% |
-| Appropriations | Police, fire and EMS | 675 of 979 | 0.4% | 38.9% |
-| Appropriations | Public works | 702 of 979 | 0.0% | 20.8% |
-| Appropriations | Parks and recreation | 959 of 979 | 0.0% | 8.4% |
-| Appropriations | Library | 956 of 979 | 0.0% | 15.2% |
-| Appropriations | Insurance | 951 of 979 | 0.0% | 7.7% |
-| Appropriations | Utilities | 721 of 979 | 0.0% | 22.1% |
-| Appropriations | Pensions | 957 of 979 | 0.0% | 12.2% |
-| Appropriations | Capital | 943 of 979 | 0.0% | 17.7% |
-| Appropriations | Debt service | 955 of 979 | 0.0% | 17.1% |
-| Appropriations | Reserve for uncollected taxes | 958 of 979 | 0.0% | 24.3% |
-| Appropriations | Other | 522 of 979 | 0.9% | 40.1% |
+| Revenues | Property tax | 964 of 985 | 0.0% | 73.3% |
+| Revenues | Surplus | 975 of 985 | 0.0% | 14.7% |
+| Revenues | State aid | 976 of 985 | 0.0% | 44.0% |
+| Revenues | Grants | 920 of 985 | 0.0% | 44.0% |
+| Revenues | Local and other revenue, with PILOTs | 900 of 985 | 0.0% | 70.8% |
+| Appropriations | General government | 779 of 985 | 0.2% | 9.3% |
+| Appropriations | Police, fire and EMS | 681 of 985 | 0.3% | 38.9% |
+| Appropriations | Public works | 708 of 985 | 0.0% | 20.8% |
+| Appropriations | Parks and recreation | 964 of 985 | 0.0% | 8.4% |
+| Appropriations | Library | 959 of 985 | 0.0% | 15.2% |
+| Appropriations | Insurance | 957 of 985 | 0.0% | 7.7% |
+| Appropriations | Utilities | 727 of 985 | 0.0% | 22.1% |
+| Appropriations | Pensions | 963 of 985 | 0.0% | 12.2% |
+| Appropriations | Capital | 949 of 985 | 0.0% | 17.7% |
+| Appropriations | Debt service | 961 of 985 | 0.0% | 17.1% |
+| Appropriations | Reserve for uncollected taxes | 964 of 985 | 0.0% | 24.3% |
+| Appropriations | Other | 525 of 985 | 0.9% | 40.1% |

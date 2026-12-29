@@ -452,6 +452,11 @@ TOWN_DOCUMENTS = {
     ),
     # Highland Park
     '1207': TownDocuments(
+        budgets={
+            2024: Scan('town_highland_park/2024/2024_Municipal_Budget_Adopted.pdf'),
+            2025: Scan('town_highland_park/2025/2025_Municipal_Budget_Adopted.pdf'),
+            2026: Scan('town_highland_park/2026/2026_Municipal_Budget_Adopted.pdf'),
+        },
         surplus={
             2025: COPIED_BY_EYE,
         },
@@ -672,6 +677,11 @@ TOWN_DOCUMENTS = {
     ),
     # Woodbridge
     '1225': TownDocuments(
+        budgets={
+            2024: Scan('town_woodbridge/ADID356__Fiscal_Year_2024_Adopted_Budget_PDF.pdf'),
+            2025: Scan('town_woodbridge/ADID362__Fiscal_Year_2025_Adopted_Budget_PDF.pdf'),
+            2026: Scan('town_woodbridge/ADID374__Fiscal_Year_2026_Adopted_Budget_PDF.pdf', turn=90),
+        },
         surplus={
             2025: 'town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf',
         },

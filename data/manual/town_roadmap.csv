@@ -300,7 +300,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1204,East Brunswick Township,Middlesex,,,,,
 1205,Edison Township,Middlesex,,,,,
 1206,Helmetta Borough,Middlesex,,,,,
-1207,Highland Park Borough,Middlesex,by hand,13,,,Lacks its budget; see docs/gaps.md
+1207,Highland Park Borough,Middlesex,by hand,13,,,
 1208,Jamesburg Borough,Middlesex,,,,,
 1209,Old Bridge Township,Middlesex,by hand,13,,,Lacks its surplus; see docs/gaps.md
 1210,Metuchen Borough,Middlesex,,,,,
@@ -318,7 +318,7 @@ muni_code,name,county,group,batch,finance_page,budget_url,reason
 1222,South Plainfield Borough,Middlesex,,,,,
 1223,South River Borough,Middlesex,by hand,14,,,Lacks its surplus; see docs/gaps.md
 1224,Spotswood Borough,Middlesex,by hand,14,,,Lacks its surplus; see docs/gaps.md
-1225,Woodbridge Township,Middlesex,by hand,14,,,Lacks its budget; see docs/gaps.md
+1225,Woodbridge Township,Middlesex,by hand,14,,,
 1301,Allenhurst Borough,Monmouth,scan,9,https://www.allenhurstnj.org/247/Budget-Statements,https://www.allenhurstnj.org/DocumentCenter/View/351/Introduced-Budget-Statement-2025,Only an introduced budget was found for 2025
 1302,Allentown Borough,Monmouth,scan,10,https://allentownboronj.com/index.asp?SEC=15163395-C6EB-410E-999A-BDDB2F2CE42C&DE=664A5850-456D-4A5D-AD99-8F53362B9B52,https://allentownboronj.com/vertical/sites/%7B7748EEEB-2391-4653-8B6A-4A64C85A6D79%7D/uploads/2025_Allentown_Budget_as_Adopted.pdf,
 1303,Asbury Park City,Monmouth,scan,9,https://www.cityofasburypark.com/220/Finance,https://www.cityofasburypark.com/DocumentCenter/View/6886/2025-Adopted-Budget-PDF,

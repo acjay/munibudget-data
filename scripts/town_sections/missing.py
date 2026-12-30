@@ -48,9 +48,7 @@ BUDGET_GAPS = {
     '0601': "the city's website has its budgets for 2024 (as introduced) and 2026, but not for 2025",
     '0412': "the borough's website has only the budget as introduced in February 2025, and its tax was cut before adoption",
     '1201': 'the adopted budgets collected are for 2019 and 2022, and scanned',
-    '1207': 'the adopted budgets collected are scanned, and could not be read line by line',
     '1217': "the town's documents for 2025 have only a summary with no budget lines",
-    '1225': 'the adopted budgets collected are scanned, and could not be read line by line',
 }
 
 

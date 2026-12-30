@@ -22,7 +22,7 @@ from town_sections.schools import (
     state_aid_for_schools,
     town_levy_in_school_budget,
 )
-from town_sections.surplus import amount_in_audit, budgeted_surplus
+from town_sections.surplus import agrees_with_statement, amount_in_audit, budgeted_surplus
 
 
 def make_inputs(**changes: object) -> TownInputs:
@@ -150,6 +150,19 @@ def test_state_aid_is_split_between_two_districts(regional_levy: float, parts: t
 def test_budgeted_surplus_can_include_what_needed_consent(used: float, budgeted: float) -> None:
     budget = {'revenue_lines': [{'fcoa': '08-101', 'amount': 5.0}, {'fcoa': '08-102', 'amount': 7.0}]}
     assert budgeted_surplus(budget, used) == budgeted
+
+
+@pytest.mark.parametrize(
+    ('budgeted', 'used', 'agrees'),
+    [
+        (6_594_864.34, 6_594_864.0, True),
+        (6_594_864.34, 6_594_864.34, True),
+        (6_594_864.34, 6_594_864.75, False),
+        (6_594_866.0, 6_594_864.0, False),
+    ],
+)
+def test_a_statement_in_whole_dollars_agrees_with_a_budget_in_cents(budgeted: float, used: float, agrees: bool) -> None:
+    assert agrees_with_statement(budgeted, used) == agrees
 
 
 def test_amount_in_audit_is_this_years() -> None:

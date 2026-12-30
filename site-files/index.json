@@ -1070,9 +1070,9 @@
     },
     {
       "path": "data/munibudget/Highland-Park-latest-finances-munibudget.json",
-      "sha256": "e1cf172b2cfc5babbbd3b12a9074711719a6ce9191e5ada481fdd799a37cebcf",
-      "bytes": 19674,
-      "jsonSha256": "fa31c412e01928e01ea9c3da610c4d667e5e69d8ca700a62147fb638a46fe2e0"
+      "sha256": "aa08e4c151d4b189a9ed6fd41ddc494e9d4b93034e2485296f844cf7445291a1",
+      "bytes": 34372,
+      "jsonSha256": "b95b1578d3b0eaf9188212986840f1ff9a183ba7afdcf90fc813bd2d59e9d80f"
     },
     {
       "path": "data/munibudget/Highlands-latest-finances-munibudget.json",
@@ -1268,9 +1268,9 @@
     },
     {
       "path": "data/munibudget/Lebanon-Township-latest-finances-munibudget.json",
-      "sha256": "215548db5a6134f80adb32e387d41e4a917c24e68ede1bb00b95097b6cdb3830",
-      "bytes": 31130,
-      "jsonSha256": "13100d51998d6b276cd0b4915f73e29f6ef49b81ef2f60de01b3386fbddd604b"
+      "sha256": "cb73a5c8ca0085b195eb99a42c0ab1c5e688ba5a6162fb93bb725437d7b585cf",
+      "bytes": 31123,
+      "jsonSha256": "b4a0c0278ee282608bed8b682a79981962187c45c5bdc76ad08ef342f0b94119"
     },
     {
       "path": "data/munibudget/Lincoln-Park-latest-finances-munibudget.json",
@@ -1478,9 +1478,9 @@
     },
     {
       "path": "data/munibudget/Mendham-Borough-latest-finances-munibudget.json",
-      "sha256": "be7f7c5da0e352d53f8974d0172e764aed238695dbd4e81251f9d34a333c7e57",
-      "bytes": 32804,
-      "jsonSha256": "bda9b77825d024f9b01352d1b131ebaba8b2fb2bef62fab0aecd85d15103f5f1"
+      "sha256": "6b112454f31ccf07cff29fde5c2d8aa9abab65d8616641622d13ed24f861c55d",
+      "bytes": 32797,
+      "jsonSha256": "72fe3b32465d98cf09242929a160cc4b672309604baea040144ddbdf676686c7"
     },
     {
       "path": "data/munibudget/Mendham-Township-latest-finances-munibudget.json",
@@ -1856,9 +1856,9 @@
     },
     {
       "path": "data/munibudget/Paterson-latest-finances-munibudget.json",
-      "sha256": "990c2d9c2f7a3bc9f313126c268d74f51e7f34264d53dfc21729b9f57751eef7",
-      "bytes": 38056,
-      "jsonSha256": "309e2927f5d2ef2131d8f4227f43bd1522a5099129fbd6e5007d88e620f45bd5"
+      "sha256": "6c84eb69cd107143660dbc6ea1498d5a6fb5e13e43d2bad2c3336dc1b4a901db",
+      "bytes": 38049,
+      "jsonSha256": "c5af262dd6743cb4298e7156f2dd1df50267bb2df126dd2d258accfa0f46db42"
     },
     {
       "path": "data/munibudget/Paulsboro-latest-finances-munibudget.json",
@@ -2696,9 +2696,9 @@
     },
     {
       "path": "data/munibudget/Woodbridge-latest-finances-munibudget.json",
-      "sha256": "e383515167d67c7af8df50178d1ce760759531644045da82f340a06f3f0f56d1",
-      "bytes": 20842,
-      "jsonSha256": "4881a680486aa7b9ba44970f0e99b4c5189ec54891e297e75f52044f968de1c9"
+      "sha256": "2b765aebdbe31ce855a44ff919227a34ee6f7636385a9e9d046fbab73865b5ef",
+      "bytes": 43888,
+      "jsonSha256": "d84cc312d019b4c2fd2f1b0ebeeddfad93949caf765a992431cf5034beb67efb"
     },
     {
       "path": "data/munibudget/Woodbury-Heights-latest-finances-munibudget.json",

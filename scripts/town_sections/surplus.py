@@ -15,6 +15,9 @@ from town_sections.budgets import SURPLUS_USED, SURPLUS_USED_WITH_CONSENT, sum_o
 from town_sections.checks import CENT, check, format_amount
 from town_sections.inputs import SITE_YEAR, TownInputs, read_copied, read_interim
 
+# How far an amount rounded to whole dollars can be from the exact one.
+DOLLAR = 1
+
 WOODBRIDGE = '1225'
 WOODBRIDGE_AUDIT = 'town_woodbridge/ADID370__Audit_Report_Fiscal_Year_2025.pdf'
 
@@ -111,6 +114,14 @@ def surplus_section(statements: dict[int, dict]) -> dict:
     }
 
 
+def agrees_with_statement(budgeted: float, used: float) -> bool:
+    """Whether a budget's surplus is the amount that a statement says was used.
+
+    Some audits print whole dollars only, so an amount without cents may differ by less than a dollar.
+    """
+    return abs(budgeted - used) < (CENT if used % 1 else DOLLAR)
+
+
 def budgeted_surplus(budget: dict, used: float) -> float:
     """The surplus in a budget that a statement's cash line should match.
 
@@ -120,7 +131,7 @@ def budgeted_surplus(budget: dict, used: float) -> float:
     without_consent = sum_of_account(budget, SURPLUS_USED)
     total = without_consent + sum_of_account(budget, SURPLUS_USED_WITH_CONSENT)
 
-    return total if abs(total - used) < CENT else without_consent
+    return total if agrees_with_statement(total, used) else without_consent
 
 
 def surplus_checks(inputs: TownInputs, statements: dict[int, dict]) -> list[dict]:
@@ -148,7 +159,7 @@ def surplus_checks(inputs: TownInputs, statements: dict[int, dict]) -> list[dict
             check(
                 f'surplus {statement["name"]}: amount appropriated in the AFS equals the budget surplus anticipated '
                 f'({SURPLUS_USED})',
-                abs(budgeted - used) < CENT,
+                agrees_with_statement(budgeted, used),
                 f'AFS {format_amount(used)} vs budget {format_amount(budgeted)}',
             )
         )

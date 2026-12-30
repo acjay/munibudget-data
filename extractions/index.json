@@ -349,6 +349,12 @@
       "jsonSha256": "3a959b80a1310721738734450673241bef5b2dda0bc1b11738c05da54d1b9fba"
     },
     {
+      "path": "data/extractions/highlandpark_2024_corrections.json",
+      "sha256": "a17d3103fab823fe3beba9e4b2276f05944a6a7ab5316d181ce0103658aac020",
+      "bytes": 2856,
+      "jsonSha256": "9ec67ce6cfdd2d6ada61366d5a94d71a45399376266e754f242d58ed20add447"
+    },
+    {
       "path": "data/extractions/highlands_2024_corrections.json",
       "sha256": "778ab4124e4497ea95b3e99dcf1ecff6daf730d53e985f01e78cf986290bb5ac",
       "bytes": 891,
@@ -1049,6 +1055,18 @@
       "sha256": "761b942f757403fef9e672d3c1d7f1ee3ed7b362f1f4f22b12d9a814161dcd87",
       "bytes": 1779,
       "jsonSha256": "9aaacd95b5262fafcd38e26bbf7696b607a915fc2373dcf4540ddee3807e31f3"
+    },
+    {
+      "path": "data/extractions/woodbridge_2025_corrections.json",
+      "sha256": "060b9aeac3255bdb0083582b27cb7443e6cb7624e5c34ab1417811864f484301",
+      "bytes": 488,
+      "jsonSha256": "18e478248c97e1d3ccc826f1dde04f40cb81cc3a54941435429f604fd2fdbc71"
+    },
+    {
+      "path": "data/extractions/woodbridge_2026_corrections.json",
+      "sha256": "b53564fccf6aca527202ced04530eb75dae2e1ae31d5ae1ff3158f6a368a0706",
+      "bytes": 1066,
+      "jsonSha256": "0a98bbeb064c2c4052e6287471758b71bfab4fae6439bc8052175cbec3d26755"
     },
     {
       "path": "data/extractions/woodridge_2025_debt.json",

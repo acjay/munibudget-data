@@ -401,6 +401,36 @@ OTHER_TOWN_CODES = (
     '1304',  # Atlantic Highlands Borough
     '1311',  # Eatontown Borough
     '1318',  # Holmdel Township
+    '1320',  # Interlaken Borough
+    '1335',  # Neptune City Borough
+    '1338',  # Oceanport Borough
+    '1350',  # Union Beach Borough
+    '1352',  # Wall Township
+    '1410',  # East Hanover Township
+    '1412',  # Hanover Township
+    '1414',  # Jefferson Township
+    '1420',  # Mine Hill Township
+    '1424',  # Morristown Town
+    '1426',  # Mount Arlington Borough
+    '1427',  # Mount Olive Township
+    '1429',  # Parsippany-Troy Hills Township
+    '1432',  # Randolph Township
+    '1434',  # Rockaway Borough
+    '1435',  # Rockaway Township
+    '1512',  # Lacey Township
+    '1513',  # Lakehurst Borough
+    '1613',  # Wanaque Borough
+    '1701',  # Alloway Township
+    '1702',  # Elmer Borough
+    '1804',  # Bound Brook Borough
+    '1805',  # Branchburg Township
+    '1820',  # Warren Township
+    '1902',  # Andover Township
+    '1907',  # Fredon Township
+    '1912',  # Hopatcong Borough
+    '2006',  # Garwood Borough
+    '2009',  # Linden City
+    '2014',  # Roselle Borough
 )
 
 # The cities whose usual name includes the word, such as Jersey City. In others it only says what kind of town it is:

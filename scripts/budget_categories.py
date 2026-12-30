@@ -234,8 +234,12 @@ def is_grant_funded(line: BudgetLine, code: str, text: str) -> bool:
     if SCHOOL_PASS_THROUGH.search(text) and line.block != 'grants':
         return False
 
-    if line.block == 'grants' or code.startswith(GRANT_GROUPS):
+    if line.block == 'grants':
         return True
+
+    # The form lists grants outside the cap. A department inside it can still have a grant's code (Linden).
+    if code.startswith(GRANT_GROUPS):
+        return not (line.section or '').startswith('(A) Operations - within')
 
     # Group 42 is shared services, some of which have a grant's words in their names.
     is_other_operation = (line.section or '').startswith('(A) Operations - Excluded') and not code.startswith('42')

@@ -51,7 +51,15 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         *('Helmetta', 'Plainsboro', 'Spotswood', 'West-Windsor', 'Bridgewater', 'Scotch-Plains'),
         # Haddonfield's district also serves Tavistock, a golf club that is a borough of its own.
         *('Chatham-Borough', 'Chatham-Township', 'Maplewood', 'South-Orange', 'Haddonfield', 'Tavistock'),
-        *('Andover', 'Audubon-Park', 'Bernardsville', 'Chester-Township', 'Fieldsboro', 'Millstone', 'Rocky-Hill'),
+        *(
+            'Andover-Borough',
+            'Audubon-Park',
+            'Bernardsville',
+            'Chester-Township',
+            'Fieldsboro',
+            'Millstone',
+            'Rocky-Hill',
+        ),
         *('Penns-Grove', 'Sea-Bright', 'Shiloh', 'Stockton', 'Teterboro', 'Toms-River', 'Walpack', 'Wrightstown'),
         *('Barnegat-Light', 'Harvey-Cedars', 'Long-Beach', 'Ship-Bottom', 'Surf-City'),
         *('Mantoloking', 'Point-Pleasant-Beach', 'Hasbrouck-Heights', 'New-Hanover', 'Pemberton-Borough', 'Westwood'),
@@ -70,6 +78,7 @@ def test_towns_that_share_a_district_have_a_share_of_its_levy() -> None:
         ),
         *('Dover', 'Flemington', 'Hardwick', 'Highlands', 'Independence', 'West-Amwell', 'Woolwich'),
         *('Bordentown-City', 'Buena-Vista'),
+        *('Andover-Township', 'Elmer', 'Morristown', 'Oceanport'),
         *(
             'Allentown',
             'Atlantic-Highlands',
@@ -121,6 +130,7 @@ def test_a_district_without_schools_has_no_grades_or_costs_per_student() -> None
             'Corbin-City',
             'Hi-Nella',
             'Lake-Como',
+            'Interlaken',
             'Loch-Arbour',
             'Longport',
             'Newfield',

@@ -228,6 +228,16 @@ def utility_row(account: str, amount: float, label: str = 'a line') -> dict:
     return {'fcoa': account, 'amount': amount, 'label': label, 'page': 7, 'sheet': '31', 'utility': 'water'}
 
 
+def test_utility_revenues_end_at_the_first_appropriation_without_a_printed_total() -> None:
+    rows = [utility_row('55-502', 93_500), utility_row('55-599', 93_500)]
+    budget = utility_budget('landfill', rows, 2024, 'budget.pdf')
+
+    assert budget['revenue_lines'] == []
+    assert [line['fcoa'] for line in budget['appropriation_lines']] == ['55-502']
+    assert budget['total_revenues']['value'] is None
+    assert budget['total_appropriations']['value'] == 93_500
+
+
 def test_utility_budget_splits_revenues_from_appropriations() -> None:
     rows = [
         utility_row('08-501', 10),

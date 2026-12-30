@@ -26,6 +26,7 @@ UTILITY_SURPLUS_CAPTION = '08-500'
 UTILITY_SURPLUS_USED = '08-501'
 UTILITY_TOTAL_REVENUES = '08-599'
 UTILITY_TOTAL_APPROPRIATIONS = '55-599'
+UTILITY_APPROPRIATION_PREFIX = '55-'
 
 INTRODUCED_NOTE = (
     'This is the budget as introduced, not as adopted, because the adopted one is not available. Its property tax equals '
@@ -79,12 +80,22 @@ def describe_total(row: dict | None, account: str) -> dict:
     }
 
 
+def is_utility_revenue(row: dict) -> bool:
+    """Whether a line is above the end of a utility's revenues.
+
+    The form gives the revenues first, down to their total, and then the appropriations. A budget can leave the total
+    blank, as Linden's did for its landfill in 2024. Then the revenues end at the first appropriation.
+    """
+    account = row['fcoa'] or ''
+
+    return account != UTILITY_TOTAL_REVENUES and not account.startswith(UTILITY_APPROPRIATION_PREFIX)
+
+
 def utility_budget(name: str, rows: list[dict], year: int, source: str) -> dict:
     """The budget of one utility, such as water or sewer. `rows` are its lines and totals, in the form's order."""
-    # The form gives a utility's revenues first, down to their total, and then its appropriations.
-    revenue_rows = list(takewhile(lambda row: row['fcoa'] != UTILITY_TOTAL_REVENUES, rows))
+    revenue_rows = list(takewhile(is_utility_revenue, rows))
     revenue_total = find_account(rows, UTILITY_TOTAL_REVENUES)
-    appropriation_rows = rows[len(revenue_rows) + 1 :]
+    appropriation_rows = [row for row in rows[len(revenue_rows) :] if row['fcoa'] != UTILITY_TOTAL_REVENUES]
     appropriation_total = find_account(appropriation_rows, UTILITY_TOTAL_APPROPRIATIONS)
 
     revenue_lines = [describe_utility_line(row) for row in revenue_rows if row['fcoa'] != UTILITY_SURPLUS_CAPTION]

@@ -113,6 +113,19 @@ def test_revenues_are_grouped_by_fund() -> None:
     ]
 
 
+def test_levy_counts_debt_from_before_a_merger() -> None:
+    """Haddonfield's budget prints its debt levy on a second line, below a zero."""
+    lines = amounts_table(
+        ('Local Tax Levy-Base Budget', '10-1210', '1', '1', '42,236,925'),
+        ('Total Operating Budget', '', '1', '1', '42,236,925'),
+        ('Local Tax Levy', '40-1210', '1', '1', '0'),
+        ('Local Tax Levy-Premerger Debt', '40-1210', '1', '1', '3,786,419'),
+    )
+    budget = schools.read_budget('\n'.join(['Advertised Revenues', *lines]))
+    assert budget['local_levy_debt_service'] == 3_786_419
+    assert budget['local_levy_in_ufb'] == 46_023_344
+
+
 def test_costs_per_student() -> None:
     rows = [
         ('Title', None, None, None, None),

@@ -6,6 +6,7 @@ A few towns have their own district for the younger grades and share a regional 
 
 import re
 import subprocess
+from itertools import product
 
 from town_sections.checks import DOLLAR, check, format_amount
 from town_sections.inputs import SITE_YEAR, TownInputs
@@ -15,6 +16,9 @@ SCHOOL_YEARS = ('2023-24', '2024-25', '2025-26')
 
 # The accounts of the local tax levy: for the general fund, and for debt service.
 LEVY_ACCOUNTS = ('10-1210', '40-1210')
+
+# What the name of a second levy line for debt service has, in a district that merged with another. Its account is the same.
+PREMERGER_DEBT = 'Premerger'
 
 # The start of the accounts for tuition that the district pays to others.
 TUITION_ACCOUNT = '11-000-100'
@@ -80,12 +84,17 @@ def is_regional(inputs: TownInputs, school: dict) -> bool:
 def levies_by_school_year(report: str) -> dict[str, int]:
     """The district's local tax levy in each of SCHOOL_YEARS, from the text of its budget form.
 
-    Each levy account has a line that ends with an amount for each year. A district without debt has only the first.
+    Each levy account has a line that ends with an amount for each year. A district without debt has only the first,
+    and one that merged with another can have a second line for debt service, for the debt from before the merger.
     A district that is newer than the first year has a blank there, so the earlier years are left out.
     """
     totals: dict[str, int] = {}
-    for account in LEVY_ACCOUNTS:
-        lines = (line for line in report.splitlines() if account in line and 'Local Tax Levy' in line)
+    for account, is_premerger in product(LEVY_ACCOUNTS, (False, True)):
+        lines = (
+            line
+            for line in report.splitlines()
+            if account in line and 'Local Tax Levy' in line and (PREMERGER_DEBT in line) == is_premerger
+        )
         line = next(lines, None)
         if line is None:
             continue

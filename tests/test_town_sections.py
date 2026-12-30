@@ -58,6 +58,15 @@ def test_school_levies_add_debt_service() -> None:
     assert levies_by_school_year(report) == {'2023-24': 100, '2024-25': 1220, '2025-26': 1330}
 
 
+def test_school_levies_add_debt_from_before_a_merger() -> None:
+    report = """
+        Local Tax Levy-Base Budget      10-1210   100   1,200   1,300
+        Local Tax Levy                  40-1210     0       0       0
+        Local Tax Levy-Premerger Debt   40-1210     5      20      30
+    """
+    assert levies_by_school_year(report) == {'2023-24': 105, '2024-25': 1220, '2025-26': 1330}
+
+
 def test_school_levies_without_debt_service() -> None:
     report = 'Local Tax Levy-Base Budget    10-1210   100   1,200   1,300'
     assert levies_by_school_year(report) == {'2023-24': 100, '2024-25': 1200, '2025-26': 1300}

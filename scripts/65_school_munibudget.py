@@ -391,7 +391,8 @@ def read_budget(text: str) -> dict:
         if line['fund'] == 'general' and line['site_group']:
             general_fund[line['site_group']] += line['amount_2025_26']
 
-    debt_service_levy = find_amount(revenues, 'account', DEBT_SERVICE_LEVY) or 0
+    # A district that merged with another can have a second line, "Local Tax Levy-Premerger Debt", with the same account.
+    debt_service_levy = sum(line['amount_2025_26'] or 0 for line in revenues if line['account'] == DEBT_SERVICE_LEVY)
 
     return {
         'revenue_lines': revenues,
